@@ -142,5 +142,5 @@ test('course completion progress is scoped to published lessons and fails closed
   assert.ok(page.includes("progressAvailable ? done.size : '—'"));
   assert.ok(page.includes("progressAvailable ? (lessons?.length ? Math.round(done.size / lessons.length * 100) : 0) + '%' : '—'"));
   assert.ok(page.includes('Progress unavailable'));
-  assert.ok(page.includes("enabled={profile?.role === 'student' && progressAvailable}"));
+  assert.ok(page.includes("enabled={profile?.role === 'student' && progressAvailable && playbackProgressAvailable}"));
 });
