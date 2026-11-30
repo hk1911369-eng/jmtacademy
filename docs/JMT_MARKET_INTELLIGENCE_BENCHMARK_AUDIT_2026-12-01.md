@@ -745,3 +745,18 @@ No numeric winner score is assigned from these partial public walkthroughs. A fa
 4. Reconcile all observed task evidence with JMT main and PRs #66–#68/#78.
 5. If logged-in competitor workflows remain inaccessible, mark them “not independently verified” and request an authorized demo/account only when a specific decision depends on them.
 6. Do not start another visual design or app implementation until the Student Today benchmark is complete and reviewed.
+
+
+### 13.6 Cross-surface consistency check — ACS course metadata
+
+A further source comparison surfaced two details that must not be collapsed into one claim:
+
+- The HSC 28 course catalogue card for ACS Camp HSC 2028 Physics shows 12,349 enrolled at the time indexed by the public page; the Cycle 1 detail view inspected in the live browser showed 2,874 enrolled. These may refer to the course family versus an individual cycle, but the public pages do not make that scope distinction explicit enough to compare the figures. Treat them as different-scope counters until ACS clarifies the definitions.
+- The live HSC 28 Cycle 1 detail on the Apar's Classroom page showed a 4-month duration. A separate public ACS Camp page for a similarly named HSC 2028 Physics Cycle 01 lists 2.5 months. The pages are on different domains and may represent different offers/versions; the cause is unresolved. Do not declare either value wrong or merge them into one course record.
+
+**JMT lesson:** course family, cohort, subject, cycle/version, duration, access validity, class schedule, included materials and enrollment counters need explicit scope labels and one canonical source of truth. A course detail should distinguish course duration from content access validity and from the actual live-class calendar. If related storefronts or bundles show different versions, the student should be able to identify exactly which offer they are viewing before paying.
+
+Evidence:
+- HSC 28 catalogue: https://app.aparsclassroom.bd/courses/hsc-28
+- Apar's Classroom cycle detail: https://aparsclassroom.com/shop/physics/b2m28/Cycle-1/
+- Separate ACS Camp cycle page: https://acscamp.com/course/hsc-28-phy-cycle-1
