@@ -44,3 +44,10 @@ test('a failed playback checkpoint or completion read blocks an unverified next 
   assert.equal(state.nextActionUnavailable, true);
   assert.equal(getLearningDashboardSectionState(['continueLesson'], 'continueLesson', 0), 'unavailable');
 });
+
+test('a successful empty resume source keeps ordinary fallback prioritisation available', () => {
+  const state = getLearningDashboardAvailability([]);
+  assert.equal(state.hasIssue('continueLesson'), false);
+  assert.equal(state.nextActionUnavailable, false);
+  assert.equal(getLearningDashboardSectionState([], 'continueLesson', 0), 'empty');
+});
