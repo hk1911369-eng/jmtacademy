@@ -688,3 +688,26 @@ Continue review of PR #84 and its upstream Student Today stack (#66–#68). The 
 - Compared current main `e6c7fb6c66323f1b4493be3bf0a20134026f0f53` with the Student Today stack's shared merge base `141d49343d80452c0871cec77fbc02367346e847`: main is only 2 commits ahead, and both changes are documentation-only (`docs/CURRENT_WORK_STATE.md` and `docs/JMT_LEARNING_JOURNEY_DESIGN_BRIEF_V1.md`). No application source file changed in those two main commits.
 - PRs #65–#68 each show 2 commits behind current main; #66, #67 and #68 remain mergeable according to current PR metadata, but #67/#68 are intentionally stacked. This does not replace checking full stack diffs or authenticated QA before merge.
 - PR #64 is 197 commits ahead/2 behind and also adds `docs/CURRENT_WORK_STATE.md`, a path independently added to main since its merge base. This is a likely conflict source consistent with its `mergeable=false` state; do not attempt to merge the old oversized PR. The clean continuity PR #83 is based directly on current main instead.
+
+
+## 49. Playback checkpoint failure handling on the lesson page — 1 December 2026 (Asia/Dhaka)
+
+### Continuation and exact-head review
+- Continued the recorded Student Today/lesson-resume reliability work; no project restart and no Production changes.
+- Refreshed PR #83: open, draft, unmerged, mergeable=true. Exact head before this handoff append was `95ca2a45777482ffbae185ec0e53683e54a55f02`; its exact-head CI, Quality checks and LMS quality checks all completed successfully. The handoff append below advances that PR head, so refresh checks again before treating it as validated.
+- PR #84 remains the canonical implementation review: open, draft, unmerged, mergeable=true, branch `fix/student-today-playback-source-errors`, base PR #68 branch `feat/student-academic-calendar`. Before this extension it had 5 changed files and exact-head CI/Quality/LMS checks succeeded on `c6dd475b89e6340f56b82a6c96168236e56a9116`.
+
+### Additional lesson-page defect found and corrected
+- Source review of PR #67's `app/learn/[courseId]/page.tsx` found that the read from `lesson_playback_progress` discarded its `error` value. If the checkpoint query failed, the page treated the checkpoint as an empty result and could silently start from zero while still enabling the player.
+- Extended PR #84 to address this adjacent failure mode. The lesson page now distinguishes a successful empty checkpoint result from a failed checkpoint read, displays a truthful status message, disables automatic resume when checkpoint data is unavailable, and does not claim that the lesson itself is inaccessible. Completion-state failures continue to disable progress-dependent player behavior.
+- Added source-wiring regression assertions to `tests/lesson-playback-progress.test.mjs` for the explicit checkpoint availability state, fail-safe initial position and player enablement.
+- Files changed by this extension: `app/learn/[courseId]/page.tsx` and `tests/lesson-playback-progress.test.mjs`; commits `c90477d4c0370429b08f00918c7b197fb7a6ba2b` and `5f6bfb999330a55b515d0b58581e958f29eb0282`. Exact current branch head: `5f6bfb999330a55b515d0b58581e958f29eb0282`.
+- PR #84 now contains 7 commits and 7 changed files (the five original Student Today files plus the lesson page and shared playback regression test); fetch live metadata for the authoritative counts.
+- Opened temporary validation-only PR #86 against main to trigger the main-targeted CI workflows for the exact full stack head `5f6bfb999330a55b515d0b58581e958f29eb0282`. PR #86 is not a merge candidate; close it unmerged after exact-head CI/Quality/LMS checks are collected. Canonical review remains PR #84.
+- No Supabase migration, database, live student data, payment, Render, deployment, or Production change was performed. The RLS/RPC migration source was inspected only; no live Supabase call was made.
+
+### Next exact action
+1. Fetch workflow runs for exact head `5f6bfb999330a55b515d0b58581e958f29eb0282` (validation PR #86) and report each named workflow's conclusion. Do not infer results from prior commits.
+2. Close PR #86 unmerged once evidence is collected; refresh PR #84 metadata and preserve it as draft/unmerged.
+3. Continue Student Today source review and inspect calendar, goal, recommendation and course-page data-source failures for false-empty states. Add minimal tests/fixes only when a concrete defect is confirmed.
+4. Keep PRs #66–#68 and #84 draft/unmerged pending exact-stack review and authenticated mobile/accessibility QA. Keep PR #64 untouched as an oversized/diverged docs PR; do not merge it. Keep Production untouched.
