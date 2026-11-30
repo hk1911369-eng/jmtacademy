@@ -757,8 +757,8 @@
 ## 30 November 2026 — live evidence refresh and design transaction recovery
 
 ### Source-of-truth comparison
-- Re-read this handoff, the Project North Star and the best-in-class benchmark on `docs/jmt-academy-project-north-star`. The docs branch head is `065f0b0847fbe20490103684c4988d278abcf70d`; the latest commit changes only this handoff. Main remains `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`, whose latest commit adds `docs/JMT_LEARNING_JOURNEY_DESIGN_BRIEF_V1.md` only.
-- PR #64 is open/draft/unmerged and not mergeable: 192 commits ahead, 2 behind main, 19 changed files. No comments, reviews or review threads were returned. Do not blindly merge/rebase this long-lived documentation branch.
+- Re-read this handoff, the Project North Star and the best-in-class benchmark on `docs/jmt-academy-project-north-star`. The docs branch head is `14fd0d6eac7d769e24bb1f46c09fea2d81380c97`; the latest commit changes only this handoff. Main remains `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`, whose latest commit adds `docs/JMT_LEARNING_JOURNEY_DESIGN_BRIEF_V1.md` only.
+- PR #64 is open/draft/unmerged and not mergeable: 193 commits ahead, 2 behind main, 19 changed files. No comments, reviews or review threads were returned. Do not blindly merge/rebase this long-lived documentation branch.
 
 ### Canva design state — unsaved
 - Previous editing transaction `4995015773016753932` no longer exists. The saved design `DAHcSGAxIuo` remains 12 pages; there is no saved page 13 or page 14.
