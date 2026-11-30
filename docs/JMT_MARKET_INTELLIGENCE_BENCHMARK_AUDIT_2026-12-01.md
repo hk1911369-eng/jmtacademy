@@ -665,3 +665,83 @@ Do not create another Canva/Figma design or edit application code as part of thi
 37. Bangladesh learner discussion comparing platform study burden (anecdotal): https://www.reddit.com/r/Dhaka/comments/1m92gis/i_just_shifted_from_10_minute_school_to_acs/
 
 **Evidence caution:** app-store reviews and Reddit threads are discovery signals only. They are not representative samples, and no single complaint should be stated as a systemic defect without corroboration. Vendor feature pages are not independent verification of effectiveness. This report records what was found and what remains to be tested.
+
+
+---
+
+## 13. Direct public product walkthrough — 1 December 2026
+
+### Scope and method
+- Used Firecrawl's isolated live browser to inspect public pages only. No account creation, login, personal-data entry, form submission, enrollment, purchase or sales contact was attempted.
+- Browser accessibility/DOM trees were inspected. The requested mobile mode was used, but the tool output did not provide a verified pixel-level 390 px screenshot for this session. Treat the results as public information-architecture and content inspection, not visual QA or full mobile usability testing.
+- The 10 Minute School site returned a Cloudflare security-verification page. The challenge was not bypassed. No direct 10MS UI walkthrough is claimed.
+- The Shikho public HSC page returned an empty-state message after selecting the Science group; this is a point-in-time observation of that public route, not proof that the company has no HSC courses or that its app is empty.
+
+### 13.1 ACS / Apar's Classroom — direct observed flow
+
+**Public navigation**
+- Top navigation: Home, ASG Shop, ASG Store, Teachers, App tour, More, Settings and Log in.
+- Public course-type entry points: Academic courses (SSC/HSC), Admission courses, Career courses.
+- Homepage advertises Android, Mac, Windows and Linux app downloads.
+- Homepage advertises live classes with chat/live quizzes/raise-hand, offline video downloads from 240p to 1080p, lab simulations, a scientific calculator, Class Snap, Focus Mode and an AI Course Picker. These remain vendor claims; this session did not independently test the app features.
+
+**HSC 28 course discovery**
+- Public route inspected: https://app.aparsclassroom.bd/courses/hsc-28
+- Visible cohort/batch links include FRB 27, HSC 28, HSC 27, HSC 26, SSC 27, Japan Career, Achieve (Offline) and Others.
+- Search field: “Search courses”.
+- Sort control: “Recommended”.
+- Filters include All options/Courses only, exam, subject, and course type (All, Combos, Cycles, Courses).
+- Subject filter counts and course cards are visible before login.
+- A course detail can be reached from the catalogue through the visible Course details link; the public page also exposes teacher names and cycle/combination choices.
+
+**ACS Camp HSC 2028 Physics**
+- Public course page inspected: https://app.aparsclassroom.bd/courses/family/b2m28
+- The page separates Combo packages and six Single cycles. It shows cycle contents/chapters, instructors, pricing and combo savings.
+- Cycle 1 is publicly listed at ৳1,000 without books and ৳1,350 with books.
+- The cycle detail page identifies a 4-month duration and Lifetime access validity. This corrects an over-broad interpretation of the earlier app-review signal: one public review asks for clearer access-duration information, but the current public course detail does explicitly show lifetime access and a 4-month cycle duration. Do not claim ACS currently hides all access-duration information.
+- The public detail lists Live Classes, Archive Classes, Weekly Problem Solving Class, Weekly Exam, Chapter Ending Mega Exam, Dedicated Webapp, Board CQ & MCQ Practice Sheet and Engineering Practice Sheet.
+- The detail page has distinct Benefits, Teachers, Details, Combos, At a glance and FAQ sections.
+- The page identifies 2,874 enrolled at the time of capture. Treat this as a live page snapshot, not an independently audited enrollment count.
+- Exact recurring class days/times were not visible in the public course detail at the time of inspection. Do not infer that no schedule exists inside the authenticated app.
+
+**Benchmark conclusion**
+- ACS is a strong local course-discovery and course-packaging benchmark. Its public catalogue already offers cohort tabs, search, sorting, subject/exam/type filters, course/cycle/combination distinctions, chapter coverage, teacher information, delivery details and access validity.
+- JMT must not claim that a generic course catalogue or an access-expiry label is a unique advantage. A stronger JMT opportunity is to connect each course's cohort and syllabus version to the student's actual timetable, lesson progress, assessment, revision, missed-class catch-up and authorized delivery entitlement.
+- Test the full discovery journey on Android and desktop before making any claim about visual superiority or accessibility.
+
+### 13.2 10 Minute School — access limitation
+
+- Public browser inspection was blocked at the Cloudflare “Performing security verification” page.
+- No challenge was bypassed, no private area was accessed and no UI interaction was claimed.
+- First-party product documentation and app-store reviews remain usable as public evidence, but the direct navigation/search/course-detail task remains unverified.
+- Next safe evidence source: official public video walkthroughs/help pages or an authorized demo account, if available.
+
+### 13.3 Shikho — direct observed public route
+
+- Public route inspected: https://shikho.com/courses/hsc
+- Visible public controls include BN/EN language switch, login/sign-up, a class/batch selector and group filters for Science, Humanities and Business Studies.
+- The route displayed the Bangla empty state “এখনও কোনো কোর্স নেই। শিগগিরই নতুন কিছু আসছে!” (“No courses yet; something new is coming soon”).
+- Opening the class/batch selector exposed a group-selection step. Selecting Science did not reveal a public course listing in this session; the route continued to show the empty state.
+- No public search, routine, Focus Hub or Continue Watching workflow was observable on this page.
+- This does not contradict the app's release notes describing course progress, Continue Watching and Focus Hub. Those are different surfaces and may require an authenticated app session.
+- Do not describe the empty public route as proof of no Shikho courses. It is an availability/observability limitation on this specific public page at this capture time.
+
+### 13.4 Updated competitor comparison
+
+| Product | Direct public inspection result | What can be scored now | What remains unverified |
+|---|---|---|---|
+| ACS | Course discovery and detail inspected; filters, cycle structure, chapters, price, duration, validity and included features visible | Public discovery information architecture and course-detail completeness | Logged-in student dashboard, actual lesson playback, offline download, lab behavior, exact schedule, mobile visual QA |
+| 10 Minute School | Cloudflare security challenge blocked direct browser inspection | First-party public claims and indexed official pages only | Live navigation, search, course details, logged-in dashboard, playback, app switching and offline behavior |
+| Shikho | Public HSC route and cohort/group selector inspected; route showed empty state | Public language controls, class/group selection and empty-state behavior | Actual course listing, app home, Focus Hub, Continue Watching, planner and logged-in student workflows |
+| Khan Academy Reimagined | Official support documentation inspected | Documented queue structure and assignment/mastery concepts | Matched live account walkthrough, mobile interaction and actual student task timings |
+| MyStudyLife | Official product/plan documentation inspected | Documented timetable/task/exam feature set and free-plan boundary | Full live planner interaction, task rescheduling and mobile/desktop parity |
+
+No numeric winner score is assigned from these partial public walkthroughs. A fair score requires the same task script, comparable account access, device/network conditions and direct observation.
+
+### 13.5 Revised next action
+1. Inspect official public video walkthroughs/help material for 10 Minute School and Shikho; do not bypass bot protection or create accounts.
+2. Run a matched public walkthrough of Khan Academy Reimagined and MyStudyLife; record exact task steps, not marketing summaries.
+3. Revisit ACS with a narrower task script: search by chapter, inspect cycle schedule/validity, identify teacher support, and determine which details are visible without login.
+4. Reconcile all observed task evidence with JMT main and PRs #66–#68/#78.
+5. If logged-in competitor workflows remain inaccessible, mark them “not independently verified” and request an authorized demo/account only when a specific decision depends on them.
+6. Do not start another visual design or app implementation until the Student Today benchmark is complete and reviewed.
