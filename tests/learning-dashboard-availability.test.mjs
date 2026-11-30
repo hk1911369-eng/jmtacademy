@@ -36,3 +36,11 @@ test('multiple failures preserve section-level status and block incomplete prior
   assert.equal(getLearningDashboardSectionState(issues, 'mastery', 0), 'unavailable');
   assert.equal(getLearningDashboardSectionState(issues, 'goals', 2), 'ready');
 });
+
+test('a failed playback checkpoint or completion read blocks an unverified next action', () => {
+  const state = getLearningDashboardAvailability(['continueLesson']);
+  assert.equal(state.hasIssues, true);
+  assert.equal(state.hasIssue('continueLesson'), true);
+  assert.equal(state.nextActionUnavailable, true);
+  assert.equal(getLearningDashboardSectionState(['continueLesson'], 'continueLesson', 0), 'unavailable');
+});
