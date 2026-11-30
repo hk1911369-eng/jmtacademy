@@ -554,3 +554,171 @@ These are connected strategic priorities, not isolated products. The Learning Ex
 - Authenticated UI QA remains blocked for the already documented reason: remote browser is desktop Linux and automated credential entry is not permitted. No credential was entered or submitted. Do not bypass authentication or ask the owner to paste a password in chat.
 
 **Next action:** First verify the exact current head and fresh CI/Quality/LMS status of PR #64 after the latest handoff commit. Then return to the primary Student Today task and investigate whether a supported, safe owner-controlled authenticated browser session or another connected browser QA integration can unblock role-based UI verification without handling credentials in chat. If no safe route exists, keep authenticated QA explicitly blocked and continue source-level/API/RLS verification. Keep PRs #66–#68 draft/unmerged and production untouched.
+
+
+## Founder continuity system V2 — 1 December 2026
+
+### Owner's correction
+The owner reports a repeated failure: detailed founder lectures improve the work, but later “go on” sessions sometimes lose the reasoning, permanent quality rules and strategic order. The owner asks that lectures and rules be retained, the resume prompt updated, and new integrations/tools included. Do not promise perfect model memory. Make durable project records the verifiable source of truth.
+
+### New governing records
+- `docs/JMT_FOUNDER_PROJECT_CONSTITUTION.md`: permanent mission, hierarchy, product/business rules, safety boundaries, evidence standards and change control.
+- `docs/JMT_FOUNDER_LECTURE_ARCHIVE.md`: append-only reconstructed baseline of 13 recovered lectures/rules, with original wording where recoverable, rationale, classification and explicit retrieval limitations.
+- `docs/JMT_MASTER_RESUME_PROMPT_V2.md`: required session recovery, lecture capture, per-feature benchmark, dynamic tool/skill discovery, product/design/engineering safeguards, testing and closeout procedure.
+- `docs/JMT_ACADEMY_PROJECT_NORTH_STAR.md`: strategic priorities plus the new Constitution/Archive/Prompt relationship.
+- `docs/JMT_BEST_IN_CLASS_FEATURE_BENCHMARK_STANDARD_2026-11-14.md`: reinforces founder lecture preservation and live tool/skill discovery.
+- This file remains the single live execution checkpoint. New durable lectures must be appended to the archive, durable principles reflected in the Constitution/North Star/Benchmark, and the handoff updated/read back after meaningful work.
+
+### Recovered permanent rules
+1. For every feature, research and teardown the strongest relevant products before design or implementation; define measurable matched-task criteria; create original JMT work; compare honestly. “Benchmark first. Design originally. Measure honestly. Test thoroughly. Then release.”
+2. Preserve strategic order: Learning Experience OS; separate AI Teacher and Exam Question Predictor; Complete Learning Ecosystem.
+3. “Go on” means recover the exact previous state and continue the recorded next safe action, not restart or drift.
+4. Keep one live handoff; update and read it back after meaningful work.
+5. Physical offline academy students are distinct from users with poor internet. Free missed-class recordings require authorized roster/roll number, identity, cohort, batch and period, enforced server-side.
+6. Keep HSC 2027 (2025–26 XI intake) and HSC 2028 (2026–27 XI intake) distinct.
+7. Manual bKash/Nagad/Rocket claims are not automatic gateway payments.
+8. Preserve Test/Production separation; no risky migration, merge, payment activation or Production release without verified prerequisites and explicit approval.
+9. Take initiative with connected tools; do not fabricate plugin use, test results or deployment verification.
+10. Preserve multi-subject JMT identity and Mohammad's founder role while giving Jayed, Mohammad and Talha equal dignity in logo symbolism.
+11. The owner rejected the recent Copilot exploration and assistant design direction. Do not revive either; research and task benchmarks must precede new design.
+
+### Dynamic tool inventory snapshot
+The live tool registry at the time of this update exposed 37 integration namespaces: Adobe_CJA, Adobe_CX_Enterprise_Coworker, Adobe_Express, Adobe_Marketing_Agent, AhaMotion, Arca_Life_Sciences, Automations, Blockscout_Blockchain_Data, Canva, CoChat, Consensus, Exa, Explain_Video_Generator, Figma, Firecrawl, GSC_Wizard, GitHub, Gmail, Google_Calendar, Higgsfield, Krea, Malwarebytes, MyFonts, Notion, Plugin_Management, PrivacyHawk, Render, SciSpace, Supabase, Supericons, ThesisAI, TRIGGERcmd, TubeAlfred, Undermind, Vercel, Whizi_Canadian_Tax and Wolfram. The tool registry also exposed files, skills, user settings and utilities. This is a dated snapshot only; every session must rediscover actual tools, connections and installed skills.
+
+### Retrieval honesty
+The lecture archive is a reconstructed baseline from available prior context, not a verbatim export of every conversation. Never claim all historical chat text has been saved. Search recoverable prior context when the owner refers to a missing lecture; if unavailable, state the gap and ask only for the missing material.
+
+### Branch and PR correction
+- An initial governance branch was mistakenly based on the documentation branch and generated an oversized PR #82 with 203 commits/22 files. This is not the intended review unit.
+- A clean replacement branch `governance/founder-continuity-v2-clean` was created from main SHA `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`.
+- The five governance documents were copied onto that clean branch. This avoids bringing unrelated documentation-branch history into the governance PR.
+- PR #82 is to be closed as superseded after the clean replacement PR is verified. Do not merge #82.
+
+### Exact next action
+1. Update this handoff with the clean replacement PR number and exact diff after opening it.
+2. Close the oversized PR #82 as superseded; keep the clean replacement draft PR open for owner review.
+3. Inspect exact-head CI and changed-file list. Documentation-only changes do not require app deployment; no merge without owner approval.
+4. From now on, read Master Resume Prompt V2, Constitution, Lecture Archive, North Star, Benchmark Standard and this handoff at the start of every JMT session. Append new founder lectures and decisions to the archive and read back saved updates.
+
+
+### Governance PR correction and exact review unit — 1 December 2026
+- PR #82 was closed as superseded, unmerged. Its branch was mistakenly based on the documentation branch and included unrelated history (203 commits / 22 files). It must not be merged.
+- Clean replacement PR #83: https://github.com/hk1911369-eng/jmtacademy/pull/83
+- PR #83 is open, draft, unmerged and was reported mergeable=true at the latest metadata read. It is based directly on main SHA e6c7fb6c66323f1b4493be3bf0a20134026f0f53. Its review scope is exactly 6 documentation files and 0 deletions. Commit/addition counts change as the live handoff is updated; fetch current PR metadata before any review or action.
+- Exact changed files: CURRENT_WORK_STATE.md, JMT_ACADEMY_PROJECT_NORTH_STAR.md, JMT_BEST_IN_CLASS_FEATURE_BENCHMARK_STANDARD_2026-11-14.md, JMT_FOUNDER_LECTURE_ARCHIVE.md, JMT_FOUNDER_PROJECT_CONSTITUTION.md, JMT_MASTER_RESUME_PROMPT_V2.md.
+- Exact-head checks at the latest inspection returned no workflow runs or combined statuses for the then-current PR head. Earlier runs on a superseded head were in progress. No pass is claimed. Every handoff update advances the branch head; inspect CI/status on the current exact head before reporting status.
+- The live handoff on the clean branch was read back: blob 163046595a7cb02c62c483c9f9cd22ebcf154097, 602 lines, Section 46 present before this appended PR correction.
+- Owner review/approval is still required before merge. No Production action or app deployment.
+
+
+## 47. Daytona and E2B execution preference; refreshed continuation checkpoint — 1 December 2026 (Asia/Dhaka)
+
+### Owner instruction and tool availability
+- Owner explicitly authorized using both Daytona and E2B whenever useful for JMT Academy and other work, and authorized them as alternate execution environments when other tools cannot perform a task.
+- The live tool registry was inspected in this session. No direct Daytona or E2B tool/integration is exposed. Plugin-directory searches for both exact names returned no available plugin results. No Daytona/E2B account, API key, connection or workload was created or used. Owner authorization does not itself provision credentials or an integration.
+- Available alternatives observed include Vercel named sandboxes/desktops and a Higgsfield remote Linux sandbox. Vercel sandbox creation/commands may be billed to the connected team; no paid sandbox was created. Container network access was unavailable in this session. Continue with the available tools that fit the task rather than waiting for Daytona/E2B.
+- TinyFish was suggested as a possible authenticated-browser QA integration because its description supports saved browser profiles/connected credential vaults. It is not confirmed connected; do not use it until the owner connects it.
+- The owner's request not to let security concerns obstruct work is interpreted as permission to proceed efficiently, not as a waiver of baseline protections for secrets, untrusted code, student data, least privilege or Production approvals.
+
+### Governance PR #83 — refreshed exact-head evidence
+- PR #83 remains open, draft and unmerged. Current inspected head at the time of this checkpoint: `5f231d6b5af26730facf819a371625226f40fcd9`; base `main` at `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`.
+- GitHub reports mergeable=true. Compare reports 9 commits ahead, 0 behind, exactly six documentation files, 1,588 additions and zero deletions.
+- Exact-head GitHub Actions: LMS quality checks run `46492212879` SUCCESS; Quality checks run `46492213012` SUCCESS; CI run `46492212896` SUCCESS. Combined status endpoint returned no separate statuses. These are workflow-run conclusions for the exact inspected head. PR remains draft; no merge or Production action.
+
+### Older PR #64 and Student Today stack
+- PR #64 remains open/draft/unmerged, head `09f2d0a0dfc673fbd817506aa8c303b583926fb5`, mergeable=false. Compare against current main: 197 commits ahead, 2 behind, diverged from merge base `141d49343d80452c0871cec77fbc02367346e847`. No workflow runs or combined statuses exist for its exact current head. Its earlier successful checks are stale and do not validate the current head. Do not merge this oversized/diverged PR as-is.
+- PR #65: exact inspected head `8dae210b135bb44322fa9fe206377720823f8f28`; its three workflows (CI, Quality, LMS quality) succeeded, but its branch is 5 commits ahead and 2 behind current main. PR remains draft/unmerged.
+- PR #66 Student Today Next Action: exact inspected head `347031b9484afe6769bfdaeb9d4d130bc25cfa29`; CI run `46043132167`, Quality `46043132362`, LMS Quality `46043132448` all SUCCESS. Branch is 16 commits ahead and 2 behind current main. Browser/mobile/screen-reader QA remains outstanding.
+- PR #67 secure lesson resume: exact head `84a2d3a8778bd887796a19be35410654adffea70`; no exact-head workflow runs/statuses. Branch is stacked on PR #66 and 68 commits ahead/2 behind current main. Its JMT Test migration/RLS evidence is recorded in its PR and benchmark; do not treat this as Production verification.
+- PR #68 academic calendar: exact head `0547adbe718271d0f0b15349d6617662e0e49413`; no exact-head workflow runs/statuses. Branch is stacked on PR #67 and 105 commits ahead/2 behind current main. Do not merge independently of #67/#66.
+- PRs #65–#68 remain open/draft/unmerged. No rebase, merge, deployment or Production change was performed.
+
+### Student Today source review — first findings, not yet repaired
+- Inspected PR #68's `app/student/page.tsx`, dashboard, calendar, next-action and availability helpers, plus the feature benchmark documents.
+- Positive evidence: student page uses the authenticated server Supabase client and redirects unauthenticated users; role is checked before dashboard rendering. Calendar queries are bounded and source errors contribute to a partial-data warning. Calendar event construction uses Asia/Dhaka date keys and explicit event types; timed overlaps require actual start/end intervals. The next-action helper is deterministic and prioritizes overdue revision, then upcoming assignments/exams, then continue/recommendation/goal/explore.
+- Potential reliability defect requiring follow-up: the `lesson_playback_progress` query and subsequent `lesson_progress` completion query currently discard their `error` values. A failed checkpoint/completion read can therefore look like “no resumable lesson” rather than a source-unavailable state. The current availability helper's critical-source list does not include playback progress. Trace this through the dashboard UI and add a regression test before changing behavior.
+- Other calendar source failures are explicitly counted and displayed as partial data; do not regress that behavior.
+- No code or database changes were made during this source review.
+
+### Exact next action
+Continue the Student Today stack review from PR #68, starting with the potential playback-checkpoint source-error handling gap: trace the dashboard availability UI, inspect the relevant tests and RPC/RLS behavior, then define a minimal regression test and fix on a reviewable branch if supported. Keep PR #66–#68 draft/unmerged until exact-head checks and authenticated mobile/accessibility QA are resolved. If TinyFish becomes connected, evaluate it for a legitimate authenticated QA session; do not enter credentials into chat or bypass access controls. Keep Production untouched.
+
+
+## 48. Student Today playback-source reliability correction and sandbox-provider authorization — 1 December 2026 (Asia/Dhaka)
+
+### Code review finding
+- Continued the exact Student Today task recorded in Section 47.
+- In PR #68 source, `app/student/page.tsx` ignored errors from both `lesson_playback_progress` and the `lesson_progress` completion lookup.
+- This created two false-confidence paths: a failed checkpoint read could be interpreted as no saved lesson; a failed completion lookup could make a completed lesson appear eligible to resume.
+- The dashboard's existing partial-data helper only treated revision, upcoming exams, upcoming assignments and recommendations as critical next-action sources. Playback-resume availability was missing.
+- The issue was confirmed by reading the page, dashboard component, availability helper, existing regression tests and the two checkpoint/RLS migrations. No live student records were accessed and no Supabase operation was performed.
+
+### Focused correction — PR #84
+- Created branch `fix/student-today-playback-source-errors` from exact PR #68 head `0547adbe718271d0f0b15349d6617662e0e49413`.
+- Opened stacked draft PR #84: https://github.com/hk1911369-eng/jmtacademy/pull/84
+- Current code head: `c6dd475b89e6340f56b82a6c96168236e56a9116`.
+- Changed five files: `app/student/page.tsx`, `lib/learning-dashboard-availability.mjs`, `tests/learning-dashboard-availability.test.mjs`, `tests/lesson-playback-progress.test.mjs`, and `docs/JMT_STUDENT_TODAY_NEXT_ACTION_BENCHMARK_2026-11-15.md`.
+- Both checkpoint and completion-query errors now mark `continueLesson` unavailable. The dashboard suppresses next-action prioritisation when this source fails; a successful empty query remains a normal empty state.
+- Added helper tests for failed and successful-empty resume availability, plus Student Today source-wiring assertions. Extended the existing benchmark with explicit failure/empty-state acceptance criteria.
+- PR #84 is stacked on PR #68, which depends on #67 and #66. Keep it draft/unmerged until exact-head checks and the upstream stack are reviewed. No database, RLS, payment, student data, Render, deployment or Production change.
+
+### Exact-head validation workflow
+- The repository's GitHub workflows target PRs against `main`; PR #84 correctly targets PR #68's feature branch and therefore did not trigger workflows by itself.
+- Temporarily retargeted PR #84 to main, then restored it to `feat/student-academic-calendar`. Created validation-only PR #85 against main on the same exact head to trigger the main-targeted workflows. PR #85 is not a merge candidate and must be closed unmerged after checks are collected.
+- Validation PR #85: https://github.com/hk1911369-eng/jmtacademy/pull/85; exact head `c6dd475b89e6340f56b82a6c96168236e56a9116`. It contains the complete #66–#68 stack plus the #84 correction (24 files in the temporary main-targeted comparison); canonical review remains #84 (5 changed files).
+- Final exact-head workflow results for `c6dd475b89e6340f56b82a6c96168236e56a9116`:
+  - CI `46504913069` (run 252) — SUCCESS.
+  - Quality checks `46504912872` (run 1514) — SUCCESS: guardrail tests, ESLint, TypeScript, production build and production dependency audit.
+  - LMS quality checks `46504912720` (run 832) — SUCCESS: ESLint, guardrail tests, TypeScript, production build and production dependency audit.
+  - Combined status endpoint returned no separate status entries; workflow-run conclusions above are the evidence. Duplicate earlier attempts existed; the latest named runs above all completed successfully.
+- Local tests were not run; the repository's GitHub Actions performed the exact-head checks. No deployment or Production verification is implied.
+- Validation-only PR #85 was closed unmerged after collecting these results. Canonical review PR #84 remains open, draft, unmerged, based on `feat/student-academic-calendar`, and GitHub reports mergeable=true. It has 6 commits and exactly 5 changed files.
+- The potential playback-source defect recorded in Section 47 is addressed by PR #84. Section 48 supersedes Section 47's next action.
+
+### Daytona / E2B instruction
+- See Founder Lecture Archive FL-014, Constitution Article 12 and Master Resume Prompt V2 section 8. The owner approved Daytona and E2B as preferred execution environments when actually connected; neither is exposed in this session and exact-name plugin searches returned no result.
+- Vercel sandbox creation can be billed to the connected team; no paid sandbox was created. TinyFish was suggested as a possible authenticated-browser QA path but is not confirmed connected.
+- Minimum safeguards remain in force; owner authorization is not an API credential or a waiver of student-data, secrets, untrusted-code or Production controls.
+
+### Exact next action
+Continue review of PR #84 and its upstream Student Today stack (#66–#68). The exact-head automated checks for PR #84's code head are successful, but the PR remains draft and stacked; do not merge independently or treat CI as authenticated mobile/accessibility QA. The next engineering action is to inspect the remaining Student Today/calendar acceptance gaps and the upstream PR dependency/conflict state, then determine a safe route for real mobile and authenticated role verification. TinyFish may be evaluated only if the owner connects it. Keep Production untouched and preserve owner approval before any merge or release.
+
+
+### Upstream dependency and main-branch drift check
+- Compared current main `e6c7fb6c66323f1b4493be3bf0a20134026f0f53` with the Student Today stack's shared merge base `141d49343d80452c0871cec77fbc02367346e847`: main is only 2 commits ahead, and both changes are documentation-only (`docs/CURRENT_WORK_STATE.md` and `docs/JMT_LEARNING_JOURNEY_DESIGN_BRIEF_V1.md`). No application source file changed in those two main commits.
+- PRs #65–#68 each show 2 commits behind current main; #66, #67 and #68 remain mergeable according to current PR metadata, but #67/#68 are intentionally stacked. This does not replace checking full stack diffs or authenticated QA before merge.
+- PR #64 is 197 commits ahead/2 behind and also adds `docs/CURRENT_WORK_STATE.md`, a path independently added to main since its merge base. This is a likely conflict source consistent with its `mergeable=false` state; do not attempt to merge the old oversized PR. The clean continuity PR #83 is based directly on current main instead.
+
+
+## 49. Playback checkpoint failure handling on the lesson page — 1 December 2026 (Asia/Dhaka)
+
+### Continuation and exact-head review
+- Continued the recorded Student Today/lesson-resume reliability work; no project restart and no Production changes.
+- Refreshed PR #83: open, draft, unmerged, mergeable=true. Exact head before this handoff append was `95ca2a45777482ffbae185ec0e53683e54a55f02`; its exact-head CI, Quality checks and LMS quality checks all completed successfully. The handoff append below advances that PR head, so refresh checks again before treating it as validated.
+- PR #84 remains the canonical implementation review: open, draft, unmerged, mergeable=true, branch `fix/student-today-playback-source-errors`, base PR #68 branch `feat/student-academic-calendar`. Before this extension it had 5 changed files and exact-head CI/Quality/LMS checks succeeded on `c6dd475b89e6340f56b82a6c96168236e56a9116`.
+
+### Additional lesson-page defect found and corrected
+- Source review of PR #67's `app/learn/[courseId]/page.tsx` found that the read from `lesson_playback_progress` discarded its `error` value. If the checkpoint query failed, the page treated the checkpoint as an empty result and could silently start from zero while still enabling the player.
+- Extended PR #84 to address this adjacent failure mode. The lesson page now distinguishes a successful empty checkpoint result from a failed checkpoint read, displays a truthful status message, disables automatic resume when checkpoint data is unavailable, and does not claim that the lesson itself is inaccessible. Completion-state failures continue to disable progress-dependent player behavior.
+- Added source-wiring regression assertions to `tests/lesson-playback-progress.test.mjs` for the explicit checkpoint availability state, fail-safe initial position and player enablement.
+- Files changed by this extension: `app/learn/[courseId]/page.tsx` and `tests/lesson-playback-progress.test.mjs`; commits `c90477d4c0370429b08f00918c7b197fb7a6ba2b` and `5f6bfb999330a55b515d0b58581e958f29eb0282`. Exact current branch head: `5f6bfb999330a55b515d0b58581e958f29eb0282`.
+- PR #84 now contains 7 commits and 7 changed files (the five original Student Today files plus the lesson page and shared playback regression test); fetch live metadata for the authoritative counts.
+- Opened temporary validation-only PR #86 against main to trigger the main-targeted CI workflows for the exact full stack head `5f6bfb999330a55b515d0b58581e958f29eb0282`. PR #86 is not a merge candidate; close it unmerged after exact-head CI/Quality/LMS checks are collected. Canonical review remains PR #84.
+- No Supabase migration, database, live student data, payment, Render, deployment, or Production change was performed. The RLS/RPC migration source was inspected only; no live Supabase call was made.
+
+### Next exact action
+1. Fetch workflow runs for exact head `5f6bfb999330a55b515d0b58581e958f29eb0282` (validation PR #86) and report each named workflow's conclusion. Do not infer results from prior commits.
+2. Close PR #86 unmerged once evidence is collected; refresh PR #84 metadata and preserve it as draft/unmerged.
+3. Continue Student Today source review and inspect calendar, goal, recommendation and course-page data-source failures for false-empty states. Add minimal tests/fixes only when a concrete defect is confirmed.
+4. Keep PRs #66–#68 and #84 draft/unmerged pending exact-stack review and authenticated mobile/accessibility QA. Keep PR #64 untouched as an oversized/diverged docs PR; do not merge it. Keep Production untouched.
+
+
+## 50. Exact-head guardrail failure and correction — 1 December 2026 (Asia/Dhaka)
+
+- The first validation attempt on head `5f6bfb999330a55b515d0b58581e958f29eb0282` produced an actual failing LMS guardrail test. ESLint passed; the guardrail suite had 179 passes and 1 failure. The failure was a stale source assertion in the existing course-page test, which still expected player enablement to depend only on completion-query availability after the implementation correctly added checkpoint-query availability as a second condition. The application code was not implicated by that assertion failure.
+- Corrected the stale assertion in `tests/lesson-playback-progress.test.mjs` on the same PR #84 branch. New exact head: `a3940d9470a26d69f0ef732e808cf2c83097fd6b`.
+- Validation PR #86 automatically received the new head. Exact-head CI run `46506378889`, Quality checks `46506378775`, and LMS quality checks `46506378793` were all in progress at the latest observation. No pass is claimed yet. Recheck each run by exact head before closing PR #86.
+- PR #84 remains canonical, open/draft/unmerged, mergeable=true at the latest metadata check; it has 8 commits and 6 changed files. Its base remains `feat/student-academic-calendar`. Keep the stacked PRs unmerged pending full checks and authenticated mobile/accessibility QA.
+- PR #83 governance branch advanced to include Sections 49 and 50; this handoff commit itself also requires exact-head workflow refresh before reporting PR #83 as green. No application/Production deployment, database, payment or student-data change.
+
+**Next exact action:** verify the three workflows on `a3940d9470a26d69f0ef732e808cf2c83097fd6b`; if all pass, close validation-only PR #86 unmerged and refresh PR #84/#83 metadata and checks. If any fail, inspect the exact failing job logs and repair only the demonstrated cause. Then resume the Student Today source-error audit, with authenticated role/mobile/accessibility QA still an explicit open gate.
