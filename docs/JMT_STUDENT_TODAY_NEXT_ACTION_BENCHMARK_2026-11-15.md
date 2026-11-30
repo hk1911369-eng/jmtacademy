@@ -111,3 +111,24 @@ These are published design-system recommendations, not controlled evidence that 
 6. The page-level notice uses `role="status"` and `aria-live="polite"`; no focus is moved and raw backend errors are never exposed.
 7. Automated tests cover full success, successful empty, one failure and multiple failures.
 8. Human mobile/screen-reader verification remains a release gate and is not claimed from code inspection alone.
+
+## 9. Playback-resume source availability extension — 1 December 2026
+
+### Reliability benchmark
+The existing JMT partial-data rule distinguishes a successful empty result from a failed source. Continue Where You Stopped has two independent authoritative reads: the student's saved playback checkpoints and verified lesson-completion state. A missing checkpoint is a truthful empty result only when both reads needed for the decision succeed.
+
+### JMT decision
+- Track checkpoint-read and completion-read failures under the `continueLesson` source.
+- If the checkpoint read fails, do not treat the result as “no saved lesson”.
+- If the completion-state read fails, do not offer a checkpoint because JMT cannot prove that the lesson remains incomplete.
+- A failed resume source participates in next-action availability. Do not silently replace an unknown resume state with a goal, recommendation or course-discovery action.
+- Preserve healthy dashboard sections and show the existing calm page-level partial-data notice; do not expose raw database errors.
+- A successful empty checkpoint query remains a normal empty state and allows the existing next-action fallback rules.
+
+### Acceptance criteria
+1. A successful checkpoint query with no rows is distinct from a failed checkpoint query.
+2. A failed checkpoint query sets `continueLesson` unavailable and suppresses next-action prioritisation.
+3. A failed completion query also sets `continueLesson` unavailable and never exposes a potentially completed lesson as resumable.
+4. Healthy dashboard sections remain visible; no fake zero, empty-state or resume link is rendered from failed source data.
+5. Automated regression tests cover the availability helper and both query-error branches.
+6. No schema, RLS, payment, entitlement, production database or deployment change is needed for this correction.
