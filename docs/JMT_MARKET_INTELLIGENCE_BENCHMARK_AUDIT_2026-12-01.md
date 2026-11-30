@@ -760,3 +760,12 @@ Evidence:
 - HSC 28 catalogue: https://app.aparsclassroom.bd/courses/hsc-28
 - Apar's Classroom cycle detail: https://aparsclassroom.com/shop/physics/b2m28/Cycle-1/
 - Separate ACS Camp cycle page: https://acscamp.com/course/hsc-28-phy-cycle-1
+
+
+### 13.7 Public walkthrough-video evidence — discovery completed, playback/transcript not verified
+
+- YouTube discovery found an official Khan Academy video, “Activation & Learner Home” (5 October 2026). Its description says it demonstrates account activation, voice choice for Khanmigo, Learner Home, Daily Missions, Unit Missions and earned Gems. The video transcript could not be retrieved because YouTube returned a bot-detection/login-required response. Use Khan Academy's current Help Center articles as the verified workflow evidence; do not claim the video itself was watched.
+- YouTube discovery found an official 10 Minute School Academics video, “অনলাইন ব্যাচে কীভাবে পড়ানো হয় | 10 Minute School Course | 10 Minute School HSC” (6 January 2026). The transcript request also failed at the YouTube player bot-detection/login-required boundary. The public official HSC catalogue remains the available evidence; the video is a follow-up source if a lawful transcript or accessible public player becomes available.
+- A MyStudyLife official channel video, “My Study Life - Product Demonstration” (30 November 2022), was discovered. It is too old to represent the current 2026 interface without corroboration. Current official product/plan documentation (last updated November 2026) is the primary source for present capabilities; a current live account walkthrough remains unverified.
+- The YouTube search did not return a reliable current official ACS or Shikho app-tour video matching the requested workflows. Search absence is not proof that such videos do not exist.
+- No bot challenge was bypassed and no external account was created. This keeps the evidence boundary clear: video metadata/description discovery is not equivalent to watching or testing the product.
