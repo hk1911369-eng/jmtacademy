@@ -92,6 +92,13 @@
 
 ---
 
+## FL-014 — Daytona and E2B are approved execution-environment options
+**Date recorded:** 1 December 2026
+**Class:** Permanent tool preference / execution authorization
+**Owner's wording:** “Use both whenever you need and this will help you very much on this project and others. Whichever tools you cannot use from, you can use from these things. Use both and go on working.”
+**Operating interpretation:** Prefer Daytona and E2B when their actual integrations, API access and authorized credentials are available. Use Daytona for persistent development workspaces and E2B for isolated code execution where their respective capabilities fit; use both when distinct roles justify both. They are approved options, not mandatory dependencies for every task. If neither is connected, continue with genuinely available tools and report the access limitation; do not claim to have used either or fabricate an account/API connection. The owner's authorization does not itself provision an account, create credentials or install an integration.
+**Boundary:** The owner also said not to spend time worrying about security. Interpret this as permission to proceed decisively, not as a waiver of minimum safeguards. Never expose secrets, execute untrusted code with unnecessary privileges, leak student data, disable access controls, or bypass required Production/release approvals. Keep safeguards proportionate to the actual workload.
+
 ## Recovered product facts and requirements (not a substitute for the North Star)
 
 - JMT Academy is a multi-subject Bangladesh learning platform for HSC 2027/2028 and admission, with online and physical academy delivery.
