@@ -666,12 +666,14 @@ Continue the Student Today stack review from PR #68, starting with the potential
 - The repository's GitHub workflows target PRs against `main`; PR #84 correctly targets PR #68's feature branch and therefore did not trigger workflows by itself.
 - Temporarily retargeted PR #84 to main, then restored it to `feat/student-academic-calendar`. Created validation-only PR #85 against main on the same exact head to trigger the main-targeted workflows. PR #85 is not a merge candidate and must be closed unmerged after checks are collected.
 - Validation PR #85: https://github.com/hk1911369-eng/jmtacademy/pull/85; exact head `c6dd475b89e6340f56b82a6c96168236e56a9116`. It contains the complete #66–#68 stack plus the #84 correction (24 files in the temporary main-targeted comparison); canonical review remains #84 (5 changed files).
-- Latest observed workflow runs for exact head `c6dd475b89e6340f56b82a6c96168236e56a9116`:
-  - CI `46504913069` — in progress.
-  - LMS quality checks `46504912720` — in progress; install, ESLint, guardrail tests and TypeScript steps had completed successfully; production build was in progress.
-  - Quality checks `46504912872` — in progress; dependency install and guardrail tests had completed; ESLint was in progress.
-  - Duplicate earlier runs `46504873286`, `46504874262`, `46504872906` also existed and were still in progress at the last poll. Combined status endpoint returned no separate status entries.
-- No complete CI pass is claimed yet. Local tests were not run; container network could not resolve GitHub. Do not infer completion from intermediate green steps.
+- Final exact-head workflow results for `c6dd475b89e6340f56b82a6c96168236e56a9116`:
+  - CI `46504913069` (run 252) — SUCCESS.
+  - Quality checks `46504912872` (run 1514) — SUCCESS: guardrail tests, ESLint, TypeScript, production build and production dependency audit.
+  - LMS quality checks `46504912720` (run 832) — SUCCESS: ESLint, guardrail tests, TypeScript, production build and production dependency audit.
+  - Combined status endpoint returned no separate status entries; workflow-run conclusions above are the evidence. Duplicate earlier attempts existed; the latest named runs above all completed successfully.
+- Local tests were not run; the repository's GitHub Actions performed the exact-head checks. No deployment or Production verification is implied.
+- Validation-only PR #85 was closed unmerged after collecting these results. Canonical review PR #84 remains open, draft, unmerged, based on `feat/student-academic-calendar`, and GitHub reports mergeable=true. It has 6 commits and exactly 5 changed files.
+- The potential playback-source defect recorded in Section 47 is addressed by PR #84. Section 48 supersedes Section 47's next action.
 
 ### Daytona / E2B instruction
 - See Founder Lecture Archive FL-014, Constitution Article 12 and Master Resume Prompt V2 section 8. The owner approved Daytona and E2B as preferred execution environments when actually connected; neither is exposed in this session and exact-name plugin searches returned no result.
@@ -679,4 +681,4 @@ Continue the Student Today stack review from PR #68, starting with the potential
 - Minimum safeguards remain in force; owner authorization is not an API credential or a waiver of student-data, secrets, untrusted-code or Production controls.
 
 ### Exact next action
-Poll the exact-head CI/Quality/LMS workflows above until terminal. Inspect any failures and repair only if evidence supports a focused change. Close validation-only PR #85 unmerged after results are recorded. Keep canonical PR #84 stacked on PR #68 and draft. Update this handoff with final workflow conclusions and read it back. Then continue Student Today review and authenticated mobile/accessibility QA when a legitimate browser session is available. Do not merge any PR or touch Production.
+Continue review of PR #84 and its upstream Student Today stack (#66–#68). The exact-head automated checks for PR #84's code head are successful, but the PR remains draft and stacked; do not merge independently or treat CI as authenticated mobile/accessibility QA. The next engineering action is to inspect the remaining Student Today/calendar acceptance gaps and the upstream PR dependency/conflict state, then determine a safe route for real mobile and authenticated role verification. TinyFish may be evaluated only if the owner connects it. Keep Production untouched and preserve owner approval before any merge or release.
