@@ -55,7 +55,8 @@ export default async function LearningPage({
     ? await supabase.from('lesson_playback_progress')
       .select('lesson_id,position_seconds,duration_seconds')
       .eq('student_id', user.id).in('lesson_id', lessonIds)
-    : { data: [] as { lesson_id:string; position_seconds:number; duration_seconds:number|null }[] };
+    : { data: [] as { lesson_id:string; position_seconds:number; duration_seconds:number|null }[], error: null };
+  const playbackProgressAvailable = !playbackProgressResult.error;
   const playbackByLesson = new Map((playbackProgressResult.data ?? []).map((row:any) => [row.lesson_id, row]));
   const [{ data: rawResources }, { data: discussions }] = lessonIds.length ? await Promise.all([
     supabase.from('lesson_resources').select('id,lesson_id,file_name,mime_type,file_size,resource_type,caption,downloadable,storage_path').in('lesson_id', lessonIds).order('created_at'),
@@ -96,6 +97,7 @@ export default async function LearningPage({
         <h1>{course.title}</h1>
         <p className="muted">{course.description}</p>
         {!progressAvailable && <p className="form-error" role="status">Lesson progress could not be loaded. Your completion status is hidden until you refresh.</p>}
+        {profile?.role === 'student' && !playbackProgressAvailable && <p className="form-error" role="status">Saved playback position could not be loaded. You can still watch the lesson, but automatic resume is temporarily unavailable.</p>}
         {query.progress_saved && <p className="form-success">Lesson progress saved.</p>}
         {query.progress_error && <p className="form-error">Progress could not be saved.</p>}
         {discussionError && <p className="form-error">{discussionError === 'rate_limit' ? 'You have posted too many comments. Please wait a minute and try again.' : 'That action could not be completed. Please try again.'}</p>}
@@ -124,7 +126,7 @@ export default async function LearningPage({
                 <h2>{l.title}</h2>
                 {l.description && <p>{l.description}</p>}
                 {l.content && <div className="lesson-content">{l.content.split('\n').map((line: string, i: number) => <p key={i}>{line}</p>)}</div>}
-                {l.video_url && <div className="lesson-video jmt-video-player"><div className="video-brand"><span>J</span><b>JMT ACADEMY</b><small>OFFICIAL LEARNING PLAYER</small></div><LessonVideoPlayer lessonId={l.id} title={l.title} src={l.video_url} initialPositionSeconds={!progressAvailable || done.has(l.id) ? 0 : Number(playbackByLesson.get(l.id)?.position_seconds ?? 0)} completed={done.has(l.id)} enabled={profile?.role === 'student' && progressAvailable} /></div>}
+                {l.video_url && <div className="lesson-video jmt-video-player"><div className="video-brand"><span>J</span><b>JMT ACADEMY</b><small>OFFICIAL LEARNING PLAYER</small></div><LessonVideoPlayer lessonId={l.id} title={l.title} src={l.video_url} initialPositionSeconds={!progressAvailable || !playbackProgressAvailable || done.has(l.id) ? 0 : Number(playbackByLesson.get(l.id)?.position_seconds ?? 0)} completed={done.has(l.id)} enabled={profile?.role === 'student' && progressAvailable && playbackProgressAvailable} /></div>}
 
                 {!!lessonResources.length && <section className="lesson-materials">
                   <h3>Class videos, slides and files</h3>
