@@ -682,3 +682,9 @@ Continue the Student Today stack review from PR #68, starting with the potential
 
 ### Exact next action
 Continue review of PR #84 and its upstream Student Today stack (#66–#68). The exact-head automated checks for PR #84's code head are successful, but the PR remains draft and stacked; do not merge independently or treat CI as authenticated mobile/accessibility QA. The next engineering action is to inspect the remaining Student Today/calendar acceptance gaps and the upstream PR dependency/conflict state, then determine a safe route for real mobile and authenticated role verification. TinyFish may be evaluated only if the owner connects it. Keep Production untouched and preserve owner approval before any merge or release.
+
+
+### Upstream dependency and main-branch drift check
+- Compared current main `e6c7fb6c66323f1b4493be3bf0a20134026f0f53` with the Student Today stack's shared merge base `141d49343d80452c0871cec77fbc02367346e847`: main is only 2 commits ahead, and both changes are documentation-only (`docs/CURRENT_WORK_STATE.md` and `docs/JMT_LEARNING_JOURNEY_DESIGN_BRIEF_V1.md`). No application source file changed in those two main commits.
+- PRs #65–#68 each show 2 commits behind current main; #66, #67 and #68 remain mergeable according to current PR metadata, but #67/#68 are intentionally stacked. This does not replace checking full stack diffs or authenticated QA before merge.
+- PR #64 is 197 commits ahead/2 behind and also adds `docs/CURRENT_WORK_STATE.md`, a path independently added to main since its merge base. This is a likely conflict source consistent with its `mergeable=false` state; do not attempt to merge the old oversized PR. The clean continuity PR #83 is based directly on current main instead.
