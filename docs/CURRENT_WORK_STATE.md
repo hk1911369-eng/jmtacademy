@@ -753,3 +753,39 @@
 - No application source was changed and no application, browser/device, screen-reader, mobile, slow-network or Storage E2E tests were run in this session. GitHub CI results above are fetched exact-head results, not tests run locally in this session. No Supabase migration/fixture was reapplied, no Storage object was created, no payment/gateway was activated, no Production resource was accessed or changed, and no merge/release occurred. The 26-Nov approval remains Test-only.
 - **Active task:** resolve the unintended empty page 14 in Canva transaction `4995015773016753932`, then complete the 13-page owner-review draft. Application programming remains paused until final visual-direction acceptance.
 - **Exact next action:** owner deletes the empty page 14 in the Canva editor; then re-read the unsaved transaction to confirm exactly 13 populated pages, re-check the final page previews and present the complete draft for explicit owner approval. Commit only after that approval. Keep Figma untouched; do not resume programming, merge, deploy, activate payments, or touch Production.
+
+## 30 November 2026 — live evidence refresh and design transaction recovery
+
+### Source-of-truth comparison
+- Re-read this handoff, the Project North Star and the best-in-class benchmark on `docs/jmt-academy-project-north-star`. The docs branch head is `065f0b0847fbe20490103684c4988d278abcf70d`; the latest commit changes only this handoff. Main remains `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`, whose latest commit adds `docs/JMT_LEARNING_JOURNEY_DESIGN_BRIEF_V1.md` only.
+- PR #64 is open/draft/unmerged and not mergeable: 192 commits ahead, 2 behind main, 19 changed files. No comments, reviews or review threads were returned. Do not blindly merge/rebase this long-lived documentation branch.
+
+### Canva design state — unsaved
+- Previous editing transaction `4995015773016753932` no longer exists. The saved design `DAHcSGAxIuo` remains 12 pages; there is no saved page 13 or page 14.
+- Opened a new, unsaved review transaction `2200532212286118417` on the existing design. Reapplied the review-pass changes across pages 1–12: cover date 30 November 2026; secondary text token `#5B687C` and corresponding swatch; amber marked icon-only; proposed 248 px desktop navigation with explicit note that the live app shell is 258 px; role-specific desktop/mobile navigation for Student, Teacher, Admin and Guardian; synthetic-data/prototype labels on Student, Teacher and Admin examples; secondary text color updated across 104 text elements.
+- Current transaction has 12 pages. The Admin manual-MFS claim-to-decision receipt page has not been added yet. No page has been saved to the original design.
+- Canva returned `edits_unverified` / `applied_unverified` and requires before/after visual comparison before any further edits. The available thumbnail URLs could not be opened through the current browser/download path, so visual comparison is **not complete**. Stop further edits until the 12-page transaction is visually inspected. Do not commit the transaction without explicit owner approval.
+
+### GitHub stack — exact current heads
+- PR #66: open/draft/mergeable, 16 commits, 10 files, head `347031b9484afe6769bfdaeb9d4d130bc25cfa29`; all three exact-head workflows passed.
+- PR #67: open/draft/mergeable, 52 commits, 14 files, head `84a2d3a8778bd887796a19be35410654adffea70`; no exact-head workflow runs were returned.
+- PR #68: open/draft/mergeable, 37 commits, 9 files, head `0547adbe718271d0f0b15349d6617662e0e49413`; no exact-head workflow runs were returned.
+- PR #73: open/draft/mergeable, 17 commits, 14 files, head `5285c34ec4f14e2e8fbe9994367ddc3ef2c0cbb5`. Its only new commit over `b1dfdce16b07bf595ddb9e5dc7280e58b7329c5c` renames the two migration files to versions already applied in Test. The migration file contents compare byte-for-byte identical between the old and new paths. No workflow runs were returned for the new head; the three passing runs on `b1dfdce` do not validate `5285c34`. No comments, reviews or review threads were returned.
+- PR #78: open/draft/mergeable, 3 commits, 3 files, head `791a8b2b8632176b6f8da24177d1220acad41455`; all three exact-head workflows passed. No comments, reviews or review threads were returned.
+- PR #64, #73 and #78 have no comments, reviews or review threads. Search returned 22 open PRs (numbers: 33, 36, 38, 39, 42, 44, 45, 49, 51, 52, 58, 59, 60, 61, 62, 64, 65, 66, 67, 68, 73, 78).
+
+### JMT Test — read-only verification
+- Project `cullxqklmbdiosibgois` is `ACTIVE_HEALTHY`. Applied migration versions `20261126072557` and `20261126073045` are present. The 10 expected offline-recording foreign-key indexes are all present.
+- Synthetic fixture read-back: 1 offline batch and 2 roster rows; 0 Storage objects and 0 offline-recording metadata rows. Hosted upload/download, signed-link expiry, browser/CDN cache and post-revocation behavior remain untested. Do not repeat either migration or create test objects until the authenticated Storage test route is available.
+
+### Render — read-only deployment inventory
+- QA service `jmtacademy-qa-20261116` is on `feat/student-academic-calendar`, auto-deploy off, latest live commit `88daa1381712b0b0e4fc228e17aed9979c0fe5b5` (23 November 2026). It is behind the current PR #73 head.
+- Main service `jmtacademy-web` is on `main`, auto-deploy on, latest live commit `e6c7fb6c66323f1b4493be3bf0a20134026f0f53` (28 November 2026), URL `https://jmtacademy-web.onrender.com`.
+- Legacy service `jmtacademy` is also on `main`, auto-deploy on, latest live commit `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`, retaining URL `https://sanjay-kumar-chemistry-lms.onrender.com`. No secrets were inspected; no Render setting or deployment was changed.
+
+### Exact next action
+1. Visually inspect the unsaved 12-page Canva transaction using the returned Canva editor link. If thumbnail rendering remains unavailable, use the Canva editor itself to compare the saved 12-page design with the unsaved transaction.
+2. Only after that inspection, add the Admin manual-MFS claim-to-decision receipt as page 13, verify the resulting page and all affected pages, and present the complete 13-page review draft.
+3. Obtain explicit owner approval before saving the Canva design. Keep PR #73 draft; do not merge or push migrations. Return to the Learning Experience OS after the design checkpoint is approved.
+
+No application source, Supabase schema/data, Render settings/deployments, payments, secrets or PR merge state was changed in this session.
