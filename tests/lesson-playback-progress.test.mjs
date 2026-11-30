@@ -122,6 +122,11 @@ test('Student Today offers the latest saved lesson only from current paid publis
   assert.ok(page.includes(".eq('completed', true)"));
   assert.ok(page.includes('Number(row.position_seconds) < Number(row.duration_seconds) - 5'));
   assert.ok(page.includes('continueLesson={continueLesson}'));
+  assert.ok(page.includes('error: playbackError'));
+  assert.ok(page.includes("if (playbackError)"));
+  assert.ok(page.includes("learningDataIssues.add('continueLesson')"));
+  assert.ok(page.includes('error: completedPlaybackError'));
+  assert.ok(page.includes('if (completedPlaybackError)'));
   const dashboard = await readFile(new URL('../components/learning-os-dashboard.tsx', import.meta.url), 'utf8');
   assert.ok(dashboard.includes('learning-os-continue-card'));
   assert.ok(dashboard.includes('Resume lesson'));
