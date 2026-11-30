@@ -457,3 +457,14 @@ The owner rejects a login-only or template-level interpretation of quality. The 
 - Secondary 2026 asset roundups are discovery aids only; official licence pages govern the actual use. A search result or stock-library badge is not sufficient evidence of rights.
 
 **Status:** owner requirement accepted and recorded. This is a design/benchmark charter, not evidence that the full redesign or asset integration has been implemented. The next design exploration must occur through the supported Product Design workflow in Work, after the current authenticated QA gate is resolved or explicitly re-sequenced.
+
+
+---
+
+## 12. Founder lecture preservation and dynamic tool inventory (added 1 December 2026)
+
+The benchmark standard is a permanent founder rule, not an optional research phase. Preserve its rationale and every later correction in `docs/JMT_FOUNDER_LECTURE_ARCHIVE.md`. Re-read that archive before each session. A new founder lecture must be classified, appended without erasing history, reflected in the Constitution/North Star where durable, and recorded in the live handoff.
+
+The tool/plugin list in older prompts is not authoritative. At each session, inspect the actual connected tool registry and installed skills; discover new tools and read relevant workflow skills. Tool availability, permissions and connection status must be verified at use time. Never name-drop a plugin or claim an action without actual tool evidence.
+
+For every feature, retain the full chain: user job → strongest competitors/research → actual workflow teardown → evidence/confidence → measurable matched-task criteria → original JMT solution → implementation → automated and human verification → comparison and honest result. Feature-count, polished mockups and marketing claims do not satisfy this standard.
