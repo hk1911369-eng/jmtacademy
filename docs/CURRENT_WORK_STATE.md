@@ -835,3 +835,47 @@ No application source, Supabase schema/data, Render settings/deployments, paymen
 **Continue Tranche 02: matched task benchmark of Student Today / Learning Experience OS.** First, inspect lawful public product walkthroughs or accessible demo accounts for Khan Academy Reimagined, MyStudyLife, ACS, 10 Minute School and Shikho; execute the ten matched tasks in Section 8 of the new market-intelligence report, recording actual navigation, search, resume, schedule, catch-up, access-expiry and weak-network behavior. Then reconcile the results against main and PRs #66–#68/#78, and create a feature-level benchmark record with measurable acceptance criteria. Do not produce another Canva/Figma design or modify application code until this evidence-backed benchmark is complete and reviewed.
 
 No new owner approval is required for this read-only research and documentation work. Any future production-sensitive action, PR merge, payment activation, risky migration or release still requires the relevant explicit approval and verified prerequisites.
+
+
+## 45. Tranche 02 public walkthroughs, live deployment snapshot and benchmark continuation — 1 December 2026
+
+### Direct public competitor walkthroughs completed
+- Firecrawl public browser inspection was used for ACS/Apar's Classroom and Shikho. No accounts were created, no login attempted, no personal data entered, no enrollment/payment submitted, no sales contact initiated, and no bot challenge bypassed.
+- ACS public HSC 28 catalogue: visible cohort links, course search, Recommended sort, exam/subject/course-type filters, course cards, and cycle/combo navigation. Public course detail exposed cycle chapter coverage, teacher names, prices, included materials, duration, access validity and FAQ.
+- ACS Camp HSC 2028 Physics Cycle 1 public detail showed ৳1,000 online-only / ৳1,350 with books, 4-month cycle duration, lifetime content access, live/archive classes, weekly problem-solving, weekly exams, chapter-ending mega exam, dedicated webapp, Board CQ/MCQ sheets and Engineering practice sheets. Exact recurring class days/times were not visible in the public page; do not infer they are absent in the authenticated app.
+- ACS cross-surface inconsistency needs explicit treatment: the HSC 28 family catalogue card showed 12,349 enrolled while the Cycle 1 detail showed 2,874; these may be family vs cycle counters, but scope is not explicit. The Apar's Classroom Cycle 1 page showed 4 months, while a separate ACS Camp page for a similarly named HSC 2028 Cycle 01 showed 2.5 months. These may be different offers/versions; cause is unresolved. The research report now records the discrepancy and the JMT requirement for canonical cohort/course/cycle/version metadata.
+- ACS current public detail does show lifetime access and 4-month cycle duration. This corrects any over-broad claim from app reviews that ACS hides all access-duration information. The review is retained as an anecdotal friction signal, not a verified current defect.
+- 10 Minute School public browser access returned a Cloudflare security-verification page. No bypass was attempted. Public official course pages remain evidence, but direct UI navigation/search/course detail are unverified.
+- Shikho public HSC route exposed BN/EN, login/sign-up, class/batch selector and Science/Humanities/Business group filters. The route displayed “এখনও কোনো কোর্স নেই। শিগগিরই নতুন কিছু আসছে!” after selecting Science. This is a point-in-time empty state on that public route, not proof that Shikho has no HSC courses or that its app is empty. Logged-in Focus Hub/Continue Watching remain unverified.
+- TubeAlfred discovered an official Khan Academy “Activation & Learner Home” video (5 Oct 2026) and an official 10 Minute School HSC teaching-format video (6 Jan 2026). Transcript retrieval failed with YouTube bot-detection/login-required responses; do not claim either video was watched. A MyStudyLife official product demo from 30 Nov 2022 is too old to represent the 2026 UI without corroboration. No reliable current official ACS/Shikho app-tour video was found in the search.
+- The browser inspection returned accessibility/DOM trees, not a verified pixel-level 390 px screenshot. No visual QA or mobile usability pass is claimed.
+
+### Updated research artifact
+- Appended Sections 13–13.7 to docs/JMT_MARKET_INTELLIGENCE_BENCHMARK_AUDIT_2026-12-01.md, including the direct walkthroughs, access limitations, cross-domain metadata inconsistency and video evidence limitations.
+- Latest research branch: research/jmt-market-intelligence-2026-12-01.
+- Latest research commit/head: 23e78dd32c48cd44dbf47491409b6dc63b29ac15.
+- Latest research document blob: 875a44643ca30eb3e180564707966480e5d56ae0; 772 lines / 67,666 characters.
+- PR #81 remains open/draft/unmerged and currently reports mergeable=true at head 23e78dd32c48cd44dbf47491409b6dc63b29ac15; 4 commits, 1 file, 771 additions. Do not merge without the owner's review/approval.
+- CI on initial report commit dfac26a6b554306ac70ee3b50e877f96bb8e284d passed all three workflows (CI, Quality checks, LMS quality checks). Later superseding commits caused workflow runs to be cancelled or remain in progress. For the latest head 23e78dd32c48cd44dbf47491409b6dc63b29ac15, no workflow runs/statuses were returned at the latest query. Do not claim latest-head CI passed. Commit 591573766ffa6ec5ff933f7e5426e031e1760374 had CI success; its Quality run was cancelled and LMS quality run was cancelled after a later branch update. The latest exact head remains without returned check evidence.
+- PR #81 comments count: 0.
+
+### Relevant PR landscape refreshed
+- PR #64: open/draft/unmerged, mergeable=false, head 1c6b70610b46254959065ca47d5845e27b7d268a, base main at 141d49343d80452c0871cec77fbc02367346e847, 196 commits / 19 files. Main-to-docs branch compare remains diverged: docs branch 196 ahead / 2 behind from merge base 141d49343d80452c0871cec77fbc02367346e847. Do not merge or blindly rebase.
+- PR #66: open/draft/unmerged, mergeable=true, head 347031b9484afe6769bfdaeb9d4d130bc25cfa29, 16 commits / 10 files. Exact-head CI, Quality and LMS quality checks passed.
+- PR #67: open/draft/unmerged, mergeable=true, head 84a2d3a8778bd887796a19be35410654adffea70, 52 commits / 14 files. No exact-head workflow runs returned.
+- PR #68: open/draft/unmerged, mergeable=true, head 0547adbe718271d0f0b15349d6617662e0e49413, 37 commits / 9 files. No exact-head workflow runs returned.
+- PR #73: open/draft/unmerged, mergeable=true, head 5285c34ec4f14e2e8fbe9994367ddc3ef2c0cbb5, 17 commits / 14 files. It is based on PR #68. No exact-head workflow runs returned.
+- PR #78: open/draft/unmerged, mergeable=true, head 791a8b2b8632176b6f8da24177d1220acad41455, 3 commits / 3 files. It is based on PR #68. Exact-head CI, Quality and LMS quality checks passed.
+- PR dependency chain: #66 -> #67 -> #68; #73 and #78 branch from #68. Do not treat these as independent main-branch changes.
+- PR comments returned zero for #66, #67, #68, #73, #78 and #81.
+- Current main remains e6c7fb6c66323f1b4493be3bf0a20134026f0f53. Main workflow runs and combined statuses returned empty arrays; no main CI pass is inferred from an empty result.
+
+### Render deployment snapshot — read-only
+- Render workspace: My Workspace (tea-dbn7i7lbedkc73fshc40).
+- QA service jmtacademy-qa-20261116 (srv-dbt15jt6e07s73b50l50): branch feat/student-academic-calendar, autoDeploy off, free plan, Singapore, not suspended; latest deploy dep-dc26hemk1f9s73c9k18g is live at commit 88daa1381712b0b0e4fc228e17aed9979c0fe5b5 (23 Nov 2026).
+- Main service jmtacademy-web (srv-dbs2jbm7bikc73ee5c10): branch main, autoDeploy on commit, free plan, Singapore, not suspended; latest deploy dep-dc5gns0473hc73ann4ug is live at main commit e6c7fb6c66323f1b4493be3bf0a20134026f0f53 (28 Nov 2026). Its configured healthCheckPath is blank.
+- Legacy service jmtacademy / slug sanjay-kumar-chemistry-lms (srv-dbn8v2hsrm7s738nntrg): branch main, autoDeploy checksPass, free plan, Singapore, not suspended; latest deploy dep-dc5gol3rjlhs738viekg is live at main commit e6c7fb6c66323f1b4493be3bf0a20134026f0f53 (28 Nov 2026). Its configured healthCheckPath is /api/health.
+- Direct web-open checks of the three /api/health URLs were inaccessible through the web fetcher; endpoint health is therefore unverified in this session. No Render deployment, configuration or service change was made. Research branch PR #81 is not deployed.
+
+### Exact next action
+**Continue Tranche 02 matched-task benchmark, not design or implementation.** First, use current official help/product documentation and lawful public walkthroughs to complete the Khan Academy Reimagined and MyStudyLife task script; use public 10 Minute School materials without bypassing Cloudflare; use Shikho app release notes and public surfaces while marking logged-in workflows unverified; and revisit ACS to test search-by-chapter, course-family/cycle scope, schedule, teacher-support and access-validity clarity. Then reconcile the evidence against JMT main and PRs #66–#68/#78, produce a matched feature scorecard with source confidence and measurable acceptance criteria, and only then reconsider Student Today design. No new Canva/Figma design, no app code changes, no PR merge, no Supabase/Render/Production changes.
