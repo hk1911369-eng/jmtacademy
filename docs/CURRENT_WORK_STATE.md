@@ -554,3 +554,48 @@ These are connected strategic priorities, not isolated products. The Learning Ex
 - Authenticated UI QA remains blocked for the already documented reason: remote browser is desktop Linux and automated credential entry is not permitted. No credential was entered or submitted. Do not bypass authentication or ask the owner to paste a password in chat.
 
 **Next action:** First verify the exact current head and fresh CI/Quality/LMS status of PR #64 after the latest handoff commit. Then return to the primary Student Today task and investigate whether a supported, safe owner-controlled authenticated browser session or another connected browser QA integration can unblock role-based UI verification without handling credentials in chat. If no safe route exists, keep authenticated QA explicitly blocked and continue source-level/API/RLS verification. Keep PRs #66–#68 draft/unmerged and production untouched.
+
+
+## Founder continuity system V2 — 1 December 2026
+
+### Owner's correction
+The owner reports a repeated failure: detailed founder lectures improve the work, but later “go on” sessions sometimes lose the reasoning, permanent quality rules and strategic order. The owner asks that lectures and rules be retained, the resume prompt updated, and new integrations/tools included. Do not promise perfect model memory. Make durable project records the verifiable source of truth.
+
+### New governing records
+- `docs/JMT_FOUNDER_PROJECT_CONSTITUTION.md`: permanent mission, hierarchy, product/business rules, safety boundaries, evidence standards and change control.
+- `docs/JMT_FOUNDER_LECTURE_ARCHIVE.md`: append-only reconstructed baseline of 13 recovered lectures/rules, with original wording where recoverable, rationale, classification and explicit retrieval limitations.
+- `docs/JMT_MASTER_RESUME_PROMPT_V2.md`: required session recovery, lecture capture, per-feature benchmark, dynamic tool/skill discovery, product/design/engineering safeguards, testing and closeout procedure.
+- `docs/JMT_ACADEMY_PROJECT_NORTH_STAR.md`: strategic priorities plus the new Constitution/Archive/Prompt relationship.
+- `docs/JMT_BEST_IN_CLASS_FEATURE_BENCHMARK_STANDARD_2026-11-14.md`: reinforces founder lecture preservation and live tool/skill discovery.
+- This file remains the single live execution checkpoint. New durable lectures must be appended to the archive, durable principles reflected in the Constitution/North Star/Benchmark, and the handoff updated/read back after meaningful work.
+
+### Recovered permanent rules
+1. For every feature, research and teardown the strongest relevant products before design or implementation; define measurable matched-task criteria; create original JMT work; compare honestly. “Benchmark first. Design originally. Measure honestly. Test thoroughly. Then release.”
+2. Preserve strategic order: Learning Experience OS; separate AI Teacher and Exam Question Predictor; Complete Learning Ecosystem.
+3. “Go on” means recover the exact previous state and continue the recorded next safe action, not restart or drift.
+4. Keep one live handoff; update and read it back after meaningful work.
+5. Physical offline academy students are distinct from users with poor internet. Free missed-class recordings require authorized roster/roll number, identity, cohort, batch and period, enforced server-side.
+6. Keep HSC 2027 (2025–26 XI intake) and HSC 2028 (2026–27 XI intake) distinct.
+7. Manual bKash/Nagad/Rocket claims are not automatic gateway payments.
+8. Preserve Test/Production separation; no risky migration, merge, payment activation or Production release without verified prerequisites and explicit approval.
+9. Take initiative with connected tools; do not fabricate plugin use, test results or deployment verification.
+10. Preserve multi-subject JMT identity and Mohammad's founder role while giving Jayed, Mohammad and Talha equal dignity in logo symbolism.
+11. The owner rejected the recent Copilot exploration and assistant design direction. Do not revive either; research and task benchmarks must precede new design.
+
+### Dynamic tool inventory snapshot
+The live tool registry at the time of this update exposed 35 integration namespaces: Adobe_CJA, Adobe_CX_Enterprise_Coworker, Adobe_Express, Adobe_Marketing_Agent, AhaMotion, Arca_Life_Sciences, Automations, Blockscout_Blockchain_Data, Canva, CoChat, Consensus, Exa, Explain_Video_Generator, Figma, Firecrawl, GSC_Wizard, GitHub, Gmail, Google_Calendar, Higgsfield, Krea, Malwarebytes, MyFonts, Notion, Plugin_Management, PrivacyHawk, Render, SciSpace, Supabase, Supericons, ThesisAI, TRIGGERcmd, TubeAlfred, Undermind, Vercel, Whizi_Canadian_Tax and Wolfram. The tool registry also exposed files, skills, user settings and utilities. This is a dated snapshot only; every session must rediscover actual tools, connections and installed skills.
+
+### Retrieval honesty
+The lecture archive is a reconstructed baseline from available prior context, not a verbatim export of every conversation. Never claim all historical chat text has been saved. Search recoverable prior context when the owner refers to a missing lecture; if unavailable, state the gap and ask only for the missing material.
+
+### Branch and PR correction
+- An initial governance branch was mistakenly based on the documentation branch and generated an oversized PR #82 with 203 commits/22 files. This is not the intended review unit.
+- A clean replacement branch `governance/founder-continuity-v2-clean` was created from main SHA `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`.
+- The five governance documents were copied onto that clean branch. This avoids bringing unrelated documentation-branch history into the governance PR.
+- PR #82 is to be closed as superseded after the clean replacement PR is verified. Do not merge #82.
+
+### Exact next action
+1. Update this handoff with the clean replacement PR number and exact diff after opening it.
+2. Close the oversized PR #82 as superseded; keep the clean replacement draft PR open for owner review.
+3. Inspect exact-head CI and changed-file list. Documentation-only changes do not require app deployment; no merge without owner approval.
+4. From now on, read Master Resume Prompt V2, Constitution, Lecture Archive, North Star, Benchmark Standard and this handoff at the start of every JMT session. Append new founder lectures and decisions to the archive and read back saved updates.
