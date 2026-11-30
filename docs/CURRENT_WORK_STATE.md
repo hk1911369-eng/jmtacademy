@@ -711,3 +711,14 @@ Continue review of PR #84 and its upstream Student Today stack (#66–#68). The 
 2. Close PR #86 unmerged once evidence is collected; refresh PR #84 metadata and preserve it as draft/unmerged.
 3. Continue Student Today source review and inspect calendar, goal, recommendation and course-page data-source failures for false-empty states. Add minimal tests/fixes only when a concrete defect is confirmed.
 4. Keep PRs #66–#68 and #84 draft/unmerged pending exact-stack review and authenticated mobile/accessibility QA. Keep PR #64 untouched as an oversized/diverged docs PR; do not merge it. Keep Production untouched.
+
+
+## 50. Exact-head guardrail failure and correction — 1 December 2026 (Asia/Dhaka)
+
+- The first validation attempt on head `5f6bfb999330a55b515d0b58581e958f29eb0282` produced an actual failing LMS guardrail test. ESLint passed; the guardrail suite had 179 passes and 1 failure. The failure was a stale source assertion in the existing course-page test, which still expected player enablement to depend only on completion-query availability after the implementation correctly added checkpoint-query availability as a second condition. The application code was not implicated by that assertion failure.
+- Corrected the stale assertion in `tests/lesson-playback-progress.test.mjs` on the same PR #84 branch. New exact head: `a3940d9470a26d69f0ef732e808cf2c83097fd6b`.
+- Validation PR #86 automatically received the new head. Exact-head CI run `46506378889`, Quality checks `46506378775`, and LMS quality checks `46506378793` were all in progress at the latest observation. No pass is claimed yet. Recheck each run by exact head before closing PR #86.
+- PR #84 remains canonical, open/draft/unmerged, mergeable=true at the latest metadata check; it has 8 commits and 6 changed files. Its base remains `feat/student-academic-calendar`. Keep the stacked PRs unmerged pending full checks and authenticated mobile/accessibility QA.
+- PR #83 governance branch advanced to include Sections 49 and 50; this handoff commit itself also requires exact-head workflow refresh before reporting PR #83 as green. No application/Production deployment, database, payment or student-data change.
+
+**Next exact action:** verify the three workflows on `a3940d9470a26d69f0ef732e808cf2c83097fd6b`; if all pass, close validation-only PR #86 unmerged and refresh PR #84/#83 metadata and checks. If any fail, inspect the exact failing job logs and repair only the demonstrated cause. Then resume the Student Today source-error audit, with authenticated role/mobile/accessibility QA still an explicit open gate.
