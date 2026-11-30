@@ -879,3 +879,45 @@ No new owner approval is required for this read-only research and documentation 
 
 ### Exact next action
 **Continue Tranche 02 matched-task benchmark, not design or implementation.** First, use current official help/product documentation and lawful public walkthroughs to complete the Khan Academy Reimagined and MyStudyLife task script; use public 10 Minute School materials without bypassing Cloudflare; use Shikho app release notes and public surfaces while marking logged-in workflows unverified; and revisit ACS to test search-by-chapter, course-family/cycle scope, schedule, teacher-support and access-validity clarity. Then reconcile the evidence against JMT main and PRs #66–#68/#78, produce a matched feature scorecard with source confidence and measurable acceptance criteria, and only then reconsider Student Today design. No new Canva/Figma design, no app code changes, no PR merge, no Supabase/Render/Production changes.
+
+
+## 46. Founder continuity system V2 — 1 December 2026
+
+### Owner's problem statement
+- The owner reports a repeated failure mode: after giving detailed lectures/corrections that improve the work, a later “go on” session sometimes resumes with weakened priorities, forgets the rationale and permanent rules, and drifts toward less important tasks. The owner explicitly asks for the rules and lectures to be retained, the master resume prompt updated, and newer available plugins/tools included.
+- This is a valid process failure. Do not answer with a promise of perfect model memory. The durable solution is an authoritative, append-only repository archive plus a Constitution, a live checkpoint and a versioned resume procedure. Model memory alone is not a complete transcript store.
+
+### Durable records created
+- New branch: governance/jmt-project-continuity-v2, based on the latest handoff commit 09f2d0a0dfc673fbd817506aa8c303b583926fb5. No changes to main.
+- Created `docs/JMT_MASTER_RESUME_PROMPT_V2.md` — explicit session recovery, founder lecture capture, per-feature benchmark rule, priorities, product/business rules, design/engineering safeguards, dynamic plugin discovery, evidence/testing and session closeout. It includes the currently observed tool namespaces but explicitly requires live rediscovery each session.
+- Created `docs/JMT_FOUNDER_LECTURE_ARCHIVE.md` — reconstructed baseline of 13 recovered lectures/rules, including benchmark-first, exact-state recovery, single live handoff/read-back, strategic order, physical offline entitlement, HSC cohort integrity, payment integrity, production safety, initiative, evidence honesty, JMT identity, rejected design direction and continuity-of-reasoning correction. It explicitly states this is not a verbatim export of every historical chat and records retrieval limits. Future lectures must be appended with date, wording, classification, rationale and consequences.
+- Created `docs/JMT_FOUNDER_PROJECT_CONSTITUTION.md` — permanent governance for mission, feature benchmarking, strategic sequence, founder lecture continuity, product/business rules, payments, security, evidence, accessibility, tools and change control.
+- Updated `docs/JMT_ACADEMY_PROJECT_NORTH_STAR.md` with the Constitution/Archive/Prompt relationship and the requirement that “Go on” resumes all permanent rules, not only the latest task.
+- Updated `docs/JMT_BEST_IN_CLASS_FEATURE_BENCHMARK_STANDARD_2026-11-14.md` to make lecture preservation and dynamic tool discovery explicit.
+- The current handoff is being updated to point to these files. All six new/updated governance records must be read back before declaring this task complete.
+
+### Dynamic tool inventory discovered on 1 December 2026
+The current tool registry exposed 35 integration namespaces (1,415 callable tool entries at inspection time): Adobe_CJA, Adobe_CX_Enterprise_Coworker, Adobe_Express, Adobe_Marketing_Agent, AhaMotion, Arca_Life_Sciences, Automations, Blockscout_Blockchain_Data, Canva, CoChat, Consensus, Exa, Explain_Video_Generator, Figma, Firecrawl, GSC_Wizard, GitHub, Gmail, Google_Calendar, Higgsfield, Krea, Malwarebytes, MyFonts, Notion, Plugin_Management, PrivacyHawk, Render, SciSpace, Supabase, Supericons, ThesisAI, TRIGGERcmd, TubeAlfred, Undermind, Vercel, Whizi_Canadian_Tax and Wolfram. Additional platform tools included files, skills, user settings and other utilities.
+- This inventory is a dated snapshot, not a guarantee every integration is connected or authorized for every action. The live tool registry and installed skills must be rediscovered every session.
+- The new prompt names the additional currently observed integrations and explicitly forbids name-dropping, fabricated connections or claims. Tool selection must be based on the actual task and verified capability.
+
+### Historical context used
+- Searched recoverable personal conversation context and found repeated founder rules dated 14, 18 and 30 November 2026. The archive preserves the retrievable core and marks that it is reconstructed rather than verbatim.
+- The recovered records reinforce: “Benchmark first. Design originally. Measure honestly. Test thoroughly. Then release”; Learning Experience OS → separate AI Teacher and Exam Question Predictor → Complete Learning Ecosystem; exact-state recovery; update/read back one live handoff; physical-offline roster entitlements; HSC cohort separation; manual payment honesty; explicit Production safeguards.
+- Do not claim that every historical sentence has been recovered. If the owner points to a particular missing lecture, search prior context before asking them to repeat it.
+
+### Save/read-back verification
+- Governance branch: `governance/jmt-project-continuity-v2`.
+- New prompt commit: 2b98d7e3290f48c48691c66a7108535295ee2c58; verified file blob on branch: 4c27556b0924257fb079692a7b7d7ca55e60b317.
+- Archive commit: 2e745bb34c4c20d6933d2efe581e409dffcd7195; verified file blob: 583fce97a93ada55c4097c6ac2f712c7d63f7e0c.
+- Constitution commit: 685a97183a1a25e43e38577190072c6a868d04fe; verified file blob: 6a7abfc4e176e82c23c544b5953f6a8ffdda3033.
+- North Star update commit: 64374346ea7236572a78744ba84ede28f830bc6f; content blob: c08f794068c7adb2aa8b1707cd2f2407e4bbff11.
+- Benchmark update commit: efcb239ac26e0b2dcefa7b315384b0ee871f56ee; content blob: 748dc641fd994df94cb577cc9a470bf4a461a9fc.
+- This is a documentation-only governance branch. No application code, Production/Test database, Render configuration, payment, secret, deployment or student data was changed.
+- Not yet merged; owner review is required. Do not merge automatically.
+
+### Exact next action
+1. Finish the read-back verification of the latest Constitution, Archive, Prompt, North Star, Benchmark and this handoff on the governance branch.
+2. Open a draft PR for the governance package, based on the verified branch, and inspect its exact diff and CI. Do not merge without owner approval.
+3. In all subsequent JMT sessions, follow Master Resume Prompt V2 and append every new durable owner lecture/decision to the archive and handoff.
+4. Then resume the active product task from the current market benchmark report's exact next action—not from a newly invented task.
