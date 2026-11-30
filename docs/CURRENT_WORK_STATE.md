@@ -642,3 +642,41 @@ The lecture archive is a reconstructed baseline from available prior context, no
 
 ### Exact next action
 Continue the Student Today stack review from PR #68, starting with the potential playback-checkpoint source-error handling gap: trace the dashboard availability UI, inspect the relevant tests and RPC/RLS behavior, then define a minimal regression test and fix on a reviewable branch if supported. Keep PR #66–#68 draft/unmerged until exact-head checks and authenticated mobile/accessibility QA are resolved. If TinyFish becomes connected, evaluate it for a legitimate authenticated QA session; do not enter credentials into chat or bypass access controls. Keep Production untouched.
+
+
+## 48. Student Today playback-source reliability correction and sandbox-provider authorization — 1 December 2026 (Asia/Dhaka)
+
+### Code review finding
+- Continued the exact Student Today task recorded in Section 47.
+- In PR #68 source, `app/student/page.tsx` ignored errors from both `lesson_playback_progress` and the `lesson_progress` completion lookup.
+- This created two false-confidence paths: a failed checkpoint read could be interpreted as no saved lesson; a failed completion lookup could make a completed lesson appear eligible to resume.
+- The dashboard's existing partial-data helper only treated revision, upcoming exams, upcoming assignments and recommendations as critical next-action sources. Playback-resume availability was missing.
+- The issue was confirmed by reading the page, dashboard component, availability helper, existing regression tests and the two checkpoint/RLS migrations. No live student records were accessed and no Supabase operation was performed.
+
+### Focused correction — PR #84
+- Created branch `fix/student-today-playback-source-errors` from exact PR #68 head `0547adbe718271d0f0b15349d6617662e0e49413`.
+- Opened stacked draft PR #84: https://github.com/hk1911369-eng/jmtacademy/pull/84
+- Current code head: `c6dd475b89e6340f56b82a6c96168236e56a9116`.
+- Changed five files: `app/student/page.tsx`, `lib/learning-dashboard-availability.mjs`, `tests/learning-dashboard-availability.test.mjs`, `tests/lesson-playback-progress.test.mjs`, and `docs/JMT_STUDENT_TODAY_NEXT_ACTION_BENCHMARK_2026-11-15.md`.
+- Both checkpoint and completion-query errors now mark `continueLesson` unavailable. The dashboard suppresses next-action prioritisation when this source fails; a successful empty query remains a normal empty state.
+- Added helper tests for failed and successful-empty resume availability, plus Student Today source-wiring assertions. Extended the existing benchmark with explicit failure/empty-state acceptance criteria.
+- PR #84 is stacked on PR #68, which depends on #67 and #66. Keep it draft/unmerged until exact-head checks and the upstream stack are reviewed. No database, RLS, payment, student data, Render, deployment or Production change.
+
+### Exact-head validation workflow
+- The repository's GitHub workflows target PRs against `main`; PR #84 correctly targets PR #68's feature branch and therefore did not trigger workflows by itself.
+- Temporarily retargeted PR #84 to main, then restored it to `feat/student-academic-calendar`. Created validation-only PR #85 against main on the same exact head to trigger the main-targeted workflows. PR #85 is not a merge candidate and must be closed unmerged after checks are collected.
+- Validation PR #85: https://github.com/hk1911369-eng/jmtacademy/pull/85; exact head `c6dd475b89e6340f56b82a6c96168236e56a9116`. It contains the complete #66–#68 stack plus the #84 correction (24 files in the temporary main-targeted comparison); canonical review remains #84 (5 changed files).
+- Latest observed workflow runs for exact head `c6dd475b89e6340f56b82a6c96168236e56a9116`:
+  - CI `46504913069` — in progress.
+  - LMS quality checks `46504912720` — in progress; install, ESLint, guardrail tests and TypeScript steps had completed successfully; production build was in progress.
+  - Quality checks `46504912872` — in progress; dependency install and guardrail tests had completed; ESLint was in progress.
+  - Duplicate earlier runs `46504873286`, `46504874262`, `46504872906` also existed and were still in progress at the last poll. Combined status endpoint returned no separate status entries.
+- No complete CI pass is claimed yet. Local tests were not run; container network could not resolve GitHub. Do not infer completion from intermediate green steps.
+
+### Daytona / E2B instruction
+- See Founder Lecture Archive FL-014, Constitution Article 12 and Master Resume Prompt V2 section 8. The owner approved Daytona and E2B as preferred execution environments when actually connected; neither is exposed in this session and exact-name plugin searches returned no result.
+- Vercel sandbox creation can be billed to the connected team; no paid sandbox was created. TinyFish was suggested as a possible authenticated-browser QA path but is not confirmed connected.
+- Minimum safeguards remain in force; owner authorization is not an API credential or a waiver of student-data, secrets, untrusted-code or Production controls.
+
+### Exact next action
+Poll the exact-head CI/Quality/LMS workflows above until terminal. Inspect any failures and repair only if evidence supports a focused change. Close validation-only PR #85 unmerged after results are recorded. Keep canonical PR #84 stacked on PR #68 and draft. Update this handoff with final workflow conclusions and read it back. Then continue Student Today review and authenticated mobile/accessibility QA when a legitimate browser session is available. Do not merge any PR or touch Production.
