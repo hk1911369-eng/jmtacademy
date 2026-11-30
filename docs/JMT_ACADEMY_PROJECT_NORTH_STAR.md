@@ -653,3 +653,18 @@ The owner explicitly authorises the team to use suitable free internet resources
 
 ### 18.4 Design process and release gate
 For the next dedicated visual-design phase, audit the actual current JMT website and all major role journeys, benchmark strong education and product experiences, then explore three meaningfully different original JMT visual directions before choosing one shared system. Validate the chosen direction across representative public, student, teacher and admin screens before scaling it. Keep current Student Today QA and release gates intact; do not silently replace active engineering work with a visual redesign or deploy a redesign to production without the existing approvals.
+
+
+---
+
+## Founder governance and continuity system — 1 December 2026
+
+The project is governed by three durable records in addition to this North Star:
+
+1. `docs/JMT_FOUNDER_PROJECT_CONSTITUTION.md` — permanent mission, hierarchy, product rules, safety boundaries and change control.
+2. `docs/JMT_FOUNDER_LECTURE_ARCHIVE.md` — append-only archive of the founder's lectures, corrections, decisions, original wording where recoverable, rationale and operational consequences.
+3. `docs/JMT_MASTER_RESUME_PROMPT_V2.md` — session operating procedure that requires recovery of all governing records, exact-state verification, dynamic tool/skill discovery and honest execution.
+
+`docs/CURRENT_WORK_STATE.md` remains the single live execution checkpoint, not the sole store of project memory. Every meaningful session must update and read back the handoff, and update the Constitution/North Star/Benchmark/append-only Lecture Archive when durable rules or decisions change.
+
+A “Go on” request means recover the full governing context and exact stopping point, then continue the recorded next safe action. It does not reset or weaken permanent founder rules. Model memory is not treated as a perfect transcript archive; repository records are the verifiable source of truth.
