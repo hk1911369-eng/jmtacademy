@@ -609,3 +609,36 @@ The lecture archive is a reconstructed baseline from available prior context, no
 - Exact-head checks at the latest inspection returned no workflow runs or combined statuses for the then-current PR head. Earlier runs on a superseded head were in progress. No pass is claimed. Every handoff update advances the branch head; inspect CI/status on the current exact head before reporting status.
 - The live handoff on the clean branch was read back: blob 163046595a7cb02c62c483c9f9cd22ebcf154097, 602 lines, Section 46 present before this appended PR correction.
 - Owner review/approval is still required before merge. No Production action or app deployment.
+
+
+## 47. Daytona and E2B execution preference; refreshed continuation checkpoint — 1 December 2026 (Asia/Dhaka)
+
+### Owner instruction and tool availability
+- Owner explicitly authorized using both Daytona and E2B whenever useful for JMT Academy and other work, and authorized them as alternate execution environments when other tools cannot perform a task.
+- The live tool registry was inspected in this session. No direct Daytona or E2B tool/integration is exposed. Plugin-directory searches for both exact names returned no available plugin results. No Daytona/E2B account, API key, connection or workload was created or used. Owner authorization does not itself provision credentials or an integration.
+- Available alternatives observed include Vercel named sandboxes/desktops and a Higgsfield remote Linux sandbox. Vercel sandbox creation/commands may be billed to the connected team; no paid sandbox was created. Container network access was unavailable in this session. Continue with the available tools that fit the task rather than waiting for Daytona/E2B.
+- TinyFish was suggested as a possible authenticated-browser QA integration because its description supports saved browser profiles/connected credential vaults. It is not confirmed connected; do not use it until the owner connects it.
+- The owner's request not to let security concerns obstruct work is interpreted as permission to proceed efficiently, not as a waiver of baseline protections for secrets, untrusted code, student data, least privilege or Production approvals.
+
+### Governance PR #83 — refreshed exact-head evidence
+- PR #83 remains open, draft and unmerged. Current inspected head at the time of this checkpoint: `5f231d6b5af26730facf819a371625226f40fcd9`; base `main` at `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`.
+- GitHub reports mergeable=true. Compare reports 9 commits ahead, 0 behind, exactly six documentation files, 1,588 additions and zero deletions.
+- Exact-head GitHub Actions: LMS quality checks run `46492212879` SUCCESS; Quality checks run `46492213012` SUCCESS; CI run `46492212896` SUCCESS. Combined status endpoint returned no separate statuses. These are workflow-run conclusions for the exact inspected head. PR remains draft; no merge or Production action.
+
+### Older PR #64 and Student Today stack
+- PR #64 remains open/draft/unmerged, head `09f2d0a0dfc673fbd817506aa8c303b583926fb5`, mergeable=false. Compare against current main: 197 commits ahead, 2 behind, diverged from merge base `141d49343d80452c0871cec77fbc02367346e847`. No workflow runs or combined statuses exist for its exact current head. Its earlier successful checks are stale and do not validate the current head. Do not merge this oversized/diverged PR as-is.
+- PR #65: exact inspected head `8dae210b135bb44322fa9fe206377720823f8f28`; its three workflows (CI, Quality, LMS quality) succeeded, but its branch is 5 commits ahead and 2 behind current main. PR remains draft/unmerged.
+- PR #66 Student Today Next Action: exact inspected head `347031b9484afe6769bfdaeb9d4d130bc25cfa29`; CI run `46043132167`, Quality `46043132362`, LMS Quality `46043132448` all SUCCESS. Branch is 16 commits ahead and 2 behind current main. Browser/mobile/screen-reader QA remains outstanding.
+- PR #67 secure lesson resume: exact head `84a2d3a8778bd887796a19be35410654adffea70`; no exact-head workflow runs/statuses. Branch is stacked on PR #66 and 68 commits ahead/2 behind current main. Its JMT Test migration/RLS evidence is recorded in its PR and benchmark; do not treat this as Production verification.
+- PR #68 academic calendar: exact head `0547adbe718271d0f0b15349d6617662e0e49413`; no exact-head workflow runs/statuses. Branch is stacked on PR #67 and 105 commits ahead/2 behind current main. Do not merge independently of #67/#66.
+- PRs #65–#68 remain open/draft/unmerged. No rebase, merge, deployment or Production change was performed.
+
+### Student Today source review — first findings, not yet repaired
+- Inspected PR #68's `app/student/page.tsx`, dashboard, calendar, next-action and availability helpers, plus the feature benchmark documents.
+- Positive evidence: student page uses the authenticated server Supabase client and redirects unauthenticated users; role is checked before dashboard rendering. Calendar queries are bounded and source errors contribute to a partial-data warning. Calendar event construction uses Asia/Dhaka date keys and explicit event types; timed overlaps require actual start/end intervals. The next-action helper is deterministic and prioritizes overdue revision, then upcoming assignments/exams, then continue/recommendation/goal/explore.
+- Potential reliability defect requiring follow-up: the `lesson_playback_progress` query and subsequent `lesson_progress` completion query currently discard their `error` values. A failed checkpoint/completion read can therefore look like “no resumable lesson” rather than a source-unavailable state. The current availability helper's critical-source list does not include playback progress. Trace this through the dashboard UI and add a regression test before changing behavior.
+- Other calendar source failures are explicitly counted and displayed as partial data; do not regress that behavior.
+- No code or database changes were made during this source review.
+
+### Exact next action
+Continue the Student Today stack review from PR #68, starting with the potential playback-checkpoint source-error handling gap: trace the dashboard availability UI, inspect the relevant tests and RPC/RLS behavior, then define a minimal regression test and fix on a reviewable branch if supported. Keep PR #66–#68 draft/unmerged until exact-head checks and authenticated mobile/accessibility QA are resolved. If TinyFish becomes connected, evaluate it for a legitimate authenticated QA session; do not enter credentials into chat or bypass access controls. Keep Production untouched.
