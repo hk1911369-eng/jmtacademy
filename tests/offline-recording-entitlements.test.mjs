@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises';
 const read = path => readFile(new URL('../' + path, import.meta.url), 'utf8');
 
 test('offline recording access requires a staff-approved physical batch roster and bounded entitlement', async () => {
-  const sql = await read('supabase/migrations/20261123163858_offline_recording_entitlements.sql');
+  const sql = await read('supabase/migrations/20261126072557_offline_recording_entitlements.sql');
   assert.match(sql, /create table public\.offline_batches/i);
   assert.match(sql, /Set the course programme group before creating a physical batch/);
   assert.match(sql, /create table public\.offline_batch_staff/i);
@@ -22,7 +22,7 @@ test('offline recording access requires a staff-approved physical batch roster a
 });
 
 test('offline roster approval is assigned-staff/admin-only and immutable except revocation', async () => {
-  const sql = await read('supabase/migrations/20261123163858_offline_recording_entitlements.sql');
+  const sql = await read('supabase/migrations/20261126072557_offline_recording_entitlements.sql');
   assert.match(sql, /private\.can_manage_offline_batch/);
   assert.match(sql, /public\.course_assignments/);
   assert.match(sql, /new\.approved_by is distinct from auth\.uid\(\)/);
@@ -34,7 +34,7 @@ test('offline roster approval is assigned-staff/admin-only and immutable except 
 });
 
 test('offline recordings are private, batch-specific, published after class end and time-bounded', async () => {
-  const sql = await read('supabase/migrations/20261123163858_offline_recording_entitlements.sql');
+  const sql = await read('supabase/migrations/20261126072557_offline_recording_entitlements.sql');
   assert.match(sql, /offline_batch_id uuid/);
   assert.match(sql, /live_classes_offline_batch_course_fkey/);
   assert.match(sql, /create table public\.offline_class_recordings/i);
@@ -45,6 +45,26 @@ test('offline recordings are private, batch-specific, published after class end 
   assert.match(sql, /students read entitled offline recordings/);
   assert.match(sql, /students and staff read offline class recordings/);
   assert.doesNotMatch(sql, /offline-class-recordings[^\n]*public=true/i);
+});
+
+test('offline-recording foreign-key migration creates all ten supporting indexes', async () => {
+  const sql = await read('supabase/migrations/20261126073045_offline_recording_foreign_key_indexes.sql');
+  const indexes = [
+    'live_classes_offline_batch_course_fk_idx',
+    'offline_batch_roster_approved_by_fk_idx',
+    'offline_batch_roster_batch_course_fk_idx',
+    'offline_batch_roster_created_by_fk_idx',
+    'offline_batch_roster_revoked_by_fk_idx',
+    'offline_batch_staff_assigned_by_fk_idx',
+    'offline_batches_created_by_fk_idx',
+    'offline_class_recordings_batch_course_fk_idx',
+    'offline_class_recordings_created_by_fk_idx',
+    'offline_class_recordings_live_class_course_batch_fk_idx',
+  ];
+  for (const index of indexes) {
+    assert.match(sql, new RegExp(`create index if not exists ${index}\\b`, 'i'));
+  }
+  assert.equal((sql.match(/create index if not exists/gi) ?? []).length, 10);
 });
 
 test('offline operations UI and actions enforce student-code lookup and server-side signed access', async () => {
