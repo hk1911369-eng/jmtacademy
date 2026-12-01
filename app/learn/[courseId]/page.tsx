@@ -27,17 +27,39 @@ export default async function LearningPage({
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect('/login');
 
-  const [{ data: profile }, { data: course }, { data: enrollment }] = await Promise.all([
+  const [{ data: profile, error: profileError }, { data: course, error: courseError }, { data: enrollment, error: enrollmentError }] = await Promise.all([
     supabase.from('profiles').select('role').eq('id', user.id).single(),
     supabase.from('courses').select('id,title,description').eq('id', courseId).maybeSingle(),
     supabase.from('enrollments').select('status,delivery_mode,admission_fee_paid,paid_through').eq('student_id', user.id).eq('course_id', courseId).maybeSingle(),
   ]);
-  if (!course) notFound();
   const isStaff = ['admin', 'teacher', 'staff'].includes(profile?.role ?? '');
+  const portalRole = profile?.role === 'admin' ? 'admin' : profile?.role === 'teacher' ? 'teacher' : profile?.role === 'staff' ? 'staff' : 'student';
+  const returnTo = isStaff ? '/teacher' : '/student';
+  if (profileError || !profile?.role) {
+    return <PortalLayout role="student" active="learning" title="Learning space" returnTo="/student">
+      <section className="portal-content"><p className="form-error" role="status">Your account role could not be verified. Refresh the page or sign in again.</p></section>
+    </PortalLayout>;
+  }
+  if (courseError) {
+    return <PortalLayout role={portalRole} active="learning" title="Learning space" returnTo={returnTo}>
+      <section className="portal-content">
+        <p className="form-error" role="status">Course information could not be loaded. Refresh to try again.</p>
+        <p><Link href={returnTo}>Return to your dashboard</Link></p>
+      </section>
+    </PortalLayout>;
+  }
+  if (!course) notFound();
+  if (enrollmentError && !isStaff) {
+    return <PortalLayout role={portalRole} active="learning" title={course.title} returnTo={returnTo}>
+      <section className="portal-content">
+        <p className="form-error" role="status">Course access could not be verified. Refresh to try again; your enrolment status has not been changed.</p>
+        <p><Link href={returnTo}>Return to your dashboard</Link></p>
+      </section>
+    </PortalLayout>;
+  }
   const currentPaidThrough = enrollment?.paid_through && enrollment.paid_through >= billingMonthEnd(currentBangladeshBillingPeriod());
   if (!isStaff && enrollment?.status !== 'active') redirect('/student?learning_error=not_enrolled');
   if (!isStaff && (!enrollment?.admission_fee_paid || !currentPaidThrough)) redirect('/student?learning_error=payment_due');
-  const portalRole = profile?.role === 'admin' ? 'admin' : profile?.role === 'teacher' ? 'teacher' : profile?.role === 'staff' ? 'staff' : 'student';
 
   const [{ data: lessons, error: lessonsError }, { data: chapters }, { data: bookmarks }] = await Promise.all([
     supabase.from('lessons').select('id,title,description,content,video_url,position,is_published,chapter_id').eq('course_id', courseId).eq('is_published', true).order('position'),
@@ -120,7 +142,7 @@ export default async function LearningPage({
           {search && <Link href={'/learn/' + courseId}>Clear</Link>}
         </form>
 
-        {lessonsAvailable && !filteredLessons.length && <p className="muted">{search ? 'No lessons or files matched your search.' : 'No lessons have been published for this course yet.'}</p>}
+        {lessonsAvailable && (!search || resourcesAvailable) && !filteredLessons.length && <p className="muted">{search ? 'No lessons or files matched your search.' : 'No lessons have been published for this course yet.'}</p>}
         <div className="learning-list">
           {filteredLessons.map(l => {
             const lessonResources = resources.filter(r => r.lesson_id === l.id);
