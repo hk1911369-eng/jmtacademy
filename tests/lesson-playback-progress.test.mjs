@@ -177,3 +177,42 @@ test('learning page does not convert failed account, course or enrollment reads 
   assert.ok(page.indexOf('if (enrollmentError && !isStaff)') < page.indexOf("if (!isStaff && enrollment?.status !== 'active')"));
   assert.ok(page.includes('(!search || resourcesAvailable)'));
 });
+
+
+test('Student Today does not infer empty courses or zero active enrolments from failed source reads', async () => {
+  const page = await readFile(new URL('../app/student/page.tsx', import.meta.url), 'utf8');
+  const dashboard = await readFile(new URL('../components/learning-os-dashboard.tsx', import.meta.url), 'utf8');
+  const availability = await readFile(new URL('../lib/learning-dashboard-availability.mjs', import.meta.url), 'utf8');
+  assert.ok(page.includes('const { data: courses, error: coursesError } = courseResult'));
+  assert.ok(page.includes('enrollmentDataError = fallback.error'));
+  assert.ok(page.includes("if (enrollmentDataUnavailable) learningDataIssues.add('enrollments')"));
+  assert.ok(page.includes("if (coursesDataUnavailable) learningDataIssues.add('courses')"));
+  assert.ok(page.includes("activeCount === null ? '—' : activeCount"));
+  assert.ok(page.includes('(enrollmentDataUnavailable ? 1 : 0)'));
+  assert.ok(page.includes('Enrollment information could not be loaded'));
+  assert.ok(page.includes('Course information could not be loaded'));
+  assert.ok(dashboard.includes("availability.hasIssue('enrollments')"));
+  assert.ok(availability.includes("'enrollments'"));
+});
+
+test('course page preserves chapter, bookmark, author-role and reaction read failures', async () => {
+  const page = await readFile(new URL('../app/learn/[courseId]/page.tsx', import.meta.url), 'utf8');
+  assert.ok(page.includes('error: chaptersError'));
+  assert.ok(page.includes('error: bookmarksError'));
+  assert.ok(page.includes('error: authorProfilesError'));
+  assert.ok(page.includes('error: reactionsError'));
+  assert.ok(page.includes('const bookmarksAvailable = !bookmarksError && lessonsAvailable'));
+  assert.ok(page.includes('Chapter labels could not be loaded'));
+  assert.ok(page.includes('Saved lesson status could not be loaded'));
+  assert.ok(page.includes('Author roles could not be verified'));
+  assert.ok(page.includes('Reactions could not be loaded'));
+  assert.ok(page.includes('{bookmarksAvailable && <form action={toggleLessonBookmark}>'));
+  assert.ok(page.includes('{reactionsAvailable && <div className="reaction-row">'));
+});
+
+test('bookmark and reaction mutations fail closed when existing state cannot be read', async () => {
+  const actions = await readFile(new URL('../app/actions/learning.ts', import.meta.url), 'utf8');
+  assert.equal((actions.match(/if \(existingError\) redirect/g) ?? []).length, 2);
+  assert.ok(actions.includes("?reaction_error=1#discussion-"));
+  assert.ok(actions.includes("?bookmark_error=1#lesson-"));
+});
