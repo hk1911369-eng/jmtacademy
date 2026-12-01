@@ -163,3 +163,17 @@ test('learning page distinguishes failed lesson, resource and discussion reads f
   assert.ok(page.includes('!discussionsAvailable'));
   assert.ok(page.includes('No comments yet'));
 });
+
+
+test('learning page does not convert failed account, course or enrollment reads into false access decisions', async () => {
+  const page = await readFile(new URL('../app/learn/[courseId]/page.tsx', import.meta.url), 'utf8');
+  assert.ok(page.includes('error: profileError'));
+  assert.ok(page.includes('error: courseError'));
+  assert.ok(page.includes('error: enrollmentError'));
+  assert.ok(page.includes('Your account role could not be verified'));
+  assert.ok(page.includes('Course information could not be loaded'));
+  assert.ok(page.includes('Course access could not be verified'));
+  assert.ok(page.indexOf('if (courseError)') < page.indexOf('if (!course) notFound()'));
+  assert.ok(page.indexOf('if (enrollmentError && !isStaff)') < page.indexOf("if (!isStaff && enrollment?.status !== 'active')"));
+  assert.ok(page.includes('(!search || resourcesAvailable)'));
+});
