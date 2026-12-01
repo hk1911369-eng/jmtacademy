@@ -940,3 +940,125 @@ No new owner approval is required for this read-only research and documentation 
 **Owner review of the matched-task evidence and proposed acceptance gates in Section 14 of PR #81.** If approved, convert the approved decisions into the Student Today product/design specification, then correct the brittle PR #84 assertion and rerun its three exact-head workflows. Keep #66–#84 draft/unmerged, do not deploy or migrate, and leave the offline-recording Storage E2E gate blocked until an authorised synthetic staff/student test path exists. Do not resume Canva/Figma work. Return to the Learning Experience OS after this review; AI Teacher and Exam Question Predictor remain separate later priorities.
 
 No application source, database schema/data, Storage objects, payments, Render configuration/deployments, secrets, PR merge state or Production resource was changed in this session.
+
+
+## 47. Storage gate reactivated; PR #73 exact-head tests corrected — 1 December 2026 (Asia/Dhaka)
+
+**Why this session resumed Storage:** The owner's latest continuation request explicitly reactivated the remaining hosted Storage upload/download/signed-link/cache work, the ten-index verification and PR #73 evidence before returning to the Learning Experience OS. This is a task-order update, not a change to the permanent strategic priorities. The PR #81 owner-review gate remains the next Learning Experience OS decision after the Storage gate.
+
+### 47.1 Canonical records and continuity recovered
+
+Fetched from GitHub and verified by content blob:
+- `docs/CURRENT_WORK_STATE.md` on `docs/jmt-academy-project-north-star`: blob `584bcebf13e6aa4a3368c4300efbe1b5aab055b4` before this append.
+- `docs/JMT_ACADEMY_PROJECT_NORTH_STAR.md`: blob `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`.
+- `docs/JMT_BEST_IN_CLASS_FEATURE_BENCHMARK_STANDARD_2026-11-14.md`: blob `525c4df279e770b830a66aa46975790d16d0462e`.
+- `docs/JMT_PROJECT_CONTINUITY_CHECKPOINT_2026-11-15.md`: blob `826d7b36773aa03b4704b2d98d420e45cf6b876e`.
+- `docs/JMT_CROSS_ROLE_VISUAL_SYSTEM_AUDIT_AND_DIRECTION_V1.md`: blob `b66fe05d2e59fd975d8ce8a59d7928c677b54122`.
+- Founder continuity records on `governance/founder-continuity-v2-clean`: constitution blob `e67a0df67e5e63346720f9de784158023e1d0a6f`; lecture archive blob `bdd6bf1a4a6a510de1e34eb7b0c23d5e74c5e75b`.
+
+The North Star and founder records still require benchmark-first work, the same three strategic priorities, physical-offline entitlement, cohort and payment integrity, and Production/Test change control. No Canva transaction was edited in this session.
+
+### 47.2 Live GitHub state compared with the handoff
+
+- Default `main`: `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`. No workflow runs or commit statuses were returned for this main SHA.
+- Repository branch search: 87 branches. Open PR search after cleanup: 25.
+- PR #64 documentation branch: head `4296150f143442d8a5a73929c181049df762ea2a`, base ref `main` at `141d49343d80452c0871cec77fbc02367346e847`; 198 commits ahead / 2 behind, 19 changed files, open/draft/unmerged and not mergeable. It remains a documentation review branch, not a release candidate.
+- PR #81 benchmark report: head `0ad17e900f356df45608ebf3c631060029edfbd1`, 5 commits / 1 file / 887 additions, open/draft/unmerged and mergeable. No issue comments or review threads. Exact-head CI, Quality and LMS Quality runs `46637623857`, `46637623679`, `46637623676` all passed. Section 14.6 still asks for owner review of the matched-task scorecard and proposed acceptance gates; no owner approval is inferred.
+- PR #84 Student Today fail-closed fix: head `db72c333af901865b9cec819f96f3dab6a5eddd2`, 23 commits / 8 files, open/draft/unmerged and mergeable. Exact-head CI `46639858058`, Quality `46639858166`, LMS Quality `46639858103` all passed. The earlier brittle assertion failure is resolved on this newer exact head; do not repeat the old failure as current.
+- PR #73 offline recording entitlements: current head `66539da582f394f8f565e071b4df05c7d35ef288`, base PR #68 at `0547adbe718271d0f0b15349d6617662e0e49413`, 18 commits / 14 files, open/draft/unmerged and mergeable. No issue comments or review threads.
+- PR #73 current body was updated with exact-head test evidence and the remaining hosted Storage E2E limitation.
+- Temporary validation PRs #88 and #89 (both for PR #84 head), #90 (old PR #73 head), and #91 (corrected PR #73 head) are all closed unmerged after collecting their respective checks. Their validation branches are retained for audit; none is a merge candidate.
+- PR #90 on old PR #73 SHA `5285c34ec4f14e2e8fbe9994367ddc3ef2c0cbb5` failed all three workflows because the tests referenced the superseded migration filename `20261123163858_offline_recording_entitlements.sql`; this was a repository test-path defect, not a hosted database migration failure.
+
+### 47.3 PR #73 code/test correction and exact-head evidence
+
+Changed path in the canonical PR #73 branch:
+- `tests/offline-recording-entitlements.test.mjs` — commit `66539da582f394f8f565e071b4df05c7d35ef288`.
+
+The correction:
+1. Replaced the three stale test references with the already-applied Test migration path `20261126072557_offline_recording_entitlements.sql`.
+2. Added a regression test that asserts the follow-up migration `20261126073045_offline_recording_foreign_key_indexes.sql` declares exactly the ten expected foreign-key indexes.
+
+The file was fetched again after commit; read-back found zero old-path references, three correct entitlement-migration references and the new ten-index test.
+
+Exact-SHA GitHub Actions for `66539da582f394f8f565e071b4df05c7d35ef288`, collected through temporary validation PR #91, all passed:
+- CI: [46641792826](https://github.com/hk1911369-eng/jmtacademy/actions/runs/46641792826) — passed.
+- Quality: [46641792879](https://github.com/hk1911369-eng/jmtacademy/actions/runs/46641792879) — passed.
+- LMS Quality: [46641792824](https://github.com/hk1911369-eng/jmtacademy/actions/runs/46641792824) — passed.
+
+Each workflow logged 187 tests, 187 passed, 0 failed. ESLint and TypeScript passed. Next.js 15.5.29 production build generated 41/41 static pages. Production-only dependency audit found 0 vulnerabilities. The full `npm ci` dependency tree still reports 7 vulnerabilities (6 moderate, 1 critical) plus deprecated development tooling; this feature slice did not remediate them, so do not call the entire dependency tree vulnerability-free. Local test execution was not available because the container could not resolve `github.com`; the evidence above is from exact-SHA GitHub Actions.
+
+### 47.4 JMT Test hosted state — read-only recheck
+
+Project `cullxqklmbdiosibgois` is `ACTIVE_HEALTHY`, PostgreSQL 17.11. Both approved migrations are already present:
+- `20261126072557` — `offline_recording_entitlements`.
+- `20261126073045` — `offline_recording_foreign_key_indexes`.
+
+**Do not reapply either migration.** No database write or fixture reseed occurred in this session.
+
+Read-only fixture counts:
+- Synthetic course: 1.
+- Offline batch: 1.
+- Batch staff assignment: 1.
+- Roster history: 2, with 1 currently approved active entry.
+- Enrollment: 1.
+- Linked completed class: 1.
+- Recording metadata rows: 0.
+- Storage objects in the recording bucket: 0.
+
+The `offline-class-recordings` bucket is private, 100 MiB maximum, and allows only `video/mp4`, `video/webm` and `video/quicktime`.
+
+The ten indexes from `20261126073045` were verified by exact catalog names:
+1. `live_classes_offline_batch_course_fk_idx`
+2. `offline_batch_roster_approved_by_fk_idx`
+3. `offline_batch_roster_batch_course_fk_idx`
+4. `offline_batch_roster_created_by_fk_idx`
+5. `offline_batch_roster_revoked_by_fk_idx`
+6. `offline_batch_staff_assigned_by_fk_idx`
+7. `offline_batches_created_by_fk_idx`
+8. `offline_class_recordings_batch_course_fk_idx`
+9. `offline_class_recordings_created_by_fk_idx`
+10. `offline_class_recordings_live_class_course_batch_fk_idx`
+
+The additional `live_classes_offline_batch_idx` is created by the entitlement migration, not part of the ten follow-up FK indexes. The performance advisor reports only two remaining unrelated unindexed foreign keys: `assignment_submission_versions_assignment_id_fkey` and `lesson_playback_progress_lesson_id_fkey`. It also reports 94 unused indexes and 30 multiple-permissive-policy findings across the wider Test schema. The new offline indexes are currently unused in this sparse synthetic workload; do not drop them on that basis. No unrelated advisor remediation was attempted.
+
+### 47.5 Hosted Storage E2E remains BLOCKED
+
+No hosted upload, download, signed-link, expiry, Range, browser-cache, CDN-cache, revocation-after-issue or interrupted-upload E2E was performed. The reasons are verified, not assumed:
+- The connected Supabase tool surface exposes project/schema/SQL/migration/advisor operations but no Storage object upload/download operation or authenticated Auth-session creation.
+- TinyFish profile inventory contains only the default browser profile with zero signed-in sites. No authorised synthetic staff/student browser session is available.
+- Firecrawl browser sessions are isolated and do not inherit the user's browser cookies.
+- No owner-provided Test-only JWT/E2E harness was available.
+- No service-role bypass, direct write to `storage.objects`, synthetic credential manufacture or real student media was used.
+
+Current Storage acceptance gate (all Test-only, synthetic data):
+1. Assigned staff uploads a valid synthetic MP4 to the exact batch/class path; verify private object, MIME/100 MiB limits, and metadata publication only after object existence.
+2. Eligible physical-offline student obtains a 900-second signed URL and successfully GET/Range-reads; anonymous, wrong-batch, online-only, unapproved, revoked, expired and inactive identities are denied.
+3. After roster revocation, a **new** signed URL request is denied; record that an already-issued bearer URL may remain valid until its 900-second expiry.
+4. Verify browser `Cache-Control: max-age=60` separately from CDN cache behavior; inspect the same URL before/after expiry with browser cache enabled/disabled. Project plan tier/Smart CDN enablement was not exposed by the project metadata action, so do not assume CDN is enabled.
+5. Test upload and metadata-publication interruption, retry, best-effort cleanup and duplicate prevention.
+6. Confirm zero unauthorized object reads/grants across the negative role/cohort/batch/entitlement matrix.
+
+Fresh official evidence:
+- Supabase [Storage Access Control](https://supabase.com/docs/guides/storage/security/access-control), updated 23 November 2026: `storage.objects` RLS controls upload, download, list, move, copy, update, delete and signed-URL creation; a signed URL bypasses later RLS checks once issued.
+- Supabase [Smart CDN](https://supabase.com/docs/guides/storage/cdn/smart-cdn): browser `cacheControl` and CDN caching are separate; signed URL token expiry and CDN cache lifetime are independent; object-deletion invalidation can take up to 60 seconds; browser caches are separate.
+- Supabase [URL Signing Keys](https://supabase.com/docs/guides/storage/security/signing-keys): rotating/revoking the signing key affects all signed URLs, not one student's link; cached responses still require invalidation.
+- OWASP [API1:2023 Broken Object Level Authorization](https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/): every object-ID endpoint needs object-level authorization, not merely caller authentication.
+
+The 60-second upload `cacheControl` value is a browser-cache setting, not a promise of 60-second CDN expiry or instant per-student revocation. An already-issued 900-second signed URL is a bearer capability. If immediate revocation is a hard requirement, the current direct signed-link design is insufficient; a request-time entitlement-checking streaming path would need a separately benchmarked design.
+
+### 47.6 Render and Production boundary
+
+Render workspace discovery returned one workspace, `My Workspace` (`tea-dbn7i7lbedkc73fshc40`), but the Render connector explicitly requires owner confirmation before selecting a workspace. No workspace was selected and no service/deployment metadata was read. Public health endpoints were not accessible through the web reader. Preserve the last known deployment snapshot from the prior handoff only as historical: primary and legacy services at `e6c7fb6`, QA at `88daa13` on `feat/student-academic-calendar` with auto-deploy off. This session did not freshly verify current deployment commits or health.
+
+Production Supabase, Production Render, secrets, payment activation and deployment configuration were not accessed or changed. No PR was merged, no migration was applied, no Storage object was created, and no real money was moved. The 26 November owner approval remains limited to the already-completed Test migration and synthetic fixtures.
+
+### 47.7 Exact next task and first action
+
+**Next task:** finish the hosted Storage lifecycle acceptance gate on JMT Test, then return to the Learning Experience OS.
+
+**First next action:** obtain an owner-authorised Test-only staff/student browser session or a protected JWT-based E2E harness that can exercise the existing RLS policies without service-role bypass. The current saved browser profile has no sign-in state; do not attempt the upload until that authorised path exists. Once available, run the six acceptance groups in §47.5 and record exact request/response/cache evidence.
+
+After the Storage gate, return to priority 1. The first Learning Experience OS action remains owner review of PR #81's Section 14 matched-task scorecard and acceptance criteria; only then convert approved decisions into the Student Today product/design spec. PR #84's current exact head already passes all three workflows, so do not repeat the superseded assertion-fix task.
+
+Permanent rules remain unchanged: offline means physical classroom students; free missed-class recording access requires approved roll plus server-side identity/cohort/batch/entitlement enforcement; HSC 2027 is 2025–26 XI intake and HSC 2028 is 2026–27 XI intake; manual bKash/Nagad/Rocket foundations are not automatic gateway integrations; Production remains separate from Test; no merge, real-money activation, risky migration or Production release without verified prerequisites and explicit approval.
