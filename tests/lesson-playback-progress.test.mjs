@@ -144,3 +144,22 @@ test('course completion progress is scoped to published lessons and fails closed
   assert.ok(page.includes('Progress unavailable'));
   assert.ok(page.includes("enabled={profile?.role === 'student' && progressAvailable && playbackProgressAvailable}"));
 });
+
+
+test('learning page distinguishes failed lesson, resource and discussion reads from true empty states', async () => {
+  const page = await readFile(new URL('../app/learn/[courseId]/page.tsx', import.meta.url), 'utf8');
+  assert.ok(page.includes('error: lessonsError'));
+  assert.ok(page.includes('const lessonsAvailable = !lessonsError'));
+  assert.ok(page.includes('const progressAvailable = !progressResult.error && lessonsAvailable'));
+  assert.ok(page.includes("lessonsAvailable ? lessons?.length ?? 0 : '—'"));
+  assert.ok(page.includes('Published lessons could not be loaded'));
+  assert.ok(page.includes('lessonsAvailable && !filteredLessons.length'));
+  assert.ok(page.includes('error: resourcesError'));
+  assert.ok(page.includes('const resourcesAvailable = !resourcesError && lessonsAvailable'));
+  assert.ok(page.includes('Class files could not be loaded'));
+  assert.ok(page.includes('error: discussionsError'));
+  assert.ok(page.includes('const discussionsAvailable = !discussionsError && lessonsAvailable'));
+  assert.ok(page.includes('Lesson questions could not be loaded'));
+  assert.ok(page.includes('!discussionsAvailable'));
+  assert.ok(page.includes('No comments yet'));
+});
