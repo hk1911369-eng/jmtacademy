@@ -340,11 +340,9 @@ export default async function StudentDashboard({ searchParams }: { searchParams:
       <h2 id="announcements">Announcements</h2>{(notices??[]).length===0?<p className="muted">No announcements.</p>:<div className="portal-grid">{notices!.map(n=><article className="portal-card" key={n.id}><h3>{n.title}</h3><p>{n.body}</p></article>)}</div>}
       <h2 id="feedback">Teacher feedback</h2>{(studentNotes??[]).length===0?<p className="muted">No teacher feedback has been shared with you.</p>:<div className="portal-grid">{studentNotes!.map(note=><article className="portal-card" key={note.id}><b>{note.category.replace('_',' ').toUpperCase()} · {note.severity.toUpperCase()}</b><p>{note.details}</p><p className="muted">Status: {note.follow_up_status} · {new Date(note.created_at).toLocaleDateString('en-GB',{timeZone:'Asia/Dhaka'})}</p></article>)}</div>}
       <h2 id="courses">Available courses</h2>
-      {coursesDataUnavailable
-        ? <p className="form-error" role="status">Course information could not be loaded. Refresh to try again; no conclusion about available courses can be made.</p>
-        : enrollmentDataUnavailable
-          ? <p className="form-error" role="status">Enrollment information could not be loaded. Refresh to verify your status; enrollment and payment actions are temporarily hidden.</p>
-          : <div className="portal-grid">{(courses ?? []).map(c => {
+      {coursesDataUnavailable && <p className="form-error" role="status">Course information could not be loaded. Refresh to try again; no conclusion about available courses can be made.</p>}
+      {enrollmentDataUnavailable && <p className="form-error" role="status">Enrollment information could not be loaded. Refresh to verify your status; enrollment and payment actions are temporarily hidden.</p>}
+      {!coursesDataUnavailable && !enrollmentDataUnavailable && <div className="portal-grid">{(courses ?? []).map(c => {
         const enrollment = enrollmentByCourse.get(c.id);
         const isActive = enrollment?.status === 'active';
         const initialPending = pending.has(`${c.id}:initial:${period}`);
