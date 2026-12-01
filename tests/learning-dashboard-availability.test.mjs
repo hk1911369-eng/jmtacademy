@@ -51,3 +51,12 @@ test('a successful empty resume source keeps ordinary fallback prioritisation av
   assert.equal(state.nextActionUnavailable, false);
   assert.equal(getLearningDashboardSectionState([], 'continueLesson', 0), 'empty');
 });
+
+
+test('a failed enrollment read suppresses course-dependent next actions instead of suggesting exploration', () => {
+  const state = getLearningDashboardAvailability(['enrollments']);
+  assert.equal(state.hasIssues, true);
+  assert.equal(state.hasIssue('enrollments'), true);
+  assert.equal(state.nextActionUnavailable, true);
+  assert.equal(getLearningDashboardSectionState(['enrollments'], 'enrollments', 0), 'unavailable');
+});
