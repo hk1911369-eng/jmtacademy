@@ -111,3 +111,60 @@ These are published design-system recommendations, not controlled evidence that 
 6. The page-level notice uses `role="status"` and `aria-live="polite"`; no focus is moved and raw backend errors are never exposed.
 7. Automated tests cover full success, successful empty, one failure and multiple failures.
 8. Human mobile/screen-reader verification remains a release gate and is not claimed from code inspection alone.
+
+## 9. Playback-resume source availability extension — 1 December 2026
+
+### Reliability benchmark
+The existing JMT partial-data rule distinguishes a successful empty result from a failed source. Continue Where You Stopped has two independent authoritative reads: the student's saved playback checkpoints and verified lesson-completion state. A missing checkpoint is a truthful empty result only when both reads needed for the decision succeed.
+
+### JMT decision
+- Track checkpoint-read and completion-read failures under the `continueLesson` source.
+- If the checkpoint read fails, do not treat the result as “no saved lesson”.
+- If the completion-state read fails, do not offer a checkpoint because JMT cannot prove that the lesson remains incomplete.
+- A failed resume source participates in next-action availability. Do not silently replace an unknown resume state with a goal, recommendation or course-discovery action.
+- Preserve healthy dashboard sections and show the existing calm page-level partial-data notice; do not expose raw database errors.
+- A successful empty checkpoint query remains a normal empty state and allows the existing next-action fallback rules.
+
+### Acceptance criteria
+1. A successful checkpoint query with no rows is distinct from a failed checkpoint query.
+2. A failed checkpoint query sets `continueLesson` unavailable and suppresses next-action prioritisation.
+3. A failed completion query also sets `continueLesson` unavailable and never exposes a potentially completed lesson as resumable.
+4. Healthy dashboard sections remain visible; no fake zero, empty-state or resume link is rendered from failed source data.
+5. Automated regression tests cover the availability helper and both query-error branches.
+6. No schema, RLS, payment, entitlement, production database or deployment change is needed for this correction.
+
+
+## 9. Course, enrollment and lesson-interaction source failures — 1 December 2026
+
+### Source review findings
+- The Student dashboard previously ignored a failed published-course catalogue read. It could render an empty course list without saying that availability was unknown.
+- The mode-aware enrollment read has a legacy-schema fallback. The fallback's own error was previously discarded; if both reads failed, the dashboard could infer zero active courses, select a course-exploration fallback, show an empty calendar, and expose course/payment actions as if the student were not enrolled.
+- The lesson page already distinguished lesson, resource, discussion, completion and playback failures from successful empty results, but chapter labels and bookmark state did not. A bookmark-read failure could make every lesson look unsaved.
+- Lesson bookmark and discussion-reaction server actions previously treated an errored existing-state lookup as if no row existed, then attempted an insert. A read failure must not be converted into a toggle mutation.
+- The calendar's own five source reads were already counted and shown as partial data; this behavior is preserved. Goal, revision, mastery, mistake, recommendation, playback-checkpoint, exam and assignment failures were already represented in the Learning OS source-availability model.
+
+### JMT decisions
+- A failed course-catalogue read shows an unavailable message, not a blank/empty catalogue.
+- A failed primary and fallback enrollment read marks enrollment scope unavailable, displays an em dash instead of zero active courses, suppresses course-dependent next-action selection, marks calendar data incomplete, and hides enrollment/payment actions until the student's status can be verified.
+- A failed chapter-label read preserves lesson content but explicitly marks chapter labels incomplete.
+- A failed bookmark read hides the toggle control and states that saved status is unknown; it never renders all lessons as unsaved.
+- A failed author-role lookup warns that teacher labels may be incomplete; it does not invent a role.
+- A failed reaction read hides reaction counts/toggles rather than displaying zero reactions.
+- Bookmark and reaction mutations stop when their existing-state read fails. They do not insert on an unknown state.
+
+### Measurable acceptance criteria
+1. Successful empty course/enrollment/bookmark/reaction results retain truthful empty-state behavior.
+2. A failed course query is visibly unavailable and cannot be presented as a confirmed empty course catalogue.
+3. A failed primary enrollment query followed by a successful legacy fallback remains usable; a failed fallback produces unknown enrollment status, never zero.
+4. Unknown enrollment status renders an em dash for active-course count, blocks course-dependent next-action prioritisation, and does not expose application/payment actions.
+5. Calendar displays an incomplete-data warning when enrollment scope cannot be established.
+6. A failed chapter query leaves published lesson content visible and states that chapter labels may be incomplete.
+7. A failed bookmark query does not render a false unsaved state or allow a blind toggle.
+8. A failed reaction query does not render false zero counts or allow a blind toggle.
+9. Existing-state lookup errors in bookmark/reaction Server Actions abort the mutation and return a recoverable error state.
+10. Automated regression tests cover the source wiring and fail-closed behavior; exact-head CI, lint, typecheck, build and dependency audit must pass before review advances.
+11. Authenticated student role tests, 320/360/390/430 px mobile checks, keyboard/screen-reader review and slow/offline-network tests remain separate release gates. No such human/device QA is inferred from source tests.
+
+### Scope and follow-up
+- This slice does not claim to audit every Student portal read. Profile, payment-history, application, attendance, announcement, feedback, discussion-author and reaction availability still need a broader role/data-source audit where they affect financial or safeguarding decisions.
+- No migration, database write, payment activation, production action or deployment is part of this source-error correction.
