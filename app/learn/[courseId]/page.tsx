@@ -39,29 +39,32 @@ export default async function LearningPage({
   if (!isStaff && (!enrollment?.admission_fee_paid || !currentPaidThrough)) redirect('/student?learning_error=payment_due');
   const portalRole = profile?.role === 'admin' ? 'admin' : profile?.role === 'teacher' ? 'teacher' : profile?.role === 'staff' ? 'staff' : 'student';
 
-  const [{ data: lessons }, { data: chapters }, { data: bookmarks }] = await Promise.all([
+  const [{ data: lessons, error: lessonsError }, { data: chapters }, { data: bookmarks }] = await Promise.all([
     supabase.from('lessons').select('id,title,description,content,video_url,position,is_published,chapter_id').eq('course_id', courseId).eq('is_published', true).order('position'),
     supabase.from('chapters').select('id,title,sort_order').eq('course_id', courseId).eq('published', true).order('sort_order'),
     supabase.from('lesson_bookmarks').select('lesson_id').eq('student_id', user.id),
   ]);
+  const lessonsAvailable = !lessonsError;
   const lessonIds = (lessons ?? []).map(l => l.id);
   const progressResult = lessonIds.length
     ? await supabase.from('lesson_progress').select('lesson_id')
       .eq('student_id', user.id).eq('completed', true).in('lesson_id', lessonIds)
     : { data: [] as { lesson_id: string }[], error: null };
-  const progressAvailable = !progressResult.error;
+  const progressAvailable = !progressResult.error && lessonsAvailable;
   const progress = progressResult.data ?? [];
   const playbackProgressResult = profile?.role === 'student' && lessonIds.length
     ? await supabase.from('lesson_playback_progress')
       .select('lesson_id,position_seconds,duration_seconds')
       .eq('student_id', user.id).in('lesson_id', lessonIds)
     : { data: [] as { lesson_id:string; position_seconds:number; duration_seconds:number|null }[], error: null };
-  const playbackProgressAvailable = !playbackProgressResult.error;
+  const playbackProgressAvailable = !playbackProgressResult.error && lessonsAvailable;
   const playbackByLesson = new Map((playbackProgressResult.data ?? []).map((row:any) => [row.lesson_id, row]));
-  const [{ data: rawResources }, { data: discussions }] = lessonIds.length ? await Promise.all([
+  const [{ data: rawResources, error: resourcesError }, { data: discussions, error: discussionsError }] = lessonIds.length ? await Promise.all([
     supabase.from('lesson_resources').select('id,lesson_id,file_name,mime_type,file_size,resource_type,caption,downloadable,storage_path').in('lesson_id', lessonIds).order('created_at'),
     supabase.from('lesson_discussions').select('id,lesson_id,parent_id,author_id,author_name,body,is_pinned,created_at').in('lesson_id', lessonIds).order('created_at'),
-  ]) : [{ data: [] as Resource[] }, { data: [] as any[] }];
+  ]) : [{ data: [] as Resource[], error: null }, { data: [] as any[], error: null }];
+  const resourcesAvailable = !resourcesError && lessonsAvailable;
+  const discussionsAvailable = !discussionsError && lessonsAvailable;
   const authorIds = [...new Set((discussions ?? []).map((d: any) => d.author_id))];
   const { data: authorProfiles } = authorIds.length
     ? await supabase.from('profiles').select('id,role').in('id', authorIds)
@@ -96,16 +99,19 @@ export default async function LearningPage({
         <span className="auth-kicker">JMT ACADEMY · LEARNING SPACE</span>
         <h1>{course.title}</h1>
         <p className="muted">{course.description}</p>
-        {!progressAvailable && <p className="form-error" role="status">Lesson progress could not be loaded. Your completion status is hidden until you refresh.</p>}
-        {profile?.role === 'student' && !playbackProgressAvailable && <p className="form-error" role="status">Saved playback position could not be loaded. You can still watch the lesson, but automatic resume is temporarily unavailable.</p>}
+        {!lessonsAvailable && <p className="form-error" role="status">Published lessons could not be loaded. Refresh to try again; an empty course cannot be confirmed.</p>}
+        {lessonsAvailable && !resourcesAvailable && <p className="form-error" role="status">Class files could not be loaded. Refresh to try again; no conclusion about missing files can be made.</p>}
+        {lessonsAvailable && !discussionsAvailable && <p className="form-error" role="status">Lesson questions could not be loaded. Refresh to try again; no conclusion about an empty discussion can be made.</p>}
+        {lessonsAvailable && !progressAvailable && <p className="form-error" role="status">Lesson progress could not be loaded. Your completion status is hidden until you refresh.</p>}
+        {lessonsAvailable && profile?.role === 'student' && !playbackProgressAvailable && <p className="form-error" role="status">Saved playback position could not be loaded. You can still watch the lesson, but automatic resume is temporarily unavailable.</p>}
         {query.progress_saved && <p className="form-success">Lesson progress saved.</p>}
         {query.progress_error && <p className="form-error">Progress could not be saved.</p>}
         {discussionError && <p className="form-error">{discussionError === 'rate_limit' ? 'You have posted too many comments. Please wait a minute and try again.' : 'That action could not be completed. Please try again.'}</p>}
         <div className="portal-stats">
           <article><b>{progressAvailable ? done.size : '—'}</b><span>Lessons completed</span></article>
-          <article><b>{lessons?.length ?? 0}</b><span>Published lessons</span></article>
+          <article><b>{lessonsAvailable ? lessons?.length ?? 0 : '—'}</b><span>Published lessons</span></article>
           <article><b>{progressAvailable ? (lessons?.length ? Math.round(done.size / lessons.length * 100) : 0) + '%' : '—'}</b><span>Course progress</span></article>
-          <article><b>{resources.length}</b><span>Study files</span></article>
+          <article><b>{resourcesAvailable ? resources.length : '—'}</b><span>Study files</span></article>
         </div>
 
         <form method="get" className="lesson-search">
@@ -114,7 +120,7 @@ export default async function LearningPage({
           {search && <Link href={'/learn/' + courseId}>Clear</Link>}
         </form>
 
-        {!filteredLessons.length && <p className="muted">{search ? 'No lessons or files matched your search.' : 'No lessons have been published for this course yet.'}</p>}
+        {lessonsAvailable && !filteredLessons.length && <p className="muted">{search ? 'No lessons or files matched your search.' : 'No lessons have been published for this course yet.'}</p>}
         <div className="learning-list">
           {filteredLessons.map(l => {
             const lessonResources = resources.filter(r => r.lesson_id === l.id);
@@ -190,7 +196,9 @@ export default async function LearningPage({
                       </details>
                     </div>;
                   })}
-                  {!roots.length && <p className="muted">No comments yet. Start the discussion with your first question.</p>}
+                  {!discussionsAvailable
+                    ? <p className="muted">Lesson questions are temporarily unavailable. Refresh to try again.</p>
+                    : !roots.length && <p className="muted">No comments yet. Start the discussion with your first question.</p>}
                   <form action={postLessonDiscussion} className="discussion-form">
                     <input type="hidden" name="lesson_id" value={l.id}/>
                     <input type="hidden" name="course_id" value={courseId}/>
