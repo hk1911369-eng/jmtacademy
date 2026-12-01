@@ -61,12 +61,18 @@ export default async function LearningPage({
   if (!isStaff && enrollment?.status !== 'active') redirect('/student?learning_error=not_enrolled');
   if (!isStaff && (!enrollment?.admission_fee_paid || !currentPaidThrough)) redirect('/student?learning_error=payment_due');
 
-  const [{ data: lessons, error: lessonsError }, { data: chapters }, { data: bookmarks }] = await Promise.all([
+  const [
+    { data: lessons, error: lessonsError },
+    { data: chapters, error: chaptersError },
+    { data: bookmarks, error: bookmarksError },
+  ] = await Promise.all([
     supabase.from('lessons').select('id,title,description,content,video_url,position,is_published,chapter_id').eq('course_id', courseId).eq('is_published', true).order('position'),
     supabase.from('chapters').select('id,title,sort_order').eq('course_id', courseId).eq('published', true).order('sort_order'),
     supabase.from('lesson_bookmarks').select('lesson_id').eq('student_id', user.id),
   ]);
   const lessonsAvailable = !lessonsError;
+  const chaptersAvailable = !chaptersError && lessonsAvailable;
+  const bookmarksAvailable = !bookmarksError && lessonsAvailable;
   const lessonIds = (lessons ?? []).map(l => l.id);
   const progressResult = lessonIds.length
     ? await supabase.from('lesson_progress').select('lesson_id')
@@ -88,21 +94,23 @@ export default async function LearningPage({
   const resourcesAvailable = !resourcesError && lessonsAvailable;
   const discussionsAvailable = !discussionsError && lessonsAvailable;
   const authorIds = [...new Set((discussions ?? []).map((d: any) => d.author_id))];
-  const { data: authorProfiles } = authorIds.length
+  const { data: authorProfiles, error: authorProfilesError } = authorIds.length
     ? await supabase.from('profiles').select('id,role').in('id', authorIds)
-    : { data: [] as any[] };
+    : { data: [] as any[], error: null };
+  const authorProfilesAvailable = !authorProfilesError && discussionsAvailable;
   const authorRoles = new Map((authorProfiles ?? []).map((p: any) => [p.id, p.role]));
   const discussionIds = (discussions ?? []).map(d => d.id);
-  const { data: reactions } = discussionIds.length
+  const { data: reactions, error: reactionsError } = discussionIds.length
     ? await supabase.from('lesson_discussion_reactions').select('discussion_id,user_id,reaction').in('discussion_id', discussionIds)
-    : { data: [] as any[] };
+    : { data: [] as any[], error: null };
+  const reactionsAvailable = !reactionsError && discussionsAvailable;
 
   const resources = (rawResources ?? []).map((r: Resource) => ({
     ...r, file_name: r.file_name.replace(/sanjay[-_ ]*kumar[-_ ]*chemistry/ig, 'JMT Academy'),
   }));
 
   const done = new Set((progress ?? []).map(p => p.lesson_id));
-  const saved = new Set((bookmarks ?? []).map(b => b.lesson_id));
+  const saved = new Set(bookmarksAvailable ? (bookmarks ?? []).map(b => b.lesson_id) : []);
   const chapterNames = new Map((chapters ?? []).map((ch: any) => [ch.id, ch.title] as const));
   const reactionSummary = (discussionId: string, reaction: string) => ({
     count: (reactions ?? []).filter((r: any) => r.discussion_id === discussionId && r.reaction === reaction).length,
@@ -122,8 +130,12 @@ export default async function LearningPage({
         <h1>{course.title}</h1>
         <p className="muted">{course.description}</p>
         {!lessonsAvailable && <p className="form-error" role="status">Published lessons could not be loaded. Refresh to try again; an empty course cannot be confirmed.</p>}
+        {lessonsAvailable && !chaptersAvailable && <p className="form-error" role="status">Chapter labels could not be loaded. Lesson content remains available, but chapter names may be incomplete.</p>}
+        {lessonsAvailable && !bookmarksAvailable && <p className="form-error" role="status">Saved lesson status could not be loaded. Bookmark controls are temporarily unavailable.</p>}
         {lessonsAvailable && !resourcesAvailable && <p className="form-error" role="status">Class files could not be loaded. Refresh to try again; no conclusion about missing files can be made.</p>}
         {lessonsAvailable && !discussionsAvailable && <p className="form-error" role="status">Lesson questions could not be loaded. Refresh to try again; no conclusion about an empty discussion can be made.</p>}
+        {discussionsAvailable && !authorProfilesAvailable && <p className="form-error" role="status">Author roles could not be verified. Teacher labels may be incomplete until you refresh.</p>}
+        {discussionsAvailable && !reactionsAvailable && <p className="form-error" role="status">Reactions could not be loaded. Counts and your selected reactions are unavailable.</p>}
         {lessonsAvailable && !progressAvailable && <p className="form-error" role="status">Lesson progress could not be loaded. Your completion status is hidden until you refresh.</p>}
         {lessonsAvailable && profile?.role === 'student' && !playbackProgressAvailable && <p className="form-error" role="status">Saved playback position could not be loaded. You can still watch the lesson, but automatic resume is temporarily unavailable.</p>}
         {query.progress_saved && <p className="form-success">Lesson progress saved.</p>}
@@ -169,11 +181,11 @@ export default async function LearningPage({
                 </section>}
 
                 <div className="lesson-actions">
-                  <form action={toggleLessonBookmark}>
+                  {bookmarksAvailable && <form action={toggleLessonBookmark}>
                     <input type="hidden" name="lesson_id" value={l.id}/>
                     <input type="hidden" name="course_id" value={courseId}/>
                     <button className="quiet-button">{saved.has(l.id) ? '★ Saved lesson' : '☆ Save lesson'}</button>
-                  </form>
+                  </form>}
                   <span>{!progressAvailable ? <span className="status-pending">Progress unavailable</span> : done.has(l.id) ? <span className="status-approved">Completed</span> : <span className="status-pending">Not completed</span>}</span>
                   {progressAvailable && !done.has(l.id) && <form action={markLessonComplete}>
                     <input type="hidden" name="lesson_id" value={l.id}/>
@@ -193,7 +205,7 @@ export default async function LearningPage({
                     return <div className="discussion-post" key={d.id}>
                       <div className="discussion-author"><b>{d.author_name || 'Member'}</b>{['teacher','staff'].includes(authorRoles.get(d.author_id) ?? '') && <span className="status-approved">Teacher</span>}<small>{new Date(d.created_at).toLocaleString('en-BD', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Dhaka' })}{d.is_pinned ? ' · Pinned' : ''}</small>{isStaff && <form action={pinLessonDiscussion}><input type="hidden" name="discussion_id" value={d.id}/><input type="hidden" name="course_id" value={courseId}/><input type="hidden" name="pinned" value={String(!d.is_pinned)}/><button className="quiet-button">{d.is_pinned ? 'Unpin' : 'Pin comment'}</button></form>}</div>
                       <p>{d.body}</p>
-                      <div className="reaction-row">
+                      {reactionsAvailable && <div className="reaction-row">
                         {(['like','love','helpful'] as const).map(kind => {
                           const item = kind === 'like' ? like : kind === 'love' ? love : helpful;
                           const label = kind === 'like' ? '👍 Like' : kind === 'love' ? '❤️ Love' : '💡 Helpful';
@@ -203,7 +215,7 @@ export default async function LearningPage({
                             <button className={item.mine ? 'reaction-active' : 'reaction-button'}>{label} · {item.count}</button>
                           </form>;
                         })}
-                      </div>
+                      </div>}
                       {replies.map(reply => <div className="discussion-reply" key={reply.id}>
                         <b>{reply.author_name || 'Member'}</b>{['teacher','staff'].includes(authorRoles.get(reply.author_id) ?? '') && <span className="status-approved">Teacher</span>}<p>{reply.body}</p>
                       </div>)}
