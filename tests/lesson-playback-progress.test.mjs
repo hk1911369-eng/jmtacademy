@@ -153,7 +153,7 @@ test('learning page distinguishes failed lesson, resource and discussion reads f
   assert.ok(page.includes('const progressAvailable = !progressResult.error && lessonsAvailable'));
   assert.ok(page.includes("lessonsAvailable ? lessons?.length ?? 0 : '—'"));
   assert.ok(page.includes('Published lessons could not be loaded'));
-  assert.ok(page.includes('lessonsAvailable && !filteredLessons.length'));
+  assert.ok(page.includes('lessonsAvailable && (!search || resourcesAvailable) && !filteredLessons.length'));
   assert.ok(page.includes('error: resourcesError'));
   assert.ok(page.includes('const resourcesAvailable = !resourcesError && lessonsAvailable'));
   assert.ok(page.includes('Class files could not be loaded'));
