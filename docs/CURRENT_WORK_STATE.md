@@ -2,7 +2,7 @@
 
 > Replaceable operational checkpoint. Durable product requirements remain in the North Star and permanent benchmark standard. Refresh GitHub, Supabase and deployment evidence before every resume.
 
-**Last updated:** 29 November 2026, Asia/Dhaka (student assignments and assessment design specification added; app source unchanged)
+**Last updated:** 2 December 2026, Asia/Dhaka (PR #73 benchmark corrected; exact-head CI passed; hosted Storage remains blocked)
 **Canonical repository:** https://github.com/hk1911369-eng/jmtacademy  
 **Handoff branch:** `docs/jmt-academy-project-north-star`
 
@@ -23,75 +23,69 @@
 - No Production changes, real-money activation, PR merges or releases without required approval. Do not ask the owner to repeat recorded information or log in again.
 - Never claim “100x” improvement without comparable measurements. No protected branding/code/assets or unlicensed question-bank/textbook reuse.
 
-## 2. Completed task — Student Today stack reconciliation and exact-head verification
+## 2. Active task — complete hosted Test-only Storage lifecycle for offline missed-class recordings
 
-**Current PR stack — refreshed 28 November 2026**
-- PR #66 — [Student Today: surface one explainable next action](https://github.com/hk1911369-eng/jmtacademy/pull/66), open/draft/unmerged; head `347031b9484afe6769bfdaeb9d4d130bc25cfa29`, base `main`.
-- PR #67 — [secure lesson resume and playback checkpoints](https://github.com/hk1911369-eng/jmtacademy/pull/67), open/draft/unmerged; head `84a2d3a8778bd887796a19be35410654adffea70`, base PR #66 head `347031b9484afe6769bfdaeb9d4d130bc25cfa29`.
-- PR #68 — [unified student academic calendar](https://github.com/hk1911369-eng/jmtacademy/pull/68), open/draft/unmerged; head `0547adbe718271d0f0b15349d6617662e0e49413`, base PR #67 head `84a2d3a8778bd887796a19be35410654adffea70`.
-- PR #73 — [approved offline missed-class recording access](https://github.com/hk1911369-eng/jmtacademy/pull/73), open/draft/unmerged; head `b1dfdce16b07bf595ddb9e5dc7280e58b7329c5c`, base PR #68 head `0547adbe718271d0f0b15349d6617662e0e49413`.
-- PR #78 — [Student Today: fail closed when resume completion evidence is unavailable](https://github.com/hk1911369-eng/jmtacademy/pull/78), open/draft/unmerged; head `791a8b2b8632176b6f8da24177d1220acad41455`, base PR #68 head `0547adbe718271d0f0b15349d6617662e0e49413`. It is a sibling follow-up, not yet carried into PR #73.
-- GitHub reports PRs #66–#68, #73 and #78 open, draft, unmerged and mergeable. No feature PR was merged. The #66→#67→#68→#73 ancestry remains fast-forward stacked; #78 is a separate sibling on the #68 base.
+**Status: BLOCKED at the authenticated Storage API boundary.** The feature schema, private bucket, server-side entitlement predicates, role-tested synthetic fixtures, follow-up indexes and automated code checks are in place. No real Storage object has been uploaded, so actual upload, metadata publication, eligible download, signed-link, expiry and cache behavior remain **NOT VERIFIED**.
 
-**Stack reconciliation completed this session**
-- PR #67 merged the current PR #66 base with its playback checkpoint feature in merge commit `f868e6bcab35998d92a296b6005a032e6afaa1eb`. Follow-up commit `84a2d3a8778bd887796a19be35410654adffea70` removes an unused helper import from `app/student/page.tsx`; playback resume and partial-data tracking remain.
-- PR #68 merged the updated PR #67 branch in merge commit `eca8dc0d65165946b9f441e4e3f4eb21a2f2789b`. Follow-up `0547adbe718271d0f0b15349d6617662e0e49413` preserves the calendar-aware page while removing the unused import.
-- PR #73 merged the updated PR #68 branch in merge commit `88124499dc6d38270fd73471f2d4b0cc950f57dc`. Follow-up `7288f6331c83dc84b621586cdcf4ad5714d4115e` inherits the corrected calendar page without overwriting offline-recording feature files.
-- The final PR #73 tree was read back: `app/student/page.tsx` retains calendar queries, lesson resume, and partial-data tracking; it does not contain the unused helper import. `components/learning-os-dashboard.tsx` retains calendar, continue-lesson and source-specific error states. CSS retains calendar, resume and partial-data styles.
-- PR #67/#68/#73 descriptions were updated with reconciliation notes and latest heads. Changed-file lists were refreshed; PR #73's feature diff remains limited to its offline-recording files relative to its current base.
+- Canonical feature PR: [#73](https://github.com/hk1911369-eng/jmtacademy/pull/73), open/draft/unmerged, mergeable, 19 commits, 14 changed files. Current head: `ed7eda05e944c274511e79205fc446faa8153470`; base: PR #68 head `0547adbe718271d0f0b15349d6617662e0e49413`.
+- This session changed only `docs/JMT_OFFLINE_RECORDING_ENTITLEMENT_BENCHMARK_2026-11-23.md` on the feature branch. It corrected the Smart CDN revocation/cache model and added a large-upload reliability gate; no application source, dependency, migration or database row changed.
+- Exact-head CI on `ed7eda05...`: CI `46858526386`, Quality `46858526405`, LMS Quality `46858526382` all passed. Each ran 187 tests with zero failures. TypeScript and ESLint passed; both production builds generated 41 static pages; production-only audits found zero vulnerabilities. The Quality workflow's full dependency installation also printed 7 dependency advisories (6 moderate, 1 critical); do not describe the entire development dependency tree as clean.
+- Temporary exact-SHA validation PR #92 was closed unmerged after all three workflows completed. Canonical review remains PR #73. No PR was merged.
+- The 26 November owner approval for migration `20261126072557` and synthetic fixtures is already consumed. Migration `20261126073045` added the ten follow-up indexes. Do not reapply either migration.
 
-**Student Today partial-data reliability**
-- Benchmark additions are in `docs/JMT_STUDENT_TODAY_NEXT_ACTION_BENCHMARK_2026-11-15.md`. Research sources and trade-offs include Home Office UCD notifications, Agriculture Design System loading/empty/error states, Intelligence Community Design System empty-state guidance and Invoca error handling. These are design-system recommendations, not controlled learning-outcome studies.
-- Added `lib/learning-dashboard-availability.mjs`, `lib/learning-dashboard-availability.d.mts`, and `tests/learning-dashboard-availability.test.mjs`.
-- Updated `app/student/page.tsx`, `components/learning-os-dashboard.tsx`, and `app/globals.css` across the stack.
-- Independently tracks goals, revision, mastery, mistakes, recommendations, upcoming exams, upcoming assignments and calendar query failures.
-- Failed sources no longer masquerade as successful empty results or zero counts. Healthy sections remain visible. A failed priority source suppresses next-action ranking. The page-level message uses `role="status"` and `aria-live="polite"`; raw backend errors are not exposed.
-- Calendar's own source-error UI remains present; calendar source failures also contribute to the page-level status.
-- Acceptance criteria are recorded in the benchmark: truthful empty vs unavailable, section isolation, no misleading priority, no inferred mastery, accessible polite status, regression tests, and human mobile/screen-reader verification.
+## 3. Current repository, PR and deployment state — refreshed 2 December 2026
 
-**Checks and limitations**
-- PR #66 exact head `347031b9484afe6769bfdaeb9d4d130bc25cfa29`: CI run `46043132167`, Quality run `46043132362`, LMS Quality run `46043132448` all passed. CI: 159 tests, zero failures, TypeScript and ESLint. Quality/LMS Quality: guardrails, ESLint, TypeScript, production build and production dependency audit passed.
-- At the initial reconciliation, direct exact-head runs were absent for PR #67/#68 and PR #73 head `7288f63...`. Subsequent cumulative validation now exists: PR #73 head `b1dfdce...` passed all three workflows (186 tests); PR #78 head `791a8b2...` passed all three workflows (179 tests). The #67/#68 code is included in both later validated Student Today stacks.
-- Workflow files currently target `main` for push/pull_request; LMS Quality also supports workflow_dispatch. A temporary PR #67 base retarget to `main` did not create workflow runs and was restored. A temporary no-op validation commit was reset; it is not present at the branch head. No lasting base change remains.
-- This session ran only the isolated Node availability-helper tests: **4 passed, 0 failed**. No full repository npm test, typecheck, lint or production build was run. No browser/mobile/screen-reader QA was run.
-- Human Android/mobile, slow-network, screen-reader and authenticated student QA remain outstanding.
+**Repository snapshot**
+- `main`: `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`.
+- GitHub search: 87 branches (second page empty) and 25 open PRs.
+- Canonical live handoff branch: `docs/jmt-academy-project-north-star`.
+- North Star blob on that branch: `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`; benchmark-standard blob: `525c4df279e770b830a66aa46975790d16d0462e`; 15 November continuity checkpoint blob: `826d7b36773aa03b4704b2d98d420e45cf6b876e`; cross-role visual audit blob: `b66fe05d2e59fd975d8ce8a59d7928c677b54122`.
 
-## 3. Offline missed-class recording feature — hosted Test state and blocker
+**Relevant PRs**
+- #66 — Student Today next action, head `347031b9484afe6769bfdaeb9d4d130bc25cfa29`, 10 files; all three exact-head workflows passed.
+- #67 — playback checkpoints, head `84a2d3a8778bd887796a19be35410654adffea70`, 14 files; no separate exact-head workflow runs were returned.
+- #68 — academic calendar, head `0547adbe718271d0f0b15349d6617662e0e49413`, 9 files; no separate exact-head workflow runs were returned. Its cumulative code is included in validated downstream stacks.
+- #73 — offline recording entitlements, head `ed7eda05e944c274511e79205fc446faa8153470`, 14 files; all three exact-head workflows passed. PR comments and review threads: zero.
+- #78 — Student Today fail-closed resume follow-up, head `791a8b2b8632176b6f8da24177d1220acad41455`, 3 files; all three exact-head workflows passed.
+- #81 — Learning Experience OS market-intelligence benchmark, head `0ad17e900f356df45608ebf3c631060029edfbd1`, 1 file; all three exact-head workflows passed. Its Section 14.4 still contains older PR #73/#84 SHAs; refresh those references before owner review. Section 14.6 records the matched-task evidence/acceptance-criteria review gate.
+- #83 — founder continuity/governance, head `6b9cd62066079be2f9aaa9c2bfa745b916d4ebdb`, 6 files; all three exact-head workflows passed. It contains the Founder Project Constitution, append-only Lecture Archive and Master Resume Prompt V2.
+- #84 — Student Today playback-source failure handling, head `db72c333af901865b9cec819f96f3dab6a5eddd2`, 8 files; all three exact-head workflows passed.
+- #64 — documentation/handoff PR, head `cd1d34414a0a7e4779efa041f9551febc1841607`, 19 files, 199 commits ahead and 2 behind current main; open/draft/unmerged, not mergeable, no comments/reviews, no exact-head workflow runs. This branch remains the latest canonical handoff source; do not merge it without resolving its divergence.
+- #42 remains an oversized open draft (1,426 commits, 424 files); it is not the active work unit and must not be merged casually.
+- #92 was a temporary exact-SHA validation PR for #73 head `ed7eda05...`; it is closed and unmerged.
 
-**PR #73 implementation remains draft and unmerged. Test-only migrations were explicitly approved and applied.**
-- JMT Test project `cullxqklmbdiosibgois` is `ACTIVE_HEALTHY`.
-- Hosted migration history confirms `20261126072557 offline_recording_entitlements` and `20261126073045 offline_recording_foreign_key_indexes`.
-- Synthetic QA course `d1000000-0000-4000-8000-000000000001`, batch `d2000000-0000-4000-8000-000000000001`, completed class `d3000000-0000-4000-8000-000000000001`; existing Test-only admin/teacher/student profiles reused. No Auth users or real student data created; demo courses unchanged.
-- Hosted SQL/RLS checks: eligible student allowed; wrong batch, expired enrolment and revoked roster denied; assigned teacher scoped to assigned batch; unassigned teacher denied; admin allowed; student self-approval insert denied with SQLSTATE 42501; student Storage-object insert denied with SQLSTATE 42501; anonymous Storage listing returned zero objects. Persistent revocation was audited and a new approval restored the synthetic student's entitlement.
-- Ten feature-specific FK indexes were applied. Performance advisor then showed zero feature-specific unindexed FK warnings; two unrelated pre-existing findings remain.
-- Security advisor baseline still includes existing SECURITY DEFINER warnings, leaked-password protection disabled and two RLS-enabled tables without policies. These were not changed here.
+**Continuity-source reconciliation**
+- PR #83's governance branch also contains a `CURRENT_WORK_STATE.md` copy (blob `20ea4cd2671902bd88b982ca36e2511ca3c3e363`) ending at Section 50. It is a separate, older snapshot, not a second live handoff. Keep this PR #64 documentation branch as the single live handoff until the owner reviews/reconciles PR #83.
+- Read and follow PR #83's Constitution blob `e67a0df67e5e63346720f9de784158023e1d0a6f`, Lecture Archive blob `bdd6bf1a4a6a510de1e34eb7b0c23d5e74c5e75b`, and Master Resume Prompt blob `1ac18727e041024af75a5d135da2323624a26cb7`. The current owner instruction explicitly reaffirms Storage first, then return to Learning Experience OS; it supersedes the older Student Today-first next action in the duplicate governance snapshot for this continuation.
 
-**Storage blocker**
-- Available Supabase actions include SQL, migrations, project/schema/advisors and Edge Function deployment, but no Storage upload/download or signed-URL action.
-- Supabase Storage's supported JavaScript methods require an authorised staff session. Firecrawl browser interaction is available, but its hosted browser is isolated and never receives the owner's browser cookies; it starts without cookies/saved sessions unless a team-scoped profile is explicitly supplied. No known Test-only profile containing an authorised synthetic staff session, staff JWT/session, Supabase Auth user-management action or Storage API connector action is available. Thus browser automation exists, but the authenticated Test path does not.
-- No direct SQL writes were made to `storage.objects`; no service-role secret was read or used. Do not ask the owner to log in again or provide credentials.
-- Actual object upload/download, eligible object read, metadata publication, signed-URL creation, 900-second expiry and 60-second browser/cache behavior remain unverified.
-- Static source review: private bucket `offline-class-recordings`, 100 MB cap, MP4/WebM/QuickTime MIME types, upload cacheControl `60`, signed URL expiry `900` seconds, created only after authenticated student authorization. A previously issued signed URL is a bearer link and may remain usable until expiry; 60-second cache TTL does not provide instant revocation.
-- Source-level reliability follow-up: the signed-link playback component now catches thrown request errors, clears stale playback URL state, shows a retryable connection message and always clears its busy state. Regression coverage was added. This does not replace authenticated Storage API verification.
-- PR #73 exact head `b1dfdce16b07bf595ddb9e5dc7280e58b7329c5c` has three successful exact-SHA workflows: CI `46140233092`, Quality `46140233158`, LMS Quality `46140233175`. All report 186/186 tests passing, TypeScript and ESLint passing, production build generating 41/41 static pages, and production-only dependency audit finding 0 vulnerabilities.
+**Render read-only evidence**
+- Render connector lists `My Workspace` (`tea-dbn7i7lbedkc73fshc40`) but reports no selected workspace. Do not select it without the required owner confirmation; deployment commit metadata is therefore not freshly verified.
+- Public health endpoints were initially 503, then all three returned `status=ok` and `database=reachable` on 2 December 2026 at approximately 10:12 UTC: `jmtacademy-web`, legacy `sanjay-kumar-chemistry-lms`, and QA `jmtacademy-qa-20261116`. This verifies endpoint health at that time, not the deployed commit or full user journey.
+- No Render setting, environment value, deployment or Production resource was changed.
 
-## 4. Historical Storage gate next action — superseded by owner design reprioritisation in Section 19
+## 4. Single exact next action
 
-**Resolve the authorised Test Storage upload/playback verification path for PR #73, without exposing credentials or touching Production.**
-1. Reconfirm JMT Test project `cullxqklmbdiosibgois` remains `ACTIVE_HEALTHY` and its two approved offline-recording migrations remain applied. Do not make a new migration or mutate existing real data.
-2. Check for an existing authorised synthetic staff session or Test-only browser profile. Supabase exposes no Auth user/session creation action and no Storage upload/download/signed-URL action. Firecrawl can automate a live browser, but its isolated session has no owner cookies by default; only use it if a pre-authorised Test-only staff profile is already available. Do not treat public/anonymous browser access or SQL as a substitute for the Storage API.
-3. Do not request the owner's login, JWT, service-role key or any credential. Do not use a service-role bypass or direct SQL writes to `storage.objects`. If no supported authorised session/action is available, document the exact blocker and the minimum safe enabling capability; keep the feature draft/unmerged.
-4. If a valid synthetic staff session becomes available, test the actual object upload (100 MB and MIME constraints), metadata publication, eligible student playback/download, wrong-batch/expired/revoked denial, signed URL expiry (900 seconds), cache behavior (60 seconds) and post-revocation behavior. Record observed results separately from source inspection and hosted RLS SQL checks.
-5. In parallel, request the owner to confirm the Render workspace before any Render service/deployment inspection: both linked Render account aliases list the same workspace `My Workspace` (`tea-dbn7i7lbedkc73fshc40`), but the connector explicitly requires owner confirmation before selecting a workspace. No Render service or deployment was changed.
-6. Keep PR #66–#68 and #73 open/draft/unmerged. Do not deploy, merge, change secrets/environment or touch Production. After meaningful progress, update and read back this handoff.
+**Obtain an owner-authorised Test-only authenticated session or protected JWT E2E harness for the existing synthetic staff and student identities.**
+
+Current capability check:
+- TinyFish has one default browser profile with `signed_in_sites: []`; there is no saved JMT/Supabase session.
+- The Supabase connector exposes project, migration, SQL, schema and advisor actions, but no Auth session creation or Storage upload/download/signed-URL action.
+- GitHub workflows use CI placeholder Supabase values; they are not a hosted Test E2E harness and contain no real Test credentials.
+- Daytona and E2B are not present in the currently connected tool inventory.
+- Do not start a sign-in setup flow, create Auth users, add secrets or request passwords/JWTs in chat without the owner enabling the specific Test-only route. Never use service-role bypass or direct SQL writes to `storage.objects`.
+
+Once the authorised route exists, run the synthetic staff upload → metadata publication → eligible student GET/Range read → wrong-batch/online-only/unapproved/revoked/expired/anonymous denial → 900-second signed-link expiry → browser/CDN cache and revocation matrix. Include the new TUS decision and interrupted-upload tests described in Section 48.
+
 ## 5. Pending gates and safety boundaries
-- PR #73 hosted Storage object lifecycle and signed-link/cache verification remain blocked until an authorised synthetic staff browser session is available through a team-scoped saved profile or an equivalent supported Test-only harness. Firecrawl browser automation alone does not satisfy authentication.
-- Full automated verification now passes on exact PR #73 head `b1dfdce16b07bf595ddb9e5dc7280e58b7329c5c`: 186/186 tests, TypeScript, ESLint, production build (41 static pages), and production-only dependency audit (0 vulnerabilities). Exact PR #78 head `791a8b2b8632176b6f8da24177d1220acad41455` separately passes 179/179 tests, TypeScript, ESLint, production build (40 static pages), and dependency audit (0 vulnerabilities). PR #67/#68 do not have separate current-head workflow runs, but their shared code is included in the cumulative #73 and #78 validation heads.
-- Authenticated UI QA, Android/mobile, slow-network, screen-reader and real-device verification remain outstanding.
-- PR #78 is the next Student Today/Learning Experience OS follow-up after the PR #73 Storage gate: review and reconcile its fail-closed resume-source correction into the Student Today stack; do not merge it independently.
-- No PR #66–#68 or #73 merge, no Production migration/deployment, no real-money payment activation, no secrets/environment changes, no Render setting changes this session.
-- Render read-only service/deployment metadata was checked: QA remains on the calendar branch at commit `88daa1381712b0b0e4fc228e17aed9979c0fe5b5`; primary and legacy services remain live on main commit `89331594bc3dc4880d71b1e5f3ba0343d49f9797`. No Render settings, environment values or deployments were changed; the legacy Supabase binding remains unverified.
-- Daily “Continue JMT Academy” automation was previously configured for 16:00 Asia/Dhaka with flexible execution timing; its current enabled state was not rechecked.
+
+- **Storage authorization:** zero unauthorized object reads or new signed-link grants across the full negative-role matrix. Test fresh links after revocation separately from already-issued bearer URLs.
+- **Cache correctness:** `cacheControl: '60'` is browser TTL only. Smart CDN is Pro+ and can serve a cached signed response after token expiry until the edge entry expires; deleting an object invalidates CDN entries across tokens with up to 60 seconds of propagation. Browser cache is independent. The Test project's current plan/CDN enablement is not exposed by the connector.
+- **Large upload reliability:** current JMT code uses standard upload for files up to 100 MiB and has no TUS implementation. Supabase recommends standard uploads only for small files up to 6 MiB and TUS resumable upload above 6 MiB or on unstable networks. Treat resumable upload or an evidence-backed equivalent as a release gate, not as already implemented.
+- **Hosted Test state:** JMT Test project `cullxqklmbdiosibgois` is `ACTIVE_HEALTHY`. Migrations `20261126072557` and `20261126073045` remain applied. The private bucket has a 104,857,600-byte limit and allows MP4, WebM and QuickTime. Current read-only counts: 1 bucket, 0 Storage objects, 0 recording metadata rows, 1 synthetic offline batch, 1 staff assignment and 2 roster-history rows. All ten feature FK indexes are present. No fresh performance/security advisor run was performed in this session.
+- **Learning Experience OS return:** after the Storage gate, refresh PR #81 Section 14.4 against current PR heads, then present Section 14.6's matched-task evidence/acceptance criteria for owner review. Preserve Student Today PRs #66–#68/#78/#84 as draft/unmerged until the full stack is reconciled and authenticated mobile/accessibility QA is complete.
+- Preserve the strategic order: (1) JMT Learning Experience OS, (2) separate AI Teacher and Exam Question Predictor, (3) complete Learning Ecosystem.
+- Preserve HSC 2027 = 2025–26 XI intake and HSC 2028 = 2026–27 XI intake. Physical offline students require approved roll, identity, cohort, batch and period-bound server-side entitlement. Manual bKash/Nagad/Rocket foundations are not automatic gateway integrations.
+- Production Supabase and Production Render remain untouched. No real-money payment activation, risky migration, secret change, PR merge or Production release occurred. The approved Test migrations must not be repeated.
 
 ## 6. Completed this session — 27 November 2026, Asia/Dhaka
 - Recovered this handoff, full North Star and permanent benchmark standard; verified the canonical repository and docs branch.
@@ -1062,3 +1056,49 @@ Production Supabase, Production Render, secrets, payment activation and deployme
 After the Storage gate, return to priority 1. The first Learning Experience OS action remains owner review of PR #81's Section 14 matched-task scorecard and acceptance criteria; only then convert approved decisions into the Student Today product/design spec. PR #84's current exact head already passes all three workflows, so do not repeat the superseded assertion-fix task.
 
 Permanent rules remain unchanged: offline means physical classroom students; free missed-class recording access requires approved roll plus server-side identity/cohort/batch/entitlement enforcement; HSC 2027 is 2025–26 XI intake and HSC 2028 is 2026–27 XI intake; manual bKash/Nagad/Rocket foundations are not automatic gateway integrations; Production remains separate from Test; no merge, real-money activation, risky migration or Production release without verified prerequisites and explicit approval.
+
+
+## 48. Storage lifecycle continuation and cache/upload benchmark correction — 2 December 2026, Asia/Dhaka
+
+### Exact stopping point and governing records
+- Resumed from Section 47's first action: obtain an authorised Test-only staff/student browser session or protected JWT E2E harness. This remains blocked; no session/harness was found.
+- Re-read the canonical handoff, North Star, permanent benchmark standard, 15 November continuity checkpoint, cross-role visual audit, and PR #83's Founder Project Constitution, Lecture Archive and Master Resume Prompt. The North Star still places Learning Experience OS first strategically; the current owner instruction explicitly requires finishing the Storage gate before returning to it.
+- PR #83's duplicate handoff is older than this canonical PR #64 handoff. Keep one live handoff on `docs/jmt-academy-project-north-star`; do not silently reconcile/merge either documentation PR.
+
+### Source and capability inspection
+- Read PR #73's `app/actions/offline-academy.ts`, `components/offline-class-recording-upload.tsx`, `components/offline-recording-access.tsx`, `tests/offline-recording-entitlements.test.mjs`, `package.json`, and `.github/workflows/ci.yml`, `quality-checks.yml`, `lms-quality-checks.yml`.
+- The signed-link server action uses the authenticated session and the recording-row RLS read before issuing a 900-second signed URL. The upload component uses standard `storage.upload()`, allows files up to 100 MiB, sets `cacheControl: '60'`, and handles thrown errors/ambiguous metadata publication with cleanup guards. The playback component clears stale URLs and its busy state after failure.
+- No TUS client/dependency or resumable-upload path exists. The source-level `try/catch/finally` is not resumable transfer. The current CI suite is `node --test tests/*.test.mjs`; the workflows use placeholder Supabase values and do not exercise hosted Storage.
+- TinyFish profile read-back found only the default profile with no signed-in sites. No Supabase Auth session or Storage file operation exists in the connected tool list. Daytona/E2B are not connected. No credential was requested or used.
+
+### Fresh product/security evidence and benchmark correction
+- Rechecked Supabase Smart CDN, Storage Access Control, URL Signing Keys, Standard Uploads and Resumable Uploads documentation on 2 December 2026, plus OWASP API1:2023.
+- Smart CDN is Pro+; signed URL responses are cached by unique token. Expiry/revocation does not purge a cached edge response. Object deletion invalidates cached entries across tokens with up to 60 seconds of propagation. Browser cache follows `cacheControl` separately. Therefore `cacheControl: '60'` is **not** a 60-second CDN TTL or a maximum revocation window.
+- Storage RLS controls object operations and signed-URL creation, but the policy check occurs when the signed URL is created. A later request using that bearer URL does not re-run the entitlement predicate. Storage signing-key rotation is global, not a per-student revocation control; cached responses can remain until CDN purge.
+- Supabase recommends standard uploads for files up to 6 MiB and TUS resumable uploads above 6 MiB or when network stability is a concern. JMT currently accepts up to 100 MiB through standard upload, so constrained-network resumability is an open release gap.
+- OWASP API1 requires object-level authorization for each client-supplied object ID; UUID unpredictability does not replace server authorization.
+- Updated `docs/JMT_OFFLINE_RECORDING_ENTITLEMENT_BENCHMARK_2026-11-23.md` on PR #73. New blob: `5ce4fa3d72121e8ea4319cb7d459150008628566`; feature branch commit: `ed7eda05e944c274511e79205fc446faa8153470`. The benchmark now distinguishes origin token expiry, browser cache and CDN edge behavior, and adds TUS/resumable upload acceptance. This was a documentation/acceptance update only; no application code, dependency, migration, Storage object, project setting or deployment changed.
+
+### Hosted Test read-only verification
+- JMT Test project `cullxqklmbdiosibgois` remains `ACTIVE_HEALTHY`; migration history still contains `20261126072557 offline_recording_entitlements` and `20261126073045 offline_recording_foreign_key_indexes`. Neither was reapplied.
+- Bucket read-back: `offline-class-recordings`, `public=false`, `file_size_limit=104857600`, MIME allowlist `video/mp4`, `video/webm`, `video/quicktime`.
+- Aggregate read-only counts: 1 bucket, 0 objects, 0 recording metadata rows, 1 offline batch, 1 staff assignment and 2 roster-history rows. The ten feature indexes were re-counted by exact name: 10/10 present.
+- No SQL mutation, Auth user/session creation, object upload/download, metadata insert, signed URL, migration or Production action occurred.
+
+### Exact-head PR evidence and closeout
+- PR #73 current head `ed7eda05e944c274511e79205fc446faa8153470`, base PR #68 head `0547adbe718271d0f0b15349d6617662e0e49413`, open/draft/unmerged/mergeable, 14 changed files, 19 commits, zero comments/review threads.
+- Exact-head CI `46858526386`, Quality `46858526405`, and LMS Quality `46858526382` all completed successfully. Each ran 187 tests, 187 passed, 0 failed. TypeScript and ESLint passed. Quality and LMS production builds generated 41/41 static pages. Production-only dependency audits found 0 vulnerabilities. The Quality install output reported 7 dependency advisories (6 moderate, 1 critical) in the full dependency tree; keep this separate from the clean production-only audit.
+- Temporary exact-SHA validation PR #92 was closed unmerged after collecting all three results. PR #73 remains the canonical draft feature review. No merge occurred.
+- Exact-head runs also rechecked: PR #66 (3 passed), #78 (3 passed), #81 (3 passed), #83 (3 passed), and #84 (3 passed). PR #67 and #68 returned no standalone exact-head workflow runs; their cumulative stack code is included in downstream validation. PR #64 returned no workflow runs.
+
+### Deployment and unverified behavior
+- Render workspace discovery returned `My Workspace` but no selected workspace; no selection was made because owner confirmation is required. Deployment commit metadata remains NOT VERIFIED.
+- Public health endpoint retry on 2 December at 10:12 UTC returned `status=ok`, `database=reachable` for primary `jmtacademy-web`, legacy `sanjay-kumar-chemistry-lms`, and QA `jmtacademy-qa-20261116`. The first attempt returned 503; the retry succeeded. Health is not proof of deployment SHA or complete user journey.
+- No authenticated browser, real-device Android, keyboard/screen-reader, low-bandwidth, offline-interruption, actual upload/download, Range request, signed-link expiry or CDN/browser-cache test was run. These remain NOT VERIFIED.
+
+### Exact next task and first next action
+**Next task:** complete the authenticated hosted Storage lifecycle and large-upload reliability gate for PR #73 on JMT Test only.
+
+**First next action:** obtain an owner-authorised Test-only browser session for the existing synthetic staff and student identities, or a protected JWT E2E harness provisioned through an owner-controlled route. Do not request credentials in chat, create Auth users, add secrets, use service-role bypass or write directly to `storage.objects` without the relevant explicit authorization. Once available, execute the full positive/negative upload, metadata, GET/Range, signed-link, revocation, cache, TUS interruption/resume and duplicate-prevention matrix. Keep PR #73 draft/unmerged until the evidence exists; then return to the Learning Experience OS, refreshing PR #81's stale stack references before owner review.
+
+**Safety:** Production Supabase/Render untouched; no real-money payments, risky migrations, merges or releases.
