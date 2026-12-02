@@ -2,7 +2,7 @@
 
 > Replaceable operational checkpoint. Durable product requirements remain in the North Star and permanent benchmark standard. Refresh GitHub, Supabase and deployment evidence before every resume.
 
-**Last updated:** 2 December 2026, Asia/Dhaka (PR #73 benchmark corrected; exact-head CI passed; hosted Storage remains blocked)
+**Last updated:** 2 December 2026, Asia/Dhaka (fresh PR/Supabase/Render health revalidation; Free-plan upload limit and missing authenticated Storage route confirmed)
 **Canonical repository:** https://github.com/hk1911369-eng/jmtacademy  
 **Handoff branch:** `docs/jmt-academy-project-north-star`
 
@@ -1140,3 +1140,44 @@ Permanent rules remain unchanged: offline means physical classroom students; fre
 - After the Storage gate, return to priority 1: refresh PR #81 Section 14.4 against current heads and present Section 14.6's matched-task evidence/acceptance criteria for owner review. PR #81 owner approval is still pending. Keep feature PRs draft/unmerged.
 
 **Safety:** Production Supabase/Render untouched. No migrations, fixture writes, Storage objects, Auth users, secrets, plan upgrades, payment activation, PR merges or releases occurred in this session.
+
+
+## 50. Fresh Storage gate, plan-limit and repository/deployment revalidation — 2 December 2026 (Asia/Dhaka)
+
+### Source recovery and governing next action
+- Re-read this handoff from `docs/jmt-academy-project-north-star` (pre-update blob `180d2edde4acae4828a3778a394a3c1a5b3c0917`), North Star blob `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`, and permanent benchmark-standard blob `525c4df279e770b830a66aa46975790d16d0462e`. Their strategic priorities and business rules remain unchanged.
+- Section 49's active task is still the Test-only hosted Storage lifecycle gate. Its first action remains an owner-authorised Test-only browser session for the existing synthetic staff/student identities, or a protected JWT E2E harness provisioned through an owner-controlled route. No such session or harness became available in this run; do not treat read-only SQL or static source assertions as Storage E2E evidence.
+- The ten offline-recording foreign-key indexes and both approved migrations are already present. Do not repeat either migration or re-seed fixtures.
+
+### Live GitHub state
+- Default `main`: `e6c7fb6c66323f1b4493be3bf0a20134026f0f53` (latest commit dated 28 Nov 2026, “docs: define benchmark-backed course-to-lesson design”).
+- Repository listing: 87 branches and 25 open PRs. All 87 listed branches report `protected=false`; branch protection is not configured on the listed branches.
+- PR #64: open/draft/unmerged, branch `docs/jmt-academy-project-north-star`, head `ef85e031b50907e0a73d7986357c859088fd5d5b`, base main at `141d49343d80452c0871cec77fbc02367346e847`, 202 commits, 19 files, 0 comments/reviews. GitHub reports `mergeable=false`, `mergeable_state=dirty`. This handoff remains on PR #64; do not merge or rebase it as part of the Storage task.
+- PR #73: open/draft/unmerged/mergeable; head `ed7eda05e944c274511e79205fc446faa8153470`, base PR #68 head `0547adbe718271d0f0b15349d6617662e0e49413`, 19 commits, 14 changed files, 0 comments/reviews. Exact changed paths: `app/academic/page.tsx`, `app/actions/academic.ts`, `app/actions/offline-academy.ts`, `app/help/page.tsx`, `app/offline-operations/page.tsx`, `app/page.tsx`, `app/terms/page.tsx`, `components/offline-class-recording-upload.tsx`, `components/offline-recording-access.tsx`, `components/portal-layout.tsx`, `docs/JMT_OFFLINE_RECORDING_ENTITLEMENT_BENCHMARK_2026-11-23.md`, both approved migration files and `tests/offline-recording-entitlements.test.mjs`.
+- Exact-head PR #73 workflows were re-fetched by run ID and each run's `head_sha` verified as `ed7eda05...`: CI [46858526386](https://github.com/hk1911369-eng/jmtacademy/actions/runs/46858526386), Quality [46858526405](https://github.com/hk1911369-eng/jmtacademy/actions/runs/46858526405), LMS Quality [46858526382](https://github.com/hk1911369-eng/jmtacademy/actions/runs/46858526382) all succeeded. Job logs show 187/187 tests in each workflow; TypeScript and ESLint passed; production builds generated 41/41 static pages; production-only dependency audit found 0 vulnerabilities. The full dependency install still reports 7 advisories (6 moderate, 1 critical); do not describe the full dependency tree as clean.
+- PR #81 remains open/draft/unmerged at `0ad17e900f356df45608ebf3c631060029edfbd1`; its three exact-head workflows were re-fetched and passed. Owner review/approval of its matched-task acceptance gates remains pending.
+- PR #84 remains open/draft/unmerged at `db72c333af901865b9cec819f96f3dab6a5eddd2`; its three latest validation runs were re-fetched and all target that exact SHA and passed. PRs #66 and #78 retain their previously verified passing exact-head workflows. PRs #67 and #68 still have no standalone exact-head runs returned; do not claim otherwise.
+- PR #73, #81, #84 and #64 discussion timelines each returned zero comments/reviews. No PR was merged, retargeted or modified in this session.
+
+### JMT Test — fresh read-only state and advisor results
+- Supabase project `cullxqklmbdiosibgois` remains `ACTIVE_HEALTHY` in `ap-south-1`; its organization subscription is `free`. Migration history contains 259 entries and confirms `20261126072557 offline_recording_entitlements` and `20261126073045 offline_recording_foreign_key_indexes`.
+- Read-only SQL: private bucket `offline-class-recordings`, bucket limit 104,857,600 bytes, MIME allowlist MP4/WebM/QuickTime; 0 Storage objects, 0 `offline_class_recordings` rows, 1 offline batch, 1 staff assignment, 2 roster rows and 1 linked offline class. All ten expected feature indexes were returned by exact catalog name (10/10).
+- Fresh performance advisor still reports two unrelated unindexed foreign keys: `assignment_submission_versions.assignment_id` and `lesson_playback_progress.lesson_id`. These are outside the ten offline-recording indexes and were not changed. It also reports 30 multiple-permissive-policy findings and 94 unused-index notices; no unrelated policy/index cleanup was attempted.
+- Fresh security advisor completed. It reports one anon-executable SECURITY DEFINER function, 23 authenticated-executable SECURITY DEFINER functions, leaked-password protection disabled, and two RLS-enabled tables without policies. No advisor finding in the returned set specifically named offline-recording objects/functions. This is a wider Test-project security backlog, not a clean security assessment; no security setting or policy was changed.
+- **Newly re-confirmed plan constraint:** Supabase organization plan is Free. Official Supabase file-limit docs state Free projects cannot set a global file-size limit above 50 MB and a bucket limit cannot exceed the global limit: https://supabase.com/docs/guides/storage/uploads/file-limits . The connector does not expose the effective configured global limit. The bucket row and upload UI currently allow 100 MiB, so treat 50 MB as the maximum supported file size until the actual global setting is verified; the present UI limit is misleading for this plan and should be corrected before release.
+- Source inspection of the current PR #73 upload component confirms it uses standard `storage.upload()` for all accepted files up to 100 MiB, sets browser `cacheControl: '60'`, and later publishes metadata. The server action creates a 900-second signed download URL after an RLS-protected metadata read. No TUS/resumable upload path is implemented in this component.
+- Current Supabase guidance recommends standard uploads for files no larger than 6 MB and TUS resumable uploads for larger files or unstable networks: https://supabase.com/docs/guides/storage/uploads/resumable-uploads . TUS uses 6 MB chunks and supports retry/resume. This is a release reliability gap, not an implemented capability.
+- Smart CDN is automatically enabled on Pro and above, not Free. Its CDN edge cache and browser cache are separate; signed-token expiry does not itself purge an already cached edge response, and deletion invalidation can take up to 60 seconds: https://supabase.com/docs/guides/storage/cdn/smart-cdn . Do not upgrade the plan or claim Smart CDN E2E coverage. Test only cache behavior actually available on the Free project.
+
+### Authenticated Storage and deployment boundary
+- TinyFish profile inventory contains one default profile with no signed-in sites. The connected Supabase tool inventory has no Auth-session creation, Storage upload/download or signed-URL action. No authorised Test-only browser session or protected JWT harness is available.
+- No credentials/JWTs were requested or used. No Auth users, Storage objects, metadata rows, secrets or direct `storage.objects` writes were created. No service-role bypass was used.
+- Public Render health checks were re-run through the browser: primary `jmtacademy-web`, legacy `sanjay-kumar-chemistry-lms` and QA `jmtacademy-qa-20261116` each returned HTTP 200 with `status=ok`, `app=jmt-academy`, and `database=reachable` on 2 Dec 2026 around 11:31–11:32 UTC.
+- Render deployment commit metadata remains NOT VERIFIED. Both connected Render accounts report no selected workspace; the tool requires owner confirmation of the intended workspace before listing services/deploys. No workspace was selected, and no Render settings, secrets or deployments were changed.
+
+### Exact next task and first next action
+**Next task:** finish authenticated hosted Storage lifecycle and large-upload reliability verification for PR #73 on JMT Test only.
+
+**First next action:** owner confirms whether an existing browser context is already signed in to the isolated JMT QA app as the authorised synthetic staff/student account, or authorises opening a secure browser sign-in setup so the owner can enter the Test-only credentials there. Never request the password/JWT in chat. Once the session exists, run the positive/negative staff upload, metadata publication, eligible student GET/Range, wrong-batch/online-only/unapproved/revoked/expired/anonymous denial, 900-second signed-link expiry, browser-cache, Free-plan size-limit and interrupted-upload matrix. Test TUS resume above 6 MB; keep all test files synthetic and within the verified Free-plan global limit. Do not use Smart CDN, service-role bypass, direct Storage table writes, or plan upgrades.
+
+Keep PR #73 draft/unmerged until authenticated API-level evidence exists. After the Storage gate, return to priority 1: refresh PR #81's stale PR references and present its matched-task acceptance gates for owner review. Production Supabase/Render, real-money payments, migrations, PR merges and releases remain untouched.
