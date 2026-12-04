@@ -1233,3 +1233,28 @@ Keep PR #73 draft/unmerged until authenticated API-level evidence exists. After 
 ### Verification limitation
 - Render deployment commit metadata was not freshly retrieved in this run. The previous §51 health checks are historical observations, not a new 4 December deployment verification.
 - No application source changed; no local test/build, authenticated Storage E2E, Android/mobile, accessibility, offline or throttled-network test is claimed.
+
+
+## 53. 4 December 2026 — scheduled source-level revalidation
+
+### Current GitHub evidence
+- Canonical repository default branch is `main`; repository is public and connected account has push/admin permissions. No repository settings were changed.
+- Documentation PR #64 is open/draft/unmerged, head `3a016b6969332187d24b3df3d88885fc7c45d4c8`, base `141d49343d80452c0871cec77fbc02367346e847`; GitHub reports non-mergeable. A fresh exact-head workflow query for this SHA returned no runs, so no current check conclusion is claimed for #64.
+- PR #73 is open/draft/unmerged/mergeable, head `ed7eda05e944c274511e79205fc446faa8153470`, based on PR #68 head `0547adbe718271d0f0b15349d6617662e0e49413`; 14 changed files and zero issue comments. Exact-head CI run `46858526386`, Quality `46858526405`, and LMS Quality `46858526382` all completed successfully. These automated checks do not replace hosted Storage E2E.
+- PRs #66, #67 and #68 remain open/draft/unmerged at heads `347031b9484afe6769bfdaeb9d4d130bc25cfa29`, `84a2d3a8778bd887796a19be35410654adffea70`, and `0547adbe718271d0f0b15349d6617662e0e49413`, respectively. No merge/rebase action was taken.
+
+### Source-level review of PR #73
+- Re-read the upload component, playback component, Server Action, entitlement migration and regression test at the exact PR #73 head.
+- Upload remains capped in client UI at 100 MiB and uses standard `storage.upload()` for every file. It has no TUS resumable path. This matches the already recorded release mismatch: effective Free-plan global limit must be read before trusting the UI/bucket 100 MiB setting; until then 50 MB is the safe assumed ceiling. TUS remains required for larger files/unstable networks within the verified limit.
+- Upload is followed by `auth.getUser()`, then metadata insertion. Interrupted upload cleanup is best-effort before metadata publication; after metadata insertion begins the client avoids deleting an object because the database outcome may be ambiguous. This is a reasonable recovery safeguard but does not prove hosted object/metadata consistency under real network failure.
+- Playback Server Action requires an authenticated user, fetches the recording row by ID through the user-scoped server client, then asks Storage for a 900-second signed URL. The SQL migration's RLS/Storage policies remain the decisive authorization boundary; a static source review is not proof that the live hosted policies and Storage endpoint enforce every role case.
+- Playback UI clears stale URL on failure and releases its busy state in `finally`. Upload UI likewise releases busy state in `finally`. No application source was modified and no local tests were run in this session.
+
+### Blocker and exact next action
+- No owner-authorised Test-only browser session or protected JWT E2E harness is available. The prior migration/fixture approval does not authorise creating sessions, entering credentials, storing secrets or bypassing RLS. No sign-in setup was initiated and no credentials were requested.
+- **First next action remains:** use an owner-controlled route to authorise isolated Test-only authentication for the existing synthetic staff/student identities, without sharing credentials in chat. Then read the effective project-wide Storage limit and run actual upload → metadata → eligible GET/Range, negative-role denial, signed-link expiry/revocation/cache and interruption/TUS tests. Keep PR #73 draft/unmerged until those hosted results exist.
+- After Storage verification, resume priority 1 (Learning Experience OS) using the benchmark standard and the current Student Today stack. Production Supabase/Render, payment activation, migrations, secrets, deployments and PR merges remain untouched.
+
+### Verification limits
+- The North Star and benchmark standard were fetched successfully from the documentation branch at their recorded blobs `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001` and `525c4df279e770b830a66aa46975790d16d0462e`. The canonical live handoff is maintained on this same documentation branch, not default `main`.
+- No authenticated Storage API E2E, object creation, signed URL, expiry, cache, revocation, TUS, Android/mobile, accessibility or slow-network test is claimed. Render deployment metadata was not freshly retrieved in this run.
