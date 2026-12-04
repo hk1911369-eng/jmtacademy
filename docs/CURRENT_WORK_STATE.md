@@ -1213,3 +1213,23 @@ Keep PR #73 draft/unmerged until authenticated API-level evidence exists. After 
 ### Verification and safety
 - No local tests/build were run because no application source changed. No authenticated browser/API E2E, Storage object, metadata row, signed URL, cache test, TUS test, Android/mobile, accessibility or slow-network test is claimed.
 - No Supabase migration/fixture was repeated; the two approved Test migrations and ten feature indexes remain completed work. Production Supabase/Render, payment activation, secrets, plan settings, PR merges and releases remain untouched.
+
+
+## 52. 4 December 2026 — scheduled repository revalidation; authenticated Storage gate unchanged
+
+### Fresh repository evidence
+- Re-fetched the canonical handoff, North Star and dated benchmark standard from `docs/jmt-academy-project-north-star`. Their blob SHAs are respectively `0160feb02cfa0b56679f3c07d055f5ffb09db317`, `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001` and `525c4df279e770b830a66aa46975790d16d0462e`. The handoff's latest completed checkpoint remains §51; no later checkpoint supersedes its next action.
+- Re-listed repository branches with page size 100. The result returned 87 branch names and a cursor `ODc`; do not treat the first page as a complete count. The first page includes `docs/jmt-academy-project-north-star`, `feat/offline-recording-entitlements`, `feat/student-academic-calendar`, `feat/student-today-next-action`, and several CI validation branches.
+- Open-PR search returned 25 matching PRs. PR #73 changed paths were re-fetched and remain the 14 paths already recorded in §51: application pages/actions/components, the entitlement benchmark, the two Test migration files and the entitlement test. PR #81's only changed path is `docs/JMT_MARKET_INTELLIGENCE_BENCHMARK_AUDIT_2026-12-01.md`. PR #64's 19 documentation paths were re-fetched; it remains the broad documentation/continuity proposal, not an application implementation.
+- Re-fetched workflow runs for exact PR #73 SHA `ed7eda05e944c274511e79205fc446faa8153470`: CI run 46858526386, Quality run 46858526405 and LMS Quality run 46858526382 all report completed/success. No new application test was run in this session. Short SHA lookups for PR #81/#84 did not return workflow records and are not treated as new verification; §51 contains their prior exact-head evidence.
+- The three source documents and current handoff remain consistent with §51's first next action. The latest North Star continues to put the Learning Experience OS first and requires a design/research/test gate per feature. The benchmark's LXP-001 acceptance criteria remain the relevant later priority after Storage.
+
+### Blocker and decision boundary
+- No owner-authorised isolated Test-only browser sign-in setup or protected JWT E2E harness is present in the available context. Existing 26 November approval authorises the already-completed Test migration/fixtures only; it does not authorise creating sessions, entering credentials, handling JWTs or expanding access.
+- Therefore no sign-in setup was initiated, no credentials were requested, and no Auth user, Storage object, metadata row, signed URL, secret or service-role operation was created/used. No SQL/migration, application source, PR, deployment or production setting was changed.
+- Exact next task and first next action remain as in §51: obtain owner-authorised isolated Test-only sign-in setup for the existing synthetic staff/student identities, or an owner-controlled protected JWT harness. Never request credentials in chat or bypass RLS. Then verify effective Free-plan upload limit and run the positive/negative upload, metadata, eligible GET/Range, denial, expiry/cache and TUS interruption/resume matrix. Keep PR #73 draft/unmerged until hosted evidence exists.
+- After Storage passes, return to priority 1: refresh PR #81's matched-task evidence and present its acceptance gates for owner review. Production Supabase/Render, real-money payments, migrations, PR merges and releases remain untouched.
+
+### Verification limitation
+- Render deployment commit metadata was not freshly retrieved in this run. The previous §51 health checks are historical observations, not a new 4 December deployment verification.
+- No application source changed; no local test/build, authenticated Storage E2E, Android/mobile, accessibility, offline or throttled-network test is claimed.
