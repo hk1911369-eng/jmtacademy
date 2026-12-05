@@ -2,7 +2,7 @@
 
 > Replaceable operational checkpoint. Durable product requirements remain in the North Star and permanent benchmark standard. Refresh GitHub, Supabase and deployment evidence before every resume.
 
-**Last updated:** 2 December 2026, Asia/Dhaka (fresh PR/Supabase/Render health revalidation; Free-plan upload limit and missing authenticated Storage route confirmed)
+**Last updated:** 5 December 2026, 17:46 Asia/Dhaka (scheduled live revalidation; authenticated Test Storage route still unavailable)
 **Canonical repository:** https://github.com/hk1911369-eng/jmtacademy  
 **Handoff branch:** `docs/jmt-academy-project-north-star`
 
@@ -1294,3 +1294,35 @@ Keep PR #73 draft/unmerged until authenticated API-level evidence exists. After 
 - Render deployment commit metadata was not freshly retrieved; no workspace was selected and no Render action occurred. The 2 December public health observations in §53 remain historical, not a 5 December deployment verification.
 - The two approved Test migrations (`20261126072557`, `20261126073045`) and ten indexes remain completed; do not repeat them. Production Supabase/Render, real-money payments, secrets, PR merges and releases remain untouched.
 - After the Storage gate, return to priority 1: refresh PR #81's stale stack references/Section 14.4 against live heads and present Section 14.6's matched-task evidence and acceptance criteria for owner review. Preserve Student Today stack dependencies and do not start AI Teacher or Predictor ahead of the Learning Experience OS.
+
+
+## 55. 5 December 2026, 17:46 Asia/Dhaka — scheduled live revalidation
+
+### Canonical documents and handoff
+- Re-fetched the single live handoff from `docs/jmt-academy-project-north-star`: blob before this append `427138857389552dea673e9d90c98220ba74471d`, 314,843 characters. Its latest prior checkpoint is §54 (5 December), which already identifies the authenticated Test Storage boundary as the sole active blocker.
+- Re-fetched the North Star (blob `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`, 75,528 characters) and permanent benchmark standard (blob `525c4df279e770b830a66aa46975790d16d0462e`, 50,774 characters). Strategic order, physical-offline entitlement, HSC intake mapping and Production/Test safeguards remain unchanged.
+- Branch discovery confirmed the two relevant refs exist: `docs/jmt-academy-project-north-star` and `feat/offline-recording-entitlements`. No branch ref was changed.
+
+### Live PR and exact-head workflow refresh
+- GitHub open-PR search returned 25 open PR results. Relevant stack remains #64, #66–#68, #73, #78, #81, #83 and #84; no PR was merged, retargeted or edited.
+- PR #64 remains open/draft/unmerged; GitHub's updated timestamp is 5 December 2026 10:35:55 UTC. Its live handoff branch is still the single source of continuity. It remains divergent from current main per §54; do not merge or blindly rebase.
+- PR #73 remains open/draft/unmerged with 14 changed files and no issue comments. Its recorded exact head remains `ed7eda05e944c274511e79205fc446faa8153470`, based on PR #68 head `0547adbe718271d0f0b15349d6617662e0e49413`. Review submissions and inline review threads were freshly queried and both returned empty.
+- Re-fetched exact-head Actions for PR #73 SHA `ed7eda05e944c274511e79205fc446faa8153470`: CI run `46858526386`, Quality `46858526405`, and LMS Quality `46858526382` are completed/success. These are existing exact-head runs; no new workflow was triggered. Do not convert these checks into claims of hosted Storage E2E or browser QA.
+- PR #81 remains open/draft/unmerged; its latest body still records the market-intelligence benchmark and matched-task evidence gate. Its stale stack references and owner-review checkpoint remain for after the Storage gate.
+- Current GitHub search does not expose PR head/base SHAs or changed-file metadata in its search response; the SHA/file facts above are taken from the live handoff and exact-head workflow query, not inferred from search result fields.
+
+### Authentication and hosted Storage boundary
+- Fresh TinyFish browser-context inventory returned exactly one default context with zero signed-in sites and zero stored domains. No authorised JMT/Supabase Test staff or student session exists in that context.
+- The available Supabase tool inventory still exposes no Auth-session creation and no Storage object upload/download/signed-URL action. No browser sign-in setup was started: the current handoff requires owner authorization for this isolated Test-only sign-in route. No credential or JWT was requested or handled.
+- The actual hosted object lifecycle remains **NOT TESTED**: upload, metadata publication, eligible GET/Range, wrong-batch/online-only/unapproved/revoked/expired/anonymous denial, signed URL expiry, browser cache, CDN behavior and interrupted/TUS resume.
+- Do not write directly to `storage.objects`, use service-role bypass, create Auth users, alter secrets, or repeat migrations. The already-applied Test migrations `20261126072557` and `20261126073045` and their ten indexes remain complete.
+
+### Deployment and validation boundary
+- Render deployment commit metadata was not refreshed because no workspace confirmation was supplied. No Render service/settings/deployment or Production resource was touched.
+- No application source, dependency, migration, database row, Storage object, payment configuration, secret or deployment changed. No application test/build or authenticated browser/mobile/accessibility/offline/slow-network test was run in this documentation-only revalidation.
+- Existing GitHub Actions results above are the only current automated validation evidence for PR #73.
+
+### Exact next action
+**Wait for owner-authorised isolated Test-only sign-in to an existing synthetic staff/student identity, or an owner-controlled protected JWT E2E harness.** Once available, verify the effective project-wide upload limit and run the complete hosted Storage lifecycle and negative-role matrix. Keep PR #73 draft/unmerged until that evidence is captured. Then return to priority 1, refresh PR #81's stale stack references and present its matched-task acceptance gates for owner review. No AI Teacher or Exam Question Predictor implementation precedes the Learning Experience OS.
+
+No application source, database schema/data, Storage objects, payments, Production Supabase/Render, secrets, Render settings/deployments, or PR merge state was changed in this session.
