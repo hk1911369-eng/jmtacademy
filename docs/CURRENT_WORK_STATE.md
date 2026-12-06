@@ -800,3 +800,39 @@ Fetch the three workflow conclusions for exact head `487b575af9340c1b4336ef3f60b
 - No Render deploy was triggered. The primary and legacy services remain on main; the QA service remains on its existing feature branch. No Production release or service setting was changed.
 
 **Next exact action remains:** collect the three exact-head workflows for PR #94 commit `2f6b486f79812ccd05bf7d5adf177f8f7f1ff278`; close #94 unmerged after they finish, and continue the recorded source-integrity audit. Do not deploy PR #84 to QA or Production without the necessary owner approval and environment verification.
+
+
+## 55. Current Student Today stack and exact-head validation refresh — 6 December 2026 (Asia/Dhaka)
+
+### Canonical records re-read
+- Re-read the latest files from `governance/founder-continuity-v2-clean`:
+  - `docs/CURRENT_WORK_STATE.md` blob `acf6d78dc64262be02e3461ef38c2f5774b69476` (before this append).
+  - `docs/JMT_ACADEMY_PROJECT_NORTH_STAR.md` blob `c08f794068c7adb2aa8b1707cd2f2407e4bbff11`.
+  - `docs/JMT_BEST_IN_CLASS_FEATURE_BENCHMARK_STANDARD_2026-11-14.md` blob `748dc641fd994df94cb577cc9a470bf4a461a9fc`.
+  - Also re-read Master Resume Prompt V2, Founder Project Constitution and Founder Lecture Archive from the same branch.
+- Canonical main remains `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`; no PR merged in this session.
+
+### Exact-head PR/workflow refresh
+- PR #84 is open/draft/unmerged/mergeable, base `feat/student-academic-calendar`, exact head `2f6b486f79812ccd05bf7d5adf177f8f7f1ff278`, 29 commits and 11 changed files. Its exact-head CI run `47662345555`, Quality checks `47662345666`, and LMS quality checks `47662345565` all completed SUCCESS. This validates automated CI/build/guardrail workflows only; it does not satisfy authenticated role, device, hosted Storage or Production QA.
+- Temporary validation PR #94 for that exact #84 head was closed unmerged after collecting the three successes. It is not a merge candidate.
+- PR #83 governance docs remains open/draft/unmerged/mergeable, exact head `2ccf0098fb698c5ac47e3ee679bf1f6daba85628`; exact-head CI `47662456992`, Quality `47662457091`, and LMS quality `47662457026` all completed SUCCESS.
+- PR #81 benchmark report remains open/draft/unmerged/mergeable, head `0ad17e900f356df45608ebf3c631060029edfbd1`; all three exact-head workflows completed SUCCESS. Its report still records owner review of the matched-task evidence and acceptance criteria as a decision gate before authoring the next product/design spec.
+- PR #66 Student Today next-action branch remains open/draft/unmerged/mergeable at `347031b9484afe6769bfdaeb9d4d130bc25cfa29`; CI, Quality and LMS quality checks all completed SUCCESS.
+- PR #67 secure lesson resume branch remains open/draft/unmerged/mergeable at `84a2d3a8778bd887796a19be35410654adffea70`; no exact-head workflow runs are recorded for this head.
+- PR #68 academic calendar branch remains open/draft/unmerged/mergeable at `0547adbe718271d0f0b15349d6617662e0e49413`; no prior exact-head workflow runs existed. Opened temporary validation-only PR #95 against main using that exact branch/head to run the complete cumulative stack. At latest poll, CI run `47664158796`, Quality checks `47664158735`, and LMS quality checks `47664158811` were all IN_PROGRESS on exact head `0547adbe718271d0f0b15349d6617662e0e49413`. PR #95 is not a merge candidate; close it unmerged after collecting all three results.
+- PR #73 offline recording entitlements remains open/draft/unmerged/mergeable at `ed7eda05e944c274511e79205fc446faa8153470`; all three exact-head GitHub workflows completed SUCCESS. This does not remove the previously recorded hosted Storage E2E blocker: project-wide upload limit, real upload/metadata, authenticated playback/Range, negative role cases, signed-link expiry/cache behavior and interrupted/resumable upload still require an owner-authorised Test-only session/route. Do not repeat the two applied Test migrations, synthetic fixtures or FK-index work.
+- PR #78 resume fail-closed patch remains open/draft/unmerged/mergeable at `791a8b2b8632176b6f8da24177d1220acad41455`; all three exact-head workflows completed SUCCESS.
+- PR #64 remains open/draft/unmerged/not mergeable, 222 commits and 19 changed files; do not merge or revive it as-is.
+- Temporary validation PR #87 is closed unmerged. PR #94 is now also closed unmerged. PR #95 is the only newly opened temporary validation PR in this tranche.
+
+### Student dashboard source-integrity audit
+- Inspected `app/student/page.tsx` on the current PR #84 branch. The code captures explicit failure states for course catalogue, enrollment, payment history, payment instructions, announcements, teacher feedback, course applications and attendance. The rendered UI differentiates unavailable from a successful empty result for announcements, feedback, applications, attendance, course catalogue, enrollment and payments; financial actions are suppressed when payment/enrollment evidence is unavailable.
+- Verified the enrollment fallback behavior recorded in Section 53: if the schema-compatible fallback also fails, the Server Action returns `status_unavailable` and does not proceed as if no enrollment existed. Its regression test is included in PR #84 exact-head checks above.
+- Profile/role lookup failure redirects to the general portal rather than granting student access; this is fail-closed. It may be a poor diagnostic/user experience, but no access-control defect was established, so no speculative change was made.
+- No further code edit was justified by this read-only audit. The remaining student dashboard QA gaps are authenticated role-based verification, mobile visual inspection, keyboard/screen-reader checks and real constrained-network/interruption testing.
+
+### Tools and environment
+- Used the connected GitHub integration for live branches, PRs, files, exact-head workflow runs and validation PR management. No Daytona or E2B tool is exposed in the current live tool registry; neither was used.
+- No local test runner, authenticated browser, owner-controlled Test Auth session, hosted Supabase Storage E2E, migration, payment submission, Render deploy or Production operation was performed.
+
+**Single next action:** poll exact-head workflows for PR #95 commit `0547adbe718271d0f0b15349d6617662e0e49413`. If all three succeed, close PR #95 unmerged and continue the Student Today stack review with PR #66–#68; if any fail, inspect that exact workflow/job log and fix only the demonstrated defect. Keep PRs #66–#68/#73/#78/#84/#81/#83 draft/unmerged; keep all authenticated QA and Storage E2E blockers explicit. The market benchmark/design-spec gate still requires the owner's review of the matched-task evidence before the next product direction is committed.
