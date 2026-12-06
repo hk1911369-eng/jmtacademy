@@ -1527,3 +1527,40 @@ No Production change, deployment, merge, migration, secret change, payment activ
 - Approved Test migrations `20261126072557` and `20261126073045`, synthetic fixtures and ten FK indexes remain complete. Do not repeat.
 - **Single next action:** re-establish an isolated authenticated QA browser session for the existing synthetic Test staff identity and eligible student identity, then verify the QA app's Test Supabase binding before any write. After that, execute the documented Storage lifecycle matrix. Keep PR #73 draft/unmerged. Once the Storage gate is completed or formally blocked by unavailable capability, resume PR #81 Tranche 02 matched-task walkthroughs and reconcile #66–#68/#78/#84.
 - No source code, migrations, database rows, Storage objects, Auth identities, secrets, payments, Render settings/deployments, Production resources, PR descriptions, branch refs, reviews or merge states were changed in this session. No new tests/builds or workflows were run.
+
+
+## 62. 6 December 2026 — repository, deployment and QA revalidation
+
+### Canonical state and continuity
+- Re-fetched the three governing files from `docs/jmt-academy-project-north-star`; documentation branch head is `861c50e4225c860324238c198b002ab4855e421d`. Current handoff blob: `121e5687337046137a43f6d34139696ac8df5901`; North Star blob: `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`; benchmark blob: `525c4df279e770b830a66aa46975790d16d0462e`.
+- Default branch `main` remains `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`. Comparing its prior base `89331594bc3dc4880d71b1e5f3ba0343d49f9797` shows exactly one intervening docs-only addition: `docs/JMT_LEARNING_JOURNEY_DESIGN_BRIEF_V1.md`.
+- Branch API listed the current documentation branch at `861c50e...`, main at `e6c7fb6...`, and feature/research branches used below. The first branch listing page was inspected; no claim of exhaustive pagination is made.
+- Open PR search returned 25 entries. PR #64 remains open/draft/unmerged/not mergeable, with head `861c50e...`, base `141d49343d80452c0871cec77fbc02367346e847`, 216 commits and 19 changed files. PR #83 remains open/draft/unmerged/mergeable.
+- PR #66/#67/#68/#73/#78/#81/#84 all remain open/draft/unmerged/mergeable. Exact heads and stack:
+  - #66 `347031b9484afe6769bfdaeb9d4d130bc25cfa29`, based on main at `89331594...`.
+  - #67 `84a2d3a8778bd887796a19be35410654adffea70`, based on #66.
+  - #68 `0547adbe718271d0b0f15349d6617662e0e49413`, based on #67.
+  - #73 `ed7eda05e944c274511e79205fc446faa8153470`, #78 `791a8b2b8632176b6f8da24177d1220acad41455`, and #84 `db72c333af901865b9cec819f96f3dab6a5eddd2` all target #68.
+  - #81 `0ad17e900f356df45608ebf3c631060029edfbd1`, documentation-only, based on current main `e6c7fb6...`.
+- No issue comments or review submissions were returned for PRs #64, #66, #67, #68, #73, #78, #81, #83 or #84.
+- Exact-head workflow evidence read from GitHub Actions (not rerun): #66 CI/Quality/LMS Quality all success (runs `46043132167`, `46043132362`, `46043132448`); #73 all success (`46858526386`, `46858526405`, `46858526382`); #78 all success (`46139072316`, `46139072314`, `46139072327`); #81 all success (`46637623857`, `46637623679`, `46637623676`); #84 all success (`46639858058`, `46639858166`, `46639858103`; older duplicate runs also exist). No runs were returned for exact heads #67 or #68 for either `pull_request` or `push` events. This is absence of returned run evidence, not a test failure.
+- PR #78 and #84 are parallel branches off #68 and are not ancestor/descendant: compare reports diverged, 23 commits ahead / 3 behind, merge base #68. Their changes overlap in Student Today fail-closed availability handling; reconcile behavior/tests before merging either or treating one as a clean superset.
+
+### Render deployment state — live read-only inspection
+- Workspace confirmed as `tea-dbn7i7lbedkc73fshc40`; no Render setting or deployment was changed.
+- QA service `jmtacademy-qa-20261116` (`srv-dbt15jt6e07s73b50l50`) is live, free/starter, branch `feat/student-academic-calendar`, auto-deploy off. Its latest live deployment is `dep-dc26hemk1f9s73c9k18g` at commit `88daa1381712b0b0e4fc228e17aed9979c0fe5b5`, last updated 6 Dec 2026 11:06 UTC. Render service configuration does not expose the server-side environment values.
+- QA environment variable **names** present: `APP_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SUPABASE_URL`. Values were not retrieved or copied.
+- A read-only browser inspection of public QA HTML and client chunks found no Supabase URL/project ref in the inspected public assets. Therefore the QA service's server-side Supabase project binding is **not confirmed**. This is not evidence that the project is unconfigured.
+- Approved Test project `cullxqklmbdiosibgois` is `ACTIVE_HEALTHY`, region `ap-south-1`. Its healthy status does not prove QA is connected to it.
+- Primary service `jmtacademy-web` (`srv-dbs2jbm7bikc73ee5c10`) is live on `main`, latest deployment `dep-dc5gns0473hc73ann4ug`, commit `e6c7fb6...`; auto-deploy is enabled. Legacy alias service `jmtacademy` (`srv-dbn8v2hsrm7s738nntrg`) is also live on `main`, same commit, deployment `dep-dc5gol3rjlhs738viekg`. No Production deployment was triggered.
+
+### QA authentication and Storage gate
+- TinyFish profile registry still reports no saved sign-in for the QA domain in either existing profile. The prior Admin walkthrough ended after Sign out; do not assume it remains authenticated.
+- Two separate isolated QA browser setup profiles were created for the synthetic Teacher and Student roles. Their setup pages are awaiting the owner to sign in to the QA domain and click Save profile. The profile IDs and setup handoff tokens are not stored in repository documentation. User-supplied credentials are not copied into this file.
+- Public QA pages are accessible without sign-in. The read-only public configuration check did not identify the backend Supabase project ref. No protected server-side config check or authenticated API operation was performed.
+- Storage lifecycle remains **BLOCKED / NOT RUN**: no upload, metadata publication, student GET/Range, role-denial matrix, signed-link expiry/cache, revocation, interruption or resumable upload was attempted. No Storage object or metadata row was changed.
+- Approved migrations `20261126072557` and `20261126073045`, synthetic fixtures and ten FK indexes remain previously completed; none were repeated.
+- No source files, migrations, database rows, Storage objects, Auth identities, secrets, payment settings, Render configuration, deployments, PR descriptions, branches, reviews or merge states were changed. No new tests, typecheck, lint, build or GitHub Actions workflow was run in this session.
+
+### Exact next action
+**Complete the two isolated QA sign-in/save steps for the synthetic Teacher and Student accounts, then verify the QA service's server-side Supabase ref equals approved Test project `cullxqklmbdiosibgois` without exposing environment values.** Only after both conditions are proven, run the hosted Storage lifecycle matrix. Keep PR #73 draft. Then resume PR #81 Tranche 02 and reconcile the Student Today PR stack, particularly the overlapping #78/#84 changes and missing exact-head evidence for #67/#68.
