@@ -722,3 +722,40 @@ Continue review of PR #84 and its upstream Student Today stack (#66–#68). The 
 - PR #83 governance branch advanced to include Sections 49 and 50; this handoff commit itself also requires exact-head workflow refresh before reporting PR #83 as green. No application/Production deployment, database, payment or student-data change.
 
 **Next exact action:** verify the three workflows on `a3940d9470a26d69f0ef732e808cf2c83097fd6b`; if all pass, close validation-only PR #86 unmerged and refresh PR #84/#83 metadata and checks. If any fail, inspect the exact failing job logs and repair only the demonstrated cause. Then resume the Student Today source-error audit, with authenticated role/mobile/accessibility QA still an explicit open gate.
+
+
+## 51. Student dashboard finance and record availability — 6 December 2026 (Asia/Dhaka)
+
+### State recovery and exact prior validation
+- Re-read the current governance branch records: North Star blob `c08f794068c7adb2aa8b1707cd2f2407e4bbff11`; benchmark standard blob before this session's update `748dc641fd994df94cb577cc9a470bf4a461a9fc`; Master Resume Prompt V2 blob `1ac18727e041024af75a5d135da2323624a26cb7`; Founder Constitution blob `e67a0df67e5e63346720f9de784158023e1d0a6f`; Lecture Archive blob `bdd6bf1a4a6a510de1e34eb7b0c23d5e74c5e75b`; live handoff before this update blob `20ea4cd2671902bd88b982ca36e2511ca3c3e363`.
+- Canonical continuity branch remains `governance/founder-continuity-v2-clean`; it is intentionally separate from `main`. Main remains `e6c7fb6c66323f1b4493be3bf0a20134026f0f53` at the latest branch listing. Do not assume docs branch changes are on main.
+- Live repository scan found PR #83 (governance) open/draft/unmerged/mergeable; PR #84 open/draft/unmerged/mergeable; PR #81 market-intelligence report open/draft/unmerged/mergeable; PR #73 offline-recording entitlements open/draft/unmerged; PRs #66–#68 remain open/draft/unmerged and stacked; PR #64 remains open/draft, 222 commits, 19 changed files, mergeable=false and must not be merged as-is.
+- PR #84's actual current head had advanced beyond the older Section 50 checkpoint to `db72c333af901865b9cec819f96f3dab6a5eddd2`, with 23 commits and 8 changed files. Exact-head CI `46639754598`, Quality checks `46639754654` and LMS quality checks `46639754685` all completed SUCCESS on that exact SHA. PR #84 has no review comments or submitted reviews in the current GitHub read.
+- Validation-only PR #86 is confirmed closed, unmerged. It was created against main for CI and is not a feature PR. This supersedes Section 50's pending #86 instruction. The earlier 1-failure test run on `5f6bfb...` was repaired; exact later PR #84 head `db72c333...` has the three successful workflows above.
+- PR #83 latest observed head remains `6b9cd62066079be2f9aaa9c2bfa745b916d4ebdb`, open/draft/unmerged/mergeable. Its exact-head CI must be refreshed after this handoff and benchmark append; do not reuse older successful workflow evidence.
+
+### Confirmed new source-error gap and implementation
+- Continued the exact Student Today source-error audit called out in the PR #84 benchmark. Read the full data-loading path in `app/student/page.tsx`, its current source-error benchmark, the availability helper and relevant regression tests.
+- Found that if both the primary and legacy-fallback `manual_payment_submissions` queries failed, the page still treated payment history as an empty array. It could display zero pending submissions, claim no payment submissions existed, and offer a student a second payment submission. The legacy fallback's `error` was discarded.
+- Also found unhandled failures for payment instructions, applications, attendance, announcements and teacher feedback. Those sources could appear empty; the application panel could offer another application without knowing whether one already existed; attendance summaries could show false zeros.
+- Updated `app/student/page.tsx` on PR #84 branch `fix/student-today-playback-source-errors`:
+  - preserve the fallback payment error and derive an explicit payment-unavailable state;
+  - show an em dash instead of a false pending-payment count;
+  - suppress payment resubmission when payment history cannot be verified;
+  - stop payment prompts when payment-instruction lookup fails;
+  - suppress new-application prompts when application status cannot be verified;
+  - show scoped unavailable messages for announcements, teacher feedback and attendance; attendance totals/empty state are hidden on read failure;
+  - show a truthful payment-history unavailable state instead of "no submissions".
+- Added `tests/student-dashboard-data-availability.test.mjs` to assert the fallback error is retained, financial and application actions fail closed, and secondary record panels distinguish errors from empty states.
+- Exact commits: `27b2aea2a586d0e416bb14f881c9d189c1c9ce70` (page correction), `11780891e9968a93a63d78cad6837440b8834b56` (guard admission payment on unknown finance state), `487b575af9340c1b4336ef3f60bbd3c5e3f63560` (new regression test). Current code branch head at handoff: `487b575af9340c1b4336ef3f60bbd3c5e3f63560`.
+- Changed paths in this session: `app/student/page.tsx`, `tests/student-dashboard-data-availability.test.mjs`, and this handoff plus the general benchmark standard.
+- Updated `docs/JMT_BEST_IN_CLASS_FEATURE_BENCHMARK_STANDARD_2026-11-14.md` with Section 13, "Student-facing data integrity: unavailable is not empty". New benchmark blob: `03f2a00f62987f25e8d2f62c46f65cb44480a2ee`; commit `11ab39848eea94b11aa8dd83cbca53c547a06087`. It records permanent fail-closed rules and measurable criteria for payment, enrollment/application, attendance, announcements and feedback reads.
+
+### Exact-head validation and limits
+- Opened temporary validation-only PR #93 against main so the main-targeted workflows run on exact code head `487b575af9340c1b4336ef3f60bbd3c5e3f63560`. PR #93 is not a merge candidate and must be closed unmerged after its checks complete. Canonical feature review remains PR #84.
+- At the latest poll, CI run `47662049946`, LMS quality run `47662050069` and Quality checks run `47662049944` were all IN_PROGRESS on the exact current SHA. No pass is claimed yet.
+- No local test execution, hosted authenticated QA, real mobile/device test, Supabase query/write, migration, payment submission, Render deployment or Production operation was performed in this session.
+- Actual tools used: GitHub integration for branch/PR/file/diff/workflow inspection and controlled documentation/source/test writes. Daytona and E2B are still not exposed as usable tools in the live registry; neither was used. No browser session or student credentials were accessed.
+
+### Single next action
+Fetch the three workflow conclusions for exact head `487b575af9340c1b4336ef3f60bbd3c5e3f63560` (PR #93). If all succeed, close PR #93 unmerged and refresh PR #84/#83 exact-head metadata. If any fail, inspect the failing job log and repair only the demonstrated cause. Then continue the Student Today data-integrity audit with the profile/role and financial Server Action boundaries; keep #66–#68/#84 draft and all Production resources untouched pending authenticated student/teacher/admin and mobile/accessibility QA.
