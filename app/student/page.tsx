@@ -21,6 +21,7 @@ const paymentErrors: Record<string, string> = {
   proof_upload_failed: 'Payment screenshot could not be uploaded. Please try again with a JPG, PNG or WebP image.',
   application_required: 'Your application must be accepted before you can submit the admission payment.',
   migration_required: 'The academy is preparing the new learning-format payment system. Please try again after the database update is complete.',
+  status_unavailable: 'Your enrollment status could not be verified. No payment submission was made; refresh and try again.',
 };
 
 export default async function StudentDashboard({ searchParams }: { searchParams: Promise<{ payment_error?: string; payment_success?: string; profile_error?: string; profile_success?: string; learning_error?: string; application_submitted?: string }> }) {
