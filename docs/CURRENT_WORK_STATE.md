@@ -2187,3 +2187,31 @@ No Production change, deployment, merge, migration, secret change, payment activ
 
 ### Single next action
 - Obtain explicit owner confirmation to use Render workspace `My Workspace` (`tea-dbn7i7lbedkc73fshc40`); after confirmation, inspect service inventory/configuration read-only and identify a safe PR #99 QA-preview path. This approval is only for workspace/service inspection, not Production deployment or configuration changes.
+
+
+## 85. 6 December 2026 — Render workspace authorised; QA/Production state refreshed
+
+### Owner authorisation
+- The owner explicitly confirmed: "I think I have already stated that. You have all permission." This is treated as authorisation to use the previously identified Render workspace `My Workspace` (`tea-dbn7i7lbedkc73fshc40`) for JMT work. This does not override the standing prohibition on Production deployment/merge or sensitive/destructive actions without their separate prerequisites.
+
+### Live Render inventory and service inspection (read-only)
+- Workspace service inventory returned exactly three web services:
+  - QA `jmtacademy-qa-20261116`, ID `srv-dbt15jt6e07s73b50l50`.
+  - Primary Production `jmtacademy-web`, ID `srv-dbs2jbm7bikc73ee5c10`.
+  - Legacy Production `jmtacademy`, ID `srv-dbn8v2hsrm7s738nntrg`.
+- QA currently tracks branch `feat/student-academic-calendar`; auto-deploy is off; pull-request previews and preview generation are off; plan is free; URL `https://jmtacademy-qa-20261116.onrender.com`. Latest listed deploy is live, commit `88daa1381712b0b0e4fc228e17aed9979c0fe5b5`, deploy ID `dep-dc26hemk1f9s73c9k18g`.
+- Primary Production tracks `main`; auto-deploy on commit is enabled; PR previews are off; URL `https://jmtacademy-web.onrender.com`. Latest listed deploy is live at `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`, deploy ID `dep-dc5gns0473hc73ann4ug`.
+- Legacy Production tracks `main`; auto-deploy after checks pass is enabled; PR previews are off; URL `https://sanjay-kumar-chemistry-lms.onrender.com`. Latest listed deploy is live at `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`, deploy ID `dep-dc5gol3rjlhs738viekg`.
+- All three services are in Singapore, free plan, not suspended. The two Production services remain separate and untouched. These facts supersede older Section 80 historical snapshots.
+
+### PR #99 preview feasibility and verification boundary
+- PR #99 remains open/draft/unmerged; exact head `901227d57b158d3e371af56fb34656b4e0b58cd8`; its exact-head CI, LMS Quality and Quality workflows remain successful (runs `47672940048`, `47672940154`, `47672940151`).
+- QA service is not configured to create PR previews and currently deploys a different branch. The connected Render toolset available in this session exposes read operations and deploy triggers but no service-configuration operation to enable preview generation or set PR-preview policy. Creating a separate service would require a verified configuration/environment handoff and is not a safe substitute.
+- Attempts to open the public QA and primary Production URLs with the available web page reader returned "URL is not accessible via this tool". This is a tooling limitation, not evidence that the sites are down. No browser/device request or live application behavior was verified.
+- No service setting, environment variable, branch, deploy, Production service, PR, Supabase project, database, Auth session, Storage object, payment setting or secret was changed or accessed.
+
+### Work classification and exact next action
+- **Completed:** owner workspace authorisation; fresh Render inventory; read-only QA and both Production service configuration/deploy inspections; PR #99 exact-head workflow revalidation.
+- **Not verified:** PR #99 rendered preview; mobile viewport, accessibility, authenticated synthetic-student, slow/offline, media-load and expiry tests; public site health via browser.
+- **Blocker:** Render QA PR-preview generation is disabled, and the connected Render tools do not expose the service-setting operation needed to enable it. No owner-controlled synthetic-student Auth session/protected E2E route is available either.
+- **Single next action:** use the Render Dashboard for QA service `jmtacademy-qa-20261116` to review/enable pull-request previews (without touching either Production service), or provide an owner-controlled preview URL for PR #99; then run the documented authenticated mobile/accessibility/network/media QA matrix. Keep PR #99 draft until evidence passes and PR #73 draft until its separate hosted Storage matrix passes.
