@@ -1362,3 +1362,29 @@ No application source, database schema/data, Storage objects, payments, Producti
 
 ### Exact next action
 **Obtain owner-authorised Test-only authentication for the existing synthetic staff/student identities, or an owner-controlled protected JWT E2E harness.** Then verify the effective global upload limit and execute staff upload → metadata publication → eligible student GET/Range → wrong-batch/online-only/unapproved/revoked/expired/anonymous denial → 900-second signed-link and browser-cache checks → TUS interruption/resume within the verified Free limit. Keep #73 draft/unmerged until actual hosted evidence exists. After this gate, resume priority 1 by completing PR #81's matched-task walkthrough tranche and reconciling it with #66–#68/#78/#84 before new design or implementation.
+
+
+## 57. 6 December 2026, 17:01 Asia/Dhaka — Go-On recovery and owner-authentication route discovery
+
+### Recovery and current repository evidence
+- Re-fetched this handoff on `docs/jmt-academy-project-north-star` (pre-update blob `66ad1fba72897392662ebeafea966ca0042b2418`), the North Star (blob `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`) and permanent benchmark standard (blob `525c4df279e770b830a66aa46975790d16d0462e`). The preceding handoff checkpoint is §56. Its active next action remains owner-authorised Test-only authentication for the existing synthetic staff/student identities, followed by hosted Storage lifecycle verification.
+- Default branch `main` remains `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`. Documentation PR #64 is open/draft/unmerged, 211 commits, 19 changed files, current head `86370c99d53e0a89496919fc07a46054bf97f221`, base `main` at `141d49343d80452c0871cec77fbc02367346e847`, and not mergeable. Its comments query returned zero. Do not merge or rebase it.
+- PR #73 is open/draft/unmerged and mergeable, 19 commits, 14 changed files, head `ed7eda05e944c274511e79205fc446faa8153470`, based on PR #68 head `0547adbe718271d0f0b15349d6617662e0e49413`. Its comments query returned zero. Exact-head Actions recheck returned CI run `46858526386`, Quality run `46858526405`, and LMS Quality run `46858526382`, all completed/success. These are existing runs, not tests triggered in this session; they do not prove hosted Storage behavior.
+- PR #81 remains open/draft/unmerged, head `0ad17e900f356df45608ebf3c631060029edfbd1`, one changed file, based on current main. PR #84 remains open/draft/unmerged, head `db72c333af901865b9cec819f96f3dab6a5eddd2`, eight changed files, based on PR #68. No PR was changed or merged.
+- GitHub open-PR search returned 25 open PRs. Branch search returned 87 branch names on page one and a continuation cursor; branch pagination is incomplete. No branch ref was changed.
+
+### QA route and browser authentication discovery
+- Read-only Render service lookup confirmed QA service `jmtacademy-qa-20261116`, service ID `srv-dbt15jt6e07s73b50l50`, URL `https://jmtacademy-qa-20261116.onrender.com`, branch `feat/student-academic-calendar`, Free plan, auto-deploy disabled, and latest service configuration timestamp `2026-11-23T16:26:50Z`. This is a QA URL/configuration fact, not proof of current deployed commit or correct Supabase project binding.
+- TinyFish Browser Context inventory returned one default browser context with zero saved domains and no signed-in sites. No existing authenticated JMT QA or Supabase session is available.
+- No sign-in setup was initiated in this run because the owner has not explicitly accepted the sign-in setup offer. No credentials, cookies, JWTs or secrets were requested or handled. Do not run authenticated QA automation until the owner completes the isolated sign-in setup and its saved state is confirmed.
+- The available Supabase connector still has no Auth-session creation or Storage object upload/download/signed-URL action. No Auth user, Storage object, metadata row, secret or direct `storage.objects` write was created.
+
+### Tests, changes and safety
+- No application source, test, dependency, migration, database row, Storage object, Auth identity, secret, payment configuration, Render setting, deployment or PR merge state changed. No application build, automated test, authenticated browser test, mobile/accessibility/offline/slow-network test ran in this session.
+- The previously approved Test migrations `20261126072557` and `20261126073045`, synthetic fixtures and ten recording-related indexes remain complete and must not be repeated. Production remains untouched.
+- The PR #73 exact-head workflow successes above are the only current automated validation evidence rechecked here. No hosted Storage lifecycle case has passed.
+
+### Exact next action
+**Owner: explicitly approve opening the isolated JMT QA sign-in setup, then sign in only with the existing synthetic Test staff/student account(s) in that browser.** The QA entry point is `https://jmtacademy-qa-20261116.onrender.com`. Never send credentials in chat. Once the saved browser session is confirmed, run the Test-only upload/metadata/eligible GET and Range/negative-role/signed-link expiry/cache/interrupted-upload matrix. Keep PR #73 draft/unmerged until actual hosted evidence exists. After the Storage gate, return to priority 1 and resume PR #81's matched-task walkthrough and reconciliation with #66–#68/#78/#84.
+
+No application source, database schema/data, Storage objects, Auth identities, secrets, payments, Production Supabase/Render resources, Render settings/deployments, or PR merge state was changed in this session.
