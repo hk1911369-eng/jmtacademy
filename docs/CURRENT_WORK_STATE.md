@@ -2215,3 +2215,28 @@ No Production change, deployment, merge, migration, secret change, payment activ
 - **Not verified:** PR #99 rendered preview; mobile viewport, accessibility, authenticated synthetic-student, slow/offline, media-load and expiry tests; public site health via browser.
 - **Blocker:** Render QA PR-preview generation is disabled, and the connected Render tools do not expose the service-setting operation needed to enable it. No owner-controlled synthetic-student Auth session/protected E2E route is available either.
 - **Single next action:** use the Render Dashboard for QA service `jmtacademy-qa-20261116` to review/enable pull-request previews (without touching either Production service), or provide an owner-controlled preview URL for PR #99; then run the documented authenticated mobile/accessibility/network/media QA matrix. Keep PR #99 draft until evidence passes and PR #73 draft until its separate hosted Storage matrix passes.
+
+
+## 86. 6 December 2026 — Owner concern: product completeness and authentication source audit
+
+### Owner feedback
+- The owner explicitly raised concern that JMT still lacks basic product capabilities and cited Google, Facebook, X, phone-number and email login plus account recovery. They asked whether the project is actually tracking toward the stated world-class ambition; this was a request for an honest status assessment, not an instruction to implement authentication in this session.
+- Response must distinguish platform foundations/automated CI from actual learner-facing product completeness. Do not claim JMT is currently world-class or that the whole roadmap is complete.
+
+### Live main-branch source inspection (read-only)
+- Inspected `app/login/page.tsx` (blob `7f7ec391d3f4a3d0e9c5fdff8c1b54122200cba8`): current login UI contains email and password fields only, a sign-in button, forgot-password link and registration link. No Google, Facebook, X or phone sign-in UI is present in this file.
+- Inspected `app/actions/auth.ts` (blob `83b181be9e63bae654269842d2e2b9802f7dc62d`): sign-in uses `supabase.auth.signInWithPassword` with email; registration uses email/password and stores an optional normalized Bangladesh phone number as profile metadata. There is no `signInWithOAuth`, `signInWithOtp` or phone-OTP flow in the inspected action file.
+- Inspected `app/forgot-password/page.tsx` (blob `9328704b311012fc3834c77ab2c5768e079dcd6c`), `app/reset-password/page.tsx` (blob `15305d05b678dea26d4f89259f230d2344db7fee`), and `app/auth/confirm/route.ts` (blob `086d4dea821b41fe68714d185fbd5e8a4059c73f`): email-based password-reset request, recovery-session password update, and confirmation/recovery callback source paths exist. The reset request returns a generic success response to avoid account enumeration, but currently ignores the provider error result and UI copy qualifies delivery with "if recovery email delivery is configured". This is source evidence only; successful live email delivery and end-to-end recovery were not tested.
+- Inspected `app/register/page.tsx` (blob `dde1bb970ed9a1258ad8e219e8d7d3bab104a609`): email/password registration with optional phone number; this is not phone-number login.
+- Inspected `lib/supabase/server.ts`, `lib/supabase/middleware.ts`, and `middleware.ts` for server session and active-account checks. No auth provider configuration or live Supabase Auth provider state was exposed by this source inspection.
+- The inspected files are on `main`, which the prior live GitHub/Render audit showed as `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`. No code was changed.
+
+### Accurate conclusion and limits
+- Confirmed gap: the current main-branch login UI/implementation does not provide the requested Google, Facebook, X or phone-number sign-in methods.
+- Existing source foundations: email/password sign-in and registration; email-based password-reset request and reset-password update flow. These have not been proven end-to-end against live configured email delivery.
+- Not verified: Supabase dashboard provider enablement, Google/Facebook/X OAuth app configuration, phone/SMS provider configuration, live email delivery, actual browser behavior or recovery completion. Do not say these providers are configured or operational.
+- This audit does not establish that every other basic feature is missing; it establishes the authentication findings above and reinforces the need for a whole-product experience audit before making quality claims.
+
+### Scope and next action
+- No source edits, tests, deployments, Supabase changes, provider configuration changes, credential handling or PR changes were performed.
+- **Single next action:** perform a learner-facing Product Completeness Audit of the deployed QA experience against the approved North Star and benchmark standard, beginning with the complete account lifecycle (registration, sign-in methods, email verification, password recovery, session expiry, disabled-account handling and role-safe onboarding). Record each capability as present/source-only/live-verified/missing, with measurable acceptance criteria, before implementing missing providers or other UI features. Keep Production untouched.
