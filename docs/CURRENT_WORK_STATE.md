@@ -1566,3 +1566,25 @@ No Production change, deployment, merge, migration, secret change, payment activ
 **Complete the two isolated QA sign-in/save steps for the synthetic Teacher and Student accounts, then verify the QA service's server-side Supabase ref equals approved Test project `cullxqklmbdiosibgois` without exposing environment values.** Only after both conditions are proven, run the hosted Storage lifecycle matrix. Keep PR #73 draft. Then resume PR #81 Tranche 02 and reconcile the Student Today PR stack, particularly the overlapping #78/#84 changes and missing exact-head evidence for #67/#68.
 
 - **Handoff save/read-back verification:** section 62 was first committed as `627ab47afb1f8e3f495afba266a73da710d40d3e` and fetched back (blob `e343d31bab40c0a3bf75d64c1f679b91ff494e86`). The verification note was then committed as `e6a0bf09b16e0f6211cb5f2a5c7e863ef2116803`; final read-back blob is `0d581808925c541db922f292a686f1b68a571a4c`. The final consistency pass was saved and fetched back; the live branch head was verified separately after the file read-back.
+
+
+## 63. 6 December 2026 — continuation revalidation after owner response
+
+### Recovered and verified
+- Re-fetched the current handoff, North Star and permanent benchmark standard from `docs/jmt-academy-project-north-star`. Blob SHAs: handoff `60ce900b500d6a25eb2326de39ffa0047c80e4ea`, North Star `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`, benchmark `525c4df279e770b830a66aa46975790d16d0462e`.
+- Verified documentation branch head and PR #64 head are both `e2316e0f15e037ed5d4b95ed1dc0708deb0511b0`. PR #64 remains open/draft/unmerged/not mergeable, with 220 commits, 19 changed files and old base `141d49343d80452c0871cec77fbc02367346e847`.
+- Current default `main` remains `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`; recent commit search returned that as the newest main commit.
+- Open-PR search returned 25 open PRs. PR #73 remains open/draft/unmerged/mergeable at `ed7eda05e944c274511e79205fc446faa8153470`, stacked on #68. PR #81 remains open/draft/unmerged/mergeable at `0ad17e900f356df45608ebf3c631060029edfbd1`. PR #83 and #84 remain open/draft/unmerged/mergeable. PR #66–#68 and #78 remain open/draft/unmerged.
+- Re-read exact-head workflow runs for #73: CI `46858526386`, Quality `46858526405`, LMS Quality `46858526382` all completed successfully. Re-read #81: CI `46637623857`, Quality `46637623679`, LMS Quality `46637623676` all completed successfully. These are historical Actions results; no workflow was rerun.
+- PR #64 issue comments and review submissions: none returned.
+- TinyFish profile registry was checked after the owner's “Done” response. It still reports no saved QA sign-in for the QA domain in the isolated admin, synthetic Teacher or synthetic Student browser profiles. Therefore the owner response has not yet been reflected in verifiable browser-session state; no authenticated browser run was attempted.
+- The existing QA-to-Test Supabase binding is still unconfirmed. Do not perform any Storage write until a valid authenticated Test-only route/session is verifiable and the QA backend's project ref is proven to equal `cullxqklmbdiosibgois`.
+
+### Work and validation in this session
+- Read-only GitHub document, branch/PR, commit, workflow and TinyFish profile-state inspection only.
+- No source files, migrations, database rows, Storage objects, Auth identities, credentials, secrets, payment settings, Render configuration, deployments, PR descriptions, branches, reviews or merge states were changed.
+- No tests, typecheck, lint, build, hosted Storage operation or deployment was run.
+- Render deployment metadata was not refreshed in this session; §62's Render evidence remains the last recorded inspection, not a new deployment claim.
+
+### Single next action
+**Confirm whether both isolated QA setup pages were completed with sign-in and Save profile; then re-check the profile registry.** If either sign-in remains absent, stop and ask the owner to complete that specific setup. Once both sessions are verifiable, prove the QA server-side Supabase ref is the approved Test project before running the hosted Storage lifecycle matrix. Keep PR #73 draft/unmerged.
