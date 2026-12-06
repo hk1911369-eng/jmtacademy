@@ -872,3 +872,24 @@ Fetch the three workflow conclusions for exact head `487b575af9340c1b4336ef3f60b
 - No Supabase migration, hosted Storage operation, payment submission, Production setting change, Render deployment, PR merge or Production release occurred.
 
 **Single next action:** perform a code-level, stack-aware review of PR #66–#68 (starting with the cumulative PR #68 diff and its learning calendar/data-source boundaries), compare each change against the recorded benchmark and acceptance criteria, and identify only concrete correctness/security/accessibility defects. Do not merge; preserve the authenticated/mobile/accessibility QA gates.
+
+## 57. Student Today calendar and playback stack source review — 6 December 2026 (Asia/Dhaka)
+
+### PR #68 calendar implementation review
+- Inspected the complete PR #68 patch and the relevant current source ranges in `app/student/page.tsx`, `components/learning-os-calendar.tsx` and `lib/learning-calendar.mjs`, plus its benchmark and regression tests.
+- Confirmed the calendar query scopes courses to `eligibleCourseIds` (active enrollment, admission fee paid and current Bangladesh billing period), limits each source query to 200 rows, runs five sources in parallel, and tracks per-source failures. The client distinguishes partial/unavailable data from a verified empty calendar; undated assignments/quizzes/exams are kept separate; event times and date keys use Asia/Dhaka; overlap warnings are based on actual timed interval intersections.
+- The calendar benchmark explicitly records the major non-goals: recurring/offline physical timetable, external calendar sync, offline cache/write queue, notifications, rescheduling and parent/teacher calendar. No unsupported offline-class promise remains in the student payment-error copy.
+- Source review did not establish a concrete security or correctness defect that justifies a code change. Automated source assertions are not a substitute for authenticated UI testing. Remaining gaps include mobile/keyboard/screen-reader review and validating calendar event visibility against live Test fixtures and RLS.
+
+### PR #67 playback checkpoint implementation review
+- Inspected the PR #67 patch and fetched the complete `20261114185830_secure_lesson_playback_resume_checkpoints.sql` migration from branch `feat/student-resume-progress`.
+- Verified in source that checkpoint writes pass through an authenticated RPC; the private SECURITY DEFINER function re-checks active student profile, published lesson, active enrollment, admission-fee payment and current Bangladesh billing entitlement. The wrapper is SECURITY INVOKER; schema/function grants are explicitly limited; RLS read policy scopes the checkpoint to the signed-in student and entitled lesson/course; the follow-up migration adds published/unarchived course checks; a completion trigger clears the checkpoint without treating it as completion evidence.
+- The route validates same-origin host, payload bounds and authentication, delegates entitlement enforcement to the database, returns no-store responses, and reports throttle deferral for retry. This was source inspection only; no authenticated adversarial HTTP or database/RLS test was executed during this review.
+- No demonstrated defect was established from the inspected source. Potential proxy-header/CSRF behavior and real interruption/resume behavior remain matters for authenticated integration testing, not claims of verified security.
+
+### Evidence and boundaries
+- PR #68 cumulative exact-head CI, Quality and LMS Quality all SUCCESS on `0547adbe718271d0f0b15349d6617662e0e49413` (Section 56).
+- PR #67 has no direct workflow runs returned for its own exact head `84a2d3a8778bd887796a19be35410654adffea70`; its code is included in the cumulative PR #68 head whose three checks passed. Do not describe that as an individual #67 run.
+- No code files changed during this source review. No migration, Test fixture, Storage operation, Render deploy, Production operation or PR merge occurred.
+
+**Single next action:** review PR #66's next-action selection and dashboard data-availability logic against its benchmark, focusing on deterministic priority, first-use behavior and failure/empty distinctions; make no change unless a concrete defect is demonstrated.
