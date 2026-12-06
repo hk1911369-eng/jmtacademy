@@ -774,3 +774,17 @@ Fetch the three workflow conclusions for exact head `487b575af9340c1b4336ef3f60b
 - No PR was merged. No Render deployment, Supabase operation, migration, student record access, payment operation or Production change occurred.
 
 **Next exact task:** continue the Student Today source-integrity audit at the authenticated profile/role boundary and the payment Server Action's enrollment fallback. Inspect how failed profile and enrollment lookups are represented, add regression coverage only for a demonstrated false-state or unsafe action, and keep the current PR #84 stacked/draft/unmerged until the upstream #66–#68 review and authenticated mobile/accessibility gates are satisfied.
+
+
+## 53. Payment Server Action enrollment fallback fail-closed correction — 6 December 2026 (Asia/Dhaka)
+
+- Continued the exact next audit task from Section 52: inspect the student profile/role gate and payment Server Action enrollment fallback.
+- Profile/role reads in the student dashboard, payment-review action and payment-settings action all deny access/redirect when the role cannot be verified. Source inspection found no role grant from missing profile data; no code change was made to that boundary.
+- Found a concrete fail-closed gap in `app/actions/payments.ts`: if the mode-aware enrollment query failed and its legacy-schema fallback also failed, the action discarded the fallback error and proceeded with `existingEnrollment=null`. This could misclassify unknown enrollment state as no enrollment in the initial-payment path.
+- Corrected the action to redirect with `payment_error=status_unavailable` when the fallback query also errors; added a student-facing message explaining that enrollment status could not be verified and no payment submission was made. Added a regression test in `tests/payment-proof.test.mjs`.
+- Exact commits: `af31ef79a38d1722be4bdb5e441b7e42f34d4ab9` (`app/actions/payments.ts`), `3345607dce980dbb80c166e822a7c823c7c77f73` (`app/student/page.tsx`), `2f6b486f79812ccd05bf7d5adf177f8f7f1ff278` (`tests/payment-proof.test.mjs`). Current code branch head: `2f6b486f79812ccd05bf7d5adf177f8f7f1ff278`.
+- Updated general benchmark Section 13 with an additional Server Action criterion: failed enrollment lookup plus failed fallback must not be treated as no enrollment. New benchmark blob `2ecd23094396d502f8bbe5c668602c544d53084e`; update commit `d232de7805b68df96e3ef8f0a4a42341affe7c08`.
+- Opened temporary validation-only PR #94 against main to trigger exact-head workflows for `2f6b486f79812ccd05bf7d5adf177f8f7f1ff278`. It is not a merge candidate; close it unmerged after all three workflows complete. Canonical implementation PR remains #84.
+- No payment was submitted, no database or Storage operation was made, and no real-money or Production action occurred.
+
+**Next exact action:** collect exact-head CI, Quality and LMS quality conclusions for `2f6b486f79812ccd05bf7d5adf177f8f7f1ff278` (PR #94). If all pass, close #94 unmerged and refresh PR #84. If any fail, inspect the exact failing job and repair only that cause. Then continue the Student Today source audit with the remaining profile/announcement/feedback and course-application reads, preserving the authenticated QA gate and all merge/release approvals.
