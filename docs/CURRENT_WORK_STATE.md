@@ -1622,3 +1622,34 @@ No Production change, deployment, merge, migration, secret change, payment activ
 
 ### Single next action
 **Resolve the QA sign-in discrepancy: confirm whether both isolated Teacher and Student QA sessions were actually signed in and saved.** If not, complete those two sign-in/save steps. Then verify the saved sessions and prove the QA server-side Supabase ref is the approved Test project before running the hosted Storage lifecycle matrix. Keep PR #73 draft.
+
+
+## 65. 6 December 2026 — QA session gate rechecked and setup reopened
+
+### Canonical continuity recovery
+- Recovered the live continuity branch as `docs/jmt-academy-project-north-star`, head `75b9dfdc25e3ae811fc43941700bbb6fa368506b`; its current handoff file blob before this update was `34a565e363bcd4cd62c3298825a9235913f14378`.
+- Re-read the three required documents from that branch:
+  - `docs/CURRENT_WORK_STATE.md`: blob `34a565e363bcd4cd62c3298825a9235913f14378`, latest recorded Section 64.
+  - `docs/JMT_ACADEMY_PROJECT_NORTH_STAR.md`: blob `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`.
+  - `docs/JMT_BEST_IN_CLASS_FEATURE_BENCHMARK_STANDARD_2026-11-14.md`: blob `525c4df279e770b830a66aa46975790d16d0462e`.
+- Reconfirmed repository default branch `main` at `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`. Governance branch `governance/founder-continuity-v2-clean` remains at `25c607e9baad032e3659ba80e69c9724ee1d06cd`; this is a separate documentation/PR #83 branch and does not supersede the operational handoff on `docs/jmt-academy-project-north-star`.
+- Current open PR search includes #66–#68, #73, #78, #81, #83, #84 and legacy #64. No PR merge was performed.
+
+### Exact next action from Section 64 — QA sign-in discrepancy
+- Re-read the TinyFish Browser Context Profile registry. The isolated admin, synthetic Teacher and synthetic Student profiles all still have empty `signed_in_sites`. Therefore the previous “Done” response did not result in verifiable saved QA sign-in state. No authenticated QA browser run was attempted.
+- Reopened the existing synthetic Teacher and synthetic Student setup pages against `https://jmtacademy-qa-20261116.onrender.com/login`. The setup pages are user-controlled: sign in to the matching synthetic account in each page and click **Save profile**. Setup pages were presented to the owner in this session. Do not ask for passwords in chat; do not call the manual save endpoint because the setup page itself saves.
+- Until both profiles appear with the QA domain in their saved sign-in state, do not run authenticated QA actions. After both are saved, verify QA's server-side Supabase project reference equals approved Test project `cullxqklmbdiosibgois` without exposing environment values. Only then may the hosted Storage lifecycle matrix begin.
+- QA-to-Test binding remains unproven. PR #73 remains draft/unmerged. The old Production Supabase project `jpoxrxjixkcgjqvyyznw` remains untouched.
+
+### PR #66 follow-on task and validation context
+- PR #66 remains open/draft/unmerged; exact head `347031b9484afe6769bfdaeb9d4d130bc25cfa29`. Its exact-head CI run `46043132167`, Quality run `46043132362`, and LMS Quality run `46043132448` are all completed SUCCESS.
+- The latest active operational next action remains the QA sign-in gate in Section 64; do not skip it to run hosted Storage tests. The PR #66 source/benchmark review remains queued after the QA gate and Storage verification path is resolved.
+- PR #66 discussion, review submissions and inline review threads returned empty arrays in the current GitHub queries.
+- PR #66's changed code and tests were inspected read-only in this session. No new code defect was established or changed. Its existing tests cover priority ordering, first-use path, no enrolled course, recommendation evidence, failed priority-source suppression and successful-empty versus failed section states; automated test source is not equivalent to running tests.
+
+### Session changes and test boundaries
+- Changed only this handoff file on `docs/jmt-academy-project-north-star`; no source code, migrations, fixtures, Auth identities, Storage objects, secrets, payments, Render configuration, deployments, PR descriptions, reviews or merge states changed.
+- No test, typecheck, lint, build, hosted Storage operation or deployment was run. Previously recorded GitHub Actions results were re-fetched, not rerun.
+- Render service metadata was not refreshed in this session; Section 64 remains the latest recorded Render deployment evidence.
+
+**Single next action:** complete and save the synthetic Teacher and synthetic Student QA sign-ins using the two setup pages presented in this session, then re-check the profile registry. Do not run authenticated Storage tests until both sign-ins are verifiable and the QA server-side Supabase ref is proven to equal `cullxqklmbdiosibgois`.
