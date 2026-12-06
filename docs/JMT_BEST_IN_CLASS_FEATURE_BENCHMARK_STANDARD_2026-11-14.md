@@ -498,3 +498,7 @@ A student dashboard is an operational record, not a decorative summary. A failed
 9. Exact-head CI, lint, typecheck and build must pass. Authenticated role, real-device mobile, screen-reader, network interruption and live financial reconciliation tests remain separate gates.
 
 These rules are grounded in the Student Today source review on 6 December 2026. They are not evidence that authenticated QA or hosted payment/storage E2E has been completed.
+
+
+### Additional Server Action boundary criterion (6 December 2026)
+A payment submission must not interpret a failed enrollment lookup plus a failed legacy-schema fallback as "no enrollment". The server action must stop before accepting a payment reference, return a recoverable status-unavailable result, and preserve the distinction between a verified no-row result and an errored query. Test this exact fallback-failure branch. Profile/role lookup failures must likewise deny role-protected operations; they must never grant access based on missing profile data.
