@@ -32,7 +32,7 @@ export function LessonResourceAccess({ resource }: { resource: {
     }
   }
 
-  return <div className="resource-access">
+  return <div className="resource-access" aria-busy={busy}>
     <div className="resource-links">
       <button type="button" className="quiet-button" disabled={busy} onClick={() => open('preview')}>
         {busy ? 'Preparing secure link…' : previewUrl ? 'Refresh preview link' : 'Open / preview'}
