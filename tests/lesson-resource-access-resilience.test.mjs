@@ -11,4 +11,5 @@ test('lesson resource preview recovers from rejected requests and always clears 
   assert.match(component, /This file is not available to your account/);
   assert.match(component, /disabled=\{busy\}/);
   assert.match(component, /role="status"/);
+  assert.match(component, /className="resource-access" aria-busy=\{busy\}/);
 });
