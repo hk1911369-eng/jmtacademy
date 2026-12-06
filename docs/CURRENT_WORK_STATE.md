@@ -1706,3 +1706,40 @@ No Production change, deployment, merge, migration, secret change, payment activ
 - This entry records the owner's confirmation separately from the automation's contrary observed state; neither is silently substituted for the other.
 
 **Single next action:** resolve the browser-session handoff mismatch. The owner should open each profile's **View profile** page and confirm that the QA domain is listed as a saved signed-in site for the correct Teacher/Student account (not merely that the setup page says Saved). If it is listed there but the registry/browser still opens as guest, the profile-session integration needs repair or a different owner-authorised Test-only E2E route. Only after an authenticated Teacher and Student session is independently verified, and QA's backend ref is proven to equal `cullxqklmbdiosibgois`, may hosted Storage tests proceed. Keep PR #73 draft/unmerged.
+
+
+## 68. 6 December 2026 — QA backend binding proven from Test logs; auth mailbox blocker isolated
+
+### QA → Test Supabase binding: VERIFIED
+- Confirmed Supabase project `cullxqklmbdiosibgois` is the approved `JMT Test` project, region `ap-south-1`, status `ACTIVE_HEALTHY`. No SQL, Auth or Storage operation was run against old Production project `jpoxrxjixkcgjqvyyznw`.
+- Re-fetched the Render QA service deployment list. The live QA deployment is `dep-dc26hemk1f9s73c9k18g`, commit `88daa1381712b0b0e4fc228e17aed9979c0fe5b5`, on the QA service's `feat/student-academic-calendar` branch.
+- Inspected source at that exact deployed commit:
+  - `app/api/health/route.ts` creates the server Supabase client and performs a harmless `courses.select('id').limit(1)`.
+  - `lib/supabase/server.ts` constructs that client from server environment `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+  - `lib/supabase/public.ts` is marked `server-only`; therefore the absence of a project URL in public JS assets is expected and is not evidence of a missing configuration.
+- Called the QA public health endpoint at `https://jmtacademy-qa-20261116.onrender.com/api/health`. It returned `status: ok`, `database: reachable`, timestamp `2026-12-06T15:21:09.629Z`.
+- Queried only the approved Test project's Supabase edge logs for the narrow interval `15:20:30Z–15:21:40Z`. The Test project logged two matching `GET /rest/v1/courses?select=id&limit=1` requests at `15:21:08.475Z` and `15:21:09.638Z`, with:
+  - request host `cullxqklmbdiosibgois.supabase.co` and project identifier `cullxqklmbdiosibgois`;
+  - `request.cf.asOrganization = Render`;
+  - user agent `node` and client `supabase-ssr/0.6.1 createServerClient`;
+  - HTTP 200 responses.
+- The matching route implementation, exact QA health-call timestamp, Render-originated requests and Test-project request host together establish that the deployed QA server is configured against approved Test project `cullxqklmbdiosibgois`. The backend-binding gate is now **VERIFIED**. No environment value, anon key, token, cookie or secret was read or exposed.
+
+### Why Teacher/Student browser sign-in still cannot be completed from available connected access
+- Rechecked Test-only Auth/profile metadata without returning email addresses: exactly one active profile exists for each role (admin, teacher, student); all three Auth users have confirmed email, are not banned and are not deleted.
+- Compared only whether each synthetic account's mailbox matches the connected Gmail mailbox. The admin account matches the connected Gmail inbox; synthetic Teacher and Student each use a different mailbox. Gmail search found Supabase reset/confirmation messages delivered to the connected admin inbox, not evidence of access to the separate Teacher/Student mailboxes.
+- TinyFish's profile registry still reports no saved QA sign-in for either synthetic Teacher or Student browser profile. Independent browser runs remain guest/unauthenticated. This is consistent with the connected automation context lacking the Teacher/Student mailbox credentials; it does not prove the owner's personal browser is signed out.
+- No passwords, reset links or one-time codes were retrieved, requested in chat, reset or changed. No auth identity/session was created or modified. No attempt was made to impersonate a user or bypass Auth/RLS.
+
+### Storage configuration and fixture readiness — read-only inspection
+- Approved Test Storage buckets include private `offline-class-recordings` with a 100 MiB object limit and video MIME allowlist (MP4, WebM, QuickTime).
+- Existing RLS policies require assigned offline-batch staff to upload only into the matching active batch/class path after the class has ended and is not cancelled; reads require a published, non-expired recording plus either batch-management permission or the active offline-recording entitlement. The policy checks were inspected only; no policy was modified.
+- Test fixture counts: one `offline_batches` row, one `live_classes` row, zero `offline_class_recordings` metadata rows and zero `offline-class-recordings` Storage objects. The fixture exists, but there is no recording object/metadata yet.
+- Storage lifecycle tests remain **NOT RUN**. No Storage object was uploaded, fetched, replaced or deleted. No signed URL was minted. Do not claim playback/Range or entitlement denial was runtime-verified.
+
+### Work and verification boundary
+- Read-only: Render deployment metadata, GitHub source at the exact QA deployed commit, QA health endpoint, Test-project edge logs, Test Auth role/status aggregates, Storage bucket configuration and policy definitions, fixture counts, and connected Gmail message summaries.
+- No source, migration, database row, Auth identity, credential, Storage object, Render setting, deployment, PR, review or merge state was changed. No Production resource or project was touched.
+- No tests, typecheck, lint, build or GitHub Actions workflow was run. The health endpoint and correlated Test logs are live integration evidence, not a full E2E suite.
+
+**Single next action:** obtain a legitimate authenticated session for the synthetic Teacher and Student accounts. The connected Gmail account is the Test admin mailbox only; the two test roles use separate mailboxes, and no passwords or mailbox access are available in the connected tools. Do not reset their passwords or bypass Auth/RLS. Once the owner connects the two test mailboxes or supplies an owner-approved, non-secret test-auth mechanism, authenticate both roles in the isolated QA browser and then run the hosted Storage lifecycle matrix. Keep PR #73 draft/unmerged.
