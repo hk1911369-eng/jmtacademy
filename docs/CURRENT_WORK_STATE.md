@@ -1930,3 +1930,35 @@ No Production change, deployment, merge, migration, secret change, payment activ
 - PR #96 remains the separate source-backed HSC curriculum inventory, open/draft/unmerged. PR #73 remains blocked on authenticated Test Storage lifecycle evidence and draft/unmerged.
 
 **Next action:** finish exact-head validation for PR #97 via PR #98; fix any failures, then close PR #98 unmerged. Continue the Student Today stack review from the top of the #66–#68 → #84 → #97 chain, and select the next non-duplicative Learning Experience OS slice. Keep PR #78 as a parallel overlapping candidate until the stack is reconciled; do not merge or deploy any of these draft branches prematurely.
+
+
+## 75. 6 December 2026 — Student Today validation closed; public offline-recording eligibility copy corrected
+
+### Recovery and validation state
+- Recovered the canonical repository `hk1911369-eng/jmtacademy/jmtacademy`, default branch `main`, and all three continuity documents from the existing `docs/jmt-academy-project-north-star` branch. Live documentation branch head at recovery: `2859fff60f8bed196e91c174ef084373425f01eb`; current-work-state blob read before this append: `fc9a93b134118be1d1d5de3faa3f5ad743be88f1`.
+- Current `main` is `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`. It is two documentation-only commits ahead of the Student Today validation stack's merge base `141d49343d80452c0871cec77fbc02367346e847` (new handoff and Learning Journey design brief). The stack has 140 commits ahead / 2 behind main; the two behind paths are docs only, not app code.
+- Refreshed PR #66, #67, #68, #78, #84, #97 and #98. #66–#68 remain a sequential Student Today feature chain; #78 and #84 are overlapping sibling fixes for resume-evidence/source failures, so do not stack both alternatives. #84 is the selected broader reliability layer; #97 adds profile/account and payment-detail fail-closed safeguards on top of #84.
+- Exact-head PR #98 validation commit `c2f3725374a2a083a9c915e9189f9c02189f369e`: CI `47670945486`, LMS Quality `47670945335`, and Quality `47670945427` all completed successfully. The successful jobs covered dependency installation, tests, ESLint, TypeScript, production build and production dependency audit. PR #98 was then closed unmerged at 16:12:29Z; it was validation-only. PR #97 remains open/draft/unmerged on the same head. No merge or deployment occurred.
+
+### New Learning Experience OS correction in PR #65
+- Reviewed the new Course-to-Lesson design brief on `main` against the public course detail route `app/courses/[slug]/page.tsx` and established offline-recording entitlement rules.
+- Found a real policy/copy defect: the public offline-format card promised that all active offline students receive free recordings, omitting the required approved academy roll number and batch/class/entitlement checks.
+- Extended the existing PR #65 eligibility-copy correction (rather than opening a duplicate PR) on branch `feat/jmt-learning-experience-os-first-pass`:
+  - Updated `app/courses/[slug]/page.tsx` to say: “Eligible physical offline students with an academy-approved roll number may access missed-class recordings free of charge, subject to batch, class and entitlement checks.”
+  - Added `tests/offline-recording-public-copy.test.mjs` to assert the eligibility wording and prevent the old blanket promise from returning.
+- Commits: `b91ed40cde06857409b1ae1344ab3cd8a0a20aea` (initial copy adjustment), then `653c3414089ca6680a2e02999ebe2487a2ae0677` (final precise wording), then `8abc8193c726b34518134f4e8cc71847c30a3c38` (test). Latest branch head `8abc8193c726b34518134f4e8cc71847c30a3c38`; page blob `01dec405f75ccb2daf965cc0c4d2fa30971b0ccc`; test blob `66dbe2da43c22b32f8a15d90690748046d766159`.
+- PR #65 remains open/draft/unmerged, currently 7 files, 45 additions / 4 deletions, GitHub mergeable. It is two commits behind current main only because main has two docs-only commits; do not merge without normal review and release approval. No PR comments, submitted reviews or inline review threads were present when checked.
+- Exact-head GitHub Actions for `8abc8193c726b34518134f4e8cc71847c30a3c38`: CI run `47671833566` and LMS Quality run `47671833560` completed successfully. Quality run `47671833700` had passed dependency installation, regression tests, ESLint and TypeScript and was still running the production build; dependency audit had not started at the last check. Do not call all three workflows passed until the final Quality result is fetched.
+- Read both changed files back from GitHub and verified the new text/test are present. No local test/build was run in this environment.
+
+### Render deployment state rechecked
+- Workspace `tea-dbn7i7lbedkc73fshc40`; QA service `jmtacademy-qa-20261116` remains on `feat/student-academic-calendar`, auto-deploy off, previews off, URL `https://jmtacademy-qa-20261116.onrender.com`. Latest live QA deploy is commit `88daa1381712b0b0e4fc228e17aed9979c0fe5b5`.
+- Primary `jmtacademy-web` remains on `main`, auto-deploy on commit, URL `https://jmtacademy-web.onrender.com`; latest live deploy is main commit `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`.
+- Legacy `jmtacademy` remains on `main`, auto-deploy when checks pass, URL `https://sanjay-kumar-chemistry-lms.onrender.com`; latest live deploy is also `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`.
+- No Render configuration, deployment, environment variable, Supabase project, migration, payment record, Auth session, Storage object, secret or Production resource was changed.
+
+### Work boundary and next action
+- PR #73 remains blocked on owner-authorised authenticated Test Storage lifecycle evidence; no migrations/fixtures/index work was repeated. PR #96 remains a partial HSC 2028 source inventory, not a complete Curriculum Atlas; both remain draft/unmerged.
+- No merge, Production release, QA release, Supabase mutation, payment mutation or access-control bypass occurred.
+
+**Next action:** fetch the terminal result for PR #65 exact-head Quality run `47671833700`; if successful, reconcile its diff against current main and continue the Course-to-Lesson mobile/accessibility audit without merging or deploying.
