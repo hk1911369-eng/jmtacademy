@@ -38,3 +38,12 @@ test('student dashboard distinguishes an unavailable profile read from a non-stu
   assert.ok(page.includes("if (!profile) redirect('/portal')"));
   assert.ok(page.includes("if (profile.role !== 'student') redirect('/portal')"));
 });
+
+test('student dashboard withholds tuition payment when only legacy enrollment fields are available', async () => {
+  const page = await readFile(new URL('../app/student/page.tsx', import.meta.url), 'utf8');
+  assert.ok(page.includes('const enrollmentPaymentDetailsUnavailable = Boolean(enrollmentResult.error)'));
+  assert.ok(page.includes('enrollmentPaymentDetailsUnavailable ? null : enrollment?.delivery_mode'));
+  assert.ok(page.includes('Enrollment format and tuition details unavailable'));
+  assert.ok(page.includes('Do not submit a tuition payment until the academy confirms the correct details.'));
+  assert.ok(page.includes('enrollmentPaymentDetailsUnavailable ? <p className="form-error"'));
+});
