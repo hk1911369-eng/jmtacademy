@@ -1653,3 +1653,31 @@ No Production change, deployment, merge, migration, secret change, payment activ
 - Render service metadata was not refreshed in this session; Section 64 remains the latest recorded Render deployment evidence.
 
 **Single next action:** complete and save the synthetic Teacher and synthetic Student QA sign-ins using the two setup pages presented in this session, then re-check the profile registry. Do not run authenticated Storage tests until both sign-ins are verifiable and the QA server-side Supabase ref is proven to equal `cullxqklmbdiosibgois`.
+
+
+## 66. 6 December 2026 — saved QA sessions did not authenticate; QA binding still blocked
+
+### Owner response and live browser evidence
+- The owner reported that the synthetic Teacher profile `prof_d2ce017ae993446c` and synthetic Student profile `prof_7f52f4869d3c4f30` had each been saved for the QA host.
+- Rechecked the TinyFish profile registry. Both profiles exist, but both still report an empty `signed_in_sites` list. This registry result alone is not treated as proof of sign-in.
+- Ran one read-only browser check against the QA login page using the synthetic Teacher profile. The run completed and showed the guest/unauthenticated UI on `/login`, `/`, `/about`, `/help` and `/courses`; it did not identify a signed-in account or role. No form was submitted and no application data was changed.
+- No safe public diagnostics/about page exposed the configured Supabase project reference. The QA-to-Test backend binding therefore remains **UNVERIFIED**.
+- Reopened the existing Teacher and Student profile setup pages against the QA login page. The owner must actually sign in to the matching synthetic account inside each setup page, then click **Save profile**. The fresh setup links were provided in chat and are not copied into this repository. Do not ask for passwords in chat or invoke the manual save endpoint.
+
+### Render QA service read-only check
+- Confirmed Render workspace `tea-dbn7i7lbedkc73fshc40` and QA web service `jmtacademy-qa-20261116` (`srv-dbt15jt6e07s73b50l50`).
+- Service metadata: branch `feat/student-academic-calendar`, auto-deploy off, free plan, URL `https://jmtacademy-qa-20261116.onrender.com`. No service setting or deployment was changed.
+- Render returned only environment-variable names: `APP_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SUPABASE_URL`. Values were not retrieved. The presence of the variable names does not prove that the URL points to approved Test project `cullxqklmbdiosibgois`.
+- No environment values, secrets, or credentials were copied into this handoff.
+
+### Storage and code gates
+- Hosted Storage lifecycle matrix remains **NOT RUN**: no upload, metadata publication, eligible student GET/Range, negative-role denial, signed-link expiry/cache, revocation, interruption or resumable-upload test was attempted.
+- Existing approved migrations `20261126072557` and `20261126073045`, synthetic fixtures and ten FK indexes remain completed; none were repeated.
+- PR #73 remains draft/unmerged. No PR was merged and no Production resource or old Production Supabase project was touched.
+
+### Session scope and verification
+- Read-only TinyFish profile/browser inspection and Render service/environment-key-name inspection; the only browser run was a guest-state check.
+- No source files, migrations, database rows, Storage objects, Auth identities, secrets, payment settings, Render configuration, deployments, PR descriptions, branches, reviews or merge states were changed.
+- No test, typecheck, lint, build or GitHub Actions workflow was run. No Production verification is claimed.
+
+**Single next action:** complete actual sign-in and Save profile in both newly reopened QA setup pages, then re-check that the sessions authenticate as the intended synthetic Teacher and Student. After that, prove the QA server-side Supabase project ref equals approved Test project `cullxqklmbdiosibgois` without exposing any environment value. Only after both gates pass may the hosted Storage lifecycle matrix run. Keep PR #73 draft/unmerged.
