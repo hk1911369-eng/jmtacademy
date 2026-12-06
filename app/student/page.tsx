@@ -29,8 +29,21 @@ export default async function StudentDashboard({ searchParams }: { searchParams:
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect('/login');
-  const { data: profile } = await supabase.from('profiles').select('full_name,phone,role,student_code,guardian_name,guardian_phone,college_name,location,avatar_path,admission_date,date_of_birth,gender,blood_group,emergency_contact').eq('id', user.id).single();
-  if (profile?.role !== 'student') redirect('/portal');
+  const { data: profile, error: profileError } = await supabase.from('profiles').select('full_name,phone,role,student_code,guardian_name,guardian_phone,college_name,location,avatar_path,admission_date,date_of_birth,gender,blood_group,emergency_contact').eq('id', user.id).single();
+  if (profileError) {
+    return <main className="auth-shell">
+      <section className="auth-card">
+        <Link href="/" className="back-link">← JMT Academy home</Link>
+        <span className="auth-kicker">STUDENT PORTAL</span>
+        <h1>Dashboard temporarily unavailable</h1>
+        <p className="form-error" role="status" aria-live="polite">Your account role could not be verified. Student records and payment actions are hidden until account access can be confirmed. Refresh to try again.</p>
+        <p><Link href="/student">Retry dashboard</Link></p>
+        <p className="auth-foot"><Link href="/login">Sign in again</Link></p>
+      </section>
+    </main>;
+  }
+  if (!profile) redirect('/portal');
+  if (profile.role !== 'student') redirect('/portal');
   const { data: avatarData } = profile?.avatar_path ? await supabase.storage.from('student-avatars').createSignedUrl(profile.avatar_path, 1800) : { data: null };
   const avatarUrl = avatarData?.signedUrl ?? null;
 
