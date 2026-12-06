@@ -1681,3 +1681,28 @@ No Production change, deployment, merge, migration, secret change, payment activ
 - No test, typecheck, lint, build or GitHub Actions workflow was run. No Production verification is claimed.
 
 **Single next action:** complete actual sign-in and Save profile in both newly reopened QA setup pages, then re-check that the sessions authenticate as the intended synthetic Teacher and Student. After that, prove the QA server-side Supabase project ref equals approved Test project `cullxqklmbdiosibgois` without exposing any environment value. Only after both gates pass may the hosted Storage lifecycle matrix run. Keep PR #73 draft/unmerged.
+
+
+## 67. 6 December 2026 — both claimed QA sign-ins independently checked; browser sessions remain guest
+
+### Owner confirmation and independent checks
+- The owner explicitly confirmed that both synthetic Teacher and Student sign-ins were completed and saved, and that the accounts appeared available in the setup flow.
+- Re-read TinyFish's live profile registry after that confirmation. The Teacher profile `prof_d2ce017ae993446c` and Student profile `prof_7f52f4869d3c4f30` both still report `signed_in_sites: []`; neither registry entry records the QA host.
+- Despite the registry mismatch, honored the owner's explicit confirmation and ran one read-only authenticated-state check with each exact profile against the QA service.
+- Teacher run `395d5598-e90c-4d89-8cfe-5bdd4afe81a6` completed. It displayed the guest/login UI, including `Student login` and `Start your enrolment`; no authenticated identity, Teacher role, dashboard or backend project ref was available. The automation also reported no connected credentials in that isolated browser context.
+- Student run `784f8413-4ca7-4f04-89af-eca84b460fc4` completed. It displayed the public guest homepage with `Student login` and `Start your enrolment`; no authenticated identity, Student role, dashboard or backend project ref was available. The automation also reported no credentials in that isolated browser context.
+- These results establish that the two automation runs were unauthenticated. They do not establish that the owner's own browser/device is signed out; the saved profile setup flow and the isolated automation browser may not be sharing the expected authenticated cookie/session. The discrepancy remains unresolved.
+- No forms were submitted; no login credentials were requested or accessed; no user or course data was changed.
+
+### QA backend binding and Storage
+- QA server-side Supabase project binding remains **UNVERIFIED**. Neither guest browser run could expose a safe authenticated diagnostics result; Render exposes only environment-variable names, not values.
+- Do not infer that QA points to Test merely because the approved Test project `cullxqklmbdiosibgois` is healthy.
+- Hosted Storage lifecycle matrix remains **NOT RUN**. No Storage upload, metadata publication, student GET/Range, negative-role denial, signed-link expiry/cache, revocation or resumable-upload operation was attempted.
+- PR #73 remains draft/unmerged. No migration was repeated, no Production service/project was touched and no deployment occurred.
+
+### Session scope
+- Live TinyFish profile registry check plus two completed read-only browser identity checks. No source code, database, Auth, Storage, secrets, Render settings, deployment, PR, branch, review or merge state was changed.
+- No test, typecheck, lint, build or GitHub Actions workflow was run.
+- This entry records the owner's confirmation separately from the automation's contrary observed state; neither is silently substituted for the other.
+
+**Single next action:** resolve the browser-session handoff mismatch. The owner should open each profile's **View profile** page and confirm that the QA domain is listed as a saved signed-in site for the correct Teacher/Student account (not merely that the setup page says Saved). If it is listed there but the registry/browser still opens as guest, the profile-session integration needs repair or a different owner-authorised Test-only E2E route. Only after an authenticated Teacher and Student session is independently verified, and QA's backend ref is proven to equal `cullxqklmbdiosibgois`, may hosted Storage tests proceed. Keep PR #73 draft/unmerged.
