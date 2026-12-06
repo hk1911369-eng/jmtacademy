@@ -2163,3 +2163,27 @@ No Production change, deployment, merge, migration, secret change, payment activ
 - **Not performed:** browser/device QA, authenticated synthetic-student login, PR preview creation, Render service inspection, local test/build, deployment, merge or source changes.
 - **Blocker:** owner confirmation is required before using Render workspace `tea-dbn7i7lbedkc73fshc40` for service-scoped QA inspection. The saved synthetic-student profile was previously unauthenticated; do not repeat that signed-out run or ask for passwords/JWTs in chat.
 - **Single next action:** obtain explicit confirmation to use Render workspace `My Workspace` (`tea-dbn7i7lbedkc73fshc40`), then inspect the QA service and determine a safe PR #99 preview route without touching Production.
+
+
+## 84. 6 December 2026 — Repeated recovery and unresolved Render workspace approval
+
+### Live evidence refresh
+- Recovered canonical repository `hk1911369-eng/jmtacademy`; it remains public, default branch `main`, and repo permissions report admin/push access.
+- Re-fetched all three canonical documents from `docs/jmt-academy-project-north-star`: handoff pre-update blob `4c4b02b61419e5adf84e4c2fa9a93b65d0681603`; North Star blob `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`; benchmark standard blob `525c4df279e770b830a66aa46975790d16d0462e`. Section 83 remains the latest saved checkpoint before this update.
+- Branch inventory confirms the canonical docs branch and PR #99 feature branch still exist. Latest commit search continues to show main at `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`; no newer main commit surfaced.
+- Open PR search returned #64, #99, #65, #97, #96, #83, #84, #73, #81, #78, #68, #67, #66 and older open PRs. No merge or branch update was performed.
+
+### Exact-head PR #99 status
+- PR #99 remains open/draft/unmerged/mergeable with 2 changed files, 34 additions and 7 deletions. The known head remains `901227d57b158d3e371af56fb34656b4e0b58cd8`.
+- Exact-head workflows still report success: CI `47672940048`, LMS Quality `47672940154`, Quality `47672940151`.
+- PR #99 comment/review/thread queries returned 0 comments, 0 submitted reviews and 0 inline review threads.
+- PR #73 remains open/draft/unmerged/mergeable (14 changed files; no new Storage evidence). PR #64 remains open/draft/unmerged and `mergeable=false` (19 changed files). No PR changed in this session.
+
+### Approval boundary and work performed
+- The prior assistant explicitly asked the owner to confirm use of Render workspace `My Workspace` (`tea-dbn7i7lbedkc73fshc40`) for service-scoped QA inspection. The latest user message repeated the master project prompt but did not explicitly confirm that workspace selection. Therefore no Render service-level call was made; no service or deploy configuration was read or changed.
+- No local tests/build, browser/device QA, authenticated synthetic login, PR preview, Render deploy, Supabase operation, migration, Auth/Storage access, payment operation, secret access, PR edit or merge was performed.
+- The prior synthetic-student browser profile remains known to be unauthenticated; do not repeat the signed-out run or ask for passwords/JWTs in chat.
+- No Production/QA deployment state was freshly verified in this session. Section 80 is historical only.
+
+### Single next action
+- Obtain explicit owner confirmation to use Render workspace `My Workspace` (`tea-dbn7i7lbedkc73fshc40`); after confirmation, inspect service inventory/configuration read-only and identify a safe PR #99 QA-preview path. This approval is only for workspace/service inspection, not Production deployment or configuration changes.
