@@ -1588,3 +1588,37 @@ No Production change, deployment, merge, migration, secret change, payment activ
 
 ### Single next action
 **Confirm whether both isolated QA setup pages were completed with sign-in and Save profile; then re-check the profile registry.** If either sign-in remains absent, stop and ask the owner to complete that specific setup. Once both sessions are verifiable, prove the QA server-side Supabase ref is the approved Test project before running the hosted Storage lifecycle matrix. Keep PR #73 draft/unmerged.
+
+
+## 64. 6 December 2026 — second continuation recovery and live-state check
+
+### Canonical source verification
+- Fetched all three canonical documents again from `docs/jmt-academy-project-north-star`: `docs/CURRENT_WORK_STATE.md` blob `ad328d73134005a859b11a3f376907f830e61765`, North Star blob `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`, benchmark standard blob `525c4df279e770b830a66aa46975790d16d0462e`.
+- Documentation branch head is `45fbf9673b60c1a367860456edfc23af7988c882`; default `main` head is `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`.
+- PR #64 head matches the documentation branch at `45fbf9673b60c1a367860456edfc23af7988c882`; it remains open, draft, unmerged and not mergeable, with 19 changed files and an older base `141d49343d80452c0871cec77fbc02367346e847`.
+
+### PR / code evidence
+- Current open-PR search returned 25 entries. The active stack remains #66 → #67 → #68; #73 is stacked on #68. PR #78 and #84 are parallel changes based on #68 and overlap on Student Today resume-availability fail-closed behavior; reconcile before either is treated as a superset.
+- Exact PR heads rechecked: #66 `347031b9484afe6769bfdaeb9d4d130bc25cfa29`; #67 `84a2d3a8778bd887796a19be35410654adffea70`; #68 `0547adbe718271d0b0f15349d6617662e0e49413`; #73 `ed7eda05e944c274511e79205fc446faa8153470`; #78 `791a8b2b8632176b6f8da24177d1220acad41455`; #81 `0ad17e900f356df45608ebf3c631060029edfbd1`; #83 `6b9cd62066079be2f9aaa9c2bfa745b916d4ebdb`; #84 `db72c333af901865b9cec819f96f3dab6a5eddd2`.
+- #73 changed paths rechecked: offline academy actions/pages, upload/access components, benchmark doc, two already-applied migrations and entitlement tests. #78 changed paths: Student page, learning dashboard and next-action test. #84 changed paths: learning actions/pages/dashboard, benchmark doc, availability module and availability/playback tests. #81 is one benchmark-audit document.
+- #73 remains open/draft/unmerged/mergeable; #81, #83, #84 also open/draft/unmerged/mergeable. #64 remains not mergeable. No merges or deployments were initiated.
+- #73 exact-head workflows remain CI `46858526386`, Quality `46858526405`, LMS Quality `46858526382`, all completed successfully. #81 exact-head workflows remain CI `46637623857`, Quality `46637623679`, LMS Quality `46637623676`, all completed successfully. Fresh exact-head pull_request workflow queries for #67 and #68 returned no workflow runs. These are absence-of-evidence results, not successful checks.
+- PR #73, #78 and #84 issue comments and review submissions returned empty arrays. No review/comment state was inferred for PRs not queried in this pass.
+
+### Render deployment state rechecked (read-only)
+- QA service `jmtacademy-qa-20261116` (`srv-dbt15jt6e07s73b50l50`) is live, free plan, branch `feat/student-academic-calendar`, auto-deploy off, URL `https://jmtacademy-qa-20261116.onrender.com`; latest listed live deployment `dep-dc26hemk1f9s73c9k18g` at commit `88daa1381712b0b0e4fc228e17aed9979c0fe5b5`.
+- Production service `jmtacademy-web` (`srv-dbs2jbm7bikc73ee5c10`) is live on `main`, auto-deploy on; latest listed live deployment `dep-dc5gns0473hc73ann4ug` at `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`.
+- Legacy service `jmtacademy` / old onrender URL (`srv-dbn8v2hsrm7s738nntrg`) is live on `main`, auto-deploy on after checks; latest listed live deployment `dep-dc5gol3rjlhs738viekg` at the same `e6c7fb6` commit.
+- No Render service settings or deploys were changed.
+
+### Auth / Storage gate
+- Rechecked TinyFish browser-session registry after the owner's “Done” response. Admin, synthetic Teacher and synthetic Student isolated browser contexts all still show empty `signed_in_sites`; no authenticated QA run is authorised by the available saved-session evidence. The user has not yet clarified whether both QA setup pages were signed into and saved or merely opened.
+- QA-to-Test Supabase server-side binding remains unproven. Public configuration and Render metadata do not expose a safe verified project-ref proof. Do not write to Storage or attempt authenticated E2E until both the QA sign-in sessions are verifiable and QA backend binding is proven to approved Test ref `cullxqklmbdiosibgois`.
+- Hosted Storage lifecycle matrix remains NOT RUN. No upload, metadata, GET/Range, denial, signed-link expiry/cache, interrupted upload, cleanup or resumable upload was attempted.
+
+### Session changes and tests
+- This session was read-only except for this handoff append. No source, migrations, data, Storage, Auth, secrets, payments, Render config, deployments, PRs, reviews or merge states were changed.
+- No test, lint, typecheck, build or workflow was run. Previously recorded workflow results above were re-fetched, not rerun.
+
+### Single next action
+**Resolve the QA sign-in discrepancy: confirm whether both isolated Teacher and Student QA sessions were actually signed in and saved.** If not, complete those two sign-in/save steps. Then verify the saved sessions and prove the QA server-side Supabase ref is the approved Test project before running the hosted Storage lifecycle matrix. Keep PR #73 draft.
