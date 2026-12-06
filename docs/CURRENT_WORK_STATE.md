@@ -3,9 +3,9 @@
 > **This is the one authoritative, replaceable handoff for the active work.**
 > Update this file whenever a meaningful task starts, changes, finishes, is blocked, or a new feature request is accepted. Replace the previous active-task state; do not leave stale “next task” instructions active. Keep durable product requirements in the North Star and benchmark standard, not duplicated here.
 
-**Last updated:** 21 November 2026, 16:15 (Asia/Dhaka; Student Today source-failure correction, isolated QA deployment, live health check and GitHub state refreshed)
+**Last updated:** 6 December 2026 (Asia/Dhaka; cumulative Student Today exact-head validation completed and temporary PR #95 closed unmerged)
 **Canonical repository:** https://github.com/hk1911369-eng/jmtacademy  
-**Branch containing this handoff:** `docs/jmt-academy-project-north-star`
+**Branch containing this handoff:** `governance/founder-continuity-v2-clean`
 
 ## 0. Mandatory resume protocol — read before doing anything
 At the start of every JMT work session, including a new chat:
@@ -836,3 +836,39 @@ Fetch the three workflow conclusions for exact head `487b575af9340c1b4336ef3f60b
 - No local test runner, authenticated browser, owner-controlled Test Auth session, hosted Supabase Storage E2E, migration, payment submission, Render deploy or Production operation was performed.
 
 **Single next action:** poll exact-head workflows for PR #95 commit `0547adbe718271d0f0b15349d6617662e0e49413`. If all three succeed, close PR #95 unmerged and continue the Student Today stack review with PR #66–#68; if any fail, inspect that exact workflow/job log and fix only the demonstrated defect. Keep PRs #66–#68/#73/#78/#84/#81/#83 draft/unmerged; keep all authenticated QA and Storage E2E blockers explicit. The market benchmark/design-spec gate still requires the owner's review of the matched-task evidence before the next product direction is committed.
+
+
+## 56. Cumulative Student Today stack validation completed — 6 December 2026 (Asia/Dhaka)
+
+### Canonical records and repository state
+- Re-fetched the three required canonical records from `governance/founder-continuity-v2-clean`:
+  - `docs/CURRENT_WORK_STATE.md`: pre-update blob `1a1d4db0a1c629b06bc8e423ad5d251b15aa8d1b`; it contains Sections 53–55, but its opening metadata still said 21 November and Section 55's next action was stale. This Section 56 supersedes that next action.
+  - `docs/JMT_ACADEMY_PROJECT_NORTH_STAR.md`: blob `c08f794068c7adb2aa8b1707cd2f2407e4bbff11`.
+  - `docs/JMT_BEST_IN_CLASS_FEATURE_BENCHMARK_STANDARD_2026-11-14.md`: blob `2ecd23094396d502f8bbe5c668602c544d53084e`.
+- Governance branch `governance/founder-continuity-v2-clean` is the head of PR #83 at `f0c0fbd0c0a16196088f898cc403d3b27a2f76f9`; PR #83 remains open/draft/unmerged. Its exact-head CI, Quality checks and LMS quality checks are all SUCCESS (runs `47662456992`, `47662457091`, `47662457026`).
+- Canonical `main` remains `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`; no PR was merged.
+
+### Exact-head validation PR #95 — completed and closed
+- Refreshed PR #95: it was open/draft/unmerged, based on `main`, head `feat/student-academic-calendar` at exact SHA `0547adbe718271d0f0b15349d6617662e0e49413`. Its stated purpose was temporary validation of the cumulative PR #66–#68 stack, not a merge candidate.
+- Polled exact-head workflows for `0547adbe718271d0f0b15349d6617662e0e49413`. All three completed SUCCESS:
+  - CI run `47664158796`.
+  - Quality checks run `47664158735`.
+  - LMS quality checks run `47664158811`.
+- Closed PR #95 using GitHub after all three exact-head results were confirmed. Read-back shows PR #95 is `closed`, `merged=false`, head SHA unchanged. URL: https://github.com/hk1911369-eng/jmtacademy/pull/95.
+- This is automated exact-head validation only; it does not prove authenticated role QA, mobile/accessibility, hosted Storage E2E or Production behavior.
+
+### Current Student Today stack
+- PR #66: https://github.com/hk1911369-eng/jmtacademy/pull/66 — open/draft/unmerged/mergeable; base `main`; head `347031b9484afe6769bfdaeb9d4d130bc25cfa29`. Exact-head CI `46043132167`, Quality `46043132362`, LMS Quality `46043132448` all SUCCESS.
+- PR #67: https://github.com/hk1911369-eng/jmtacademy/pull/67 — open/draft/unmerged/mergeable; stacked on PR #66; head `84a2d3a8778bd887796a19be35410654adffea70`. No direct exact-head workflow runs were returned for this SHA. The cumulative PR #68 head above passed all three checks, but this is not a separate PR #67 exact-head run.
+- PR #68: https://github.com/hk1911369-eng/jmtacademy/pull/68 — open/draft/unmerged/mergeable; stacked on PR #67; head `0547adbe718271d0f0b15349d6617662e0e49413`. Its cumulative exact-head validation is now green via the three runs listed above.
+- PR #84: https://github.com/hk1911369-eng/jmtacademy/pull/84 — open/draft/unmerged/mergeable; stacked on PR #68; head `2f6b486f79812ccd05bf7d5adf177f8f7f1ff278`; its exact-head CI, Quality and LMS Quality were previously verified SUCCESS (runs `47662345555`, `47662345666`, `47662345565`). PR #84 includes the Student Today source-failure and payment enrollment-fallback fail-closed corrections.
+- PR #73: https://github.com/hk1911369-eng/jmtacademy/pull/73 — open/draft/unmerged/mergeable; head `ed7eda05e944c274511e79205fc446faa8153470`; all three exact-head workflows SUCCESS (CI `46858526386`, Quality `46858526405`, LMS Quality `46858526382`). Hosted Storage evidence remains blocked as described in Section 5; do not repeat completed Test migrations/fixtures/indexes.
+- PR #81: https://github.com/hk1911369-eng/jmtacademy/pull/81 — open/draft/unmerged/mergeable; head `0ad17e900f356df45608ebf3c631060029edfbd1`; all three exact-head workflows SUCCESS (CI `46637623857`, Quality `46637623679`, LMS Quality `46637623676`). Its market benchmark report still requires owner review of matched-task evidence and acceptance criteria before the next product/design direction is committed.
+- PR #66, #67, #68, #73, #81, #83 and #84 have no submitted reviews, inline review threads or issue comments returned by the current GitHub review/comment queries. Their draft status remains intentional; automated checks are not owner approval.
+
+### Deployment and verification boundaries
+- The latest Render state recorded in Section 54 remains the available deployment evidence: primary and legacy services are LIVE on canonical `main` SHA `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`; isolated QA service is LIVE on older commit `88daa1381712b0b0e4fc228e17aed9979c0fe5b5`, not the current PR #84 head. No new deployment or live health request was performed in this validation step.
+- No authenticated owner-controlled browser session, role-based E2E, real-device mobile, keyboard/screen-reader or constrained-network verification was performed.
+- No Supabase migration, hosted Storage operation, payment submission, Production setting change, Render deployment, PR merge or Production release occurred.
+
+**Single next action:** perform a code-level, stack-aware review of PR #66–#68 (starting with the cumulative PR #68 diff and its learning calendar/data-source boundaries), compare each change against the recorded benchmark and acceptance criteria, and identify only concrete correctness/security/accessibility defects. Do not merge; preserve the authenticated/mobile/accessibility QA gates.
