@@ -1388,3 +1388,43 @@ No application source, database schema/data, Storage objects, payments, Producti
 **Owner: explicitly approve opening the isolated JMT QA sign-in setup, then sign in only with the existing synthetic Test staff/student account(s) in that browser.** The QA entry point is `https://jmtacademy-qa-20261116.onrender.com`. Never send credentials in chat. Once the saved browser session is confirmed, run the Test-only upload/metadata/eligible GET and Range/negative-role/signed-link expiry/cache/interrupted-upload matrix. Keep PR #73 draft/unmerged until actual hosted evidence exists. After the Storage gate, return to priority 1 and resume PR #81's matched-task walkthrough and reconciliation with #66–#68/#78/#84.
 
 No application source, database schema/data, Storage objects, Auth identities, secrets, payments, Production Supabase/Render resources, Render settings/deployments, or PR merge state was changed in this session.
+
+
+## 58. 6 December 2026 — Go-On prompt execution: PR #73 source review and deployment refresh
+
+### Canonical document recovery
+- Re-fetched `docs/CURRENT_WORK_STATE.md` on `docs/jmt-academy-project-north-star` (pre-update blob `4a28eeab33e5023e7abf7f7f82baef246766ef8b`), North Star blob `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`, and benchmark standard blob `525c4df279e770b830a66aa46975790d16d0462e`. The live handoff's previous checkpoint is §57; its recorded active next action remains owner-authorised Test-only authentication, then hosted Storage lifecycle verification.
+- North Star retains the Learning Experience OS as priority one and requires task-specific benchmark evidence, accessibility, mobile/low-bandwidth states, measurable acceptance criteria and honest status labels. Benchmark standard §11.5/§11.6 remains the Student Today acceptance baseline.
+
+### PR #73 exact current evidence
+- PR #73 is open, draft, unmerged, mergeable, head `ed7eda05e944c274511e79205fc446faa8153470`, base `feat/student-academic-calendar` at `0547adbe718271d0f0b15349d6617662e0e49413`, 19 commits and 14 changed files.
+- Changed files were enumerated: academic/operations pages and actions, offline upload/access components, portal layout, three public copy pages, the benchmark note, two already-applied migrations and the static regression test.
+- PR #73 issue comments, submitted reviews and inline review threads all returned empty arrays.
+- Existing exact-head Actions runs remain CI `46858526386`, Quality `46858526405`, LMS Quality `46858526382`; all completed/success. They were not triggered in this session. Combined commit status returned no separate statuses.
+- PR #81 is open/draft/unmerged at `0ad17e900f356df45608ebf3c631060029edfbd1`, one changed file, based on current main; its three existing exact-head workflows (CI `46637623857`, LMS Quality `46637623676`, Quality `46637623679`) are completed/success. Its next research tranche remains matched-task walkthroughs and reconciliation with #66–#68/#78/#84.
+- Four `ci/validate-jmt-storage-upload-*` refs resolve to historical commits with messages recording prior CI evidence, cache semantics, migration-version alignment and index coverage. Their names do not establish a live authenticated Storage harness. No validation branch was changed or treated as a usable credential/session route.
+
+### Source-level review at PR #73 head
+- Read exact-head blobs for `components/offline-class-recording-upload.tsx`, `app/actions/offline-academy.ts`, `components/offline-recording-access.tsx`, `tests/offline-recording-entitlements.test.mjs`, and `docs/JMT_OFFLINE_RECORDING_ENTITLEMENT_BENCHMARK_2026-11-23.md`.
+- Confirmed source facts: upload UI still accepts 100 MiB and uses standard Supabase `storage.upload()` for every accepted file; no TUS/resume path is present in this component. Client-side size validation is not a server-side limit. The component sets browser cache-control to 60 seconds; signed URLs are minted for 900 seconds. These are separate lifetimes.
+- Upload metadata is inserted only after object upload. Error cleanup is best-effort; after metadata insertion begins, ambiguous outcome is surfaced for refresh/check rather than deleting an object that may already have a metadata row. Busy state is released in `finally`.
+- The server action authenticates the user, selects recording metadata through the user-scoped server client, then requests a 900-second signed URL. Source inspection alone does not prove the effective RLS/Storage policy, eligibility matrix or object read behavior; no role is inferred as authorised without live RLS tests.
+- Existing regression test file uses static source/SQL assertions. It does not perform hosted Storage upload/download, signed-link expiry, cache, revocation or TUS interruption tests.
+- The offline-recording benchmark note itself documents the required hosted test matrix and the known gap. No source or test was modified.
+
+### Render deployment metadata refreshed (read-only)
+- Primary `jmtacademy-web` service `srv-dbs2jbm7bikc73ee5c10`: latest returned deployment `dep-dc5gns0473hc73ann4ug`, status live, commit `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`, created 28 Nov 2026 17:14:24Z, updated 6 Dec 03:45:48Z.
+- Legacy `jmtacademy` / `sanjay-kumar-chemistry-lms` service `srv-dbn8v2hsrm7s738nntrg`: latest returned deployment `dep-dc5gol3rjlhs738viekg`, status live, same commit `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`, created 28 Nov 17:16:04Z, updated 6 Dec 09:05:54Z.
+- QA `jmtacademy-qa-20261116` service `srv-dbt15jt6e07s73b50l50`: latest returned deployment `dep-dc26hemk1f9s73c9k18g`, status live, commit `88daa1381712b0b0e4fc228e17aed9979c0fe5b5`, created 23 Nov 16:24:27Z, updated 4 Dec 03:45:40Z. QA remains behind the current PR #73 stack. This confirms deployment metadata only, not that QA is configured against the intended Test Supabase project.
+- No deployment was triggered and no Render service, environment or workspace setting was changed.
+
+### Test and safety record
+- No application tests, builds, authenticated browser tests, Storage API calls, mobile/accessibility/offline/slow-network tests ran in this session. Existing PR #73 and #81 exact-head workflow results above are historical green CI evidence only.
+- No application code, dependencies, migrations, database rows, Storage objects, Auth identities, secrets, payments, Production resources, Render settings/deployments or PR merge states changed.
+- Migrations `20261126072557` and `20261126073045`, synthetic fixtures and ten recording-related indexes remain complete. Do not repeat them. The effective Free-plan global Storage limit is not exposed by the connector; 100 MiB UI/bucket values remain a known mismatch risk pending effective-limit verification.
+- Branch search returned 87 branch names on its first page with cursor `ODc`; total branch inventory remains incomplete. Individual PR search returned 25 open PRs.
+
+### Exact next action
+**Owner must explicitly approve opening the isolated QA sign-in setup, then authenticate in that browser using only the existing synthetic Test staff/student account(s).** QA entry point: `https://jmtacademy-qa-20261116.onrender.com`. Do not send credentials in chat. After the saved browser session is confirmed, verify the effective project upload limit and run the hosted Storage lifecycle/negative-role/Range/signed-link expiry/cache/interruption matrix. Keep PR #73 draft/unmerged until actual hosted evidence exists. After the Storage gate, resume priority 1 by completing PR #81's matched-task walkthrough tranche and reconciling #66–#68/#78/#84.
+
+No application source, database schema/data, Storage objects, Auth identities, secrets, payments, Production Supabase/Render resources, Render settings/deployments, or PR merge state changed in this session.
