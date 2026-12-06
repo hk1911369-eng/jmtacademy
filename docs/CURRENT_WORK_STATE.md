@@ -2077,7 +2077,7 @@ No Production change, deployment, merge, migration, secret change, payment activ
 ### Canonical repository and document verification
 - Verified repository metadata: `hk1911369-eng/jmtacademy`, public, default branch `main`, owner has admin/push permissions.
 - Verified `main` branch head `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`; its parent is `89331594bc3dc4880d71b1e5f3ba0343d49f9797`.
-- Verified canonical handoff branch `docs/jmt-academy-project-north-star`, represented by PR #64 head `4ad057866511694bebc217263592907e21877dda`. PR #64 remains open/draft/unmerged and GitHub reports mergeable false; base remains stale at `141d49343d80452c0871cec77fbc02367346e847`. Do not merge.
+- Verified canonical handoff branch `docs/jmt-academy-project-north-star`. Before this append, PR #64 head was `4ad057866511694bebc217263592907e21877dda`; this handoff update advanced it to `80027ff075c4245dfe2e315e379ae8095936cd6c`. PR #64 remains open/draft/unmerged and GitHub reports mergeable false; base remains stale at `141d49343d80452c0871cec77fbc02367346e847`. Do not merge.
 - Re-fetched all three canonical documents from that branch. Blob SHAs: CURRENT_WORK_STATE `ba5a7cab5420c85d1cfd4526d645be16aa153036`; NORTH_STAR `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`; BENCHMARK `525c4df279e770b830a66aa46975790d16d0462e`. Current handoff had 2,073 lines and ended at Section 80 before this append.
 
 ### Live PR and exact-head checks
@@ -2087,7 +2087,7 @@ No Production change, deployment, merge, migration, secret change, payment activ
 - PR #97 remains open/draft/unmerged/mergeable at `c2f3725374a2a083a9c915e9189f9c02189f369e`, stacked on PR #84. Exact-head CI `47670945486`, LMS Quality `47670945335`, Quality `47670945427` all completed successfully. No local test or authenticated browser test was run in this session.
 - PR #73 remains open/draft/unmerged/mergeable at `ed7eda05e944c274511e79205fc446faa8153470`, stacked on PR #68. Keep draft: hosted Storage upload, metadata publication, eligible read/Range, negative-role denial, signed-link expiry/cache and interrupted/resumable upload evidence remain absent. PR #73 has no comments, submitted reviews or inline threads at this check. Do not repeat migrations, fixtures or index verification.
 - PR #96 remains a partial source-verified HSC 2028 / 2026–27 inventory (Bangla 1st Paper, English 1st Paper and ICT only), not a complete curriculum atlas and not a Predictor-ready corpus.
-- PR #64, #65, #73 and #97 each had zero issue comments, submitted reviews and inline review threads at this check. No code or branch was changed in this session.
+- PR #64, #65, #73 and #97 each had zero issue comments, submitted reviews and inline review threads at this check. No feature-code branch was changed in this session; only this canonical documentation branch was advanced.
 
 ### Synthetic-student QA result — authenticated session still unavailable
 - Owner reported that the synthetic-student profile was saved. A read-only TinyFish run was then executed against `https://jmtacademy-qa-20261116.onrender.com` using the existing synthetic-student profile. Run ID: `2604ed33-5bd1-4720-b68b-eff0a8a561a8`.
