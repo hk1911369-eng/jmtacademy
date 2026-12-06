@@ -1498,3 +1498,32 @@ No Production change, deployment, merge, migration, secret change, payment activ
 
 ### Exact next action
 **Complete a valid isolated QA-only authenticated session for the existing synthetic Test staff identity (and eligible synthetic student identity), then re-run the Test-only Storage matrix.** The prior §59 checkpoint records a separate QA profile `prof_9c6fc278243e4736` and its setup handoff URL; use that isolated profile rather than assuming `prof_32dad98acf764d94` is authenticated. Never send credentials in chat. First confirm the QA app's actual Test Supabase binding without changing configuration; if it cannot be established, stop before any write. Then test private-bucket staff upload → metadata publication → eligible student GET/Range → anonymous/wrong-batch/online-only/unapproved/revoked/expired denials → fresh signed-link expiry versus already-issued bearer URL → browser/CDN cache → interruption/TUS support. Keep PR #73 draft until hosted evidence is complete. After that gate, return to priority 1 and resume PR #81 Tranche 02 matched-task walkthroughs and reconciliation with #66–#68/#78/#84.
+
+
+## 61. 6 December 2026 — Admin QA walkthrough and current blockers
+
+### Repository and continuity recovery
+- Recovered the canonical repository `hk1911369-eng/jmtacademy` (default branch `main`) and re-read all three governing files from `docs/jmt-academy-project-north-star`.
+- Documentation branch / PR #64 head before this append: `d5f9d18c80129616c1ca7d7bc0e6b042b7116fe4`; handoff blob before this append: `cadbe4a390db9b97ce7d1243d3925a2dba072e1f`.
+- North Star blob: `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001` (75,528 characters). Permanent benchmark blob: `525c4df279e770b830a66aa46975790d16d0462e` (50,774 characters).
+- `main` remains `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`.
+- PR #64 remains open/draft/unmerged and not mergeable; base is the older main SHA `141d49343d80452c0871cec77fbc02367346e847`. Do not merge or rebase it.
+- Refreshed PR #66/#67/#68/#73/#78/#81/#83/#84. All remain open/draft/unmerged. PR #73 and #81 remain mergeable; PR #64 is not. PR #73 head `ed7eda05e944c274511e79205fc446faa8153470`, base #68 head `0547adbe718271d0b0f15349d6617662e0e49413`; PR #81 head `0ad17e900f356df45608ebf3c631060029edfbd1`, base main `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`. No PR comments/reviews were returned for #73 or #81.
+- Existing exact-head workflows were re-read, not rerun: #73 CI `46858526386`, Quality `46858526405`, LMS Quality `46858526382` all success; #81 CI `46637623857`, LMS Quality `46637623676`, Quality `46637623679` all success. These are historical source/CI evidence, not hosted QA evidence.
+
+### Admin QA browser walkthrough
+- Used only `https://jmtacademy-qa-20261116.onrender.com` with the isolated QA browser profile. The browser reported that the preloaded session was initially authenticated as QA Admin.
+- Read-only observations: Admin overview showed quick links to Course Studio, subjects/concept graph, course applications, student management and student register export; recent admin audit log was populated.
+- Student Records (`/students/manage`) showed a search input and Search students control; no records were displayed before a search was run. This is not proof that the database contains zero students.
+- Payment Reviews showed “No pending payment submissions”. The dashboard also exposed manual BKASH/NAGAD/ROCKET receiving-number inputs, manual-submission checkboxes and save buttons. No payment setting was changed.
+- Teacher Assignments showed forms for four courses. Announcements showed a creation form. Course Configuration listed four courses with publication toggles. No assignment, announcement or publication control was submitted.
+- Learning Analytics linked to `/teacher/learning` but was not fully explored. Finance & Accounts, Academy Profile & Location, Subjects & Concept Graph and Course Studio as a dedicated page were not fully inspected. This is a partial Admin walkthrough, not a completed Admin acceptance test.
+- During navigation the browser clicked Sign out; the QA session ended. No persistent application data/settings were changed. Do not assume the profile remains authenticated.
+- User supplied separate synthetic Teacher and Student account credentials in chat, but these accounts were not used in this run. Do not copy credentials into repository documentation or report that their role walkthroughs passed.
+
+### Storage gate and exact next action
+- Hosted Storage lifecycle remains **BLOCKED / NOT RUN**. No object upload, metadata publication, student GET/Range, negative-role Storage API, signed-link expiry, CDN/browser cache, revocation or interrupted/TUS test was executed.
+- QA application's actual Supabase project binding has not been independently established. Do not write to Storage or Test data until the QA-to-Test project binding is confirmed.
+- Approved Test migrations `20261126072557` and `20261126073045`, synthetic fixtures and ten FK indexes remain complete. Do not repeat.
+- **Single next action:** re-establish an isolated authenticated QA browser session for the existing synthetic Test staff identity and eligible student identity, then verify the QA app's Test Supabase binding before any write. After that, execute the documented Storage lifecycle matrix. Keep PR #73 draft/unmerged. Once the Storage gate is completed or formally blocked by unavailable capability, resume PR #81 Tranche 02 matched-task walkthroughs and reconcile #66–#68/#78/#84.
+- No source code, migrations, database rows, Storage objects, Auth identities, secrets, payments, Render settings/deployments, Production resources, PR descriptions, branch refs, reviews or merge states were changed in this session. No new tests/builds or workflows were run.
