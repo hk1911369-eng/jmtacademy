@@ -1532,7 +1532,7 @@ No Production change, deployment, merge, migration, secret change, payment activ
 ## 62. 6 December 2026 — repository, deployment and QA revalidation
 
 ### Canonical state and continuity
-- Re-fetched the three governing files from `docs/jmt-academy-project-north-star`; documentation branch head is `861c50e4225c860324238c198b002ab4855e421d`. Current handoff blob: `121e5687337046137a43f6d34139696ac8df5901`; North Star blob: `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`; benchmark blob: `525c4df279e770b830a66aa46975790d16d0462e`.
+- Re-fetched the three governing files from `docs/jmt-academy-project-north-star`; immediately before this append the documentation branch head was `861c50e4225c860324238c198b002ab4855e421d`. Handoff blob before append: `121e5687337046137a43f6d34139696ac8df5901`; North Star blob: `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`; benchmark blob: `525c4df279e770b830a66aa46975790d16d0462e`.
 - Default branch `main` remains `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`. Comparing its prior base `89331594bc3dc4880d71b1e5f3ba0343d49f9797` shows exactly one intervening docs-only addition: `docs/JMT_LEARNING_JOURNEY_DESIGN_BRIEF_V1.md`.
 - Branch API listed the current documentation branch at `861c50e...`, main at `e6c7fb6...`, and feature/research branches used below. The first branch listing page was inspected; no claim of exhaustive pagination is made.
 - Open PR search returned 25 entries. PR #64 remains open/draft/unmerged/not mergeable, with head `861c50e...`, base `141d49343d80452c0871cec77fbc02367346e847`, 216 commits and 19 changed files. PR #83 remains open/draft/unmerged/mergeable.
@@ -1564,3 +1564,5 @@ No Production change, deployment, merge, migration, secret change, payment activ
 
 ### Exact next action
 **Complete the two isolated QA sign-in/save steps for the synthetic Teacher and Student accounts, then verify the QA service's server-side Supabase ref equals approved Test project `cullxqklmbdiosibgois` without exposing environment values.** Only after both conditions are proven, run the hosted Storage lifecycle matrix. Keep PR #73 draft. Then resume PR #81 Tranche 02 and reconcile the Student Today PR stack, particularly the overlapping #78/#84 changes and missing exact-head evidence for #67/#68.
+
+- **Handoff save/read-back verification:** section 62 was committed as `627ab47afb1f8e3f495afba266a73da710d40d3e`; new handoff blob `e343d31bab40c0a3bf75d64c1f679b91ff494e86` was fetched back and the complete section was verified. A subsequent live branch/PR read confirms PR #64 head is `627ab47afb1f8e3f495afba266a73da710d40d3e`.
