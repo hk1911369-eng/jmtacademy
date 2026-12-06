@@ -1907,3 +1907,26 @@ No Production change, deployment, merge, migration, secret change, payment activ
 - No local app build, TypeScript, ESLint, unit test, browser test or hosted Storage test was run in this continuation. Previously successful PR Actions were not rerun. No Production deployment or merge occurred.
 
 **Next action:** continue the highest-priority Learning Experience OS work by reconciling the existing Student Today stack (#66–#68, #78, #84) against current `main`, the benchmark acceptance criteria and mobile/accessibility/security gates; choose and implement the next non-duplicative slice on a dedicated draft branch. Keep the blocked PR #73 and new research PR #96 draft/unmerged pending their respective evidence/review gates.
+
+
+## 74. 6 December 2026 — Student Today stack reconciliation and two additional fail-closed safeguards
+
+### Stack reconciliation
+- Refreshed PR #66, #67, #68, #78 and #84 metadata, bases, heads and changed paths. #66–#68 remain a sequential Student Today / playback / calendar stack; #78 and #84 are parallel follow-ups against the #68 calendar head, not a sequential pair.
+- #78 and #84 overlap on the same resume-evidence failure. #84 uses the broader `continueLesson` source-availability state and also handles course, enrollment, payment, bookmark/reaction and learning-page read failures. Its `tests/lesson-playback-progress.test.mjs` checks both playback-read and completion-read errors and the dashboard's safe resume behavior. #78's separate `resume` key/test is therefore a parallel implementation, not an additional layer to merge blindly. Keep #78 draft until the #84/#97 stack is reviewed; do not merge both alternatives together.
+- Exact-head Actions previously fetched for #66, #68 and #78 remain successful; #67 has no separate exact-head run in the current Actions lookup. #84's current head is `2f6b486f79812ccd05bf7d5adf177f8f7f1ff278`; its three exact-head workflows were successful on that head. These are existing runs, not newly rerun for this checkpoint.
+
+### PR #97 — account and payment data fail-closed safeguards
+- Built on PR #84 head `2f6b486f79812ccd05bf7d5adf177f8f7f1ff278`, branch `fix/student-dashboard-profile-read-fail-closed`, current head `c2f3725374a2a083a9c915e9189f9c02189f369e`.
+- Student profile lookup now uses `maybeSingle()` and distinguishes: database read error → neutral retry/unavailable state with no student data/actions; no profile row → existing portal redirect; confirmed non-student role → existing portal redirect. This avoids treating a failed role lookup as a confirmed role decision.
+- Enrollment fallback query may prove active status while omitting delivery mode and negotiated monthly fee. Added an explicit degraded-details flag: when the primary read fails and only legacy fallback succeeds, the dashboard no longer guesses a delivery format/fee or presents a tuition payment form. It instructs the student to confirm details with the academy. This is a payment-safety guard, not a payment integration.
+- Added regression assertions in `tests/student-dashboard-data-availability.test.mjs` for both profile-state distinction and the incomplete-enrollment payment guard.
+- Re-read both changed files from GitHub. Compared with PR #84 base: six commits, two changed files, 40 additions and 5 deletions, no base divergence. PR #97 is open/draft/unmerged/mergeable.
+- Temporary exact-head validation PR #98 targets main solely to trigger the repository's three workflows; it is open/draft/unmerged and must be closed unmerged after checks. Current exact head `c2f3725374a2a083a9c915e9189f9c02189f369e`: CI run `47670945486`, Quality run `47670945427`, LMS Quality run `47670945335`. At handoff time all three were in progress. LMS Quality had passed dependency installation, ESLint, regression tests and TypeScript; production build was still running. CI and Quality were still installing dependencies. Do not report the full suite/build as passed until all three complete successfully.
+
+### Work boundary and next action
+- No merge, Production deployment, QA deployment, Render configuration, Supabase migration, payment data mutation, secret/environment change or Auth/Storage mutation occurred.
+- No local test/build was run. GitHub-hosted exact-head validation is the current test route; the three workflows are pending at this checkpoint.
+- PR #96 remains the separate source-backed HSC curriculum inventory, open/draft/unmerged. PR #73 remains blocked on authenticated Test Storage lifecycle evidence and draft/unmerged.
+
+**Next action:** finish exact-head validation for PR #97 via PR #98; fix any failures, then close PR #98 unmerged. Continue the Student Today stack review from the top of the #66–#68 → #84 → #97 chain, and select the next non-duplicative Learning Experience OS slice. Keep PR #78 as a parallel overlapping candidate until the stack is reconciled; do not merge or deploy any of these draft branches prematurely.
