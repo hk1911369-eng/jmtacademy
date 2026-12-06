@@ -1962,3 +1962,24 @@ No Production change, deployment, merge, migration, secret change, payment activ
 - No merge, Production release, QA release, Supabase mutation, payment mutation or access-control bypass occurred.
 
 **Next action:** fetch the terminal result for PR #65 exact-head Quality run `47671833700`; if successful, reconcile its diff against current main and continue the Course-to-Lesson mobile/accessibility audit without merging or deploying.
+
+
+## 76. 6 December 2026 — Course-to-Lesson resilience slice opened; PR #65 exact-head validation passed
+
+### PR #65 final validation
+- Re-fetched exact-head workflows for `feat/jmt-learning-experience-os-first-pass` at `8abc8193c726b34518134f4e8cc71847c30a3c38`: CI `47671833566`, LMS Quality `47671833560`, and Quality `47671833700` all completed successfully.
+- CI and LMS Quality passed; Quality's build and production dependency audit completed successfully. No local tests or browser/mobile device QA were run. PR #65 remains open/draft/unmerged; no review comments, submitted reviews or inline threads were present at the previous check. Its public offline-recording eligibility correction is covered by the new regression test.
+
+### Course-to-Lesson resilience audit and PR #99
+- Continued a static source audit against `docs/JMT_LEARNING_JOURNEY_DESIGN_BRIEF_V1.md`. Confirmed the course detail's offline recording copy defect is fixed in PR #65.
+- Found a separate recoverability defect in `components/lesson-resource-access.tsx`: a rejected secure resource URL server-action request bypassed `setBusy(false)`, leaving preview/download controls disabled indefinitely. This is distinct from a normal access-denied response and from the recording entitlement backend.
+- Opened PR #99: https://github.com/hk1911369-eng/jmtacademy/pull/99, branch `fix/lesson-resource-preview-network-recovery`, exact head `c79945eb7959630542d9b54e41dc23445b9661d1`, base current main `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`.
+- Changed `components/lesson-resource-access.tsx`: catch rejected preview/download requests, display a distinct retryable network/server error, and always clear busy state in `finally`. Existing no-URL/permission-denied response remains distinct. Added `tests/lesson-resource-access-resilience.test.mjs` to guard catch/finally, distinct unavailable copy, and retry control state.
+- Both files were read back from GitHub. Compared with main: two commits, two changed files, 32 additions / 6 deletions, no base divergence. PR #99 re-fetch: open/draft/unmerged/mergeable. Exact-head CI `47672291340`, LMS Quality `47672291339`, Quality `47672291360` were queued at last check; no test result is claimed yet. No local tests or browser test were run.
+- This is a static/source-level resilience fix; actual slow-network/offline behavior and mobile device usability remain to be tested in an authenticated QA browser/device session.
+
+### Render / release boundary
+- Render services and latest live deploys remain as recorded in Section 75: QA tracks `feat/student-academic-calendar` with auto-deploy/previews off; both Production-facing services track `main` and latest live main commit `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`. No new deploy or configuration change.
+- PR #73 remains blocked on authorised hosted Test Storage evidence. PR #96 remains partial HSC 2028 curriculum research. PR #97 remains draft/unmerged; PR #98 remains closed/unmerged. No merges, database/Auth/Storage/payment/secret changes or access-control bypasses occurred.
+
+**Next action:** fetch all three exact-head PR #99 workflow results; if they pass, review the complete Course-to-Lesson change against the mobile/accessibility acceptance matrix and keep the PR draft pending real browser/device QA.
