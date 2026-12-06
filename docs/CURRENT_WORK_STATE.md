@@ -759,3 +759,18 @@ Continue review of PR #84 and its upstream Student Today stack (#66–#68). The 
 
 ### Single next action
 Fetch the three workflow conclusions for exact head `487b575af9340c1b4336ef3f60bbd3c5e3f63560` (PR #93). If all succeed, close PR #93 unmerged and refresh PR #84/#83 exact-head metadata. If any fail, inspect the failing job log and repair only the demonstrated cause. Then continue the Student Today data-integrity audit with the profile/role and financial Server Action boundaries; keep #66–#68/#84 draft and all Production resources untouched pending authenticated student/teacher/admin and mobile/accessibility QA.
+
+
+## 52. Exact-head validation completed for Student dashboard data availability — 6 December 2026 (Asia/Dhaka)
+
+- Exact code head `487b575af9340c1b4336ef3f60bbd3c5e3f63560` passed all three main-targeted GitHub Actions workflows:
+  - CI run `47662049946` — SUCCESS. Job steps confirmed TypeScript, regression tests and ESLint all completed successfully.
+  - Quality checks run `47662049944` — SUCCESS. Guardrail tests, ESLint, TypeScript and production build completed successfully; production dependency audit completed as part of the workflow.
+  - LMS quality checks run `47662050069` — SUCCESS. ESLint, guardrail tests, TypeScript and production build completed successfully; production dependency audit completed as part of the workflow.
+- This is automated CI/build evidence on the exact SHA. It is not authenticated role QA, device testing, live payment reconciliation, Supabase hosted E2E or Production verification.
+- Temporary validation PR #93 was closed successfully and unmerged after collecting exact-head checks. Canonical PR #84 remains open/draft/unmerged/mergeable, based on `feat/student-academic-calendar`, head `487b575af9340c1b4336ef3f60bbd3c5e3f63560`, 26 commits and 9 changed files.
+- PR #83 remains open/draft/unmerged/mergeable at head `8bc8b04557f30e4a6ea2e46e2325bd3dc4b49381`. Its own exact-head CI, Quality and LMS quality workflows were still in progress at the last check; do not claim them passed yet.
+- The general benchmark standard Section 13 and this handoff were saved on `governance/founder-continuity-v2-clean`. Benchmark blob `03f2a00f62987f25e8d2f62c46f65cb44480a2ee`; handoff before this result append was `44cad54f0a478b16c0919040c39638898c25dbe3`. Read back is required after the append below.
+- No PR was merged. No Render deployment, Supabase operation, migration, student record access, payment operation or Production change occurred.
+
+**Next exact task:** continue the Student Today source-integrity audit at the authenticated profile/role boundary and the payment Server Action's enrollment fallback. Inspect how failed profile and enrollment lookups are represented, add regression coverage only for a demonstrated false-state or unsafe action, and keep the current PR #84 stacked/draft/unmerged until the upstream #66–#68 review and authenticated mobile/accessibility gates are satisfied.
