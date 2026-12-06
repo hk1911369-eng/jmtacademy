@@ -2077,7 +2077,7 @@ No Production change, deployment, merge, migration, secret change, payment activ
 ### Canonical repository and document verification
 - Verified repository metadata: `hk1911369-eng/jmtacademy`, public, default branch `main`, owner has admin/push permissions.
 - Verified `main` branch head `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`; its parent is `89331594bc3dc4880d71b1e5f3ba0343d49f9797`.
-- Verified canonical handoff branch `docs/jmt-academy-project-north-star`. Before this append, PR #64 head was `4ad057866511694bebc217263592907e21877dda`; this handoff update advanced it to `80027ff075c4245dfe2e315e379ae8095936cd6c`. PR #64 remains open/draft/unmerged and GitHub reports mergeable false; base remains stale at `141d49343d80452c0871cec77fbc02367346e847`. Do not merge.
+- Verified canonical handoff branch `docs/jmt-academy-project-north-star`. Before the handoff append, PR #64 head was `4ad057866511694bebc217263592907e21877dda`; the append and subsequent wording correction advanced only this documentation branch. PR #64 remains open/draft/unmerged and GitHub reports mergeable false; base remains stale at `141d49343d80452c0871cec77fbc02367346e847`. Do not merge.
 - Re-fetched all three canonical documents from that branch. Blob SHAs: CURRENT_WORK_STATE `ba5a7cab5420c85d1cfd4526d645be16aa153036`; NORTH_STAR `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`; BENCHMARK `525c4df279e770b830a66aa46975790d16d0462e`. Current handoff had 2,073 lines and ended at Section 80 before this append.
 
 ### Live PR and exact-head checks
