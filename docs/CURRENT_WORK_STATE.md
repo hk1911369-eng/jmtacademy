@@ -2004,3 +2004,36 @@ No Production change, deployment, merge, migration, secret change, payment activ
 - PR #99 remains open/draft/unmerged/mergeable; exact head and two-file scope unchanged. No merge, deploy, local test or browser/device QA occurred. Passing CI does not establish real slow-network/offline recovery or mobile usability.
 
 **Next action:** perform the Course-to-Lesson mobile/network browser QA against a dedicated QA build of PR #99 after a safe preview path and authorised test session are available; keep PR #99 draft until then.
+
+
+## 79. 6 December 2026 — PR #99 accessible loading state added; exact-head checks passed; browser QA remains blocked
+
+### Recovery and current source of truth
+- Re-fetched all three canonical continuity docs from `docs/jmt-academy-project-north-star`. Latest current-work-state blob before this append: `4b9fb5aac746cf5e377610f5705cbb139f794233`; north-star blob: `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`; benchmark blob: `525c4df279e770b830a66aa46975790d16d0462e`.
+- Documentation branch head matches PR #64 head `07319825e82f8bb5aeb4bf2b11596977ddc62937`. PR #64 remains open/draft/unmerged and GitHub reports mergeable false; its base is stale. Do not merge it as part of this task.
+- Current Production main is `e6c7fb6c66323f1b4493be3bf0a20134026f0f53` (confirmed from PR bases and both Production-facing Render live deploys).
+- Current PR inventory refreshed: #65, #66, #67, #68, #73, #78, #81, #83, #84, #96, #97 and #99 remain open/draft/unmerged; #98 is closed unmerged. No new merges or releases.
+
+### PR #99 follow-through
+- Continued the handoff's single next task by improving accessibility of the in-progress state in `components/lesson-resource-access.tsx`: the resource-access region now exposes `aria-busy={busy}` while a secure preview/download URL is being requested. This complements the existing disabled controls and changing button label; the error remains a `role=status` message.
+- Added a regression assertion in `tests/lesson-resource-access-resilience.test.mjs` to prevent removal of the busy-state accessibility attribute.
+- Exact file commits: component update `8378d97fd1b9fcf17c4897d9746e0ff83f3cf627`; test update `901227d57b158d3e371af56fb34656b4e0b58cd8`. Latest PR #99 head `901227d57b158d3e371af56fb34656b4e0b58cd8`; base main `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`; two files, 34 additions / 7 deletions, four commits ahead, zero behind. Read both files back from GitHub and verified the exact attribute and assertion.
+- PR #99 remains open/draft/unmerged/mergeable. No comments, submitted reviews or inline review threads at last check.
+- Exact-head workflows for `901227d57b158d3e371af56fb34656b4e0b58cd8` all completed successfully: CI `47672940048`, LMS Quality `47672940154`, Quality `47672940151`. Verified successful dependency installation, guardrail/regression tests, ESLint, TypeScript, production build and production dependency audit. These are GitHub-hosted automated checks; no local test, browser test or mobile-device test was run.
+
+### Course-to-Lesson source and security audit
+- Read `docs/JMT_LEARNING_JOURNEY_DESIGN_BRIEF_V1.md`, the current main-branch lesson resource component and server action, plus migrations `0010_lesson_resources_discussions.sql` and `20261108132143_scope_private_storage_policies_to_authenticated.sql`.
+- Static review confirms `getLessonResourceUrl` requires an authenticated user; lesson resource row visibility is RLS-scoped to admin, assigned teacher/staff, or eligible active paid student; private Storage SELECT policy separately scopes the object to admin/assigned staff or an active paid enrollee viewing a published lesson. The server action returns null URL for unauthenticated/missing/unavailable resource paths. This is source inspection only, not live RLS/Storage verification. Do not infer PR #73's separate offline missed-class recording entitlement from this ordinary lesson-material policy.
+- Inspected responsive resource CSS: resource controls wrap, PDF preview uses full width with reduced mobile height, and images/video are constrained to container width. This is static CSS inspection, not rendered 320–430px proof. The documented QA matrix still requires 360x800, 390x844, 768x1024, 1440x900, Bengali/mixed content, keyboard/focus, slow/offline and access-denied states.
+
+### QA/deployment blocker rechecked
+- QA Render service `jmtacademy-qa-20261116` (`srv-dbt15jt6e07s73b50l50`) still tracks `feat/student-academic-calendar`; auto-deploy is off, Render previews and PR previews are off. Its latest live deployment is `88daa1381712b0b0e4fc228e17aed9979c0fe5b5`, not PR #99. QA URL remains `https://jmtacademy-qa-20261116.onrender.com`.
+- QA environment variable names include `APP_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SUPABASE_URL`; values are not accessible through the connector and were not requested or exposed. Render connector has no service-branch update operation. Creating a second service without the correct authorised environment values is not a safe substitute, so no service was created or changed.
+- Production-facing `jmtacademy-web` and legacy `jmtacademy` remain on `main` at live commit `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`; no deployment was triggered.
+- TinyFish Browser Context audit: Default, isolated admin test, synthetic teacher and synthetic student profiles all report empty `signed_in_sites`. There is no owner-authorised signed-in browser session for JMT QA. Do not attempt authenticated browser tests or ask for passwords in chat. The user must either confirm an existing profile is signed in to the QA site or approve opening a browser sign-in setup for the synthetic QA account.
+
+### Boundaries and next action
+- PR #73 remains draft pending authenticated hosted Storage upload/download/Range/signed-link/expiry/cache/resumable evidence. The prior migrations, synthetic fixtures and ten FK indexes were not repeated.
+- No Production/QA configuration, Supabase data/schema, Auth session, Storage object, payment, secret or access-control change occurred. No PR merged and no deployment made.
+
+**Next action:** obtain an owner-authorised synthetic-student browser session for `jmtacademy-qa-20261116.onrender.com` (first ask whether an existing browser session is already signed in; otherwise ask permission to open the sign-in setup), then secure a QA preview of PR #99 before running the Course-to-Lesson mobile/network matrix.
