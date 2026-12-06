@@ -2037,3 +2037,36 @@ No Production change, deployment, merge, migration, secret change, payment activ
 - No Production/QA configuration, Supabase data/schema, Auth session, Storage object, payment, secret or access-control change occurred. No PR merged and no deployment made.
 
 **Next action:** obtain an owner-authorised synthetic-student browser session for `jmtacademy-qa-20261116.onrender.com` (first ask whether an existing browser session is already signed in; otherwise ask permission to open the sign-in setup), then secure a QA preview of PR #99 before running the Course-to-Lesson mobile/network matrix.
+
+
+## 80. 6 December 2026 — live state rechecked; synthetic-student QA setup link issued
+
+### Repository and continuity recovery
+- Confirmed repository metadata: public repo `hk1911369-eng/jmtacademy`, default branch `main`, owner has admin/push permissions. Current branch inventory includes `main`, `docs/jmt-academy-project-north-star`, `fix/lesson-resource-preview-network-recovery`, the Student Today branches and the offline-recording branch.
+- Re-fetched all three canonical docs from `docs/jmt-academy-project-north-star`. Current-work-state blob `d37685b6110c7d81ef1baf31d3fd51da6d57bde9`; north-star blob `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`; benchmark blob `525c4df279e770b830a66aa46975790d16d0462e`.
+- Current Production main remains `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`.
+
+### Live PR state rechecked
+- PR #99: open/draft/unmerged/mergeable; head `901227d57b158d3e371af56fb34656b4e0b58cd8`, base main `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`, 2 files (34 additions / 7 deletions); zero comments, submitted reviews or inline threads. Exact-head CI `47672940048`, LMS Quality `47672940154`, Quality `47672940151` all completed successfully.
+- PR #97: open/draft/unmerged/mergeable; head `c2f3725374a2a083a9c915e9189f9c02189f369e`, stacked on `fix/student-today-playback-source-errors`.
+- PR #65: open/draft/unmerged/mergeable; head `8abc8193c726b34518134f4e8cc71847c30a3c38`, base main; base is behind current main (documentation-only difference previously established).
+- PR #73: open/draft/unmerged/mergeable; head `ed7eda05e944c274511e79205fc446faa8153470`, stacked on calendar branch. Keep draft pending hosted Storage evidence.
+- PR #64 (documentation branch): open/draft/unmerged, GitHub reports mergeable false; head `eebb112339fd92506e80e1edd569901929179c87`, base main. No merge attempted.
+- Open PR inventory was refreshed; #99, #97, #96, #84, #83, #81, #78, #73, #68, #67, #66, #65, #64 and older historical PRs remain open. No merge or release performed.
+
+### Render QA and Production deployment state
+- QA `jmtacademy-qa-20261116` (`srv-dbt15jt6e07s73b50l50`) confirmed: branch `feat/student-academic-calendar`, autoDeploy off, previews generation off, PR previews off, free plan, URL `https://jmtacademy-qa-20261116.onrender.com`. Latest deploy remains live at `88daa1381712b0b0e4fc228e17aed9979c0fe5b5`; PR #99 is not deployed there.
+- Production `jmtacademy-web` (`srv-dbs2jbm7bikc73ee5c10`) confirmed: branch main, autoDeploy on commit; latest live deploy `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`.
+- Legacy `jmtacademy` (`srv-dbn8v2hsrm7s738nntrg`) confirmed: branch main, autoDeploy on checksPass; latest live deploy `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`.
+- No Render settings, environment variables or deployments were changed.
+
+### Owner-controlled synthetic-student browser setup
+- TinyFish profile inventory rechecked: existing synthetic student profile `prof_7f52f4869d3c4f30` has no recorded signed-in sites. Issued a setup handoff for that existing profile with the QA URL `https://jmtacademy-qa-20261116.onrender.com` as its starting page. The setup URL is a short-lived access capability and is intentionally not copied into this repository/handoff.
+- Setup page requires owner to open the generated setup link, sign in directly to JMT QA there, and click **Save profile**. No password or credential was requested or received. Authenticated browser QA has not yet occurred.
+
+### Boundaries and next action
+- No Production or Test Supabase operation, migration, fixture, Storage object, Auth change, payment, secret, access-control change, PR merge or deployment occurred in this session.
+- PR #73's hosted Storage verification remains blocked; previously completed migrations `20261126072557` and `20261126073045`, synthetic fixtures and ten FK indexes were not repeated.
+- PR #99 exact-head GitHub automated checks remain green; rendered mobile, browser, slow-network, offline and authenticated role tests remain unperformed.
+
+**Next action:** owner opens the synthetic-student setup handoff, signs in to the QA site directly, clicks Save profile, and returns; then verify the profile records the QA domain before running authenticated Course-to-Lesson QA. Keep PR #99 draft until the test matrix passes.
