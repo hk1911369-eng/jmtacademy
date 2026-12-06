@@ -1882,3 +1882,28 @@ No Production change, deployment, merge, migration, secret change, payment activ
 - Render was not re-inspected in this session because the connected account requires a confirmed workspace selection for service metadata; no workspace was selected. Prior Render topology is recorded in Section 70 and must be refreshed after the workspace is confirmed.
 
 **Single next action:** establish an owner-authorised authenticated Test-only browser session for the existing synthetic Teacher and Student identities (or obtain explicit approval for a narrowly scoped, expiring Test-only JWT E2E mechanism). Independently verify each identity/role and QA→Test binding, then run the PR #73 hosted Storage lifecycle matrix. Keep PR #73 draft/unmerged and Production untouched.
+
+
+## 73. 6 December 2026 — resumed product work; first Curriculum Atlas source inventory committed for review
+
+### Learning Experience OS / release boundaries rechecked
+- PR #65 remains the five-file subject-agnostic identity and recording-eligibility copy correction, not the full Learning Experience OS. Its previously recorded exact-head CI/Quality/LMS Quality runs passed; it remains open/draft/unmerged.
+- Render service inspection in this continuation confirmed the QA service `jmtacademy-qa-20261116` (`srv-dbt15jt6e07s73b50l50`) is configured to deploy branch `feat/student-academic-calendar`, auto-deploy off, at `https://jmtacademy-qa-20261116.onrender.com`. It does **not** contain PR #65 or the new research PR #96. The primary `jmtacademy-web` service (`srv-dbs2jbm7bikc73ee5c10`) and legacy `jmtacademy` service (`srv-dbn8v2hsrm7s738nntrg`) both track `main`; primary auto-deploys on commit and legacy auto-deploys when checks pass. No service configuration, deployment, environment variable, Production resource or domain was changed.
+- Do not trigger the existing QA service and imply it deploys a different branch. No connected Render service-branch update action was identified; available Render Blueprint operations are not a direct update of this existing service's branch.
+
+### Curriculum Atlas — first source-backed research artifact
+- Because the authenticated Test Storage path remains unavailable, began a parallel source-backed Curriculum Atlas unit rather than repeating the same blocked sign-in attempts.
+- Inspected three NCTB-labelled PDFs hosted in the Bangladesh government NCTB object-storage namespace for the 2026–27 Higher Secondary and Equivalent academic session: Bangla 1st Paper, English 1st Paper (subject code 107), and ICT. Normalised 12 Bangla prose selections, 12 poems, one supplementary novel, one drama, 12 English units plus separately categorised reading-for-pleasure material, and six ICT chapters.
+- Preserved the cohort distinction: HSC 2027 = 2025–26 XI intake; HSC 2028 = 2026–27 XI intake. The 2026–27 documents are not relabelled as HSC 2027.
+- Added `research/curriculum-atlas/HSC_BANGLADESH_SOURCE_INVENTORY_V1_2026-12-06.md` on branch `research/hsc-2028-curriculum-atlas-v1`; commit `4c43ab5d5113bfae216b3d74dabffe1ad1e47802`; file blob `d5df0005a2405d6dfb1a7f9c731d04bf22c6319a`. Read the committed file back from GitHub and compared it with main: one added file, 152 lines, no base divergence.
+- Opened draft PR #96: https://github.com/hk1911369-eng/jmtacademy/pull/96. Live re-fetch confirmed it is open, draft, unmerged and mergeable. It contains one research file only; no application source, dependencies, database, migrations, Auth/Storage data, secrets or deployment changed. No automated tests were run because no executable source changed.
+- Important limitations are explicit in the artifact: the exact NCTB notice-page entries linking these PDFs were not independently captured; complete HSC 2028 subject coverage, HSC 2027 subject-level coverage, all-group marks distributions, practical syllabi, teacher review and past-paper corpus are not yet verified/collected. This is not a complete Curriculum Atlas or Predictor dataset.
+
+### Offline recording gate — unchanged and explicitly blocked
+- PR #73 remains open/draft/unmerged; the hosted authenticated Storage lifecycle matrix is still NOT RUN. No Auth sessions, credentials, Storage objects, signed URLs or RLS bypasses were created or used. Keep PR #73 unmerged until the authorised Test-only upload/read/denial/expiry/cache/resumable-upload checks are actually completed.
+
+### Work and verification boundary
+- Read-back: research artifact from GitHub; live PR #96 metadata/diff; current Render service configuration from the connected workspace; current handoff branch file before this append.
+- No local app build, TypeScript, ESLint, unit test, browser test or hosted Storage test was run in this continuation. Previously successful PR Actions were not rerun. No Production deployment or merge occurred.
+
+**Next action:** continue the highest-priority Learning Experience OS work by reconciling the existing Student Today stack (#66–#68, #78, #84) against current `main`, the benchmark acceptance criteria and mobile/accessibility/security gates; choose and implement the next non-duplicative slice on a dedicated draft branch. Keep the blocked PR #73 and new research PR #96 draft/unmerged pending their respective evidence/review gates.
