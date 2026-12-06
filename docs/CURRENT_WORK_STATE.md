@@ -2,7 +2,7 @@
 
 > Replaceable operational checkpoint. Durable product requirements remain in the North Star and permanent benchmark standard. Refresh GitHub, Supabase and deployment evidence before every resume.
 
-**Last updated:** 5 December 2026, 17:46 Asia/Dhaka (scheduled live revalidation; authenticated Test Storage route still unavailable)
+**Last updated:** 6 December 2026 (live GitHub, Render, Supabase and official Storage-documentation revalidation; authenticated Test Storage route still unavailable)
 **Canonical repository:** https://github.com/hk1911369-eng/jmtacademy  
 **Handoff branch:** `docs/jmt-academy-project-north-star`
 
@@ -1754,3 +1754,63 @@ No Production change, deployment, merge, migration, secret change, payment activ
 - No source, database, Auth, Storage, Render, deployment, PR, review or merge state was changed. No tests or workflows were run.
 
 **Single next action:** wait for an owner-authorized way to authenticate the two synthetic roles (their mailboxes connected to the automation, or a deliberately provisioned non-secret QA test-auth mechanism with explicit scope and expiry). Then run the existing hosted Storage lifecycle matrix against JMT Test only. Keep PR #73 draft/unmerged.
+
+
+## 70. 6 December 2026 — refreshed repository/deployment state; Free-plan upload ceiling and TUS gap verified
+
+### Canonical continuity recovery
+- Re-fetched all three required documents from `docs/jmt-academy-project-north-star`:
+  - `docs/CURRENT_WORK_STATE.md`: prior blob `8491abcee786dde1b225deb50aff0a9b98615f27`, ending at Section 69.
+  - `docs/JMT_ACADEMY_PROJECT_NORTH_STAR.md`: blob `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`.
+  - `docs/JMT_BEST_IN_CLASS_FEATURE_BENCHMARK_STANDARD_2026-11-14.md`: blob `525c4df279e770b830a66aa46975790d16d0462e`.
+- Operational handoff remains on `docs/jmt-academy-project-north-star`. The governance branch `governance/founder-continuity-v2-clean` is separate and does not replace this handoff.
+- GitHub branch search returned 87 branches; the second page was empty. Default branch `main` is exactly `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`. The previous PR #66 base `89331594bc3dc4880d71b1e5f3ba0343d49f9797` is behind main by one commit. PR #64's base `141d49343d80452c0871cec77fbc02367346e847` is behind main by two commits.
+- PR #64 is the operational handoff branch: open/draft/unmerged, head `9e6fe96ccf429b81e2967951df91eedb42a06052`, 227 commits, 19 changed files, and GitHub currently reports it not mergeable. It has no issue comments, reviews or review threads. Do not merge or retarget it casually.
+- PR #83 governance branch remains open/draft/unmerged at `25c607e9baad032e3659ba80e69c9724ee1d06cd`; it is not the live operational handoff.
+
+### Current feature and Learning Experience PR stack
+- PR #73: open/draft/unmerged/mergeable; head `ed7eda05e944c274511e79205fc446faa8153470`, base PR #68 head `0547adbe718271d0f0b15349d6617662e0e49413`, 19 commits and 14 files. Changed paths rechecked: academic page/actions, offline operations/action, public help/home/terms copy, upload/access components, portal layout, offline benchmark, the two already-applied migrations and regression tests.
+- PR #73 exact-head Actions remain successful: CI `46858526386`, Quality `46858526405`, LMS Quality `46858526382`. PR #73 issue comments, review submissions and inline review threads are all empty. These are source/automated checks, not authenticated Storage evidence.
+- PR #66 head `347031b9484afe6769bfdaeb9d4d130bc25cfa29`: CI/Quality/LMS Quality all successful (`46043132167`, `46043132362`, `46043132448`).
+- PR #67 head `84a2d3a8778bd887796a19be35410654adffea70`: no exact-head pull-request workflow runs returned.
+- PR #68 head `0547adbe718271d0f0b15349d6617662e0e49413`: CI/Quality/LMS Quality all successful (`47664158796`, `47664158735`, `47664158811`).
+- PR #78 head `791a8b2b8632176b6f8da24177d1220acad41455`: CI/Quality/LMS Quality all successful (`46139072316`, `46139072314`, `46139072327`).
+- PR #81 head `0ad17e900f356df45608ebf3c631060029edfbd1`: CI/Quality/LMS Quality all successful (`46637623857`, `46637623679`, `46637623676`). It remains a documentation-only market-intelligence/Student Today benchmark PR; its recorded next work is Tranche 02 matched-task walkthroughs and reconciliation with PRs #66–#68/#78, after the active Storage gate. PR #81 comments/reviews/threads are empty.
+- PR #83 head `25c607e9baad032e3659ba80e69c9724ee1d06cd`: CI/Quality/LMS Quality all successful (`47664696636`, `47664696572`, `47664696543`). No PR #83 comments/reviews/threads.
+- PR #84 head `2f6b486f79812ccd05bf7d5adf177f8f7f1ff278`: CI/Quality/LMS Quality all successful (`47662345555`, `47662345666`, `47662345565`).
+- PR #64 head `9e6fe96ccf429b81e2967951df91eedb42a06052`: no exact-head pull-request workflow runs returned. PRs #66–#68, #73, #78, #81, #83 and #84 remain open/draft/unmerged. No PR was merged.
+
+### Render service topology — current read-only state
+- QA service `jmtacademy-qa-20261116` (`srv-dbt15jt6e07s73b50l50`): branch `feat/student-academic-calendar`, auto-deploy off, Free plan, URL `https://jmtacademy-qa-20261116.onrender.com`. Latest live deploy `dep-dc26hemk1f9s73c9k18g` remains commit `88daa1381712b0b0e4fc228e17aed9979c0fe5b5`. QA is not running PR #73's feature branch.
+- Primary `jmtacademy-web` (`srv-dbs2jbm7bikc73ee5c10`): branch `main`, auto-deploy on commit, Free plan; latest live deployment `dep-dc5gns0473hc73ann4ug` is main commit `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`.
+- Legacy `jmtacademy` / hostname `sanjay-kumar-chemistry-lms.onrender.com` (`srv-dbn8v2hsrm7s738nntrg`): branch `main`, auto-deploy on checks pass, Free plan; latest live deployment `dep-dc5gol3rjlhs738viekg` is the same main commit `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`.
+- This is metadata/deployment-state inspection only. No Render setting, environment variable, deployment or service was changed. Do not confuse the QA branch with either Production-facing service.
+
+### Supabase Test Storage upload-size ceiling — newly verified plan constraint
+- Supabase organisation `qxqdfjzlkpdycvvidtzr` reports subscription plan `free`; approved project `cullxqklmbdiosibgois` remains `JMT Test`, `ap-south-1`, `ACTIVE_HEALTHY`.
+- Hosted bucket read-back: `offline-class-recordings` is private; bucket `file_size_limit=104857600` bytes (100 MiB); MIME allowlist is MP4, WebM and QuickTime. The bucket configuration is not the project-wide ceiling.
+- Current official Supabase File Limits documentation says Free projects cannot set the global file-size limit above **50 MB**; a bucket-level limit cannot exceed the global limit. Therefore the effective maximum for this Free-plan project is **no more than 50 MB**, regardless of the 100 MiB bucket setting.
+- The exact currently configured global value (which may be lower than 50 MB) is **NOT VERIFIED**: the connected Supabase project/SQL tools expose bucket settings but not the Storage Settings global-limit value. Storage schema inventory contains bucket/object metadata tables, not a project-global setting. Do not claim the global setting is exactly 50 MB. Owner/dashboard-authorised read-only access to Storage Settings or a supported Management API read is required to verify the exact value.
+- Source-level product mismatch: `components/offline-class-recording-upload.tsx` still accepts up to 100 MiB and tells staff “up to 100 MB”. On the current Free plan, files above the project-wide maximum will be rejected by Storage even though the bucket and UI suggest otherwise. This is a real usability/configuration mismatch; no code or setting was changed in this session.
+
+### Resumable-upload benchmark evidence
+- Re-inspected `components/offline-class-recording-upload.tsx`, `package.json`, `package-lock.json`, `tests/offline-recording-entitlements.test.mjs` and the PR #73 feature benchmark at its current head.
+- Current component uses Supabase standard `storage.upload()`; it has no TUS protocol, progress/resume state or resumable upload persistence. Package manifest/lock contain no `tus-js-client` or Uppy TUS dependency.
+- Current official Supabase Resumable Uploads documentation recommends TUS for files larger than 6 MB, unstable networks and progress reporting; it supports resuming from the last successful offset and recommends the direct Storage hostname for large uploads. The Standard Upload documentation identifies standard upload as ideal for files up to 6 MB.
+- The feature benchmark already records TUS as a release gate and specifies 5 MiB, 7 MiB and near-limit interrupted/resume/duplicate tests. This session confirms the current source still does not satisfy that gate. No dependency, source, package lock or feature branch was changed because a local package-manager/build environment was not available and no authenticated hosted acceptance path exists; do not add an untested custom TUS implementation.
+- Official evidence: `https://supabase.com/docs/guides/storage/uploads/file-limits`, `https://supabase.com/docs/guides/storage/uploads/resumable-uploads`, `https://supabase.com/docs/guides/storage/uploads/standard-uploads`.
+
+### Authenticated Test-session boundary and additional mailbox check
+- Re-read TinyFish's live Browser Context Profile registry. Default, isolated admin, synthetic Teacher and synthetic Student profiles all still have `signed_in_sites: []`.
+- Test-only Auth metadata confirms the three role accounts are active and email-confirmed. A read-only mailbox-normalisation check (Gmail plus-address and dot aliases) confirms synthetic Teacher and Student addresses are **not** aliases of the connected admin Gmail mailbox. No email addresses were copied into the handoff.
+- No teacher/student mailbox access, password, reset link, one-time code, Auth session or credential is available through the current connected context. No password reset, email sent, identity/session mutation, Auth bypass or RLS bypass was attempted.
+- The QA→Test backend binding remains verified by Section 68's QA health request correlated with Render-originated requests in the approved Test project's edge logs. Do not repeat that check.
+- Hosted Storage lifecycle remains **NOT RUN**: no object upload, metadata publication, eligible student GET/Range, anonymous/wrong-batch/online-only/unapproved/revoked denial, signed-link expiry, cache/CDN timing or interrupted/resumable upload was executed. The existing zero-object/zero-recording-metadata state was not modified.
+- Approved Test migrations `20261126072557` and `20261126073045` remain applied. No migration, fixture or index work was repeated.
+
+### Work and verification boundary
+- Read-only inspections this session: three continuity documents, all 87 branch names, open PR inventory, exact PR heads/bases and relevant changed-file lists, exact-head Actions metadata, PR #73/#81/#64/#83 discussions/reviews, main-branch ancestry, Render service/deploy metadata, Supabase organisation/project/bucket/migration/schema metadata, TinyFish profiles, and official Supabase upload documentation.
+- No source code, package/dependency, database row, Auth identity, Storage object, global Storage setting, secret, Render setting, deployment, PR description, review, merge state or Production resource changed.
+- No test, TypeScript, ESLint, build, browser-authenticated flow or Storage lifecycle test was run in this session. Previously successful GitHub Actions were re-fetched, not rerun.
+
+**Single next action:** obtain an owner-authorised authenticated Test-only browser session for the synthetic staff and student identities (connect their actual mailboxes to the browser/Gmail context, or explicitly approve a narrowly scoped, expiring Test-only JWT E2E harness). Once authenticated identities are independently verified, run the remaining hosted Storage matrix against `cullxqklmbdiosibgois`; separately read the exact global upload limit from Supabase Storage Settings before changing the 100 MiB UI/bucket mismatch. Keep PR #73 draft/unmerged and leave all Production services/projects untouched.
