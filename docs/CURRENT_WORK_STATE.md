@@ -1743,3 +1743,14 @@ No Production change, deployment, merge, migration, secret change, payment activ
 - No tests, typecheck, lint, build or GitHub Actions workflow was run. The health endpoint and correlated Test logs are live integration evidence, not a full E2E suite.
 
 **Single next action:** obtain a legitimate authenticated session for the synthetic Teacher and Student accounts. The connected Gmail account is the Test admin mailbox only; the two test roles use separate mailboxes, and no passwords or mailbox access are available in the connected tools. Do not reset their passwords or bypass Auth/RLS. Once the owner connects the two test mailboxes or supplies an owner-approved, non-secret test-auth mechanism, authenticate both roles in the isolated QA browser and then run the hosted Storage lifecycle matrix. Keep PR #73 draft/unmerged.
+
+
+## 69. 6 December 2026 — no pre-existing QA auth harness; PR #73 status rechecked
+
+- Inspected the exact deployed QA commit's `app/api` route inventory. It contains only the existing admin export, public health, learning playback-checkpoint and payment-create route groups; there is no `/api/qa`, test-login, dev-login or synthetic-auth route in this deployed commit. The root `scripts/` directory is absent, and the committed test suite is static Node tests rather than a hosted authenticated E2E harness.
+- This confirms there is no existing supported test-only sign-in path available to invoke. Do not add an auth bypass to production code or mutate Test Auth passwords merely to unblock browser automation.
+- Re-fetched PR #73: still open, draft, unmerged, mergeable; head remains `ed7eda05e944c274511e79205fc446faa8153470`, base `feat/student-academic-calendar`. No PR metadata or branch was changed.
+- The backend binding gate is verified per Section 68; the authenticated Teacher/Student gate remains blocked by the separate mailbox/credential boundary. Hosted Storage lifecycle remains not run.
+- No source, database, Auth, Storage, Render, deployment, PR, review or merge state was changed. No tests or workflows were run.
+
+**Single next action:** wait for an owner-authorized way to authenticate the two synthetic roles (their mailboxes connected to the automation, or a deliberately provisioned non-secret QA test-auth mechanism with explicit scope and expiry). Then run the existing hosted Storage lifecycle matrix against JMT Test only. Keep PR #73 draft/unmerged.
