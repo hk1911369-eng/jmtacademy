@@ -1428,3 +1428,45 @@ No application source, database schema/data, Storage objects, Auth identities, s
 **Owner must explicitly approve opening the isolated QA sign-in setup, then authenticate in that browser using only the existing synthetic Test staff/student account(s).** QA entry point: `https://jmtacademy-qa-20261116.onrender.com`. Do not send credentials in chat. After the saved browser session is confirmed, verify the effective project upload limit and run the hosted Storage lifecycle/negative-role/Range/signed-link expiry/cache/interruption matrix. Keep PR #73 draft/unmerged until actual hosted evidence exists. After the Storage gate, resume priority 1 by completing PR #81's matched-task walkthrough tranche and reconciling #66–#68/#78/#84.
 
 No application source, database schema/data, Storage objects, Auth identities, secrets, payments, Production Supabase/Render resources, Render settings/deployments, or PR merge state changed in this session.
+
+
+## 59. 6 December 2026 — Owner-authorised QA continuation, browser-session correction and Test Storage inspection
+
+### Canonical recovery and live repository state
+- Recovered the canonical repository hk1911369-eng/jmtacademy (default branch main) and re-read the three governing documents from docs/jmt-academy-project-north-star.
+- Current documentation branch head: 6d55a27c8606fe9d4b544e13f3745d2556fb37b0 (commit message: docs: refresh JMT continuation source and deployment evidence). Latest preceding branch commits include 03e3d76cf4b523055b83818580d2f47b06d279cb and 86370c99d53e0a89496919fc07a46054bf97f221.
+- Current handoff blob before this append: 386023a056a0a267e0c22007dcc11b6cc3b0b964. North Star blob: d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001 (75,528 characters). Permanent benchmark blob: 525c4df279e770b830a66aa46975790d16d0462e (50,774 characters).
+- GitHub open-PR search returned 25 open PRs. Branch search returned 87 branch names on the first page and continuation cursor ODc; branch enumeration is not complete.
+- PR #73 remains open/draft/unmerged/mergeable: feat/offline-recording-entitlements head ed7eda05e944c274511e79205fc446faa8153470, base PR #68 head 0547adbe718271d0b0f15349d6617662e0e49413, 14 changed files. Issue comments, review submissions and inline review comments returned empty arrays. Existing exact-head Actions runs remain CI 46858526386, Quality 46858526405, LMS Quality 46858526382, all completed/success; no new workflow was triggered.
+- PR #81 remains open/draft/unmerged/mergeable: head 0ad17e900f356df45608ebf3c631060029edfbd1, base current main e6c7fb6c66323f1b4493be3bf0a20134026f0f53, one changed file. Existing exact-head Actions runs CI 46637623857, LMS Quality 46637623676, Quality 46637623679 are completed/success. Its own next step remains Tranche 02 matched-task walkthroughs for Student Today, then reconcile with #66–#68/#78 before design/implementation.
+- PR #64 remains open/draft/unmerged and not mergeable; live docs branch head is 6d55a27c8606fe9d4b544e13f3745d2556fb37b0, base main SHA 141d49343d80452c0871cec77fbc02367346e847, 19 changed files. Its issue-comment query returned empty. Do not merge or rebase it.
+- PRs #66, #67, #68, #78 and #84 remain open/draft/unmerged/mergeable at their recorded heads; no branch, PR, review, comment, base or merge state was changed.
+- PR #83 remains open/draft/unmerged; its governance content remains a separate review branch, not the live handoff.
+
+### Owner-authorised Test QA and browser-session correction
+- Owner explicitly authorised use of the QA environment and available tools in this conversation. Only the QA host https://jmtacademy-qa-20261116.onrender.com and Test Supabase project were in scope.
+- Earlier assistant reporting claimed that a saved TinyFish profile opened the Admin dashboard and restored the synthetic QA course from archived to active. The latest live browser automation in this session contradicts the claim that the saved profile remains authenticated: attempts to open /admin and admin sub-pages redirected to /login; /admin/login returned 404; no vault credentials are configured. Therefore, do NOT treat the prior dashboard-access claim as a currently valid authenticated session. The Test database readback shows the synthetic course d1000000-0000-4000-8000-000000000001, title [SYNTHETIC QA] Offline Recording Entitlement, currently is_published=true, archived_at=null. This records current state, not proof of the before/after transition.
+- Public QA homepage was reachable and displays general program/learning-format copy including Offline academy and Recorded-only. This is marketing copy, not an operational recording-management workflow.
+- Read-only browser reconnaissance found no inspectable recording upload workflow because the admin area is behind authentication. No new upload, metadata publication, download, Range request, signed URL, cache, expiry, revocation, interrupted upload or TUS test was executed.
+- Created a new isolated TinyFish browser profile for QA admin sign-in: profile ID prof_9c6fc278243e4736; setup URL https://agent.tinyfish.ai/profile-setup-access?profile_setup_handoff=tWIBQ4l-bWuwEl1RrV_B1C0v1GAWNkMGkXJrnUnJx7M. Owner must open the setup URL, sign into QA there using an existing synthetic Test identity, press Save profile and return. Never request credentials in chat. Do not use Production. After saving, test this exact profile ID; do not assume sign-in until a live run confirms access.
+- The prior profile prof_32dad98acf764d94 has one captured QA domain/cookie but no recorded signed-in site, and the live browser run redirected to login. Treat it as stale/unauthenticated for QA.
+- The automation tool rejected explicitly setting agent_config.mode=strict because the account lacks the beta; the reconnaissance was retried once without that optional setting. The run completed and confirmed the login redirect; no app data was changed by this reconnaissance.
+
+### Test Supabase read-only inspection
+- Test project cullxqklmbdiosibgois returned ACTIVE_HEALTHY, region ap-south-1.
+- Bucket offline-class-recordings is private, configured with a 104,857,600-byte (100 MiB) bucket limit and MIME allowlist MP4, WebM and QuickTime. This is bucket configuration only; effective project-wide upload cap remains unverified.
+- Read-only Storage RLS inspection returned policies for assigned offline-batch staff upload/delete and students/staff read through private.can_manage_offline_batch / private.has_active_offline_recording_entitlement. Policy presence is not runtime proof.
+- Read-only fixture counts previously observed remain one synthetic offline batch and one live class, with zero recording metadata rows and zero Storage objects. Current synthetic course readback confirms published and not archived.
+- Supabase docs search reinforced that private bucket downloads require authenticated RLS-authorised download or a time-limited signed URL; an issued signed URL is a bearer capability and needs separate expiry/cache testing. No service-role bypass or direct storage.objects write was used.
+- An exploratory read-only SQL query for the offline batch display-name field failed because the assumed name column does not exist; no data changed. Do not infer the batch schema from that failed query.
+
+### Changes, validation and safety
+- No application source, test, dependency, migration, schema, Storage object, Auth identity, secret, payment setting, Render setting, deployment, PR description, branch ref, review or merge state was changed in this session.
+- One new TinyFish browser profile was created as a QA sign-in prerequisite; it is not an application or repository change.
+- No application tests/builds, authenticated UI tests, or hosted Storage lifecycle tests ran. The successful Actions runs listed above are historical exact-head results, not new validation.
+- Production Supabase and Render were not accessed or changed. No migrations were rerun. No real-money payments were activated. PR #73 remains draft.
+
+### Exact next action
+Owner: open the isolated QA profile setup URL above, sign into the QA site using an existing synthetic Test account, press Save profile, and tell the assistant when saved. Then run read-only admin reconnaissance followed by the synthetic upload/metadata/eligible GET+Range/negative-role/signed-link expiry/cache/revocation/interruption matrix using the newly saved profile. Keep PR #73 draft/unmerged until actual hosted evidence exists. After the Storage gate, return to priority 1 and execute PR #81 Tranche 02 matched-task walkthroughs, reconciling #66–#68/#78 before implementation.
+
+No Production change, deployment, merge, migration, secret change, payment activation or bypass of authentication/RLS occurred.
