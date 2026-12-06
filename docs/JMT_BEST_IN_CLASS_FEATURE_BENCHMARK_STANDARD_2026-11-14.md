@@ -468,3 +468,33 @@ The benchmark standard is a permanent founder rule, not an optional research pha
 The tool/plugin list in older prompts is not authoritative. At each session, inspect the actual connected tool registry and installed skills; discover new tools and read relevant workflow skills. Tool availability, permissions and connection status must be verified at use time. Never name-drop a plugin or claim an action without actual tool evidence.
 
 For every feature, retain the full chain: user job → strongest competitors/research → actual workflow teardown → evidence/confidence → measurable matched-task criteria → original JMT solution → implementation → automated and human verification → comparison and honest result. Feature-count, polished mockups and marketing claims do not satisfy this standard.
+
+
+---
+
+## 13. Student-facing data integrity: unavailable is not empty (added 6 December 2026)
+
+A student dashboard is an operational record, not a decorative summary. A failed read must never be converted into a zero, an empty-state claim, a missing application, an unpaid/pending inference, or a recommended action that assumes the missing data does not exist.
+
+### Permanent behavior rule
+- Distinguish a successful empty query from a failed query for every consequential student-facing source.
+- Financial records (payment submissions, review status, payment instructions) must fail closed: display status as unavailable, do not invite a duplicate payment submission, and do not present "no submissions" or zero pending when the source cannot be verified.
+- Enrollment and application reads must not turn unknown status into "not enrolled", "not applied", or a new application/payment action.
+- Attendance failures must not render zero attendance counts or claim no records.
+- Announcements and teacher feedback failures must not be rendered as confirmed empty content.
+- Keep unaffected panels usable where safe; show scoped, recoverable messages rather than blanking the entire dashboard.
+- A fallback read is only a successful recovery if the fallback itself returns without error. Preserve the fallback error, not merely its data.
+- Profile/role, entitlement, course access and payment decisions must remain server-verified. Client-side hiding is not a security boundary.
+
+### Acceptance criteria
+1. Injected failure in the primary payment query and successful fallback produces valid data; failures in both queries show unavailable, not empty.
+2. Unknown payment state displays an em dash, suppresses payment resubmission, and displays a recovery message.
+3. Failed payment-instruction lookup prevents the UI from displaying unverified or incomplete payment instructions and directs the student to contact the academy.
+4. Failed application lookup displays unknown status and suppresses new application/payment prompts.
+5. Failed attendance lookup suppresses numeric attendance summaries and empty-state claims.
+6. Failed announcements or feedback lookups display source-specific unavailable messages.
+7. Successful empty responses continue to show the genuine empty state.
+8. Regression tests cover both failure and successful-empty behavior for each consequential source.
+9. Exact-head CI, lint, typecheck and build must pass. Authenticated role, real-device mobile, screen-reader, network interruption and live financial reconciliation tests remain separate gates.
+
+These rules are grounded in the Student Today source review on 6 December 2026. They are not evidence that authenticated QA or hosted payment/storage E2E has been completed.
