@@ -49,3 +49,11 @@ test('admin creates batched short-lived signed URLs rather than public proof URL
   assert.ok(admin.includes("proof_storage_path"));
   assert.equal(admin.includes("getPublicUrl("), false);
 });
+
+test('payment submission fails closed when both enrollment reads fail', async () => {
+  const action = await read('app/actions/payments.ts');
+  const student = await read('app/student/page.tsx');
+  assert.ok(action.includes('if(fallback.error) redirect(\'/student?payment_error=status_unavailable\')'));
+  assert.ok(student.includes('status_unavailable:'));
+  assert.ok(student.includes('Your enrollment status could not be verified.'));
+});

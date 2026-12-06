@@ -46,7 +46,11 @@ export async function submitManualPayment(formData: FormData) {
   const {data:instructions}=settingsResult;
   const settings=(instructions??[]).find((item:any)=>item.provider===provider);
   let existingEnrollment:any=enrollmentResult.data;
-  if(enrollmentResult.error){const fallback=await supabase.from('enrollments').select('id,status,admission_fee_paid,paid_through').eq('student_id',user.id).eq('course_id',courseId).maybeSingle();existingEnrollment=fallback.data;}
+  if(enrollmentResult.error){
+    const fallback=await supabase.from('enrollments').select('id,status,admission_fee_paid,paid_through').eq('student_id',user.id).eq('course_id',courseId).maybeSingle();
+    if(fallback.error) redirect('/student?payment_error=status_unavailable');
+    existingEnrollment=fallback.data;
+  }
 
   if (!course?.is_published || !settings?.is_enabled) redirect('/student?payment_error=unavailable');
   if (!deliveryMode && paymentKind === 'monthly' && existingEnrollment?.delivery_mode) {

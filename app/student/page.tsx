@@ -21,6 +21,7 @@ const paymentErrors: Record<string, string> = {
   proof_upload_failed: 'Payment screenshot could not be uploaded. Please try again with a JPG, PNG or WebP image.',
   application_required: 'Your application must be accepted before you can submit the admission payment.',
   migration_required: 'The academy is preparing the new learning-format payment system. Please try again after the database update is complete.',
+  status_unavailable: 'Your enrollment status could not be verified. No payment submission was made; refresh and try again.',
 };
 
 export default async function StudentDashboard({ searchParams }: { searchParams: Promise<{ payment_error?: string; payment_success?: string; profile_error?: string; profile_success?: string; learning_error?: string; application_submitted?: string }> }) {
@@ -43,17 +44,29 @@ export default async function StudentDashboard({ searchParams }: { searchParams:
     supabase.from('course_applications').select('id,course_id,delivery_mode,status,admin_note,created_at').eq('student_id',user.id).order('created_at',{ascending:false}).limit(50),
     supabase.from('student_attendance').select('id,course_id,attendance_date,status,note').eq('student_id',user.id).order('attendance_date',{ascending:false}).limit(100),
   ]);
-  const {data:courses}=courseResult;
+  const { data: courses, error: coursesError } = courseResult;
   let enrollments: any[] | null = enrollmentResult.data;
-  if(enrollmentResult.error){
-    const fallback=await supabase.from('enrollments').select('id,status,course_id,admission_fee_paid,paid_through').eq('student_id',user.id);
-    enrollments=fallback.data;
+  let enrollmentDataError = enrollmentResult.error;
+  if (enrollmentResult.error) {
+    const fallback = await supabase.from('enrollments').select('id,status,course_id,admission_fee_paid,paid_through').eq('student_id',user.id);
+    enrollments = fallback.data;
+    enrollmentDataError = fallback.error;
   }
+  const coursesDataUnavailable = Boolean(coursesError);
+  const enrollmentDataUnavailable = Boolean(enrollmentDataError);
   let payments: any[] | null = paymentResult.data;
+  let paymentDataError = paymentResult.error;
   if(paymentResult.error){
     const fallback=await supabase.from('manual_payment_submissions').select('id,status,amount_bdt,payment_kind,billing_period,provider,transaction_id,created_at,course_id,admin_note,proof_storage_path').eq('student_id',user.id).order('created_at',{ascending:false}).limit(30);
     payments=fallback.data;
+    paymentDataError=fallback.error;
   }
+  const paymentDataUnavailable = Boolean(paymentDataError);
+  const paymentInstructionsUnavailable = Boolean(settingsResult.error);
+  const announcementsUnavailable = Boolean(noticeResult.error);
+  const feedbackUnavailable = Boolean(noteResult.error);
+  const applicationsUnavailable = Boolean(applicationResult.error);
+  const attendanceUnavailable = Boolean(attendanceResult.error);
   const {data:settings}=settingsResult;
   const {data:notices}=noticeResult;
   const {data:studentNotes}=noteResult;
@@ -65,8 +78,8 @@ export default async function StudentDashboard({ searchParams }: { searchParams:
   const receiving = new Map<string, { is_enabled: boolean; receiving_number: string }>((settings ?? []).map((s: any) => [s.provider, s] as [string, { is_enabled: boolean; receiving_number: string }]));
   const period = currentBangladeshBillingPeriod();
   const periodEnd = billingMonthEnd(period);
-  const pendingCount = (payments ?? []).filter(p => p.status === 'pending_review').length;
-  const activeCount = (enrollments ?? []).filter(e => e.status === 'active').length;
+  const pendingCount = paymentDataUnavailable ? null : (payments ?? []).filter(p => p.status === 'pending_review').length;
+  const activeCount = enrollmentDataUnavailable ? null : (enrollments ?? []).filter(e => e.status === 'active').length;
   const attendanceRows=attendance??[];
   const attendanceSummary={present:attendanceRows.filter(a=>a.status==='present').length,absent:attendanceRows.filter(a=>a.status==='absent').length,late:attendanceRows.filter(a=>a.status==='late').length,excused:attendanceRows.filter(a=>a.status==='excused').length};
   const revisionNow = new Date();
@@ -79,6 +92,8 @@ export default async function StudentDashboard({ searchParams }: { searchParams:
     supabase.from('learner_mistake_memory').select('id,course_id,source_type,mistake_type,prompt_snapshot,response_snapshot,correct_answer_snapshot,explanation_snapshot,occurrence_count,last_seen_at').eq('student_id',user.id).is('resolved_at',null).order('last_seen_at',{ascending:false}).limit(8),
   ]);
   const learningDataIssues = new Set<string>();
+  if (coursesDataUnavailable) learningDataIssues.add('courses');
+  if (enrollmentDataUnavailable) learningDataIssues.add('enrollments');
   if (goalResult.error) learningDataIssues.add('goals');
   if (overdueRevisionResult.error || upcomingRevisionResult.error) learningDataIssues.add('revision');
   if (masteryResult.error) {
@@ -113,7 +128,7 @@ export default async function StudentDashboard({ searchParams }: { searchParams:
     positionSeconds:number; durationSeconds:number|null;
   } | null = null;
   if (eligibleCourseIds.length) {
-    const { data: playbackRows } = await supabase.from('lesson_playback_progress')
+    const { data: playbackRows, error: playbackError } = await supabase.from('lesson_playback_progress')
       .select('lesson_id,position_seconds,duration_seconds,last_viewed_at,lessons!inner(id,title,course_id)')
       .eq('student_id', user.id)
       .in('lessons.course_id', eligibleCourseIds)
@@ -121,29 +136,39 @@ export default async function StudentDashboard({ searchParams }: { searchParams:
       .gte('last_viewed_at', new Date(Date.now() - 180 * 24 * 60 * 60 * 1000).toISOString())
       .order('last_viewed_at', { ascending: false })
       .limit(20);
-    const playbackLessonIds = [...new Set((playbackRows ?? []).map((row:any) => row.lesson_id))];
-    if (playbackLessonIds.length) {
-      const { data: completedPlayback } = await supabase.from('lesson_progress').select('lesson_id')
-        .eq('student_id', user.id).eq('completed', true).in('lesson_id', playbackLessonIds);
-      const lessonById = new Map((playbackRows ?? []).map((row:any) => [
-        row.lesson_id,
-        Array.isArray(row.lessons) ? row.lessons[0] : row.lessons,
-      ]));
-      const completedIds = new Set((completedPlayback ?? []).map((row:any) => row.lesson_id));
-      const latestCheckpoint = (playbackRows ?? []).find((row:any) =>
-        lessonById.has(row.lesson_id) && !completedIds.has(row.lesson_id) && Number(row.position_seconds) >= 5
-        && (row.duration_seconds === null || Number(row.position_seconds) < Number(row.duration_seconds) - 5)
-      );
-      if (latestCheckpoint) {
-        const lesson:any = lessonById.get(latestCheckpoint.lesson_id);
-        continueLesson = {
-          lessonId: lesson.id,
-          lessonTitle: lesson.title,
-          courseId: lesson.course_id,
-          courseTitle: courseNames.get(lesson.course_id) ?? 'Your course',
-          positionSeconds: Number(latestCheckpoint.position_seconds),
-          durationSeconds: latestCheckpoint.duration_seconds === null ? null : Number(latestCheckpoint.duration_seconds),
-        };
+    if (playbackError) {
+      // A failed read is not the same as a successful query with no saved checkpoint.
+      learningDataIssues.add('continueLesson');
+    } else {
+      const playbackLessonIds = [...new Set((playbackRows ?? []).map((row:any) => row.lesson_id))];
+      if (playbackLessonIds.length) {
+        const { data: completedPlayback, error: completedPlaybackError } = await supabase.from('lesson_progress').select('lesson_id')
+          .eq('student_id', user.id).eq('completed', true).in('lesson_id', playbackLessonIds);
+        if (completedPlaybackError) {
+          // Without completion state, do not risk offering a completed lesson as resumable.
+          learningDataIssues.add('continueLesson');
+        } else {
+          const lessonById = new Map((playbackRows ?? []).map((row:any) => [
+            row.lesson_id,
+            Array.isArray(row.lessons) ? row.lessons[0] : row.lessons,
+          ]));
+          const completedIds = new Set((completedPlayback ?? []).map((row:any) => row.lesson_id));
+          const latestCheckpoint = (playbackRows ?? []).find((row:any) =>
+            lessonById.has(row.lesson_id) && !completedIds.has(row.lesson_id) && Number(row.position_seconds) >= 5
+            && (row.duration_seconds === null || Number(row.position_seconds) < Number(row.duration_seconds) - 5)
+          );
+          if (latestCheckpoint) {
+            const lesson:any = lessonById.get(latestCheckpoint.lesson_id);
+            continueLesson = {
+              lessonId: lesson.id,
+              lessonTitle: lesson.title,
+              courseId: lesson.course_id,
+              courseTitle: courseNames.get(lesson.course_id) ?? 'Your course',
+              positionSeconds: Number(latestCheckpoint.position_seconds),
+              durationSeconds: latestCheckpoint.duration_seconds === null ? null : Number(latestCheckpoint.duration_seconds),
+            };
+          }
+        }
       }
     }
   }
@@ -276,7 +301,7 @@ export default async function StudentDashboard({ searchParams }: { searchParams:
   const calendarSourceErrorCount = [
     calendarClassesResult, calendarAssignmentsResult, calendarQuizzesResult,
     calendarWrittenExamsResult, calendarRevisionResult,
-  ].filter(result => Boolean(result.error)).length;
+  ].filter(result => Boolean(result.error)).length + (enrollmentDataUnavailable ? 1 : 0);
   if (calendarSourceErrorCount > 0) learningDataIssues.add('calendar');
 
   function PaymentForm({ courseId, kind, amount, deliveryMode }: { courseId: string; kind: 'initial' | 'monthly'; amount: number; deliveryMode?: string }) {
@@ -302,7 +327,7 @@ export default async function StudentDashboard({ searchParams }: { searchParams:
       {params.payment_error && <p className="form-error">{paymentErrors[params.payment_error] ?? 'অনুরোধটি সম্পন্ন করা যায়নি।'}</p>}
       {params.learning_error && <p className="form-error">{params.learning_error==='payment_due'?'Your current month tuition must be approved before opening lessons.':'Course access is available only after payment approval.'}</p>}
       {params.profile_success && <p className="form-success">Profile updated.</p>}{params.profile_error && <p className="form-error">Profile could not be updated. Check your name and Bangladesh mobile number.</p>}
-      <div className="portal-stats"><article><b>{activeCount}</b><span>Active courses</span></article><article><b>{pendingCount}</b><span>Payments under review</span></article><article><b>{applications?.length ?? 0}</b><span>Course applications</span></article></div>
+      <div className="portal-stats"><article><b>{activeCount === null ? '—' : activeCount}</b><span>Active courses</span></article><article><b>{pendingCount === null ? '—' : pendingCount}</b><span>Payments under review</span></article><article><b>{applicationsUnavailable ? '—' : applications?.length ?? 0}</b><span>Course applications</span></article></div>
       <LearningOSDashboard goals={learningGoals} revisionTasks={revisionTasks} mastery={conceptMastery} mistakes={mistakeMemory} recommendations={learningRecommendations} courseNames={courseNames} upcomingExams={upcomingExams} upcomingAssignments={upcomingAssignments} continueLesson={continueLesson} calendarEvents={calendarData.events} undatedCalendarEvents={calendarData.undated} calendarInitialDateKey={calendarInitialDateKey} calendarSourceErrorCount={calendarSourceErrorCount} sourceIssues={[...learningDataIssues]} />
       <h2 id="profile">Student profile</h2>
       {avatarUrl&&<p><Image src={avatarUrl} alt="Your profile" width={100} height={100} unoptimized style={{width:100,height:100,objectFit:'cover',borderRadius:16}}/></p>}
@@ -321,10 +346,12 @@ export default async function StudentDashboard({ searchParams }: { searchParams:
         <p className="muted small-note">Your Student ID and admission date are permanent and cannot be changed from this form.</p>
         <button className="auth-submit">Save complete profile</button>
       </form>
-      <h2 id="announcements">Announcements</h2>{(notices??[]).length===0?<p className="muted">No announcements.</p>:<div className="portal-grid">{notices!.map(n=><article className="portal-card" key={n.id}><h3>{n.title}</h3><p>{n.body}</p></article>)}</div>}
-      <h2 id="feedback">Teacher feedback</h2>{(studentNotes??[]).length===0?<p className="muted">No teacher feedback has been shared with you.</p>:<div className="portal-grid">{studentNotes!.map(note=><article className="portal-card" key={note.id}><b>{note.category.replace('_',' ').toUpperCase()} · {note.severity.toUpperCase()}</b><p>{note.details}</p><p className="muted">Status: {note.follow_up_status} · {new Date(note.created_at).toLocaleDateString('en-GB',{timeZone:'Asia/Dhaka'})}</p></article>)}</div>}
+      <h2 id="announcements">Announcements</h2>{announcementsUnavailable?<p className="form-error" role="status">Announcements could not be loaded. Refresh to try again.</p>:(notices??[]).length===0?<p className="muted">No announcements.</p>:<div className="portal-grid">{notices!.map(n=><article className="portal-card" key={n.id}><h3>{n.title}</h3><p>{n.body}</p></article>)}</div>}
+      <h2 id="feedback">Teacher feedback</h2>{feedbackUnavailable?<p className="form-error" role="status">Teacher feedback could not be loaded. Refresh to try again.</p>:(studentNotes??[]).length===0?<p className="muted">No teacher feedback has been shared with you.</p>:<div className="portal-grid">{studentNotes!.map(note=><article className="portal-card" key={note.id}><b>{note.category.replace('_',' ').toUpperCase()} · {note.severity.toUpperCase()}</b><p>{note.details}</p><p className="muted">Status: {note.follow_up_status} · {new Date(note.created_at).toLocaleDateString('en-GB',{timeZone:'Asia/Dhaka'})}</p></article>)}</div>}
       <h2 id="courses">Available courses</h2>
-      <div className="portal-grid">{(courses ?? []).map(c => {
+      {coursesDataUnavailable && <p className="form-error" role="status">Course information could not be loaded. Refresh to try again; no conclusion about available courses can be made.</p>}
+      {enrollmentDataUnavailable && <p className="form-error" role="status">Enrollment information could not be loaded. Refresh to verify your status; enrollment and payment actions are temporarily hidden.</p>}
+      {!coursesDataUnavailable && !enrollmentDataUnavailable && <div className="portal-grid">{(courses ?? []).map(c => {
         const enrollment = enrollmentByCourse.get(c.id);
         const isActive = enrollment?.status === 'active';
         const initialPending = pending.has(`${c.id}:initial:${period}`);
@@ -340,15 +367,17 @@ export default async function StudentDashboard({ searchParams }: { searchParams:
           {!isActive && <p className="muted">Available formats: {(c.delivery_modes??[]).map((mode:string)=>{const label=mode==='live_recorded'?'Live + recorded':mode==='recorded_only'?'Recorded only':'Offline';const price=modePrice(mode);return label+' · '+(price===null||price===undefined?'Contact academy':'৳'+Number(price).toLocaleString('en-BD')+'/month');}).join(' | ')}</p>}
           <p>{isActive ? <span className="status-approved">Enrolled</span> : initialPending ? <span className="status-pending">Initial payment under review</span> : <span className="muted">Not enrolled</span>}</p>
           {isActive && monthPaid && <><p className="status-approved">Tuition paid through {enrollment?.paid_through}</p><p><Link className="btn" href={`/learn/${c.id}`}>Open course lessons →</Link></p></>}
-          {isActive && !monthPaid && (monthlyPending ? <p className="status-pending">This month&apos;s tuition payment is under review.</p> : <details className="payment-details"><summary>Pay this month&apos;s tuition · ৳{monthlyFee}</summary><div className="payment-instructions"><b>Monthly tuition: ৳{monthlyFee}</b><p>Pay for the current Bangladesh billing month.</p>{(['bkash','nagad','rocket'] as const).map(provider => { const item=receiving.get(provider); return <p key={provider}><b>{provider.toUpperCase()}:</b> {item?.is_enabled ? item.receiving_number : 'Currently unavailable'}</p>; })}<p className="small-note">Never share your PIN, OTP or wallet password.</p></div><PaymentForm courseId={c.id} kind="monthly" amount={monthlyFee} deliveryMode={activeMode??undefined}/></details>)}
-          {!isActive && !initialPending && <><p>{application ? <span className={application.status==='accepted'?'status-approved':'status-pending'}>Application: {application.status.replace('_',' ')}</span> : <span className="muted">Application not submitted yet.</span>}</p>{application?.admin_note&&<p className="muted">Academy note: {application.admin_note}</p>}{application?.status==='accepted'&&<>{modePrice(application.delivery_mode)!==null&&modePrice(application.delivery_mode)!==undefined&&Number(modePrice(application.delivery_mode))+Number(c.admission_fee_bdt??0)>0?<details className="payment-details" open><summary>Complete admission payment · ৳{(Number(modePrice(application.delivery_mode))+Number(c.admission_fee_bdt??0)).toLocaleString('en-BD')}</summary><div className="payment-instructions"><b>Monthly course fee: ৳{Number(modePrice(application.delivery_mode)).toLocaleString('en-BD')}</b><br/><b>One-time admission fee: ৳{Number(c.admission_fee_bdt??0).toLocaleString('en-BD')}</b>{(['bkash','nagad','rocket'] as const).map(provider=>{const item=receiving.get(provider);return <p key={provider}><b>{provider.toUpperCase()}:</b> {item?.is_enabled?item.receiving_number:'Currently unavailable'}</p>;})}<p className="small-note">Your lessons will activate after the academy verifies your payment.</p></div><PaymentForm courseId={c.id} kind="initial" amount={Number(modePrice(application.delivery_mode))+Number(c.admission_fee_bdt??0)} deliveryMode={application.delivery_mode}/></details>:<p className="muted">Please contact JMT Academy to confirm the admission fee before paying.</p>}</>}{application?.status!=='accepted'&&<p><Link className="btn" href={'/courses/'+c.slug}>{application?'View application details':'View course & apply →'}</Link></p>}</>}
+          {isActive && !monthPaid && (paymentDataUnavailable ? <p className="form-error" role="status">Payment history could not be verified. Do not submit another payment reference until the status is available.</p> : monthlyPending ? <p className="status-pending">This month&apos;s tuition payment is under review.</p> : paymentInstructionsUnavailable ? <p className="form-error" role="status">Payment instructions are unavailable. Contact the academy before sending money.</p> : <details className="payment-details"><summary>Pay this month&apos;s tuition · ৳{monthlyFee}</summary><div className="payment-instructions"><b>Monthly tuition: ৳{monthlyFee}</b><p>Pay for the current Bangladesh billing month.</p>{(['bkash','nagad','rocket'] as const).map(provider => { const item=receiving.get(provider); return <p key={provider}><b>{provider.toUpperCase()}:</b> {item?.is_enabled ? item.receiving_number : 'Currently unavailable'}</p>; })}<p className="small-note">Never share your PIN, OTP or wallet password.</p></div><PaymentForm courseId={c.id} kind="monthly" amount={monthlyFee} deliveryMode={activeMode??undefined}/></details>)}
+          {applicationsUnavailable && !isActive && <p className="form-error" role="status">Your application status could not be verified. Refresh before applying or making a payment.</p>}{!isActive && !initialPending && !applicationsUnavailable && <><p>{application ? <span className={application.status==='accepted'?'status-approved':'status-pending'}>Application: {application.status.replace('_',' ')}</span> : <span className="muted">Application not submitted yet.</span>}</p>{application?.admin_note&&<p className="muted">Academy note: {application.admin_note}</p>}{application?.status==='accepted'&&<>{paymentDataUnavailable ? <p className="form-error" role="status">Payment history could not be verified. Do not submit another payment reference until the status is available.</p> : paymentInstructionsUnavailable ? <p className="form-error" role="status">Payment instructions are unavailable. Contact the academy before sending money.</p> : modePrice(application.delivery_mode)!==null&&modePrice(application.delivery_mode)!==undefined&&Number(modePrice(application.delivery_mode))+Number(c.admission_fee_bdt??0)>0?<details className="payment-details" open><summary>Complete admission payment · ৳{(Number(modePrice(application.delivery_mode))+Number(c.admission_fee_bdt??0)).toLocaleString('en-BD')}</summary><div className="payment-instructions"><b>Monthly course fee: ৳{Number(modePrice(application.delivery_mode)).toLocaleString('en-BD')}</b><br/><b>One-time admission fee: ৳{Number(c.admission_fee_bdt??0).toLocaleString('en-BD')}</b>{(['bkash','nagad','rocket'] as const).map(provider=>{const item=receiving.get(provider);return <p key={provider}><b>{provider.toUpperCase()}:</b> {item?.is_enabled?item.receiving_number:'Currently unavailable'}</p>;})}<p className="small-note">Your lessons will activate after the academy verifies your payment.</p></div><PaymentForm courseId={c.id} kind="initial" amount={Number(modePrice(application.delivery_mode))+Number(c.admission_fee_bdt??0)} deliveryMode={application.delivery_mode}/></details>:<p className="muted">Please contact JMT Academy to confirm the admission fee before paying.</p>}</>}{application?.status!=='accepted'&&<p><Link className="btn" href={'/courses/'+c.slug}>{application?'View application details':'View course & apply →'}</Link></p>}</>}
         </article>;
-      })}</div>
+      })}</div>}
       <h2 id="attendance">My attendance</h2>
+      {attendanceUnavailable ? <p className="form-error" role="status">Attendance records could not be loaded. Refresh to verify your attendance.</p> : <>
       <div className="portal-stats"><article><b>{attendanceSummary.present}</b><span>Present</span></article><article><b>{attendanceSummary.absent}</b><span>Absent</span></article><article><b>{attendanceSummary.late}</b><span>Late</span></article><article><b>{attendanceSummary.excused}</b><span>Excused</span></article></div>
       {attendanceRows.length===0?<p className="muted">Your attendance records will appear here after a teacher or staff member marks a class.</p>:<div className="table-scroll"><table><thead><tr><th>Date</th><th>Course</th><th>Status</th><th>Note</th></tr></thead><tbody>{attendanceRows.slice(0,40).map(row=><tr key={row.id}><td>{row.attendance_date}</td><td>{courses?.find(course=>course.id===row.course_id)?.title??'Course'}</td><td><span className={row.status==='present'?'status-approved':row.status==='absent'?'status-pending':'muted'}>{row.status.toUpperCase()}</span></td><td>{row.note||'—'}</td></tr>)}</tbody></table></div>}
+      </>}
       <h2 id="payments">Payment history</h2>
-      {(payments ?? []).length === 0 ? <p className="muted">No payment submissions yet.</p> : <div className="table-scroll"><table><thead><tr><th>Type</th><th>Learning format</th><th>Period</th><th>Transaction ID</th><th>Method</th><th>Amount</th><th>Status</th><th>Submitted</th><th>Review note</th><th>Proof</th><th>Receipt</th></tr></thead><tbody>{payments!.map(p => <tr key={p.id}><td>{p.payment_kind === 'initial' ? 'Admission + first month' : p.payment_kind === 'monthly' ? 'Monthly tuition' : 'Previous payment'}</td><td>{p.delivery_mode==='live_recorded'?'Live + recorded':p.delivery_mode==='recorded_only'?'Recorded only':p.delivery_mode==='offline'?'Offline':'Legacy'}</td><td>{p.billing_period}</td><td>{p.transaction_id}</td><td>{p.provider}</td><td>৳{p.amount_bdt}</td><td>{p.status}</td><td>{new Date(p.created_at).toLocaleDateString('en-GB',{timeZone:'Asia/Dhaka'})}</td><td>{p.status === 'rejected' ? p.admin_note : '—'}</td><td>{p.proof_storage_path?'Attached':'Legacy / unavailable'}</td><td>{p.status==='approved'?<Link href={'/student/receipt/'+p.id}>View receipt →</Link>:'—'}</td></tr>)}</tbody></table></div>}
+      {paymentDataUnavailable ? <p className="form-error" role="status">Payment history could not be loaded. Refresh to verify submitted references and review status.</p> : (payments ?? []).length === 0 ? <p className="muted">No payment submissions yet.</p> : <div className="table-scroll"><table><thead><tr><th>Type</th><th>Learning format</th><th>Period</th><th>Transaction ID</th><th>Method</th><th>Amount</th><th>Status</th><th>Submitted</th><th>Review note</th><th>Proof</th><th>Receipt</th></tr></thead><tbody>{payments!.map(p => <tr key={p.id}><td>{p.payment_kind === 'initial' ? 'Admission + first month' : p.payment_kind === 'monthly' ? 'Monthly tuition' : 'Previous payment'}</td><td>{p.delivery_mode==='live_recorded'?'Live + recorded':p.delivery_mode==='recorded_only'?'Recorded only':p.delivery_mode==='offline'?'Offline':'Legacy'}</td><td>{p.billing_period}</td><td>{p.transaction_id}</td><td>{p.provider}</td><td>৳{p.amount_bdt}</td><td>{p.status}</td><td>{new Date(p.created_at).toLocaleDateString('en-GB',{timeZone:'Asia/Dhaka'})}</td><td>{p.status === 'rejected' ? p.admin_note : '—'}</td><td>{p.proof_storage_path?'Attached':'Legacy / unavailable'}</td><td>{p.status==='approved'?<Link href={'/student/receipt/'+p.id}>View receipt →</Link>:'—'}</td></tr>)}</tbody></table></div>}
       <p className="muted small-note">New students should apply for a course and select a learning format first. The academy will confirm the correct fee and admission steps. Existing active students can continue to submit monthly payment references here.</p>
     </section>
   </PortalLayout>;
