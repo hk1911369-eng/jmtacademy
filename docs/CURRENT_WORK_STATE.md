@@ -1814,3 +1814,40 @@ No Production change, deployment, merge, migration, secret change, payment activ
 - No test, TypeScript, ESLint, build, browser-authenticated flow or Storage lifecycle test was run in this session. Previously successful GitHub Actions were re-fetched, not rerun.
 
 **Single next action:** obtain an owner-authorised authenticated Test-only browser session for the synthetic staff and student identities (connect their actual mailboxes to the browser/Gmail context, or explicitly approve a narrowly scoped, expiring Test-only JWT E2E harness). Once authenticated identities are independently verified, run the remaining hosted Storage matrix against `cullxqklmbdiosibgois`; separately read the exact global upload limit from Supabase Storage Settings before changing the 100 MiB UI/bucket mismatch. Keep PR #73 draft/unmerged and leave all Production services/projects untouched.
+
+
+## 71. 6 December 2026 — resumed from verified handoff; authenticated Storage gate still blocked
+
+### Continuity and live state revalidated
+- Re-fetched all three continuity documents from `docs/jmt-academy-project-north-star`:
+  - `CURRENT_WORK_STATE.md` prior blob `288ecb2e15087ee93e6e78813d573b7bc1d5b0f1`.
+  - `JMT_ACADEMY_PROJECT_NORTH_STAR.md` blob `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`.
+  - `JMT_BEST_IN_CLASS_FEATURE_BENCHMARK_STANDARD_2026-11-14.md` blob `525c4df279e770b830a66aa46975790d16d0462e`.
+- Branch inventory still returns 87 branches. `main` remains `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`.
+- PR #64 remains the operational handoff branch, open/draft/unmerged and not mergeable. Its head is `2fd19aab966c9b4d0a732129cb8a920f27c5aa2a`; its base is `141d49343d80452c0871cec77fbc02367346e847`. No merge or base retarget was attempted.
+
+### PR #73 — active unfinished Storage gate
+- Re-fetched PR #73: open/draft/unmerged/mergeable; head `ed7eda05e944c274511e79205fc446faa8153470`; base `0547adbe718271d0f0b15349d6617662e0e49413`; 19 commits, 14 changed files.
+- Re-fetched all 14 changed paths. Exact-head Actions again show CI `46858526386`, Quality `46858526405`, LMS Quality `46858526382` completed successfully.
+- PR #73 issue comments, review submissions and inline review threads remain empty.
+- These checks do not cover hosted authenticated Storage. The actual upload, metadata publication, eligible student GET/Range, negative-role denials, signed URL expiry/cache and interrupted/resumable upload matrix remains NOT RUN.
+- Previously verified Free-plan/global upload-ceiling mismatch and TUS gap remain unchanged. No exact global limit value was obtained.
+
+### Learning Experience OS priority — PR #65 clarified
+- Re-fetched PR #65: open/draft/unmerged/mergeable; head `8dae210b135bb44322fa9fe206377720823f8f28`; base `main` at `141d49343d80452c0871cec77fbc02367346e847`; five changed files.
+- Changed files are limited to public homepage/student copy, the subject-agnostic academy tagline helper/types and its regression test. Exact-head CI `43619260172`, LMS Quality `43619260123`, and Quality `43619260132` all completed successfully. Comments, review submissions and inline review threads are empty.
+- PR #65 is a small identity/eligibility-copy correction, not a completed Learning Experience OS journey. The richer course-to-lesson design brief is already on main (commit `e6c7fb6`), but a validated multi-role/mobile implementation remains future work. Do not represent PR #65 as the full Learning Experience OS.
+- This session did not start unrelated UI implementation because the active operational handoff's single next action remains the blocked PR #73 authenticated Storage gate.
+
+### Browser authentication recheck
+- TinyFish Browser Context Profile registry still reports `signed_in_sites: []` for Default, isolated admin, synthetic Teacher and synthetic Student profiles.
+- The earlier owner statement that Teacher and Student were signed in was respected; the corresponding browser sessions were tested previously and resolved to guest pages. This session did not repeat those runs, ask for passwords, reset credentials, or create/alter Auth identities.
+- The available connected Supabase actions provide project/database/log/edge-function operations but no supported Auth sign-in/session-minting action. No protected test-auth route exists in the exact deployed QA commit (Section 69). Therefore there is no legitimate connected mechanism to manufacture the missing authenticated sessions.
+- No setup page was opened again because the last setup attempts reported saved while the registry and actual browser state still failed to establish a site session. Repeating that same operation without a changed owner-side session handoff would not be a useful test.
+
+### Work and verification boundary
+- Read-only: three continuity documents, 87-branch inventory, latest open PR inventory, PR #64/#65/#73 metadata, PR #65/#73 changed-file lists, exact-head Actions, comments/reviews/threads, latest main SHA and TinyFish profile registry.
+- No source, database, Auth, Storage, secret, Render, deployment, PR or merge state was changed. No tests or workflows were run; exact-head workflow results were re-fetched only.
+- Handoff Section 71 is the only intended repository change for this session.
+
+**Single next action:** obtain a genuinely authenticated, owner-authorised Test-only browser session for the synthetic Teacher and Student identities, or an owner-approved, narrowly scoped and expiring Test-only JWT E2E harness. First verify the resulting identity/role in the QA app and confirm the QA→Test project binding already proven in Section 68; then execute the PR #73 hosted Storage matrix. Keep PR #73 draft/unmerged and leave all Production resources untouched.
