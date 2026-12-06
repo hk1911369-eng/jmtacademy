@@ -788,3 +788,15 @@ Fetch the three workflow conclusions for exact head `487b575af9340c1b4336ef3f60b
 - No payment was submitted, no database or Storage operation was made, and no real-money or Production action occurred.
 
 **Next exact action:** collect exact-head CI, Quality and LMS quality conclusions for `2f6b486f79812ccd05bf7d5adf177f8f7f1ff278` (PR #94). If all pass, close #94 unmerged and refresh PR #84. If any fail, inspect the exact failing job and repair only that cause. Then continue the Student Today source audit with the remaining profile/announcement/feedback and course-application reads, preserving the authenticated QA gate and all merge/release approvals.
+
+
+## 54. Read-only Render deployment reconciliation — 6 December 2026 (Asia/Dhaka)
+
+- Used the connected Render integration for read-only service and deployment inspection. The two visible Render account links returned the same three JMT web services; no resource settings were changed.
+- **QA service** `jmtacademy-qa-20261116` (`srv-dbt15jt6e07s73b50l50`): branch `feat/student-academic-calendar`, auto-deploy off, PR previews off, Free/Singapore, not suspended. Latest listed deploy is LIVE: `dep-dc26hemk1f9s73c9k18g`, commit `88daa1381712b0b0e4fc228e17aed9979c0fe5b5`, created 23 November 2026. This is not the current PR #84 head and does not verify the new code from 6 December.
+- **Primary service** `jmtacademy-web` (`srv-dbs2jbm7bikc73ee5c10`): branch `main`, auto-deploy on commit, PR previews off, Free/Singapore, not suspended. Latest listed deploy is LIVE: `dep-dc5gns0473hc73ann4ug`, main commit `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`.
+- **Legacy service** `jmtacademy` / `sanjay-kumar-chemistry-lms.onrender.com` (`srv-dbn8v2hsrm7s738nntrg`): branch `main`, auto-deploy trigger `checksPass`, PR previews off, Free/Singapore, not suspended. Latest listed deploy is LIVE: `dep-dc5gol3rjlhs738viekg`, also main commit `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`.
+- These are deployment-list and service-configuration observations, not a fresh end-to-end health check. The connected Render service read does not expose environment-variable values; do not infer Supabase bindings or secret correctness from it. The QA service has no automatic PR preview path enabled.
+- No Render deploy was triggered. The primary and legacy services remain on main; the QA service remains on its existing feature branch. No Production release or service setting was changed.
+
+**Next exact action remains:** collect the three exact-head workflows for PR #94 commit `2f6b486f79812ccd05bf7d5adf177f8f7f1ff278`; close #94 unmerged after they finish, and continue the recorded source-integrity audit. Do not deploy PR #84 to QA or Production without the necessary owner approval and environment verification.
