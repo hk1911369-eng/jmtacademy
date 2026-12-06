@@ -2070,3 +2070,37 @@ No Production change, deployment, merge, migration, secret change, payment activ
 - PR #99 exact-head GitHub automated checks remain green; rendered mobile, browser, slow-network, offline and authenticated role tests remain unperformed.
 
 **Next action:** owner opens the synthetic-student setup handoff, signs in to the QA site directly, clicks Save profile, and returns; then verify the profile records the QA domain before running authenticated Course-to-Lesson QA. Keep PR #99 draft until the test matrix passes.
+
+
+## 81. 6 December 2026 — canonical recovery and authenticated QA re-attempt result
+
+### Canonical repository and document verification
+- Verified repository metadata: `hk1911369-eng/jmtacademy`, public, default branch `main`, owner has admin/push permissions.
+- Verified `main` branch head `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`; its parent is `89331594bc3dc4880d71b1e5f3ba0343d49f9797`.
+- Verified canonical handoff branch `docs/jmt-academy-project-north-star`, represented by PR #64 head `4ad057866511694bebc217263592907e21877dda`. PR #64 remains open/draft/unmerged and GitHub reports mergeable false; base remains stale at `141d49343d80452c0871cec77fbc02367346e847`. Do not merge.
+- Re-fetched all three canonical documents from that branch. Blob SHAs: CURRENT_WORK_STATE `ba5a7cab5420c85d1cfd4526d645be16aa153036`; NORTH_STAR `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`; BENCHMARK `525c4df279e770b830a66aa46975790d16d0462e`. Current handoff had 2,073 lines and ended at Section 80 before this append.
+
+### Live PR and exact-head checks
+- Refreshed open PR metadata for #64, #65, #66, #67, #68, #73, #78, #81, #83, #84, #96, #97 and #99. All remain open/draft/unmerged. #64 is not mergeable; the others reported mergeable at this check. No merge or release was performed.
+- PR #99 remains open/draft/unmerged/mergeable: head `901227d57b158d3e371af56fb34656b4e0b58cd8`, base main `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`, 2 files (`components/lesson-resource-access.tsx`, `tests/lesson-resource-access-resilience.test.mjs`), 34 additions / 7 deletions. No issue comments, submitted reviews or inline review threads. Exact-head GitHub Actions: CI `47672940048`, LMS Quality `47672940154`, Quality `47672940151` — all completed successfully. The diff catches rejected secure URL requests, keeps access-denied distinct, clears busy state in `finally`, and exposes `aria-busy`; its regression test checks source wiring. No local/browser/mobile test was run in this session.
+- PR #65 remains open/draft/unmerged/mergeable at `8abc8193c726b34518134f4e8cc71847c30a3c38`; exact-head CI `47671833566`, LMS Quality `47671833560`, Quality `47671833700` all completed successfully. It remains the public multi-subject identity and offline-recording eligibility-copy correction, not server-side entitlement implementation.
+- PR #97 remains open/draft/unmerged/mergeable at `c2f3725374a2a083a9c915e9189f9c02189f369e`, stacked on PR #84. Exact-head CI `47670945486`, LMS Quality `47670945335`, Quality `47670945427` all completed successfully. No local test or authenticated browser test was run in this session.
+- PR #73 remains open/draft/unmerged/mergeable at `ed7eda05e944c274511e79205fc446faa8153470`, stacked on PR #68. Keep draft: hosted Storage upload, metadata publication, eligible read/Range, negative-role denial, signed-link expiry/cache and interrupted/resumable upload evidence remain absent. PR #73 has no comments, submitted reviews or inline threads at this check. Do not repeat migrations, fixtures or index verification.
+- PR #96 remains a partial source-verified HSC 2028 / 2026–27 inventory (Bangla 1st Paper, English 1st Paper and ICT only), not a complete curriculum atlas and not a Predictor-ready corpus.
+- PR #64, #65, #73 and #97 each had zero issue comments, submitted reviews and inline review threads at this check. No code or branch was changed in this session.
+
+### Synthetic-student QA result — authenticated session still unavailable
+- Owner reported that the synthetic-student profile was saved. A read-only TinyFish run was then executed against `https://jmtacademy-qa-20261116.onrender.com` using the existing synthetic-student profile. Run ID: `2604ed33-5bd1-4720-b68b-eff0a8a561a8`.
+- Live browser result: **NOT AUTHENTICATED**. QA navigation displayed `Log in` / `Student login`; no authenticated dashboard or student session was present. The profile inventory also did not record a signed-in QA domain. The run stopped without attempting login.
+- Public catalogue showed one fixture course, `[SYNTHETIC QA] Offline Recording Entitlement`, in `JMT QA Synthetic Cohort`. Its detail page rendered with a synthetic-only / not-a-real-offering disclaimer, but listed no lessons, modules or resources. Therefore no preview/playback, student entitlement, or authenticated learner behavior was tested. No access-denied error was observed on the public detail page.
+- This result does not prove the profile setup page failed to save; it proves the saved browser state did not produce an authenticated JMT QA session. Do not report authenticated QA as passed. Do not ask for passwords in chat or use the user's personal/admin account in place of the synthetic identity.
+- Available Supabase connector actions were rechecked: it exposes project/schema/migration/SQL/log/advisor operations but no Auth session creation or Storage upload/download/signed-URL actions. No owner-authorised protected JWT E2E route is available in the connected tool inventory. No credential, JWT, service-role bypass, SQL write to `storage.objects`, Auth mutation or Storage object operation was used.
+
+### Deployment inspection boundary
+- Render workspaces were listed and the account exposes one workspace, `My Workspace`, ID `tea-dbn7i7lbedkc73fshc40`. The Render connector requires the owner to confirm the workspace before any service-scoped read; it was not selected in this session. Therefore deployment state was **not freshly re-read** here. Retain Section 80's last verified service/deploy record as historical evidence only, not as a new verification. No Render setting, environment value or deployment was changed.
+- Production Supabase project `jpoxrxjixkcgjqvyyznw` remains out of scope and untouched. Approved Test project `cullxqklmbdiosibgois` was not mutated.
+
+### Boundaries and next action
+- No application source, test, migration, database row, Auth session, Storage object, secret, payment, Render setting, deployment or PR state was changed. No PR was merged.
+- The immediate blocker is an owner-authorised synthetic QA session or protected Test-only JWT E2E route. Do not repeat the browser run against a signed-out profile, do not request credentials in chat, and do not bypass RLS/entitlements.
+- **Next action:** resume the Course-to-Lesson mobile/network acceptance review with source-level evidence and a safe QA-preview path; run authenticated learner checks only after an authorised synthetic-student session or protected Test-only E2E route is available. Keep PR #99 draft until actual rendered mobile, authenticated access and slow/offline recovery checks pass. Keep PR #73 draft until the full hosted Storage lifecycle matrix passes.
