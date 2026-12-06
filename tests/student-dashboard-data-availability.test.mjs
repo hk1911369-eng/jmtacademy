@@ -27,3 +27,13 @@ test('student finance and record panels distinguish failed reads from successful
   assert.ok(page.includes('Your application status could not be verified.'));
   assert.ok(page.includes('attendanceUnavailable ? <p className="form-error"'));
 });
+
+test('student dashboard distinguishes an unavailable profile read from a non-student role', async () => {
+  const page = await readFile(new URL('../app/student/page.tsx', import.meta.url), 'utf8');
+  assert.ok(page.includes('data: profile, error: profileError'));
+  assert.ok(page.includes('if (profileError)'));
+  assert.ok(page.includes('Your account role could not be verified.'));
+  assert.ok(page.includes('Student records and payment actions are hidden'));
+  assert.ok(page.includes("if (!profile) redirect('/portal')"));
+  assert.ok(page.includes("if (profile.role !== 'student') redirect('/portal')"));
+});
