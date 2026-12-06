@@ -2240,3 +2240,63 @@ No Production change, deployment, merge, migration, secret change, payment activ
 ### Scope and next action
 - No source edits, tests, deployments, Supabase changes, provider configuration changes, credential handling or PR changes were performed.
 - **Single next action:** perform a learner-facing Product Completeness Audit of the deployed QA experience against the approved North Star and benchmark standard, beginning with the complete account lifecycle (registration, sign-in methods, email verification, password recovery, session expiry, disabled-account handling and role-safe onboarding). Record each capability as present/source-only/live-verified/missing, with measurable acceptance criteria, before implementing missing providers or other UI features. Keep Production untouched.
+
+
+## 87. 6 December 2026 — QA account-lifecycle audit and learner-facing baseline
+
+### Canonical state recovered
+- Re-fetched all three canonical documents from `docs/jmt-academy-project-north-star`: CURRENT_WORK_STATE blob before this update `24cb112a87e8c5ec1663317d4cce16b7e2d4b0c7`; North Star blob `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`; best-in-class benchmark blob `525c4df279e770b830a66aa46975790d16d0462e`.
+- Canonical documentation branch is also PR #64 head `f72f8758864129ef3ceb3ef3a2cc5bab1260f258`; its base remains stale at `141d49343d80452c0871cec77fbc02367346e847` while main is `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`. PR #64 remains open/draft/unmerged and non-mergeable. Do not merge or rebase it casually.
+- Main branch remains `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`; no source code was changed in this session.
+
+### Live deployment evidence
+- Render workspace `My Workspace` was already owner-authorised in Section 85. Read-only service inventory and configuration were refreshed:
+  - QA `jmtacademy-qa-20261116` (`srv-dbt15jt6e07s73b50l50`) tracks `feat/student-academic-calendar`, deploy automation off, PR previews/generation off, free plan, URL `https://jmtacademy-qa-20261116.onrender.com`.
+  - Latest QA deployment is live at `88daa1381712b0b0e4fc228e17aed9979c0fe5b5` (deploy `dep-dc26hemk1f9s73c9k18g`).
+  - Primary Production `jmtacademy-web` (`srv-dbs2jbm7bikc73ee5c10`) tracks main, auto-deploy on commit, latest deploy live at `e6c7fb6c66323f1b4493be3bf0a20134026f0f53` (deploy `dep-dc5gns0473hc73ann4ug`).
+  - Legacy Production `jmtacademy` (`srv-dbn8v2hsrm7s738nntrg`) tracks main, auto-deploy after checks pass, latest deploy live at the same `e6c7fb6...` (deploy `dep-dc5gol3rjlhs738viekg`).
+- TinyFish live fetch initially returned 503 for QA and primary Production root URLs; a subsequent QA request succeeded. QA `/api/health` returned `status=ok`, `database=reachable` at `2026-12-06T17:34:12.501Z`. This confirms QA health at that timestamp, not complete authenticated behavior. No fresh successful Production HTTP check was obtained; do not infer Production is down from the initial 503.
+- QA public routes `/login`, `/register`, `/forgot-password`, `/reset-password`, and `/account-disabled` all rendered successfully in read-only page fetches. A live browser automation then inspected those pages and the public home/about pages. No credentials, personal data or form data were entered; no account was created and no sign-in/recovery action was submitted.
+
+### Account-lifecycle audit — evidence classification
+| Capability | Finding | Evidence class |
+|---|---|---|
+| Email/password sign-in | Visible on QA; source calls Supabase `signInWithPassword` | Live page + source |
+| Google/Facebook/X/social sign-in | No UI or OAuth flow in inspected login/action source | Missing on inspected QA branch |
+| Phone-number sign-in/OTP | Phone is optional registration metadata only; no OTP sign-in flow in inspected action | Missing on inspected QA branch |
+| Email/password registration | Visible QA form for name, email, optional Bangladesh mobile, password; source uses Supabase signUp | Live page + source |
+| Student-only public registration | UI says public signups receive Student role; action sends only name/phone metadata and does not set a role | UI/source claim; database trigger/default still unverified |
+| Email confirmation | Confirmation callback uses exchangeCodeForSession/verifyOtp | Source-only; real email delivery and confirmation not tested |
+| Password reset request | QA route and email form visible; source calls resetPasswordForEmail | Live page + source; delivery not verified |
+| Set new password | QA route visible; source requires authenticated recovery user and calls updateUser | Live page + source; end-to-end reset not tested |
+| Disabled-account handling | QA page visible; middleware checks profiles.is_active, returns 503 if status lookup fails, redirects inactive/missing profile to /account-disabled | Live page + source; authenticated role/session behavior not tested |
+| Session expiry/refresh | Supabase getUser/session middleware exists | Source-only; expiry/refresh browser test not run |
+| Role-safe onboarding and role boundaries | UI promises trusted-admin assignment; no client role field seen. Database trigger/default and post-registration portal routing still need verification | Partially evidenced; not live-verified |
+
+### Direct UX findings from rendered QA pages
+- Login page is a centered card with email/password and a single sign-in action; no alternative sign-in methods. Registration is a separate card with full name/email/optional mobile/password.
+- Recovery is split across forgot-password and reset-password pages. The forgot-password copy explicitly qualifies delivery with “if recovery email delivery is configured”; this is an unresolved product-quality signal, not proof of failed delivery.
+- Browser inspection observed no visible inline feedback after an empty login submission; native required-field behavior and keyboard/focus behavior need a controlled browser test before calling this a confirmed accessibility defect.
+- Repeated auth-card layout is consistent, but back-link wording and email placeholders differ between pages. No reliable narrow-viewport/device test was completed.
+- Disabled-account page explains access pause and offers contact and sign-out actions.
+- QA homepage exposes a synthetic course named “JMT QA Synthetic Cohort”; verify that this fixture is not present in Production before any release. The homepage hero illustration alt text describes chemistry imagery despite the multi-subject positioning. The About page says academy location, instructor biographies/qualifications and contact details are pending verification and lacks the usual footer in the inspected page.
+- These are QA observations only. They are not a full cross-role product-completeness audit and do not prove Production's rendered appearance.
+
+### Current PR/check snapshot (live GitHub)
+- #99 `fix/lesson-resource-preview-network-recovery`, head `901227d57b158d3e371af56fb34656b4e0b58cd8`, base main `e6c7fb6...`: open/draft/unmerged/mergeable, 2 files; exact-head CI, LMS Quality and Quality all completed successfully. 0 comments, 0 submitted reviews, 0 review threads.
+- #97 `fix/student-dashboard-profile-read-fail-closed`, head `c2f3725374a2a083a9c915e9189f9c02189f369e`, base #84 head `2f6b486f79812ccd05bf7d5adf177f8f7f1ff278`: open/draft/unmerged/mergeable, 2 files; exact-head CI, LMS Quality and Quality all completed successfully. 0 comments/reviews/threads.
+- #96 `research/hsc-2028-curriculum-atlas-v1`, head `4c43ab5d5113bfae216b3d74dabffe1ad1e47802`, base main: open/draft/unmerged/mergeable, 1 file; exact-head CI, LMS Quality and Quality all completed successfully. 0 comments/reviews/threads.
+- #73 `feat/offline-recording-entitlements`, head `ed7eda05e944c274511e79205fc446faa8153470`, base #68 head `0547adbe718271d0f0b15349d6617662e0e49413`: open/draft/unmerged/mergeable, 14 files; exact-head CI, LMS Quality and Quality all completed successfully. 0 comments/reviews/threads. Hosted Storage lifecycle remains blocked as recorded in earlier sections; do not repeat migrations or fixtures.
+- #84 `fix/student-today-playback-source-errors`, head/base stack SHA `2f6b486f79812ccd05bf7d5adf177f8f7f1ff278`, base #68 head: open/draft/unmerged/mergeable, 11 files.
+- #83 governance continuity PR remains open/draft/unmerged/mergeable, head `25c607e9baad032e3659ba80e69c9724ee1d06cd`, 6 files.
+- #64 docs PR remains open/draft/unmerged and non-mergeable due stale base; its current head is the canonical docs branch SHA above.
+- No PR was merged, no source/PR branch was modified, and no deployment or Supabase resource was changed.
+
+### Risks and limits
+- The account lifecycle is not end-to-end verified: no Auth provider dashboard state, SMTP delivery, email confirmation, password reset completion, session expiry, disabled-account authenticated path, or database role-assignment trigger was tested.
+- The current QA service deploys an older feature branch and does not create PR previews. Do not treat QA as a preview of #99/#97 or as identical to current main.
+- No Production route/UI QA was completed. Keep Production untouched.
+- No local tests/build were run in this session; the workflow results above are GitHub Actions exact-head results only.
+
+### Single next action
+- Continue the learner-facing Product Completeness Audit by verifying the registration role-assignment mechanism and the complete account lifecycle on the approved Test project without creating real users or changing Auth settings: first inspect the existing Test schema/migrations for the auth-user profile trigger/default and read-only Auth provider configuration if the connector exposes it. If those settings cannot be read safely, record the limitation and continue with source/QA route audits; do not ask for passwords/JWTs and do not touch Production.
