@@ -2381,3 +2381,46 @@ No Production change, deployment, merge, migration, secret change, payment activ
 
 ### Single next action
 - Obtain an owner-authorised Test-only authenticated session path or protected JWT E2E harness for the existing synthetic staff and student identities, without exposing credentials/JWTs in chat and without service-role bypass. Then run the complete real Storage lifecycle matrix: staff upload; metadata publish only after confirmed object existence; eligible student GET and Range; wrong-batch, online-only, unapproved, revoked, expired and anonymous denial; 900-second signed-link expiry; browser/CDN cache and deletion/revocation behavior; interrupted large upload and TUS resume above 6 MB. Keep PR #73 draft/unmerged. After the Storage gate, return to PR #81 Learning Experience OS and refresh its benchmark evidence against live PR heads.
+
+
+## 90. 7 December 2026 — QA authentication recheck and Storage gate status
+
+### Fresh repository and continuity recovery
+- Re-read the canonical handoff, North Star and permanent benchmark standard from `docs/jmt-academy-project-north-star`. The handoff blob at the start of this session was `28f3e38cb9efbd0500dde1aef9f884c98205eff5`; North Star blob `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`; benchmark blob `525c4df279e770b830a66aa46975790d16d0462e`.
+- The handoff's Section 89 is the active Storage resume checkpoint. It supersedes the later account-lifecycle audit as the active task because the owner explicitly reiterated the Storage-first continuation in chat. No completed migration or fixture work was repeated.
+- Recovered PR #73 current head `ed7eda05e944c274511e79205fc446faa8153470`, open/draft/unmerged/mergeable, 19 commits and 14 changed files; its 14-file inventory includes the two already-applied migrations. PR discussion comments returned 0. Exact-head GitHub Actions are still the existing runs CI `46858526386`, Quality `46858526405`, LMS Quality `46858526382`, all completed/success. They are source/CI checks, not hosted Storage E2E.
+- PR #81 remains open/draft/unmerged, one changed file. Existing exact-head CI `46637623857`, LMS Quality `46637623676`, Quality `46637623679` all completed/success. Its one changed file is `docs/JMT_MARKET_INTELLIGENCE_BENCHMARK_AUDIT_2026-12-01.md`. Its discussion comments returned 0.
+- Branch search confirmed `docs/jmt-academy-project-north-star` exists, but repository-wide branch enumeration is not complete from the available search result. The default main SHA remains the previously verified `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`; no main update was made.
+- QA Render service `srv-dbt15jt6e07s73b50l50` remains live on `88daa1381712b0b0e4fc228e17aed9979c0fe5b5` (deployment `dep-dc26hemk1f9s73c9k18g`). Primary Production `jmtacademy-web` remains live on main `e6c7fb6c66323f1b4493be3bf0a20134026f0f53` (deployment `dep-dc5gns0473hc73ann4ug`). Legacy Production `jmtacademy` remains live on the same main SHA (deployment `dep-dc5gol3rjlhs738viekg`). These are deployment metadata only, not live app health checks. No deployment or Render setting changed.
+
+### JMT Test migration/index verification
+- Read-only Test migration history confirms `20261126072557 offline_recording_entitlements` and `20261126073045 offline_recording_foreign_key_indexes` are already applied. Neither migration was reapplied.
+- Read-only catalog query verified all 10 exact index names from `20261126073045_offline_recording_foreign_key_indexes.sql` exist with the expected key columns:
+  `live_classes_offline_batch_course_fk_idx`,
+  `offline_batch_roster_approved_by_fk_idx`,
+  `offline_batch_roster_batch_course_fk_idx`,
+  `offline_batch_roster_created_by_fk_idx`,
+  `offline_batch_roster_revoked_by_fk_idx`,
+  `offline_batch_staff_assigned_by_fk_idx`,
+  `offline_batches_created_by_fk_idx`,
+  `offline_class_recordings_batch_course_fk_idx`,
+  `offline_class_recordings_created_by_fk_idx`,
+  `offline_class_recordings_live_class_course_batch_fk_idx`.
+- The follow-up index work is therefore complete in JMT Test. No new DDL or data mutation was performed.
+
+### Authenticated QA browser verification attempt
+- Rechecked all available TinyFish browser profiles. The default profile and the isolated QA admin/teacher/student profiles still report no saved sign-in site for `jmtacademy-qa-20261116.onrender.com`.
+- Ran read-only browser checks against QA using both the isolated admin profile and the previously user-confirmed default profile. Both redirected `/admin` to `/login`; the public navigation showed Student login/Log in and no signed-in user/admin identity. The QA host and public `JMT QA Synthetic Cohort` course identify the site as QA, but do not prove its Supabase project connection.
+- No credentials were configured in the browser automation account. No password/JWT was requested, entered, exposed or bypassed. No account, record, setting, Storage object or metadata row was created, changed, uploaded or downloaded.
+- This corrects the earlier visual inference from the owner's screenshot: the screenshot showed an admin dashboard in the owner's interactive browser, but that session was not actually available to the automation profile. The authenticated session handoff remains unresolved.
+
+### Test results, blockers and safety
+- Passed this session: read-only repository/PR recovery; Test migration history verification; exact presence and column definitions of all 10 feature FK indexes; QA browser check confirming unauthenticated state; Render deployment metadata refresh.
+- Not run: authenticated staff Storage upload; metadata publication; eligible student GET/Range; negative entitlement matrix; signed-link issuance/expiry; browser/CDN cache and revocation; interrupted/TUS resume; local tests/build; fresh GitHub Actions.
+- Blocker: an owner-authorised authenticated synthetic Test staff/student browser session or protected JWT E2E harness is still required. The available Supabase connector has no Auth-session or Storage object upload/download/signed-link action. Do not use service-role bypass or direct writes to `storage.objects`.
+- Acceptance gates remain: successful staff object upload with object existence verified before metadata publication; eligible student GET and Range success; wrong-batch/online-only/unapproved/revoked/expired/anonymous denial; signed-link expiry separately measured from browser/CDN cache; deletion/revocation cache behavior recorded honestly; interrupted upload resumes safely with TUS for files above 6 MB. No unauthorized object read may succeed.
+- No source code, migration, database data, Storage object, PR metadata, Production setting, payment integration, secret, or deployment was changed. Production Supabase and both Production Render services remain untouched. No merge or release occurred.
+
+### Exact next task and first action
+- Task: complete the authenticated QA Storage lifecycle matrix for PR #73, then return to the Learning Experience OS stack (PR #81 benchmark/walkthrough work).
+- First action: finish the isolated QA admin sign-in setup using the new setup handoff for the existing synthetic Test account, then verify the saved session is actually recognised before any authenticated Storage operation. Student-role coverage must use the separate synthetic student profile. Do not treat a visual login screenshot alone as proof that the automation session has persisted.
