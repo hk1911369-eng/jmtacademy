@@ -57,21 +57,22 @@ Requirements:
 
 The initial contract covers authenticated Admin/assigned teaching-staff updates using a user JWT. A future service-role mutation path must not be treated as an attributable staff action unless it supplies a separately verified actor identity through a trusted, non-client-spoofable mechanism. Do not silently record an unattributed service-role deadline change as a normal staff event.
 
-## 4. Authorization contract and unresolved policy decision
+## 4. Authorization contract and owner decision
 
 The trigger is audit instrumentation, not authorization. RLS and server-side action checks remain the authorization boundary.
 
-Before enabling a deadline-edit action, verify and decide:
+The owner decision recorded on 7 December 2026 is **creator-controlled ownership with explicit, creator-issued delegation**. The creator remains the default and controlling editor. Admin or Staff status alone grants no right to modify another person's assignment. The creator may explicitly grant editing permission to selected Admin/Staff users; the grant is revocable by the creator and does not transfer ownership.
 
-- Admin updating an assignment created by another user: currently blocked by `created_by = auth.uid()` WITH CHECK.
-- Assigned Teacher/Staff updating an assignment created by another user: currently blocked by the same condition.
-- Original creator who remains assigned: may update if all USING and WITH CHECK conditions pass.
-- Unassigned teacher/staff: must be denied.
-- Student and anonymous: must be denied.
-- A staff account whose course assignment was revoked: must be denied.
-- Cross-course assignment: must be denied.
+The existing broad `FOR ALL` policy is not compatible with this rule: its `USING` clause can permit Admin/currently assigned teaching staff to DELETE rows even where the actor is not the creator. The implementation must replace the broad policy with separate operation-specific policies. At minimum:
 
-Do not change the existing policy in this audit-only proposal. If broader Admin/assigned-staff editing is desired, a separate migration must preserve immutable `created_by` and explicitly scope UPDATE USING/WITH CHECK to Admin or currently assigned staff for the row's course. That is a separate authorization change and requires Test-only negative-matrix evidence.
+- UPDATE: allow the authenticated creator, or a specifically delegated editor whose grant is still valid and whose role/course eligibility still passes. Keep `created_by` immutable.
+- DELETE: creator only by default. Do not infer delete permission from an edit grant; a future separate explicit delete capability would require a distinct owner decision.
+- INSERT: creator attribution must be `auth.uid()`; require the existing valid course-management/creation constraints.
+- SELECT: preserve the existing role/enrollment visibility rules.
+- Students and anonymous users: never edit or delete assignments.
+- Revoked, expired, role-ineligible, unassigned (where current course assignment is required), or cross-course delegated access: deny.
+
+No Admin or Staff override, implicit delegation, delegation chaining, or self-grant is permitted. This records the product rule; it does not authorize a migration or Test database write.
 
 ## 5. Measurable acceptance criteria
 
@@ -129,42 +130,63 @@ This document is a design proposal only. Before implementation, review:
 Only after those are accepted should a separate migration PR be prepared. Applying it to Test remains a distinct, explicitly approved operation.
 
 
-## 10. Recommended policy decision (design recommendation, not owner approval)
+## 10. Earlier policy recommendation — superseded by owner decision
 
-**Recommendation:** preserve created_by as immutable provenance, but permit Admins and currently assigned Teacher/Staff to update assignments for their authorised course. The current policy appears to conflate two separate concepts:
+The earlier recommendation in this section proposed allowing Admins and currently assigned Teacher/Staff to edit assignments created by other users based on role/course assignment alone. **That recommendation is rejected and superseded by the explicit creator-controlled delegation decision in Section 11.** It must not be used as implementation authority.
 
-- **Creation provenance:** who originally created the assignment; this must not change during an edit.
-- **Current authority:** whether the actor is an Admin or currently assigned teaching staff for the assignment's course; this should determine who may edit/delete it.
+## 11. Owner-approved assignment ownership and delegation contract — 7 December 2026
 
-This recommendation is preferable to creator-only editing because the existing policy's USING clause explicitly recognises Admin and assigned Teacher/Staff as managers, while its WITH CHECK(created_by = auth.uid()) silently narrows successful UPDATEs to the original creator. It also preserves a reliable creator field instead of rewriting history to make the policy pass.
+**Decision:** the person who creates an assignment owns its editing authority. Admin and Staff roles do not automatically confer authority over an assignment created by someone else. The creator may choose to grant editing permission to specific Admin/Staff users. Without an explicit grant, no other user may alter or interrupt the creator's assignment.
 
-A future policy change should use a dedicated FOR UPDATE policy (not a broad FOR ALL policy) with:
-- USING: Admin OR currently assigned Teacher/Staff for the existing row's course.
-- WITH CHECK: the same Admin/current-assignment condition for the resulting row's course, plus immutable creator identity.
-- Separate INSERT policy: require created_by = auth.uid() and Admin/current assignment.
-- Separate DELETE policy: Admin/current assigned staff only, with no creator rewrite.
-- Separate SELECT policy remains role/enrollment scoped.
+This decision approves the authorization model, not a database migration, Test execution, Production change, or deployment.
 
-Important implementation constraint: PostgreSQL RLS policies cannot directly compare OLD and NEW values. Do not try to enforce immutable creator attribution by naively querying the same RLS-protected row from WITH CHECK; that risks recursion and is not a valid OLD/NEW comparison. The implementation design must choose a safe immutable-column guard (for example, a narrowly scoped BEFORE UPDATE trigger that rejects changes to created_by) and independently authorise the update using the current course assignment. The trigger must not grant write authority.
+### 11.1 Permission semantics
 
-**Why not creator-only?** It makes legitimate staff handover and Admin oversight brittle: a staff member who did not create the row cannot correct a deadline even when assigned to the course. It can also strand content when the creator leaves. If JMT intentionally wants creator-only editing, it must explicitly change the USING rule to creator-only too, rather than presenting Admin/assigned staff as managers while blocking their updates at WITH CHECK.
+1. `created_by` is immutable provenance and identifies the owner/creator.
+2. The creator can edit their assignment without needing a separate grant to themselves.
+3. The creator may grant and revoke an **edit-only** permission for a named Admin or Staff user. A Teacher may be included only if the owner later confirms that “staff” includes Teacher accounts; until then, the first implementation should accept only the repository's Admin and Staff roles. Do not silently widen the target roles.
+4. An edit grant does not transfer ownership, permit re-delegation, permit changing `created_by`, or confer delete permission.
+5. Delete remains creator-only. A separate delete delegation is out of scope and requires a separate explicit owner decision.
+6. A grant must be scoped to one assignment and must not authorize edits to other assignments or courses.
+7. Revocation takes effect on the next authorization check. A deleted, revoked, expired, role-ineligible, or otherwise invalid grant must fail closed.
+8. Admin/Staff role alone, course assignment alone, platform seniority, or possession of an assignment URL is never sufficient authority to edit another creator's assignment.
+9. The creator alone may grant or revoke editors. A delegated editor cannot add another editor or modify grant records.
+10. Students and anonymous users cannot edit, delete, grant or revoke assignment permissions.
 
-### Required policy regression suite before any migration is accepted
+### 11.2 Implementation shape to validate before coding
 
-Follow Supabase's current RLS testing guidance: use pgTAP tests under supabase/tests/, assert both permitted and denied writes, use UPDATE ... RETURNING to prove an allowed update actually affected the row, and prove denied writes leave the row unchanged. The repository currently has no supabase/tests/ files on main; that absence is a test-infrastructure gap to address in the policy PR.
+- Replace the existing broad assignment `FOR ALL` policy with distinct SELECT, INSERT, UPDATE and DELETE policies. In particular, eliminate the existing unintended path by which Admin/currently assigned Teacher/Staff can delete a non-owned assignment.
+- Represent delegation as a dedicated assignment-scoped grant record, keyed so duplicate active grants cannot accumulate. Record assignment ID, grantee user ID, grantor/creator user ID, permission (`edit` only), creation time and revocation state/time. The grantor must equal the assignment's immutable `created_by`.
+- Grant/revoke operations must be authenticated and creator-authorized. The target must satisfy the allowed role and current course-scope requirements at grant time and at every later edit. Do not permit client-supplied grantor identity.
+- Evaluate delegation server-side and in RLS. Client-side UI visibility is not authorization. Any helper function used to avoid RLS recursion must be narrowly scoped, schema-qualified, use a pinned safe `search_path`, have explicit EXECUTE ACLs, and expose only the boolean authorization check needed. Do not expose a general privileged data API.
+- Add an immutable-column guard for `created_by`; RLS `WITH CHECK` alone cannot compare OLD and NEW. Also prevent a delegated editor from moving an assignment into another course or altering permission/grant records. Decide whether `course_id` is immutable for all editors or validate both old and new course scope without weakening the boundary.
+- Preserve existing student SELECT behavior and assignment-submission ownership/grade protections. Do not change audit-log read access.
+- The due-date audit trigger remains separate from authorization. Its actor must be the authenticated user who actually performed the permitted update.
 
-Required cases:
-- Admin updates assignment created by another user; creator UUID remains unchanged.
-- Assigned Teacher updates assignment created by another user; creator UUID remains unchanged.
-- Assigned Staff updates assignment created by another user; creator UUID remains unchanged.
-- Original creator who is still assigned can update.
-- Formerly assigned/revoked teacher or staff cannot update.
-- Unassigned teacher/staff cannot update.
-- Student and anonymous cannot update or delete.
-- Admin/assigned staff cannot move the assignment to a course they do not manage.
-- A direct attempt to rewrite created_by is rejected for every actor, including Admin.
-- Insert still requires created_by = auth.uid().
-- Delete is restricted to current Admin/assigned staff.
-- Read policies remain unchanged and students continue to see only published work in active enrollment.
+### 11.3 Required pgTAP authorization matrix (not yet implemented or executed)
 
-This is a recommendation for review. It does not change the current policy, grant permission, or authorise a migration. Separate owner acceptance and approved Test-only execution remain required.
+Use synthetic identities and rows only. The tests must prove both affected-row behavior and denied-state immutability:
+
+- Creator edits own assignment: allowed; creator UUID unchanged.
+- Creator grants edit to an eligible Admin: grantee can edit only that assignment; cannot delete, re-delegate, or rewrite creator.
+- Creator grants edit to an eligible Staff user: same narrow behavior.
+- Admin/Staff without a grant: UPDATE denied and row unchanged; DELETE denied and row unchanged.
+- Grant revoked: next UPDATE denied and row unchanged.
+- Grantee loses required role or course assignment: access denied.
+- Grant for assignment A cannot edit assignment B, including another assignment in the same course.
+- Cross-course reassignment or unauthorized destination course: denied.
+- Grantee attempts to change `created_by`, grantor, grantee, permission, or revocation fields directly: denied.
+- Grantee attempts to grant permission to a second user: denied.
+- Student and anonymous UPDATE/DELETE/grant/revoke attempts: denied.
+- Creator can revoke; delegated user cannot revoke or modify grant records.
+- Existing SELECT visibility and student submission behavior remain unchanged.
+- Audit trigger records one accurate event for each permitted due-date change and no event for denied/no-op/non-deadline changes.
+
+For allowed UPDATEs, use `RETURNING` and assert the expected row was affected. For denied writes, assert zero rows or the expected denial and verify the stored row/grant remains unchanged. Test revocation and role changes in separate transactions so stale JWT claims or transaction snapshots cannot mask behavior.
+
+### 11.4 Explicit non-authorization and safety boundaries
+
+- No RLS migration has been written or applied by this decision.
+- No Test database operation is authorized by this document update. A separate explicit Test execution approval and secure owner-controlled Test Auth session/route are still required.
+- No Production change, merge, deployment, payment activation, or secret handling is authorized.
+- Do not implement the earlier role-based cross-creator recommendation in Section 10; it is superseded.
