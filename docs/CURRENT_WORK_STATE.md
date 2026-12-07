@@ -64,12 +64,13 @@ At the start of every JMT work session, including a new chat:
 
 ## 4. The single next action (do this first on resume)
 
-**Owner review of the matched-task Student Today benchmark and acceptance criteria in PR #81 before committing the next product/design specification.**
+**Owner review of PR #81's market-intelligence benchmark audit, specifically Sections 14.5–14.6: matched-task evidence and the proposed Student Today acceptance gates.**
 
-- Review the evidence and limitations in PR #81 and the Student Today benchmark record. Record which matched-task criteria and proposed JMT direction are accepted, rejected or corrected.
-- This owner-review gate is explicit in the benchmark's Section 14.6 and the previous Section 56 handoff. Do not silently treat the report as approved.
-- After that decision is recorded, continue the Student Today stack with the approved product/design spec and preserve the existing PR #66–#68/#84/#100 draft dependencies.
-- Do not merge, rebase the stack, deploy QA/Production or change Supabase/Render settings as part of this review.
+- PR #81 is a documentation-only market-intelligence report, not an approved design or implementation. Review the evidence labels, product limitations, matched-task findings and measurable JMT acceptance criteria. Record what is accepted, rejected or corrected.
+- This owner-review gate is explicit in Section 14.6 of the report. Do not silently treat the report as approved.
+- After the owner decision, convert the accepted findings into the Student Today product/design specification before new UI direction or implementation.
+- The report's 1 December note about a failing PR #84 source assertion is stale: current PR #84 head `2f6b486f79812ccd05bf7d5adf177f8f7f1ff278` and its exact-head CI/Quality/LMS workflows now pass. Do not repeat that old fix.
+- Keep PRs #66–#68/#84/#100 draft and preserve their dependency stack. Do not merge, rebase, deploy QA/Production or change Supabase/Render settings as part of this review.
 
 ## 5. Pending / unresolved / approval gates
 
@@ -924,4 +925,4 @@ Fetch the three workflow conclusions for exact head `487b575af9340c1b4336ef3f60b
 - Primary Production `jmtacademy-web` and legacy Production `jmtacademy` both remain live on main `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`. Primary auto-deploy is on commit; legacy auto-deploy is after checks pass. No service setting or deployment changed.
 
 ### Single next action
-- Owner reviews the matched-task evidence and acceptance criteria in PR #81 before the next Student Today product/design specification is committed. Record accepted/rejected/corrected criteria; keep the existing stack draft and preserve authenticated/mobile/accessibility QA gates.
+- Owner reviews PR #81's market-intelligence benchmark audit, specifically Sections 14.5–14.6 matched-task evidence and Student Today acceptance gates. After recording accepted/rejected/corrected criteria, convert the approved findings into a product/design spec. The report's 1 Dec PR #84 failing-assertion note is superseded by current PR #84 head `2f6b486f...` with all three exact-head workflows passing. Keep the stack draft and preserve authenticated/mobile/accessibility QA gates.
