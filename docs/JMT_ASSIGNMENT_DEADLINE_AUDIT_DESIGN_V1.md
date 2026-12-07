@@ -211,3 +211,68 @@ References:
 - https://supabase.com/docs/reference/cli/introduction
 
 No Supabase CLI, Docker, pgTAP, local database or hosted database command was run during this repository audit.
+
+
+## 13. Concrete implementation contract for the separate authorization migration
+
+This section converts the owner decision into a reviewable database contract. It is still a design artifact; no SQL migration has been created or applied.
+
+### 13.1 Existing schema facts that constrain the design
+
+- `public.assignments` has `id`, `course_id`, `created_by`, assignment content, publication/deadline fields and timestamps. `created_by` is NOT NULL.
+- The current role enum has distinct `teacher`, `staff` and `admin` values. The owner said Admin and Staff; the first implementation must interpret that as the literal `admin` and `staff` roles. Do not silently include the separate `teacher` role in delegation eligibility. Existing course-assigned Teacher/Staff creation and read behavior must be considered separately and preserved where compatible.
+- Current assignment SELECT policy allows Admin, course-assigned Teacher/Staff, or active enrolled students for published assignments. It does not explicitly guarantee visibility to the creator if the creator is no longer course-assigned.
+- Current assignment management is one broad `FOR ALL` policy. It permits Admin or course-assigned Teacher/Staff in `USING`, while `WITH CHECK` requires `created_by = auth.uid()`. This is not a sound owner/delegate model and can leave a non-owner DELETE path.
+- `app/actions/academic.ts` contains `createAssignment`, but no assignment edit/delete/delegate/revoke server actions were found in that file. The assignment update UI/action flow therefore needs a separate application integration task; a database policy alone will not create a usable creator delegation experience.
+- `profiles.is_active` is referenced by current trusted server-side code and should be checked in the final migration against the exact latest schema before use.
+
+### 13.2 Proposed grant record
+
+Use a dedicated `public.assignment_edit_grants` table, assignment-scoped, with one row per assignment/grantee:
+
+- `assignment_id` UUID FK to `assignments(id)` with `ON DELETE CASCADE`.
+- `grantee_id` UUID FK to `profiles(id)`.
+- `granted_by` UUID FK to `profiles(id)`, required to equal the assignment's immutable `created_by`.
+- `granted_at` timestamptz, server-generated.
+- `revoked_at` timestamptz nullable.
+- `revoked_by` UUID nullable FK to `profiles(id)`; when revoked, must equal the creator.
+- Primary key `(assignment_id, grantee_id)`; no duplicate parallel active grants.
+- No client-supplied permission scope: this table represents edit-only authority. Delete, re-delegation, and grant-management are deliberately not encoded as capabilities.
+
+A re-grant after revocation reactivates the same assignment/grantee row, refreshes `granted_at`, and clears revocation fields. If durable grant/revoke history is required, record each transition in the existing audit log or a dedicated append-only event table; do not pretend the active-state row alone is a full history.
+
+### 13.3 Narrow database API and helper behavior
+
+- `grant_assignment_editor(assignment_id, grantee_id)`: SECURITY DEFINER RPC; require non-null `auth.uid()`, require the caller to equal the assignment's `created_by`, reject self-grant, require the target profile to be active and have role exactly `admin` or `staff`, and upsert only the caller-owned assignment/grantee pair.
+- `revoke_assignment_editor(assignment_id, grantee_id)`: SECURITY DEFINER RPC; require caller to equal the assignment creator; revoke only that exact grant. Repeated revoke may be idempotent.
+- `can_edit_assignment(assignment_id)`: narrowly scoped SECURITY DEFINER boolean helper for RLS. Return true only for the creator, or an authenticated active `admin`/`staff` grantee with an active grant whose `granted_by` still equals the assignment's `created_by`. Do not accept caller-supplied creator, course, or role values. Read the authoritative assignment/grant/profile rows internally.
+- All SECURITY DEFINER functions must schema-qualify referenced objects, pin `search_path` to the repository's hardened convention (`pg_catalog, public, pg_temp`), fail closed for null identity/missing profile/unknown role, revoke EXECUTE from PUBLIC and `anon`, and grant only the minimum required function execution to `authenticated`. Do not expose table-writing RPCs to anonymous users.
+- Revoke direct client INSERT/UPDATE/DELETE privileges on the grant table. The creator manages grants only through the narrow grant/revoke functions. Grant-table SELECT should be creator-only unless a later UI requirement justifies exposing a narrower view.
+
+### 13.4 Operation-specific assignment policies and immutable fields
+
+- Remove the broad `assigned staff manage assignments` FOR ALL policy.
+- SELECT: preserve existing student and course-assigned teaching visibility, and add visibility for the creator and active explicit delegate. PostgreSQL UPDATE requires row visibility; a grant that cannot see the assignment row is not a usable grant.
+- INSERT: preserve the current valid creation rule (Admin or currently course-assigned Teacher/Staff) and require `created_by = auth.uid()`. This allows a Teacher/Staff to create and own an assignment without granting them implicit access to another creator's assignment.
+- UPDATE: `USING` and `WITH CHECK` must call the narrow `can_edit_assignment(id)` helper. This helper must inspect the persisted assignment and current grant, not trust client-supplied values.
+- DELETE: creator only (`created_by = auth.uid()`). An edit grant must never imply delete. Admin role alone must not bypass this.
+- Add a BEFORE UPDATE guard that always rejects any change to `created_by`. A delegated editor must also be rejected if `course_id` changes. If the creator changes `course_id`, automatically revoke all active grants in the same transaction so an old grant cannot silently follow the assignment into a different course.
+- Keep existing assignment submission SELECT/INSERT/UPDATE and grading policies unchanged. The creator/delegate assignment editor must not inherit grading or submission privileges merely from this grant.
+
+### 13.5 Application integration and acceptance criteria
+
+The database contract is necessary but not sufficient. Add authenticated server actions and creator-facing UI in a separate application PR:
+
+- Creator can see current editors, grant an eligible Admin/Staff account, and revoke access.
+- Only the creator sees and can invoke grant/revoke controls.
+- Delegated Admin/Staff can edit only the granted assignment; the UI does not show delete, re-delegate, or course-move controls.
+- Creator and delegate edits use authenticated Supabase user sessions; never use a service-role bypass for ordinary edits.
+- All mutations re-check identity and authorization server-side. UI hiding is not the security boundary.
+- A revocation takes effect on the next database authorization check. Existing sessions do not preserve revoked rights.
+- Acceptance: creator edit/delete allowed; explicit Admin grant allows edit-only; explicit Staff grant allows edit-only; ungranted Admin/Staff cannot edit/delete; Teacher cannot receive a grant under the literal-role interpretation; revoked grant denied; grantee role loss denied; assignment A grant cannot affect B; creator cannot be rewritten; delegated course move denied; creator course move revokes grants; anonymous/student cannot grant/revoke/edit/delete; student read/submission behavior unchanged.
+
+### 13.6 Migration and test-harness prerequisite
+
+The repository currently has no `supabase/config.toml`, no `supabase/tests/`, and no CI job that runs a local Supabase database. Historical migration filenames mix legacy numeric versions and timestamped versions, with duplicate legacy prefixes observed. Before authoring the migration, establish in a disposable local environment whether the entire current migration chain can be loaded by the intended Supabase CLI version. Do not rename historical migrations or modify any remote migration ledger to make the test pass. If the historical chain cannot be loaded safely, document a reproducible isolated baseline strategy before writing pgTAP assertions.
+
+The migration and pgTAP test PR must be independent of the PR #105 audit-trigger design and must not be applied to either hosted Supabase project as part of this work. Test-only hosted execution requires separate explicit approval and secure owner-controlled authentication.
