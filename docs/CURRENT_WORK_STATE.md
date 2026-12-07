@@ -1386,3 +1386,59 @@ This section supersedes earlier stale checkpoint statements in this file that sa
 - Automated checks: only the exact-head GitHub Actions results listed above were refreshed and verified. No local SQL, pgTAP, authenticated hosted Test E2E, browser/device QA or Production verification was run.
 - Remaining blockers: exhaustive source inventory for audit_logs/current_role/profiles.is_active/all assignment policies and triggers; exact owner/ACL/effective audit table privileges; migration-chain defects and Test drift; no authorised Test Auth session/route for authenticated Storage or DB E2E. Hosted Test changes require separate explicit approval. Production migration, merge and deployment remain unauthorised.
 - **Single next task / first concrete action:** finish the exhaustive current-main source inventory by locating every definition, replacement, grant and revoke for `public.audit_logs`, `public.current_role()`, `public.profiles.is_active`, and every policy/trigger on `public.assignments`; fetch each matching full migration and record its blob SHA before drafting any SQL. Do not start a migration until that inventory is complete.
+
+
+## Authoritative resume checkpoint — 8 December 2026 (latest verified session)
+
+### Repository and governing documents
+- Canonical repository: `hk1911369-eng/jmtacademy`; current `main` remains `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`.
+- Canonical continuity branch: `governance/founder-continuity-v2-clean`; latest branch commit before this handoff update: `cec2841fda66e8789680e27da29d103f8048c981`.
+- Re-fetched the North Star (blob `c08f794068c7adb2aa8b1707cd2f2407e4bbff11`) and benchmark standard (blob `2ecd23094396d502f8bbe5c668602c544d53084e`). They still require website/Learning Experience OS first, evidence-backed benchmarks, measurable acceptance criteria, multi-subject coverage, accessibility/mobile/low-bandwidth resilience, and no unapproved purchases or production changes.
+- The current-main tree is not truncated and contains 116 SQL migration files.
+
+### Assignment audit source inventory — completed for current main
+- Completed the current-main migration source search for every `audit_logs`, `current_role()`, `profiles.is_active`, `public.assignments` policy/trigger and related grants/revokes. Relevant full files and blob SHAs are recorded in the updated implementation plan.
+- Source audit writers identified: manual-payment approval/rejection (approval successively replaced through 0036; final approval definition in 0036), finance-entry AFTER INSERT trigger (0017), student-account activation and course-archive RPCs (0047), and teacher revision-task RPC (20261108221907). No generic audit trigger or assignment due-date audit trigger exists in current-main source.
+- Current-main assignment baseline remains migration 0011's broad authenticated FOR ALL policy plus scoped SELECT; migrations 0019 and 0036 replace SELECT only; migration 0012 adds a publication-notification trigger. Submission integrity triggers apply to `assignment_submissions`, not `assignments`.
+- Current-main role/profile source: initial enum in 0001, Staff-role usage introduced later, `profiles.is_active boolean NOT NULL DEFAULT true` and active-aware `current_role()` replacement in 0047. Source SHAs and final source facts are recorded in the implementation plan.
+
+### Approved Test project — read-only catalog verification
+- Confirmed only the approved Test project `cullxqklmbdiosibgois` was queried; it is `ACTIVE_HEALTHY`. The old cleaned project `jpoxrxjixkcgjqvyyznw` was not queried or changed.
+- Read-only SQL catalog queries succeeded after one initial query failed with PostgreSQL 22023 because `has_table_privilege(...,'ALL')` is not a valid privilege token. The failed query made no changes; corrected SELECT-only queries succeeded.
+- Test `audit_logs`: owner postgres; RLS enabled, FORCE RLS false; anon has no table privileges; authenticated/service_role have table CRUD grants; only policy is authenticated Admin-only SELECT, with no authenticated INSERT/UPDATE/DELETE policy. Table grants alone do not bypass RLS.
+- Test `current_role()`: owner postgres, SECURITY DEFINER, `search_path=pg_catalog, public, pg_temp`; effective EXECUTE ACL excludes PUBLIC/anon and includes authenticated/service_role. Audit writer functions inspected are postgres-owned with pinned search_path; the finance trigger function is not executable by authenticated.
+- Test `app_role` enum is student/teacher/admin/staff; `profiles.is_active` is boolean NOT NULL DEFAULT true.
+- Test `assignments`: RLS enabled, FORCE RLS false, authenticated CRUD table privileges, no anon privileges. Four policies are in effect: scoped SELECT, constrained Staff/Admin INSERT, Admin-only UPDATE, Admin-only DELETE. Triggers are publication notification and published-content integrity; no due-date audit trigger exists.
+- The published-content trigger is `SECURITY INVOKER`, owner postgres, pinned search_path; it blocks non-Admin changes to published assessment content and non-Admin course moves. Preserve it.
+- Test migration ledger contains 259 entries, including the previously applied offline-recording migrations `20261126072557` and `20261126073045`. No migrations or fixtures were reapplied/created.
+
+### Test/main migration drift — traced and partially mapped
+- Test assignment policies and the published-content trigger are sourced from branch `audit/jmt-master-prompt-follow-through` (PR #42), not current main:
+  - `20261110115355_lock_published_assessment_content.sql`, blob `539092e41653a1f808dbabe48fd7ee536462c66d`.
+  - `20261110115408_restrict_teacher_direct_writes_to_supported_workflows.sql`, blob `63b3c8326c72f9a55ad1d132d0aa101af2100aff`.
+- PR #42 is open/draft/unmerged, head `5574013d5ee2e6f02a7a487ca30ecd4e7ca3927a`; five issue comments, no submitted reviews; exact-head Quality run `43616049719` SUCCESS. It is not a merge shortcut.
+- Name-based comparison of the 259 Test ledger entries against current-main, PR #42 and PR #73 migration trees: 101 names match current main; 142 are present only on PR #42's branch; 4 are present only on PR #73's branch; 12 were initially unmatched. One of those, `0047_profile_active_flag.sql`, was located on `fix/align-profile-active-flag` (blob `8eb83f47cfd97e8cc18f29217ba9ac88c78c99b3`); 11 entries remain unmapped. This is name-based mapping, not byte-for-byte comparison or proof of safe replay. Duplicate names under distinct Test version IDs remain separate ledger records.
+- PR #73 supplies the two already-applied offline migrations; do not repeat their application or fixture/index work.
+
+### Relevant PR and exact-head workflow state
+- PR #105: OPEN/DRAFT/UNMERGED; head `59b412178efce4c03e217df95cc4c98f6538ad23`; one design file; no comments/reviews. Exact-head CI `47782354542`, Quality `47782354537`, LMS Quality `47782354520` SUCCESS. Owner accepted the technical design-only contract; no migration/Test execution approval is implied.
+- PR #106: OPEN/DRAFT/UNMERGED; head `0049a3da6ec24e4830ba2f9ab324974ad7c73d3b`; two local audit files; no comments/reviews. Exact-head migration audit `47773940860`, CI `47773940664`, Quality `47773940831`, LMS Quality `47773940841` SUCCESS. Its normalized/shimmed replay is not proof of untouched-chain replay or hosted equivalence.
+- PR #65 (Learning Experience OS first public copy/eligibility pass): OPEN/DRAFT/UNMERGED; head `8abc8193c726b34518134f4e8cc71847c30a3c38`; seven files; no comments/reviews. Exact-head CI `47671833566`, LMS Quality `47671833560`, Quality `47671833700` SUCCESS. It is not shipped; branch compares as two commits behind current main.
+- PR #73: OPEN/DRAFT/UNMERGED; head `ed7eda05e944c274511e79205fc446faa8153470`; 13 files; no comments/reviews. Exact-head CI `46858526382`, LMS Quality `46858526382` (same workflow run family in returned data), Quality `46858526405` SUCCESS. Keep draft until authenticated hosted Storage evidence exists.
+- No PR was merged. No application source, migration SQL, database, Auth, RLS, Storage, payment, secrets, Render configuration or deployment was changed.
+
+### Render — read-only deployment refresh
+- QA service `jmtacademy-qa-20261116`: deployment `dep-dc26hemk1f9s73c9k18g` LIVE on `88daa1381712b0b0e4fc228e17aed9979c0fe5b5`.
+- Primary Production `jmtacademy-web`: deployment `dep-dc5gns0473hc73ann4ug` LIVE on `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`.
+- Legacy Production `jmtacademy`: deployment `dep-dc5gol3rjlhs738viekg` LIVE on `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`.
+- No Render settings or deployments were changed. Duplicate Production footprint remains unresolved.
+
+### Plan update, tests and blockers
+- Updated `docs/JMT_ASSIGNMENT_DEADLINE_AUDIT_IMPLEMENTATION_PLAN_V1.md` on branch `docs/assignment-audit-implementation-plan-v1`:
+  - Source-inventory commit `dc1fd316c3cb0ae4f3dc8898683165944fc7253f`.
+  - Migration-ledger mapping commit `07c6962d16fb76579236aaab41414413620259f5`.
+  - Latest blob `6682d365ff7d97e3bb45c9eb65cb6c8890c1ae5c`; fetched/read back and verified the complete current-main source inventory, Test catalog comparison and 11 unresolved ledger entries.
+- Automated tests actually run this session: no local tests, pgTAP, authenticated hosted Test E2E, browser/device QA, accessibility audit or Production verification. Verified automated evidence is only the exact-head GitHub Actions runs listed above.
+- No migration implementation has been authored or applied. Hosted Test writes still require separate explicit approval and a secure owner-controlled Auth route/session. Production remains untouched.
+
+**Single next task / first concrete action:** finish reconciling the remaining 11 Test migration ledger entries to exact source files/commits/blobs and application order. Start with the combined `jmt_academy_remaining_0009_0020` artifact and the unmatched payment/assessment/practical-lab migration names. Do not modify the Test ledger or apply any migration. After establishing the clean baseline, prepare the separate reviewable migration/pgTAP implementation; preserve the current published-content integrity guard. The Learning Experience OS website remains the strategic product priority; PR #65 is still an unmerged first-pass branch, not a completed website.
