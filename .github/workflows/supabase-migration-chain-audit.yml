@@ -19,7 +19,9 @@ jobs:
   migration-chain:
     name: Apply all migrations to disposable local Postgres
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 35
+    env:
+      SUPABASE_WORKDIR: ${{ runner.temp }}/jmt-supabase-audit
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -35,16 +37,58 @@ jobs:
           docker --version
           docker info
 
-      - name: Initialize disposable local Supabase configuration
+      - name: Prepare isolated migration copy
         run: |
-          if [ -e supabase/.temp/project-ref ]; then
+          if [ -e "$SUPABASE_WORKDIR/supabase/.temp/project-ref" ]; then
             echo "Refusing to run: a hosted Supabase project link is present."
             exit 1
           fi
+          if [ -n "${SUPABASE_ACCESS_TOKEN:-}" ] || [ -n "${SUPABASE_DB_PASSWORD:-}" ]; then
+            echo "Refusing to run: hosted Supabase credentials are present."
+            exit 1
+          fi
+          mkdir -p "$SUPABASE_WORKDIR"
           supabase init --force
+          node <<'NODE'
+          const fs = require('node:fs');
+          const path = require('node:path');
 
-      - name: Apply the complete migration chain to local Postgres
+          const source = path.join(process.cwd(), 'supabase', 'migrations');
+          const destination = path.join(process.env.SUPABASE_WORKDIR, 'supabase', 'migrations');
+          fs.mkdirSync(destination, { recursive: true });
+
+          const files = fs.readdirSync(source).filter((name) => name.endsWith('.sql')).sort();
+          if (files.length === 0) throw new Error('No SQL migrations found.');
+
+          const versions = new Map();
+          const mapping = files.map((name, index) => {
+            const match = name.match(/^(\\d+)_([^/]+\\.sql)$/);
+            if (!match) throw new Error(`Unsupported migration filename: ${name}`);
+            const originalVersion = match[1];
+            const normalizedVersion = String(index + 1).padStart(14, '0');
+            const normalizedName = `${normalizedVersion}_${match[2]}`;
+            fs.copyFileSync(path.join(source, name), path.join(destination, normalizedName));
+            if (!versions.has(originalVersion)) versions.set(originalVersion, []);
+            versions.get(originalVersion).push(name);
+            return { original: name, normalized: normalizedName };
+          });
+
+          const duplicates = [...versions.entries()].filter(([, names]) => names.length > 1);
+          console.log(`Prepared ${mapping.length} disposable migration copies in original filename order.`);
+          console.log('Duplicate source version groups:');
+          console.log(JSON.stringify(duplicates, null, 2));
+          fs.writeFileSync(
+            path.join(process.env.RUNNER_TEMP, 'jmt-migration-version-map.json'),
+            JSON.stringify(mapping, null, 2)
+          );
+          NODE
+
+      - name: Apply the complete normalized copy to local Postgres
         run: supabase db start
 
       - name: Verify local migration ledger
         run: supabase migration list --local
+
+      - name: Stop and discard disposable local database
+        if: always()
+        run: supabase stop --no-backup || true
