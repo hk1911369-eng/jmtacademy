@@ -37,7 +37,7 @@ jobs:
 
       - name: Prepare isolated migration copy
         run: |
-          SUPABASE_WORKDIR="$RUNNER_TEMP/jmt-supabase-audit"
+          export SUPABASE_WORKDIR="$RUNNER_TEMP/jmt-supabase-audit"
           echo "SUPABASE_WORKDIR=$SUPABASE_WORKDIR" >> "$GITHUB_ENV"
           if [ -e "$SUPABASE_WORKDIR/supabase/.temp/project-ref" ]; then
             echo "Refusing to run: a hosted Supabase project link is present."
@@ -49,39 +49,7 @@ jobs:
           fi
           mkdir -p "$SUPABASE_WORKDIR"
           supabase init --force
-          node <<'NODE'
-          const fs = require('node:fs');
-          const path = require('node:path');
-
-          const source = path.join(process.cwd(), 'supabase', 'migrations');
-          const destination = path.join(process.env.SUPABASE_WORKDIR, 'supabase', 'migrations');
-          fs.mkdirSync(destination, { recursive: true });
-
-          const files = fs.readdirSync(source).filter((name) => name.endsWith('.sql')).sort();
-          if (files.length === 0) throw new Error('No SQL migrations found.');
-
-          const versions = new Map();
-          const mapping = files.map((name, index) => {
-            const match = name.match(/^([0-9]+)_([^/]+[.]sql)$/);
-            if (!match) throw new Error(`Unsupported migration filename: ${name}`);
-            const originalVersion = match[1];
-            const normalizedVersion = String(index + 1).padStart(14, '0');
-            const normalizedName = `${normalizedVersion}_${match[2]}`;
-            fs.copyFileSync(path.join(source, name), path.join(destination, normalizedName));
-            if (!versions.has(originalVersion)) versions.set(originalVersion, []);
-            versions.get(originalVersion).push(name);
-            return { original: name, normalized: normalizedName };
-          });
-
-          const duplicates = [...versions.entries()].filter(([, names]) => names.length > 1);
-          console.log(`Prepared ${mapping.length} disposable migration copies in original filename order.`);
-          console.log('Duplicate source version groups:');
-          console.log(JSON.stringify(duplicates, null, 2));
-          fs.writeFileSync(
-            path.join(process.env.RUNNER_TEMP, 'jmt-migration-version-map.json'),
-            JSON.stringify(mapping, null, 2)
-          );
-          NODE
+          node .github/scripts/prepare-supabase-migration-audit.cjs
 
       - name: Apply the complete normalized copy to local Postgres
         run: supabase db start
