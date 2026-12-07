@@ -18,7 +18,11 @@ Inspected current `main` at `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`:
 - `supabase/migrations/20261108221907_audit_and_scope_teacher_revision_assignments.sql`: existing precedent writes a narrowly defined audit event inside a `SECURITY DEFINER` function with a fixed `search_path`, followed by explicit PUBLIC/anon execute revocation and authenticated execute grant. This is an RPC precedent, not a generic table trigger.
 - `supabase/migrations/0011_academic_operations.sql`: assignment management is an authenticated `FOR ALL` policy for Admin or course-assigned Teacher/Staff; its `WITH CHECK` requires `created_by = auth.uid()`. Student reads are limited to published assignments and active enrollment. Student submissions write to `assignment_submissions`.
 - `supabase/migrations/20261108183319_protect_student_submission_integrity.sql`: assignment-submission guard protects ownership and grading fields; it does not audit assignment deadline changes.
-- No generic audit trigger or assignment-specific due-date audit trigger was found in the inspected migration set. This is a source-repository finding, not a live database catalog query.
+- No generic audit trigger or assignment-specific due-date audit trigger was found in the inspected current-main migration set.
+- Read-only catalog inspection of the approved Test project `cullxqklmbdiosibgois` confirmed `audit_logs` is owned by `postgres`, RLS is enabled (not FORCE RLS), and its only policy is Admin-only SELECT. The table ACL includes `authenticated=arwdxm`, but there is no authenticated INSERT/UPDATE/DELETE policy; RLS therefore continues to block direct client writes despite table-level grants.
+- Test has specific audit implementations, not a generic audit framework: `finance_entries.finance_entry_audit_insert` invokes `public.audit_finance_entry_insert()`; offline roster and recording audit triggers invoke private-schema functions. No trigger on `public.assignments` writes a deadline audit event. The two existing assignment triggers are publication notification and published-content integrity.
+- The Test finance audit function is owned by `postgres`, is `SECURITY DEFINER`, pins `search_path` to `pg_catalog, public, pg_temp`, and has EXECUTE ACL for `postgres` and `service_role` only. This is a useful privilege-boundary precedent, but its use of `NEW.recorded_by` is not copied as the actor source for assignment edits; the deadline event must use a verified authenticated actor and reject unattributed writes.
+- The Test `assignments.due_at` column is `timestamp with time zone`. These are read-only observations of the approved Test project, not proof that Test and Production have identical grants or schema. No Test or Production data/schema was changed.
 
 ### Important existing authorization nuance
 
@@ -45,13 +49,14 @@ Emit only for an actual due-date value change, including NULL-to-value and value
 Requirements:
 
 1. A dedicated trigger function handles only this event; it does not log assignment title/body/attachment or unrelated row updates.
-2. Use a row-level `AFTER UPDATE OF due_at` trigger with a `WHEN (OLD.due_at IS DISTINCT FROM NEW.due_at)` condition.
+2. Use a row-level `AFTER UPDATE` trigger with a `WHEN (OLD.due_at IS DISTINCT FROM NEW.due_at)` condition. Do not rely only on `UPDATE OF due_at`: PostgreSQL fires a column-specific trigger when `due_at` appears in the command's `SET` list, which can miss a final `due_at` value change made by another `BEFORE UPDATE` trigger when the caller did not name that column. The row-level `AFTER UPDATE` trigger's `WHEN` condition cheaply skips unchanged values.
 3. Keep the function narrowly privileged, schema-qualify table/function references, and pin `search_path` to trusted schemas with `pg_temp` last.
 4. Revoke default function execution privileges from PUBLIC/anon/authenticated as appropriate; the trigger must be created by the migration owner. No client RPC is exposed.
 5. Keep `audit_logs` client INSERT policy unchanged. The trigger's privileged write is the only new path.
 6. Keep the existing admin-only audit SELECT policy unchanged.
 7. The event must be in the same transaction as the assignment update; if audit insertion fails, the deadline update must fail rather than commit unaudited.
 8. The trigger does not create or modify assignment rows, deadlines, creator identity or publication state.
+9. Require `auth.uid()` to be non-null for this event. If a service-role or other unattributed write reaches the trigger without a separately verified actor identity, raise an exception so the deadline change rolls back; never write a normal owner/delegate event with a null or invented actor.
 
 ### Actor identity boundary
 
@@ -84,6 +89,7 @@ No Admin or Staff override, implicit delegation, delegation chaining, or self-gr
 - Student, anonymous, Admin/Staff without an explicit grant, revoked/expired grants, role-ineligible grantees and cross-assignment attempts cannot change `due_at`.
 - Current creator-attribution UPDATE behavior is tested and documented; no silent creator rewrite.
 - Authenticated clients cannot insert, update or delete audit rows directly; only Admin can read them under current policy.
+- A mutation without a verified authenticated actor (including an unattributed service-role write) fails closed and leaves the deadline unchanged.
 - No deadline-editing control is exposed to students.
 - No Production migration/deploy occurs as part of this work.
 
@@ -97,6 +103,7 @@ Use synthetic fixtures only in the approved Test project `cullxqklmbdiosibgois`,
 4. Atomicity: induce an audit write failure in an isolated transaction and verify assignment deadline rollback.
 5. Tampering: attempt direct audit row insert/update/delete from authenticated student and staff sessions.
 6. Verify exact event count and before/after values; ensure no duplicate event under retries or multi-column updates.
+7. Attempt an unattributed service-role deadline update in an isolated transaction and verify the trigger rejects it and the assignment remains unchanged; do not weaken this guard by accepting a client-supplied actor field.
 
 No Test database operation or migration was performed for this design.
 
@@ -105,11 +112,13 @@ No Test database operation or migration was performed for this design.
 - PostgreSQL's official trigger documentation confirms row-level triggers can be limited to column updates and a trigger executes in the same transaction as the triggering statement; an error rolls back both. This supports a narrowly scoped `AFTER UPDATE OF due_at` audit event rather than a client-managed second write.
 - PostgreSQL's official `CREATE FUNCTION` security guidance warns that `SECURITY DEFINER` code must exclude untrusted schemas from `search_path`, put `pg_temp` last, and revoke default PUBLIC execution where appropriate.
 - PostgreSQL's official trigger-function documentation provides an audit-trigger pattern that stores row-change details in a separate audit table. JMT should use the pattern narrowly rather than adopting a broad generic audit framework.
+- OWASP's Logging Cheat Sheet distinguishes audit/transaction trails from security-event logs and recommends recording enough attributable context to reconstruct the event without collecting excessive data. JMT therefore records only actor, assignment/course identity, action, timestamp and the changed deadline values—not assignment content, student answers or unrelated personal data.
 
 References:
 - https://www.postgresql.org/docs/current/trigger-definition.html
 - https://www.postgresql.org/docs/current/plpgsql-trigger.html
 - https://www.postgresql.org/docs/current/sql-createfunction.html
+- https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html
 
 ## 8. Explicit non-goals
 
