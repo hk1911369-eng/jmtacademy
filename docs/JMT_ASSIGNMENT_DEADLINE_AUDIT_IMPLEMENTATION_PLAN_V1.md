@@ -250,3 +250,42 @@ Additional branch-tree inspection found similarly purposed migrations on PR #42'
 - No exact `jmt_academy_remaining_0009_0020` migration file was found on the setup branch; that branch contains the original numbered 0001–0020 files. The Test ledger's combined entry may reflect a bundled migration applied from a temporary working tree.
 
 GitHub path-history queries for the exact missing timestamped filenames returned no commits on PR #42's branch. The remaining task is to recover the actual temporary SQL artifact or prove its absence and document the resulting provenance gap. Do not infer equivalence from similar names or current catalog state alone.
+
+
+## 12. Provenance recheck across selected live branch heads — 8 December 2026
+
+The Test ledger and branch mapping was recomputed using normalized migration basenames on this date. This avoids a false mismatch for entries whose ledger `name` itself includes the original numeric/timestamp prefix.
+
+**Recomputed result (259 distinct Test ledger records):**
+- 101 match migration basenames on current `main`.
+- 142 match basenames present on PR #42's branch but absent from current `main`.
+- 4 match basenames present on PR #73's branch but absent from both current `main` and PR #42.
+- 1 additional record, `0047_profile_active_flag`, matches a file on `fix/align-profile-active-flag`.
+- 11 remain without an exact basename match in those source trees.
+
+The 11 exact unresolved ledger records are:
+1. `20261107152209 / jmt_academy_remaining_0009_0020`
+2. `20261109100748 / refresh_guard_payment_approval_period_and_fees`
+3. `20261109100830 / restrict_payment_approval_trigger_execute`
+4. `20261109101305 / limit_assessment_grade_guard_to_inserts`
+5. `20261109125125 / revoke_direct_quiz_attempt_updates`
+6. `20261109125340 / revoke_direct_quiz_attempt_updates` (separate ledger version; do not deduplicate)
+7. `20261109161755 / add_double_pendulum_virtual_lab_template`
+8. `20261110073023 / allow_photosynthesis_template`
+9. `20261110073027 / add_biology_photosynthesis_lab`
+10. `20261110074526 / allow_photosynthesis_template` (separate ledger version; do not deduplicate)
+11. `20261110074533 / add_biology_photosynthesis_lab` (separate ledger version; do not deduplicate)
+
+A further 31 selected branch heads were inspected for exact matching filenames, including course archive, billing, payment-proof, active-account, discussion, security, learning-progress, student dashboard and virtual-lab branches. No additional exact matching file was found. Together with current main, PR #42, PR #73 and the profile-active branch, the exact-name scan covered 35 selected branch heads. This was not a full scan of all 97 repository branches, so do not describe it as exhaustive across every branch.
+
+Semantic candidates from PR #42 remain unconfirmed:
+- `refresh_guard_payment_approval_period_and_fees` ↔ `20261109150000_guard_payment_approval_period_and_fees.sql` (blob `909d55fffdf55dc8d9501720306b3e0a2ca8929a`).
+- `limit_assessment_grade_guard_to_inserts` ↔ `20261109170000_enforce_assessment_grading_integrity.sql` (blob `c74c6ca1300d296826476fbd25cbdddc1979e751`).
+- Both `revoke_direct_quiz_attempt_updates` records ↔ possible `20261109282000_revoke_client_payment_and_quiz_mutations.sql` (blob `dc46723b2f870fc83c6dd5a63526f9f57983a901`); not proven to be two separate source files or equivalent SQL.
+- `add_double_pendulum_virtual_lab_template` ↔ possible `20261110150000_add_double_pendulum_simulation.sql` (blob `d0b9e55ef283dc47f1b72196e34b97097e26c6dc`).
+- Both photosynthesis lab/template pairs ↔ possible `20261110254900_add_photosynthesis_lab.sql` (blob `19533594882ed8979cb9905913a26aefaf5d116a`); the earlier template-seed stages cannot be collapsed into this later catalogue migration without source evidence.
+- No exact file was found for `restrict_payment_approval_trigger_execute`, `allow_photosynthesis_template`, or the combined `jmt_academy_remaining_0009_0020` artifact. The setup branch contains original numbered migrations 0001–0020 but not that combined filename.
+
+**Provenance conclusion:** GitHub source evidence currently available does not recover the exact SQL body for these 11 Test ledger entries. The Test migration ledger stores version/name metadata, not the original SQL body. Current catalog state may show some resulting effects but cannot prove the historical SQL text, ordering or source commit. Unless a separate owner-held local backup/archive is found, these 11 records must be treated as a documented source-provenance gap. Do not reconstruct or replay them by guessing, and do not change the Test ledger.
+
+**Next action:** record this bounded provenance gap in the handoff and continue only with source-only preparation. Before any hosted Test execution, the owner must explicitly approve the exact migration and provide a secure owner-controlled Test Auth/E2E path. Production remains outside scope.
