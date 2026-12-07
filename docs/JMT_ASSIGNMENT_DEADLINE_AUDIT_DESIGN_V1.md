@@ -190,3 +190,24 @@ For allowed UPDATEs, use `RETURNING` and assert the expected row was affected. F
 - No Test database operation is authorized by this document update. A separate explicit Test execution approval and secure owner-controlled Test Auth session/route are still required.
 - No Production change, merge, deployment, payment activation, or secret handling is authorized.
 - Do not implement the earlier role-based cross-creator recommendation in Section 10; it is superseded.
+
+
+## 12. Repository test-harness readiness audit — 7 December 2026
+
+Inspected the current main tree and CI definitions after the owner decision:
+
+- The repository has Node source-contract tests under `tests/*.test.mjs`; `package.json` runs them with `node --test tests/*.test.mjs`.
+- No `supabase/config.toml` exists in the current main tree.
+- No `supabase/tests/` directory or pgTAP SQL tests exist.
+- The three current workflows (`.github/workflows/ci.yml`, `.github/workflows/lms-quality-checks.yml`, `.github/workflows/quality-checks.yml`) run Node tests, lint, typecheck and/or build; none starts a Supabase local stack or invokes `supabase test db`.
+- The migration directory mixes legacy short numeric prefixes (`0001` through `0049`) with 14-digit timestamped migrations. It also contains duplicate short prefixes `0041` and `0042` on different filenames. This is a migration-tooling compatibility risk, not a confirmed local CLI failure; the CLI has not been run against this repository. Do not rename/rewrite historical migrations or repair any remote migration ledger as part of this feature. First prove the existing migration chain can be loaded in an isolated local environment, or document a safe test-harness alternative.
+- Existing CI therefore provides source-level regression coverage, not PostgreSQL RLS execution evidence.
+
+Supabase's current official guidance uses `supabase/tests/` pgTAP files and `supabase test db` against a local Supabase stack. The RLS guide demonstrates switching to `anon`/`authenticated`, setting JWT subject claims, and asserting that denied updates affect no rows. JMT should follow that approach only after local migration-chain compatibility is established; do not use the linked Test or Production database as a substitute for local pgTAP.
+
+References:
+- https://supabase.com/docs/guides/database/testing
+- https://supabase.com/docs/guides/database/postgres/testing-row-level-security
+- https://supabase.com/docs/reference/cli/introduction
+
+No Supabase CLI, Docker, pgTAP, local database or hosted database command was run during this repository audit.
