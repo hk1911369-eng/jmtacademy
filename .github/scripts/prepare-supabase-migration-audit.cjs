@@ -48,14 +48,14 @@ fs.writeFileSync(
 );
 
 const continuationMigration = '20261108123730_require_active_profile_for_app_rate_limits.sql';
-const continuationPath = path.join(destination, mapping.find((item) => item.original === continuationMigration)?.normalized ?? '');
+const continuationEntry = mapping.find((item) => item.original === continuationMigration);
+if (!continuationEntry) throw new Error(`Expected continuation migration is missing: ${continuationMigration}`);
+
+const continuationPath = path.join(destination, continuationEntry.normalized);
 const continuationSource = fs.readFileSync(continuationPath, 'utf8');
 const brittleGuard = "    'if v_user is null then raise exception ''Authentication required'' using errcode=''42501''; end if;',";
 const multilineGuard = "    'if v_user is null then\n    raise exception ''Authentication required'' using errcode = ''42501'';\n  end if;',";
 
-if (!continuationPath || !fs.existsSync(continuationPath)) {
-  throw new Error(`Expected continuation migration copy not found: ${continuationMigration}`);
-}
 if (continuationSource.split(brittleGuard).length !== 2) {
   throw new Error('Local-only continuation shim did not find exactly one original brittle guard literal.');
 }
