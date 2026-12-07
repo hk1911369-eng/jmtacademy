@@ -60,6 +60,66 @@ if (continuationSource.split(brittleGuard).length !== 2) {
   throw new Error('Local-only continuation shim did not find exactly one original brittle guard literal.');
 }
 fs.writeFileSync(continuationPath, continuationSource.replace(brittleGuard, multilineGuard));
+console.log('LOCAL-ONLY SHIM 1/2: migration 55 copied guard text aligned to the original multi-line function definition.');
 
-console.log('LOCAL-ONLY CONTINUATION SHIM: adjusted only the disposable copy of migration 20261108123730 to match the original multi-line function guard.');
-console.log('The repository source migration is unchanged; this replay does not validate the unmodified migration 55.');
+const schedulerMigration = '20261111140000_harden_spaced_review_scheduler.sql';
+const schedulerEntry = mapping.find((item) => item.original === schedulerMigration);
+if (!schedulerEntry) throw new Error(`Expected scheduler migration is missing: ${schedulerMigration}`);
+
+const schedulerDefinitionPath = path.join(source, '20261108214010_learning_os_adaptive_spaced_revision_scheduler.sql');
+const schedulerDefinition = fs.readFileSync(schedulerDefinitionPath, 'utf8');
+if (!schedulerDefinition.includes('CREATE OR REPLACE FUNCTION public.schedule_revision_for_lesson_completion()')) {
+  throw new Error('Expected current revision scheduler definition was not found in its source migration.');
+}
+
+const schedulerPath = path.join(destination, schedulerEntry.normalized);
+const schedulerSource = fs.readFileSync(schedulerPath, 'utf8');
+const staleFunctionName = 'public.schedule_revision_after_mastery_update()';
+const currentFunctionName = 'public.schedule_revision_for_lesson_completion()';
+if (schedulerSource.split(staleFunctionName).length !== 3) {
+  throw new Error('Local-only scheduler shim expected exactly two stale function references.');
+}
+fs.writeFileSync(schedulerPath, schedulerSource.replaceAll(staleFunctionName, currentFunctionName));
+console.log('LOCAL-ONLY SHIM 2/2: migration 116 target aligned to the scheduler function actually created by migration 90.');
+
+const assertionVersion = String(mapping.length + 1).padStart(14, '0');
+const assertionName = `${assertionVersion}_jmt_local_only_migration_audit_assertions.sql`;
+const assertionSql = `DO $$
+DECLARE
+  rate_limit_definition text;
+  scheduler_is_security_definer boolean;
+  scheduler_config text[];
+BEGIN
+  SELECT pg_catalog.pg_get_functiondef(p.oid)
+    INTO rate_limit_definition
+  FROM pg_catalog.pg_proc p
+  JOIN pg_catalog.pg_namespace n ON n.oid = p.pronamespace
+  WHERE n.nspname = 'public'
+    AND p.proname = 'consume_app_rate_limit'
+    AND pg_catalog.oidvectortypes(p.proargtypes) = 'text';
+
+  IF rate_limit_definition IS NULL
+     OR pg_catalog.position('public.current_role() is null' in pg_catalog.lower(rate_limit_definition)) = 0 THEN
+    RAISE EXCEPTION 'Local audit assertion failed: rate-limit function lacks the intended profile-presence guard';
+  END IF;
+
+  SELECT p.prosecdef, p.proconfig
+    INTO scheduler_is_security_definer, scheduler_config
+  FROM pg_catalog.pg_proc p
+  JOIN pg_catalog.pg_namespace n ON n.oid = p.pronamespace
+  WHERE n.nspname = 'public'
+    AND p.proname = 'schedule_revision_for_lesson_completion'
+    AND p.pronargs = 0;
+
+  IF scheduler_is_security_definer IS DISTINCT FROM true THEN
+    RAISE EXCEPTION 'Local audit assertion failed: revision scheduler is not SECURITY DEFINER';
+  END IF;
+
+  IF NOT coalesce(array_to_string(scheduler_config, ',') LIKE '%search_path=""%', false) THEN
+    RAISE EXCEPTION 'Local audit assertion failed: revision scheduler search_path is not empty';
+  END IF;
+END
+$$;
+`;
+fs.writeFileSync(path.join(destination, assertionName), assertionSql);
+console.log(`Added local-only post-migration assertions as ${assertionName}; no source migration file was changed.`);
