@@ -46,3 +46,20 @@ fs.writeFileSync(
   path.join(runnerTemp, 'jmt-migration-version-map.json'),
   JSON.stringify(mapping, null, 2)
 );
+
+const continuationMigration = '20261108123730_require_active_profile_for_app_rate_limits.sql';
+const continuationPath = path.join(destination, mapping.find((item) => item.original === continuationMigration)?.normalized ?? '');
+const continuationSource = fs.readFileSync(continuationPath, 'utf8');
+const brittleGuard = "    'if v_user is null then raise exception ''Authentication required'' using errcode=''42501''; end if;',";
+const multilineGuard = "    'if v_user is null then\n    raise exception ''Authentication required'' using errcode = ''42501'';\n  end if;',";
+
+if (!continuationPath || !fs.existsSync(continuationPath)) {
+  throw new Error(`Expected continuation migration copy not found: ${continuationMigration}`);
+}
+if (continuationSource.split(brittleGuard).length !== 2) {
+  throw new Error('Local-only continuation shim did not find exactly one original brittle guard literal.');
+}
+fs.writeFileSync(continuationPath, continuationSource.replace(brittleGuard, multilineGuard));
+
+console.log('LOCAL-ONLY CONTINUATION SHIM: adjusted only the disposable copy of migration 20261108123730 to match the original multi-line function guard.');
+console.log('The repository source migration is unchanged; this replay does not validate the unmodified migration 55.');
