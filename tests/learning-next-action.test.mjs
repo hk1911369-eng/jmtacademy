@@ -207,3 +207,49 @@ test('revision queue rejects invalid, mispartitioned and duplicate records', asy
   });
   assert.deepEqual(queue.map(task => task.id), ['duplicate', 'valid']);
 });
+
+
+test('breaks equal-priority revision ties by stable task ID, independent of input order', () => {
+  const input = [
+    { id: 'z-task', title: 'Later ID', scheduled_for: '2026-11-14T00:00:00.000Z', course_id: 'course-1', priority: 2 },
+    { id: 'a-task', title: 'First ID', scheduled_for: '2026-11-14T00:00:00.000Z', course_id: 'course-1', priority: 2 },
+  ];
+  const first = selectNextLearningAction({ now, courseNames: new Map([['course-1', 'Physics']]), revisionTasks: input });
+  const reversed = selectNextLearningAction({ now, courseNames: new Map([['course-1', 'Physics']]), revisionTasks: [...input].reverse() });
+  assert.equal(first.title, 'Review First ID');
+  assert.equal(reversed.title, first.title);
+});
+
+test('breaks equal-deadline assignment ties by stable assignment ID', () => {
+  const input = [
+    { id: 'z-assignment', title: 'Later ID', due_at: '2026-11-16T12:00:00.000Z' },
+    { id: 'a-assignment', title: 'First ID', due_at: '2026-11-16T12:00:00.000Z' },
+  ];
+  const first = selectNextLearningAction({ now, upcomingAssignments: input });
+  const reversed = selectNextLearningAction({ now, upcomingAssignments: [...input].reverse() });
+  assert.equal(first.title, 'Prepare: First ID');
+  assert.equal(reversed.title, first.title);
+});
+
+test('breaks equal-mastery recommendation ties by stable lesson ID', () => {
+  const input = [
+    { lessonId: 'z-lesson', lessonTitle: 'Later ID', courseId: 'course-1', conceptTitle: 'Vectors', masteryScore: 0.4, rootCauseFor: null },
+    { lessonId: 'a-lesson', lessonTitle: 'First ID', courseId: 'course-1', conceptTitle: 'Vectors', masteryScore: 0.4, rootCauseFor: null },
+  ];
+  const first = selectNextLearningAction({ now, recommendations: input });
+  const reversed = selectNextLearningAction({ now, recommendations: [...input].reverse() });
+  assert.equal(first.title, 'Study First ID');
+  assert.equal(reversed.title, first.title);
+});
+
+test('revision queue breaks equal-time ties by stable task ID', async () => {
+  const { buildRevisionTaskQueue } = await import('../lib/learning-next-action.mjs');
+  const input = [
+    { id: 'z-task', scheduled_for: '2026-11-14T00:00:00.000Z' },
+    { id: 'a-task', scheduled_for: '2026-11-14T00:00:00.000Z' },
+  ];
+  const first = buildRevisionTaskQueue({ now, overdueTasks: input });
+  const reversed = buildRevisionTaskQueue({ now, overdueTasks: [...input].reverse() });
+  assert.deepEqual(first.map(task => task.id), ['a-task', 'z-task']);
+  assert.deepEqual(reversed.map(task => task.id), first.map(task => task.id));
+});
