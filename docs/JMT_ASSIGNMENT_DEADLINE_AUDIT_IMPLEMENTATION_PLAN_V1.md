@@ -289,3 +289,39 @@ Semantic candidates from PR #42 remain unconfirmed:
 **Provenance conclusion:** GitHub source evidence currently available does not recover the exact SQL body for these 11 Test ledger entries. The Test migration ledger stores version/name metadata, not the original SQL body. Current catalog state may show some resulting effects but cannot prove the historical SQL text, ordering or source commit. Unless a separate owner-held local backup/archive is found, these 11 records must be treated as a documented source-provenance gap. Do not reconstruct or replay them by guessing, and do not change the Test ledger.
 
 **Next action:** record this bounded provenance gap in the handoff and continue only with source-only preparation. Before any hosted Test execution, the owner must explicitly approve the exact migration and provide a secure owner-controlled Test Auth/E2E path. Production remains outside scope.
+
+
+## 13. Recovered consolidated 0009–0020 SQL candidate — 8 December 2026
+
+A deeper inspection of the setup branch's complete SQL file list recovered a likely source artifact that the earlier migration-directory-only filename scan missed:
+
+- Branch: `setup/jmt-academy-one-shot-db-0009-0020`
+- Branch head / adding commit: `e82647bcabd30b63802e5a30580f1036d0597907`
+- Commit timestamp: `2026-11-07T15:02:48Z`
+- Path: `supabase/JMT_ACADEMY_REMAINING_DATABASE_SETUP_0009_0020.sql`
+- Blob: `50be36577e3f6d0d37946d709482df9b14a5f50f`
+- Size: 110,684 bytes
+- Header states this is a consolidated remaining database setup for Test project `cullxqklmbdiosibgois`, covering reviewed repository migrations 0009–0020 in dependency order, with 0001–0008 as prerequisites; it says to run the complete file once and not then run 0009–0020 individually.
+- The Test ledger contains `20261107152209 / jmt_academy_remaining_0009_0020`, timestamped 19 minutes 21 seconds after the Git commit. This is a strong temporal and semantic correlation, but the ledger name is not an exact normalized match for the file basename (the file includes `database_setup`). No deployment/application log or migration metadata ties this exact blob to that ledger row. Therefore classify this as a **strong candidate source artifact, not yet a proven exact ledger-to-blob mapping**.
+
+**Content comparison executed:** fetched the bundle and the twelve numbered source migrations 0009–0020 from the same setup branch. Extracted each delimited section from the bundle and compared it to its corresponding migration file after excluding only the bundle's section-separator banner. All twelve comparisons were byte-for-byte equal after that separator removal:
+- 0009 `40b600653004b4415255f7fd91f605c86a62f920`
+- 0010 `68b3e4ce1cfca6fa918a035716747748f75bf529`
+- 0011 `d2bed0b7da3b7e3bae9546a111436823e0747bd0`
+- 0012 `c1ed68b9d3cddaad3397ff04745d1d77dab05455`
+- 0013 `8ca2d17293f1feeb4c487ceb8fdb26fa71955e32`
+- 0014 `f99a8c0254aec07bb004bcb22b9e075b38f72432`
+- 0015 `a54e4fec916befb028e45863a5becc598d727bbd`
+- 0016 `65c8ccbf24eec3aa0133c2e9f6fe7c0d911e8c92`
+- 0017 `a0b67bed6af6cfeb7f3a028b5fe9fb84d85c4ff4`
+- 0018 `4f84ce7104a476b63e7939c0dfa7645616be3bac`
+- 0019 `ad11e161383493a3078da96dd9a897eb5d3794bd`
+- 0020 `a980609df09bcc8382ad4ef580c5118ac551c665`
+
+**Updated reconciliation interpretation:** the Test ledger still has 11 entries without exact filename matches across repository branches. One now has a strong, complete 0009–0020 candidate bundle with 12/12 exact section comparisons; ten other entries still lack their exact SQL source artifacts. Do not silently promote the bundle to a proven mapping or rewrite the Test ledger. Exact source provenance requires an owner-held application record, original filename/version record, or other direct evidence tying the bundle blob to ledger version `20261107152209`.
+
+A fresh branch-head scan covered all 96 unique commit heads represented by the 97 GitHub branches for exact occurrences of the remaining ledger names across repository paths. No exact-named file was found. This scan does not establish that untracked local files or unconnected archives do not exist. The setup branch's differently named consolidated bundle was found by separately enumerating all SQL paths.
+
+**No database writes or migration replay occurred.** No Test/Production catalog, migration ledger, Auth, RLS, Storage or application data was changed.
+
+**Next action:** seek direct owner-held evidence that the recovered bundle blob was the artifact applied for Test ledger version `20261107152209`; meanwhile, continue source-only recovery for the ten remaining unmatched records. Do not apply or reconstruct anything.
