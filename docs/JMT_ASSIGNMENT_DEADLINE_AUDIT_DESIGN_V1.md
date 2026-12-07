@@ -127,3 +127,44 @@ This document is a design proposal only. Before implementation, review:
 4. The Test-only E2E route/session and negative test matrix.
 
 Only after those are accepted should a separate migration PR be prepared. Applying it to Test remains a distinct, explicitly approved operation.
+
+
+## 10. Recommended policy decision (design recommendation, not owner approval)
+
+**Recommendation:** preserve created_by as immutable provenance, but permit Admins and currently assigned Teacher/Staff to update assignments for their authorised course. The current policy appears to conflate two separate concepts:
+
+- **Creation provenance:** who originally created the assignment; this must not change during an edit.
+- **Current authority:** whether the actor is an Admin or currently assigned teaching staff for the assignment's course; this should determine who may edit/delete it.
+
+This recommendation is preferable to creator-only editing because the existing policy's USING clause explicitly recognises Admin and assigned Teacher/Staff as managers, while its WITH CHECK(created_by = auth.uid()) silently narrows successful UPDATEs to the original creator. It also preserves a reliable creator field instead of rewriting history to make the policy pass.
+
+A future policy change should use a dedicated FOR UPDATE policy (not a broad FOR ALL policy) with:
+- USING: Admin OR currently assigned Teacher/Staff for the existing row's course.
+- WITH CHECK: the same Admin/current-assignment condition for the resulting row's course, plus immutable creator identity.
+- Separate INSERT policy: require created_by = auth.uid() and Admin/current assignment.
+- Separate DELETE policy: Admin/current assigned staff only, with no creator rewrite.
+- Separate SELECT policy remains role/enrollment scoped.
+
+Important implementation constraint: PostgreSQL RLS policies cannot directly compare OLD and NEW values. Do not try to enforce immutable creator attribution by naively querying the same RLS-protected row from WITH CHECK; that risks recursion and is not a valid OLD/NEW comparison. The implementation design must choose a safe immutable-column guard (for example, a narrowly scoped BEFORE UPDATE trigger that rejects changes to created_by) and independently authorise the update using the current course assignment. The trigger must not grant write authority.
+
+**Why not creator-only?** It makes legitimate staff handover and Admin oversight brittle: a staff member who did not create the row cannot correct a deadline even when assigned to the course. It can also strand content when the creator leaves. If JMT intentionally wants creator-only editing, it must explicitly change the USING rule to creator-only too, rather than presenting Admin/assigned staff as managers while blocking their updates at WITH CHECK.
+
+### Required policy regression suite before any migration is accepted
+
+Follow Supabase's current RLS testing guidance: use pgTAP tests under supabase/tests/, assert both permitted and denied writes, use UPDATE ... RETURNING to prove an allowed update actually affected the row, and prove denied writes leave the row unchanged. The repository currently has no supabase/tests/ files on main; that absence is a test-infrastructure gap to address in the policy PR.
+
+Required cases:
+- Admin updates assignment created by another user; creator UUID remains unchanged.
+- Assigned Teacher updates assignment created by another user; creator UUID remains unchanged.
+- Assigned Staff updates assignment created by another user; creator UUID remains unchanged.
+- Original creator who is still assigned can update.
+- Formerly assigned/revoked teacher or staff cannot update.
+- Unassigned teacher/staff cannot update.
+- Student and anonymous cannot update or delete.
+- Admin/assigned staff cannot move the assignment to a course they do not manage.
+- A direct attempt to rewrite created_by is rejected for every actor, including Admin.
+- Insert still requires created_by = auth.uid().
+- Delete is restricted to current Admin/assigned staff.
+- Read policies remain unchanged and students continue to see only published work in active enrollment.
+
+This is a recommendation for review. It does not change the current policy, grant permission, or authorise a migration. Separate owner acceptance and approved Test-only execution remain required.
