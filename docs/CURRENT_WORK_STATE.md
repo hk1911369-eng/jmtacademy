@@ -1231,3 +1231,25 @@ Fetch the three workflow conclusions for exact head `487b575af9340c1b4336ef3f60b
 ### Single next task
 **Complete the Test migration provenance matrix without modifying Test or Production.** First concrete action: compare the exact current Test function/table/trigger definitions for the 11-Nov practice tranche against the time-appropriate source snapshots at the commits listed above, then identify every ledger row whose source SQL cannot be tied to a Git commit or reproducible local artifact. Do not repair history, apply migrations, or treat filename/time correlation as a checksum.
 
+
+
+## 76. Resume reconciliation — 7 December 2026
+
+### Authoritative active-task clarification
+- Re-read the current handoff blob `031bc4fee5d319f2d39a6c203a68bd0aa9b1c080`, North Star blob `c08f794068c7adb2aa8b1707cd2f2407e4bbff11`, and benchmark blob `2ecd23094396d502f8bbe5c668602c544d53084e` from `governance/founder-continuity-v2-clean`.
+- The handoff contains a stale conflicting instruction: Section 4 identifies owner review of PR #105 as the single next action, while the appended Section 75 still says migration-provenance research is next. **Section 4 is the current active-task declaration; Section 75's “Single next task” is superseded historical text and must not be resumed.** No migration-provenance work was repeated in this session.
+- Live branch search confirms `governance/founder-continuity-v2-clean` exists. The latest known continuity commit is `ca5965ff2d126ead3eeca1a019a146d383cd9fc9` (message: “docs: record Test migration provenance evidence”). Canonical `main` remains `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`.
+
+### Live PR #105 review gate
+- PR #105: https://github.com/hk1911369-eng/jmtacademy/pull/105 — open, draft, unmerged; head `1727923f788068099d8e8eb97091b36baada3b51`; only changed path `docs/JMT_ASSIGNMENT_DEADLINE_AUDIT_DESIGN_V1.md`.
+- Exact-head workflows: CI `47776155011`, Quality `47776155046`, LMS Quality `47776155060` — all completed SUCCESS.
+- Latest review, inline-comment and issue-comment queries returned no owner review or discussion. The design remains unapproved for implementation. The creator-controlled assignment ownership/delegation rule is documented, but this is not migration or Test-execution approval.
+- No repository application/SQL source, Supabase schema/data, Auth/Storage state, Render configuration or deployment changed in this session. No Test or Production database was accessed. No merge or release occurred.
+
+### Additional live verification
+- PR #83 remains open/draft/unmerged at `ca5965ff2d126ead3eeca1a019a146d383cd9fc9`; exact-head CI `47780128542`, Quality `47780128578`, LMS Quality `47780128663` all SUCCESS.
+- Render read-only service inspection confirms QA `jmtacademy-qa-20261116` uses `feat/student-academic-calendar` with auto-deploy off; primary Production `jmtacademy-web` and legacy Production `jmtacademy` both use `main` with auto-deploy on. No configuration or deployment changes.
+- PR #105 is the only active decision gate selected by Section 4. The larger Student Today stack and PR #73 remain draft/unmerged; GitHub checks do not constitute authenticated E2E or Production verification.
+
+### Single next action
+**Owner review of PR #105's assignment deadline audit contract.** First concrete action: review the actor-attribution/fail-closed rule, the narrowly scoped transactional AFTER UPDATE audit trigger, and the creator-controlled Admin/Staff delegation semantics. Until the owner accepts the design, do not prepare/apply an implementation migration or change RLS. Even after design acceptance, Test execution requires its own explicit approval and secure owner-controlled authenticated route/session.
