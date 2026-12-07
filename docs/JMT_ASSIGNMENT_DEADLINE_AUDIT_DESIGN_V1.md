@@ -70,7 +70,7 @@ The owner decision recorded on 7 December 2026 is **creator-controlled ownership
 
 The existing broad `FOR ALL` policy is not compatible with this rule: its `USING` clause can permit Admin/currently assigned teaching staff to DELETE rows even where the actor is not the creator. The implementation must replace the broad policy with separate operation-specific policies. At minimum:
 
-- UPDATE: allow the authenticated creator, or a specifically delegated editor whose grant is still valid and whose role/course eligibility still passes. Keep `created_by` immutable.
+- UPDATE: allow the authenticated creator, or a specifically delegated editor whose assignment-scoped grant remains active and whose current profile is active with role exactly `admin` or `staff`. Course assignment alone is not authority and is not an additional grant prerequisite under this contract. Keep `created_by` immutable.
 - DELETE: creator only by default. Do not infer delete permission from an edit grant; a future separate explicit delete capability would require a distinct owner decision.
 - INSERT: creator attribution must be `auth.uid()`; require the existing valid course-management/creation constraints.
 - SELECT: preserve the existing role/enrollment visibility rules.
@@ -109,7 +109,7 @@ No Test database operation or migration was performed for this design.
 
 ## 7. Benchmark and technical basis
 
-- PostgreSQL's official trigger documentation confirms row-level triggers can be limited to column updates and a trigger executes in the same transaction as the triggering statement; an error rolls back both. This supports a narrowly scoped `AFTER UPDATE OF due_at` audit event rather than a client-managed second write.
+- PostgreSQL's official trigger documentation distinguishes `UPDATE OF due_at` from a row-level `AFTER UPDATE` trigger with `WHEN (OLD.due_at IS DISTINCT FROM NEW.due_at)`: a column-specific trigger fires only when `due_at` appears in the command's `SET` list and can miss a final value change made by another `BEFORE UPDATE` trigger. Use the row-level `AFTER UPDATE` form with the `WHEN` predicate, as specified in Section 3. PostgreSQL also documents that an `AFTER` trigger sees the final row and its work remains in the triggering transaction, so an audit failure rolls back the assignment update.
 - PostgreSQL's official `CREATE FUNCTION` security guidance warns that `SECURITY DEFINER` code must exclude untrusted schemas from `search_path`, put `pg_temp` last, and revoke default PUBLIC execution where appropriate.
 - PostgreSQL's official trigger-function documentation provides an audit-trigger pattern that stores row-change details in a separate audit table. JMT should use the pattern narrowly rather than adopting a broad generic audit framework.
 - OWASP's Logging Cheat Sheet distinguishes audit/transaction trails from security-event logs and recommends recording enough attributable context to reconstruct the event without collecting excessive data. JMT therefore records only actor, assignment/course identity, action, timestamp and the changed deadline values—not assignment content, student answers or unrelated personal data.
