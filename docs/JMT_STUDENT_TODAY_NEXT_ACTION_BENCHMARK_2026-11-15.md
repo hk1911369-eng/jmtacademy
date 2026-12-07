@@ -168,3 +168,19 @@ The existing JMT partial-data rule distinguishes a successful empty result from 
 ### Scope and follow-up
 - This slice does not claim to audit every Student portal read. Profile, payment-history, application, attendance, announcement, feedback, discussion-author and reaction availability still need a broader role/data-source audit where they affect financial or safeguarding decisions.
 - No migration, database write, payment activation, production action or deployment is part of this source-error correction.
+
+
+## 10. Deterministic tie-breaking hardening — 7 December 2026
+
+### Code-review finding
+The selector's primary priority rules were ordered, but equal-time/equal-priority records returned comparator equality. Revision queue ties and equal-mastery recommendations also preserved upstream row order. PostgreSQL query results without a complete ordering key do not promise a stable order, so the same learner data could produce a different visible next action when the database returned tied rows in a different order. That falls short of the existing deterministic-selection acceptance criterion.
+
+### JMT decision and measurable criteria
+- Keep the existing priority hierarchy unchanged: overdue revision (most recently overdue first), nearest upcoming assignment/exam, saved incomplete lesson, evidence-backed recommendation, then first-use goal/course discovery.
+- When two candidates remain tied on the existing semantic criteria, use a stable opaque record identifier as the final ordering key; do not use display text, current array position or locale-dependent collation as the source of truth.
+- For revision queues, equal timestamps are ordered by stable task ID. For the primary selector, ties resolve by semantic kind, revision priority where applicable, then stable task/assessment ID. Equal-mastery recommendations resolve by lesson ID.
+- Acceptance: permuting the input rows while keeping their IDs and values unchanged must produce the same selected action and revision-queue order in every equal-key case. Add regression tests for equal-time revisions, equal-deadline assignments, equal-mastery recommendations and revision queue ties.
+- This hardening changes no business priority, learning recommendation threshold, entitlement, database schema, UI copy or route. It only removes accidental dependence on database row order.
+
+### Verification boundary
+This is a code-review correction derived from the existing Student Today benchmark and deterministic-selector requirement. It is not a claim of improved student learning outcomes or a competitor performance advantage. Exact-head CI and browser/mobile/accessibility gates remain separate.
