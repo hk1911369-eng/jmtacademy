@@ -28,8 +28,10 @@ At the start of every JMT work session, including a new chat:
 - Distinguish idea/designed, code on main, code on draft PR, tests passing, test-environment verified and production verified. Never inflate feature counts using routes, migrations or function counts.
 - Do not restart work or ask the owner to repeat details already available in this repository.
 
-## 2. Active task — Student Today / Personal Academic Command Centre
+## 2. Strategic parent workstream — Student Today / Personal Academic Command Centre
 **Task:** Finish Student Today as one coherent, secure student journey: explainable next action, lesson continuity, unified academic calendar, truthful partial-data handling and high-quality first-use states.
+
+This is the strategic parent workstream. The immediate resume action is the PR #105 design-review gate in Section 4, as clarified by the latest appended checkpoint; do not treat this heading as overriding that next action.
 
 **Implementation status — draft stack, not merged:**
 - **Next best learning action:** PR #66 adds one action-first card, deterministic semantic priority, evidence-backed recommendations and first-use paths.
@@ -1252,4 +1254,34 @@ Fetch the three workflow conclusions for exact head `487b575af9340c1b4336ef3f60b
 - PR #105 is the only active decision gate selected by Section 4. The larger Student Today stack and PR #73 remain draft/unmerged; GitHub checks do not constitute authenticated E2E or Production verification.
 
 ### Single next action
-**Owner review of PR #105's assignment deadline audit contract.** First concrete action: review the actor-attribution/fail-closed rule, the narrowly scoped transactional AFTER UPDATE audit trigger, and the creator-controlled Admin/Staff delegation semantics. Until the owner accepts the design, do not prepare/apply an implementation migration or change RLS. Even after design acceptance, Test execution requires its own explicit approval and secure owner-controlled authenticated route/session.
+**Owner review of revised PR #105's assignment deadline audit contract.** First concrete action: review the corrected row-level AFTER UPDATE trigger semantics with its OLD/NEW WHEN predicate, the actor-attribution/fail-closed rule, and the creator-controlled Admin/Staff assignment-scoped grant rule. The audit-trigger design itself remains unapproved. Until the owner accepts it, do not prepare/apply an implementation migration or change RLS. Even after design acceptance, Test execution requires its own separate explicit approval and secure owner-controlled authenticated route/session.
+
+
+
+## 77. PR #105 technical design review and wording corrections — 7 December 2026
+
+### Recovery and live state
+- Re-fetched all three governing documents from `governance/founder-continuity-v2-clean`: pre-update handoff blob `467fb69a0543e2c3bf7ffd786fe939107e4e8493`; North Star blob `c08f794068c7adb2aa8b1707cd2f2407e4bbff11`; benchmark standard blob `2ecd23094396d502f8bbe5c668602c544d53084e`. The continuity PR #83 is open/draft/unmerged at `e9bf2e98e220711d37671253f9f2cd54ed76c4de`; its exact-head CI `47781558657`, Quality `47781558643`, and LMS Quality `47781558715` completed SUCCESS.
+- Canonical main remains `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`.
+- PR #105 is open/draft/unmerged against main. Before this wording-only correction, its head was `1727923f788068099d8e8eb97091b36baada3b51`; the updated head is `59b412178efce4c03e217df95cc4c98f6538ad23`. It still changes only `docs/JMT_ASSIGNMENT_DEADLINE_AUDIT_DESIGN_V1.md`. No owner review, issue comment or inline review thread was present. Exact-head workflow query for the new commit returned no runs at the time of this checkpoint; do not carry forward the prior head's CI results.
+- Current handoff Section 2 is relabelled as the strategic parent Student Today workstream so it no longer competes with Section 4's immediate next action. Section 4 and this Section 77 retain PR #105 as the single immediate review gate.
+
+### Technical review and corrections made
+- Read the full PR #105 design file and compared its PostgreSQL trigger/security claims with current PostgreSQL documentation and OWASP Logging Cheat Sheet. These are technical standards/reference checks, not a competitor-product UX benchmark.
+- The core design is sound in principle: a row-level `AFTER UPDATE` trigger with `WHEN (OLD.due_at IS DISTINCT FROM NEW.due_at)` captures actual final-value changes; audit insertion remains in the same transaction; a narrowly privileged function uses a fixed safe `search_path` with `pg_temp` last and restricted EXECUTE; and the event stores only attributable actor/target/action/deadline data.
+- Corrected two ambiguities in PR #105:
+  1. Section 7 previously described an `AFTER UPDATE OF due_at` trigger, contradicting Section 3. PostgreSQL documents that `UPDATE OF` fires based on whether the column appears in the command's SET list and can miss a final value change made by another BEFORE UPDATE trigger. The design now consistently requires row-level `AFTER UPDATE` plus the OLD/NEW `WHEN` predicate.
+  2. Section 4 previously said delegated editors must pass “role/course eligibility,” which could be read as requiring course assignment in addition to the explicit grant. The owner-approved grant contract elsewhere in the design requires an active profile with role exactly `admin` or `staff` and an active assignment-scoped creator grant; course assignment alone is not authority and is not an extra grant prerequisite. Section 4 now states this explicitly.
+- Updated PR #105 with commit `59b412178efce4c03e217df95cc4c98f6538ad23`; file blob `c407d44eea6c743e8cb106f901d86c815d74485b`. Fetched the file back from GitHub and verified both corrected passages. No application source, SQL migration, RLS policy, Test/Production schema/data, Auth/Storage, payment, secret, Render configuration, deployment or merge changed.
+- External technical references checked: PostgreSQL `CREATE TRIGGER` / trigger behavior and `CREATE FUNCTION` security guidance; OWASP Logging Cheat Sheet. They support the trigger timing, transaction, privilege hardening and minimal attributable audit-event design. The PR remains design-only.
+
+### Test and deployment evidence
+- Prior PR #105 head `1727923f788068099d8e8eb97091b36baada3b51` had CI `47776155011`, Quality `47776155046`, and LMS Quality `47776155060` all SUCCESS. These results do not apply to new head `59b4121...`; its exact-head workflow query returned no rows yet.
+- No local test, migration replay, pgTAP, hosted Test operation, authenticated E2E or Production verification was run for this wording-only correction.
+- Render read-only service configuration and latest deploy history were checked. QA `jmtacademy-qa-20261116` remains on `feat/student-academic-calendar`, auto-deploy OFF, latest live commit `88daa1381712b0b0e4fc228e17aed9979c0fe5b5`. Primary Production `jmtacademy-web` and legacy Production `jmtacademy` remain on `main`, both latest live commit `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`, with auto-deploy enabled. Duplicate Production footprint remains unresolved. No deploy or setting change occurred.
+- PR #73 remains open/draft and must stay draft until hosted Storage evidence is available. PRs #83, #102, #104 and #106 remain open/draft/unmerged per live search; no merges or releases occurred.
+
+### Approval gates and single next action
+- The creator-controlled ownership/delegation product rule is already recorded as an owner decision. This does **not** approve the audit-trigger design, an implementation migration, RLS changes, or Test execution.
+- The new PR #105 commit is a documentation-only correction. Wait for exact-head checks to finish; do not claim the new head passed until queried.
+- **Single next task:** owner review of revised PR #105. First concrete action: review the corrected row-level trigger semantics and the explicit Admin/Staff assignment-scoped grant rule, then decide whether to accept the audit contract. If accepted, implementation remains separately gated on the local migration/test-harness prerequisite; applying anything to approved Test still requires separate explicit execution approval and a secure owner-controlled authenticated route/session. Production remains untouched.
