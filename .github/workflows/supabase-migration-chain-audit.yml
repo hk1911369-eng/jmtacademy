@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   migration-chain:
-    name: Apply all migrations to disposable local Postgres
+    name: Replay continuation with a local-only migration 55 shim
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -51,10 +51,10 @@ jobs:
           supabase init --force
           node .github/scripts/prepare-supabase-migration-audit.cjs
 
-      - name: Apply the complete normalized copy to local Postgres
+      - name: Apply normalized continuation copy to disposable local Postgres
         run: supabase db start
 
-      - name: Verify local migration ledger
+      - name: Inspect local migration ledger (migration 55 is a disposable shim)
         run: supabase migration list --local
 
       - name: Stop and discard disposable local database
