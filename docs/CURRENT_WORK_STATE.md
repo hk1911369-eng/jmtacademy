@@ -2339,3 +2339,45 @@ No Production change, deployment, merge, migration, secret change, payment activ
 
 ### Single next action
 - Continue the account-lifecycle Product Completeness Audit on current main and the deployed QA branch: inspect the confirmation callback, password-reset completion, portal destination/role routing and role guards; compare source behavior with the already-inspected QA routes. Record exact source-vs-live differences and any unverified provider/email configuration. Do not create accounts or change Auth settings. After that, move to the next learner-facing completeness area only when this lifecycle audit has an evidence-backed status.
+
+
+## 89. 7 December 2026 — Offline recording Storage lifecycle resume
+
+### Scope and authoritative handoff
+- Followed the owner's explicit continuation instruction to resume the hosted JMT Test Storage lifecycle work before returning to the Learning Experience OS, rather than following the later Section 88 account-lifecycle audit as the active task.
+- Re-read the live handoff (blob `224ab14b29054559f256b89129b8937b28aff00f`), North Star (blob `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`) and permanent benchmark standard (blob `525c4df279e770b830a66aa46975790d16d0462e`) from `docs/jmt-academy-project-north-star`.
+- Documentation branch tip before this update: `3ec1d1159f965768c1fb002e2c3a55e308473bb6`. Main remains `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`.
+
+### Fresh GitHub / PR #73 evidence
+- PR #73 remains open, draft, unmerged and mergeable; head `ed7eda05e944c274511e79205fc446faa8153470`, base PR #68 head `0547adbe718271d0f0b15349d6617662e0e49413`, 19 commits and 14 changed files.
+- Changed-file inventory was freshly read and matches the existing 14-file offline-recording feature scope. Top-level discussion comments: 0; submitted reviews: 0; review threads: 0.
+- Exact-head Actions were re-read: CI `46858526386`, Quality `46858526405`, LMS Quality `46858526382` all completed successfully on 2 December 2026. These runs validate the code checks only; they do not validate hosted Storage object lifecycle or authenticated browser behavior.
+- No application source, feature branch, PR metadata or migration was changed.
+
+### Fresh JMT Test evidence (read-only)
+- Supabase project `cullxqklmbdiosibgois` is `ACTIVE_HEALTHY`, region `ap-south-1`, PostgreSQL 17.11.
+- Migration history still contains `20261126072557 offline_recording_entitlements` and `20261126073045 offline_recording_foreign_key_indexes`. Neither was reapplied.
+- Read-only SQL counts: private bucket `offline-class-recordings` = 1; Storage objects = 0; recording metadata rows = 0; synthetic offline batches = 1; staff assignments = 1; roster-history rows = 2. The hosted lifecycle therefore remains unexercised; no object upload/download or signed-link assertion can truthfully be marked passed.
+- Supabase connector capability inventory still exposes no Auth session creation and no Storage upload/download/signed-URL operation. No authorised authenticated staff/student browser profile or protected JWT E2E harness is available in the connected tool inventory. No password/JWT was requested or used; no service-role bypass or direct write to `storage.objects` was attempted.
+
+### Fresh Render topology / deployment read
+- Read-only service inventory reconfirmed three web services in the already-authorised Render workspace:
+  - QA `jmtacademy-qa-20261116` tracks `feat/student-academic-calendar`, Free/Singapore, auto-deploy off, PR previews off. Latest deployment remains live on `88daa1381712b0b0e4fc228e17aed9979c0fe5b5` (deploy `dep-dc26hemk1f9s73c9k18g`).
+  - Primary Production `jmtacademy-web` tracks `main`, Free/Singapore, auto-deploy on commit. Latest deployment remains live on `e6c7fb6c66323f1b4493be3bf0a20134026f0f53` (deploy `dep-dc5gns0473hc73ann4ug`).
+  - Legacy Production `jmtacademy` / `sanjay-kumar-chemistry-lms.onrender.com` tracks `main`, Free/Singapore, auto-deploy after checks pass. Latest deployment remains live on the same main SHA (deploy `dep-dc5gol3rjlhs738viekg`).
+- These are deployment metadata reads, not fresh authenticated health or user-journey tests. No service configuration or deployment was changed.
+
+### Benchmark update from current official Supabase documentation
+- Standard upload is appropriate only for small files; Supabase recommends TUS resumable upload for files above 6 MB or when network stability is a concern. TUS supports resuming interrupted uploads; its upload URL is valid up to 24 hours. See https://supabase.com/docs/guides/storage/uploads/resumable-uploads.
+- Storage object operations are governed by `storage.objects` RLS, but signed URLs are bearer capabilities: the policy is checked when the URL is created, not on each later download. Individual signed URLs cannot be revoked. See https://supabase.com/docs/guides/storage/security/access-control and https://supabase.com/docs/guides/storage/uploads/faq.
+- Signed URL expiry and browser/CDN cache lifetime are separate. Smart CDN is Pro+; cached responses may outlive token expiry until cache expiry, while deleting an object invalidates CDN entries with propagation that can take up to 60 seconds. Browser cache is independent. The Test project's current Smart CDN plan/enablement is not exposed by the available connector. See https://supabase.com/docs/guides/storage/cdn/smart-cdn and https://supabase.com/kb/troubleshooting/storage-private-bucket-files-still-accessible-after-remove-access-or-logout.
+- Consequence: the existing 60-second browser `cacheControl` versus 900-second signed-link lifetime is not proof of 60-second CDN revocation. Acceptance must separately test fresh-link denial after revocation, already-issued signed-link behavior, browser cache, CDN cache and object deletion. Do not promise instant revocation for a bearer URL.
+
+### Test results, blockers and approvals
+- Tests run in this session: no local suite/build and no authenticated hosted Storage E2E. GitHub exact-head Actions results above are historical current-head checks, not rerun in this session.
+- Completed this session: source-control, PR, migration history, Test bucket/object/metadata counts and Render service/deployment metadata read-only verification; official Supabase Storage documentation re-benchmarked.
+- Blocker: owner-authorised Test-only authentication route/session or protected JWT E2E harness is still missing. Without it, staff upload and eligible/wrong-batch/online-only/unapproved/revoked/expired/anonymous student download cases cannot be exercised through real authenticated Storage API requests.
+- No new approval is being inferred. The 26 November approval is already consumed by the two existing Test migrations and synthetic fixtures. Production Supabase/Render remain untouched; no payments, secrets, risky migrations, PR merge or release occurred.
+
+### Single next action
+- Obtain an owner-authorised Test-only authenticated session path or protected JWT E2E harness for the existing synthetic staff and student identities, without exposing credentials/JWTs in chat and without service-role bypass. Then run the complete real Storage lifecycle matrix: staff upload; metadata publish only after confirmed object existence; eligible student GET and Range; wrong-batch, online-only, unapproved, revoked, expired and anonymous denial; 900-second signed-link expiry; browser/CDN cache and deletion/revocation behavior; interrupted large upload and TUS resume above 6 MB. Keep PR #73 draft/unmerged. After the Storage gate, return to PR #81 Learning Experience OS and refresh its benchmark evidence against live PR heads.
