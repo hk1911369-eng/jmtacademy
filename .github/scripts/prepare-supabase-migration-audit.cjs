@@ -99,7 +99,7 @@ BEGIN
     AND pg_catalog.oidvectortypes(p.proargtypes) = 'text';
 
   IF rate_limit_definition IS NULL
-     OR pg_catalog.position('public.current_role() is null' in pg_catalog.lower(rate_limit_definition)) = 0 THEN
+     OR pg_catalog.strpos(pg_catalog.lower(rate_limit_definition), 'public.current_role() is null') = 0 THEN
     RAISE EXCEPTION 'Local audit assertion failed: rate-limit function lacks the intended profile-presence guard';
   END IF;
 
