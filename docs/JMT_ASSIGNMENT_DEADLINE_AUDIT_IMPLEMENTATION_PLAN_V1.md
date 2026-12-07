@@ -235,3 +235,18 @@ A first name-based reconciliation was run against the 259 Test migration ledger 
 This is a name-based first-pass reconciliation, not a claim that all 259 migration SQL bodies have been compared byte-for-byte or that migration ordering is safe. Several ledger entries reuse the same migration name under different version IDs; duplicates must remain separate ledger records and be reconciled, not silently deduplicated. The combined `jmt_academy_remaining_0009_0020` entry and the remaining unmatched names still require source provenance. The exact source for the Test-only assessment policies is already established: PR #42's migrations `20261110115355` and `20261110115408`. The two offline migrations are established on PR #73.
 
 **Next reconciliation action:** locate the remaining 11 source files/temporary migration artifacts and map every Test ledger version to its exact source commit/blob and application order. Then compare relevant SQL bodies where the same logical migration exists on multiple branches. Do not edit the Test ledger, reset the project, or apply any migration during reconciliation.
+
+
+## 11. Candidate semantic counterparts for unmatched Test ledger entries — not confirmed
+
+Additional branch-tree inspection found similarly purposed migrations on PR #42's branch, but their basenames and migration versions differ from the unmatched Test ledger records. They are candidates for investigation only; do not mark them as exact source mappings without comparing the original SQL body or recovering the temporary artifact:
+
+- Test ledger `refresh_guard_payment_approval_period_and_fees`: candidate `20261109150000_guard_payment_approval_period_and_fees.sql`, PR #42 blob `909d55fffdf55dc8d9501720306b3e0a2ca8929a`.
+- Test ledger `limit_assessment_grade_guard_to_inserts`: candidate `20261109170000_enforce_assessment_grading_integrity.sql`, PR #42 blob `c74c6ca1300d296826476fbd25cbdddc1979e751`.
+- Test ledger `revoke_direct_quiz_attempt_updates` (two distinct version IDs): candidate `20261109282000_revoke_client_payment_and_quiz_mutations.sql`, PR #42 blob `dc46723b2f870fc83c6dd5a63526f9f57983a901`. This file revokes direct client mutations on payment and quiz tables; equivalence to both Test ledger entries is not established.
+- Test ledger `add_double_pendulum_virtual_lab_template`: candidate `20261110150000_add_double_pendulum_simulation.sql`, PR #42 blob `d0b9e55ef283dc47f1b72196e34b97097e26c6dc`.
+- Test ledger `add_biology_photosynthesis_lab` (two distinct version IDs): candidate `20261110254900_add_photosynthesis_lab.sql`, PR #42 blob `19533594882ed8979cb9905913a26aefaf5d116a`. The Test entries may be earlier template/seed stages; do not collapse them into the later catalog migration.
+- No exact source file for `restrict_payment_approval_trigger_execute` or `allow_photosynthesis_template` was found in the selected current-main, PR #42, PR #73, setup, payment-fix, or selected security branch trees.
+- No exact `jmt_academy_remaining_0009_0020` migration file was found on the setup branch; that branch contains the original numbered 0001–0020 files. The Test ledger's combined entry may reflect a bundled migration applied from a temporary working tree.
+
+GitHub path-history queries for the exact missing timestamped filenames returned no commits on PR #42's branch. The remaining task is to recover the actual temporary SQL artifact or prove its absence and document the resulting provenance gap. Do not infer equivalence from similar names or current catalog state alone.
