@@ -1443,3 +1443,49 @@ This section supersedes earlier stale checkpoint statements in this file that sa
 - No migration implementation has been authored or applied. Hosted Test writes still require separate explicit approval and a secure owner-controlled Auth route/session. Production remains untouched.
 
 **Single next task / first concrete action:** recover the actual temporary SQL artifact or establish a documented provenance gap for the 11 still-unmapped Test migration entries. Start with `jmt_academy_remaining_0009_0020`, `restrict_payment_approval_trigger_execute` and `allow_photosynthesis_template`; treat similarly named PR #42 migrations only as candidates, not proven equivalents. Do not modify the Test ledger or apply any migration. After establishing the clean baseline, prepare the separate reviewable migration/pgTAP implementation; preserve the current published-content integrity guard. The Learning Experience OS website remains the strategic product priority; PR #65 is still an unmerged first-pass branch, not a completed website.
+
+
+## Live resume verification and provenance-gap checkpoint — 8 December 2026 (latest session)
+
+This section supersedes earlier PR/deployment/migration-mapping snapshots in this handoff where they conflict.
+
+### Governing documents and branches re-fetched
+- Repository currently exposes 97 branches in the GitHub branches API response.
+- Current `main`: `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`.
+- Continuity branch before this update: `governance/founder-continuity-v2-clean` at `b60a3662d71d8a0e9ce4a6fe6b4bf131f95c6868`.
+- Assignment implementation-plan branch before this update: `docs/assignment-audit-implementation-plan-v1` at `a9ddae645081a0edd1cc0a906d7457314cefc5ca`.
+- Re-fetched latest North Star blob `c08f794068c7adb2aa8b1707cd2f2407e4bbff11`, benchmark standard blob `2ecd23094396d502f8bbe5c668602c544d53084e`, and handoff blob `571b5e1607583a4491408118c5cccd3545f30be9` before this append.
+- North Star's current final sections preserve the Learning Experience OS first, then separate AI Teacher/Exam Question Predictor, whole-platform visual quality and benchmark-before-build requirements. Benchmark standard adds the Student Today unavailable-vs-empty data-integrity rule and server-action fail-closed criterion.
+
+### Test migration provenance — bounded gap now established
+- Recomputed all 259 Test migration ledger records using normalized migration basenames. Exact mapping: 101 current-main matches, 142 PR #42-only matches, 4 PR #73-only matches, 1 additional profile-active migration on `fix/align-profile-active-flag`, and 11 without exact source-file matches in those trees.
+- Exact 11 unresolved records and their distinct version IDs are recorded in Section 12 of the implementation plan. Duplicate names at distinct versions remain distinct records.
+- Inspected 31 additional selected branch heads beyond current main/PR #42/PR #73/profile-active source trees (35 selected heads total). No additional exact matching migration filename was found. This is deliberately not described as a scan of all 97 branches.
+- Similar PR #42 migration files remain semantic candidates only. No exact source file was recovered for the combined `jmt_academy_remaining_0009_0020`, `restrict_payment_approval_trigger_execute`, or the two separate photosynthesis-template stages. Candidate SQL must not be substituted without proof.
+- The Test migration ledger retains version/name metadata, not original SQL bodies. Catalog state does not recover the exact historical SQL, order or commit. Treat the 11 entries as a source-provenance gap unless an owner-held local SQL backup/archive is found. Do not guess, replay, reset, rewrite or deduplicate the ledger.
+- Updated implementation plan: commit `a9ddae645081a0edd1cc0a906d7457314cefc5ca`, blob `8e54ee4df3869234098685eb7abdd254178977a4`; fetched/read back and verified the exact 11-item list, 35-branch scan boundary and provenance conclusion.
+
+### Live PR and exact-head workflow refresh
+All five PRs remain OPEN/DRAFT/UNMERGED; no comments or reviews on #65, #73, #105 or #106. PR #42 has five issue comments and zero submitted reviews.
+- PR #42: head `5574013d5ee2e6f02a7a487ca30ecd4e7ca3927a`; 424 changed files; compared with current main, 1,426 commits ahead and 11 behind. Exact-head Quality run `43616049719` SUCCESS. This large divergent branch is not a safe merge shortcut.
+- PR #65: head `8abc8193c726b34518134f4e8cc71847c30a3c38`; seven files; 9 commits ahead and 2 behind current main. CI `47671833566`, LMS Quality `47671833560`, Quality `47671833700` SUCCESS. Scope is first-pass public multi-subject identity/eligibility copy only; it is not the completed Learning Experience OS.
+- PR #73: head `ed7eda05e944c274511e79205fc446faa8153470`; 13 files; 124 ahead and 2 behind current main. LMS Quality `46858526382`, CI `46858526386`, Quality `46858526405` SUCCESS. Keep draft until authenticated hosted Storage evidence exists.
+- PR #105: head `59b412178efce4c03e217df95cc4c98f6538ad23`; one documentation file; 9 ahead and zero behind current main. LMS Quality `47782354520`, Quality `47782354537`, CI `47782354542` SUCCESS. Accepted design-only contract remains separate from implementation/Test approval.
+- PR #106: head `0049a3da6ec24e4830ba2f9ab324974ad7c73d3b`; two audit files; 12 ahead and zero behind current main. Migration audit `47773940860`, CI `47773940664`, LMS Quality `47773940841`, Quality `47773940831` SUCCESS. Normalized/shimmed disposable replay is not unmodified-chain or hosted equivalence.
+- Changed filenames, comments and review lists were re-fetched. PR #65 changed paths: homepage, course detail, student page, tagline helper/types and two source tests. PR #73 changed paths include academic actions/pages, offline upload/access components, two already-applied migration files and one test. PR #105 remains one design document; PR #106 remains the local audit script/workflow.
+
+### Render deployment refresh — read-only
+- Services remain QA `jmtacademy-qa-20261116`, primary Production `jmtacademy-web`, and legacy Production `jmtacademy`.
+- Latest deployment on each remains LIVE:
+  - QA `dep-dc26hemk1f9s73c9k18g`, commit `88daa1381712b0b0e4fc228e17aed9979c0fe5b5`.
+  - Primary Production `dep-dc5gns0473hc73ann4ug`, commit `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`.
+  - Legacy Production `dep-dc5gol3rjlhs738viekg`, commit `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`.
+- No Render settings/deployments changed; duplicate Production footprint remains unresolved.
+
+### Work performed, tests and boundaries
+- No application code, SQL migration, pgTAP test, Test/Production database, Auth, RLS, Storage, payment, secret, Render setting or deployment changed.
+- No local tests, pgTAP, authenticated hosted Test E2E, browser/device QA, accessibility audit or Production verification were run. Exact-head GitHub Actions results above are the only automated checks refreshed.
+- The previous read-only Test catalog findings remain unchanged; the offline recording migrations/fixtures/indexes were not reapplied or recreated.
+- No merge or Production release is authorized or performed.
+
+**Single next action:** search for the owner-held original SQL backup/archive for the 11 unresolved Test migration entries (especially the combined 0009–0020 migration and payment/assessment/photosynthesis files). If no archive exists, preserve the documented provenance gap and do not use guessed equivalents. Then prepare source-only migration/pgTAP work against an explicitly documented baseline; hosted Test execution still requires separate approval and a secure owner-controlled Auth/E2E path. The Learning Experience OS website remains the strategic priority; PR #65 is only a narrow first pass and should not be represented as completion.
