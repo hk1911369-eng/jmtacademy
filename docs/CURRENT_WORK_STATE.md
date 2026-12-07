@@ -1496,3 +1496,44 @@ All five PRs remain OPEN/DRAFT/UNMERGED; no comments or reviews on #65, #73, #10
 - No matching SQL migration or archive was returned. Search results were unrelated Library documents; their content was not treated as migration evidence.
 - This does not prove that no backup exists on the owner's local device or in an unconnected storage account. The original SQL artifact remains unavailable to this session.
 - The provenance gap remains bounded to the 11 exact ledger records listed in the implementation plan. No SQL was reconstructed, and no database was changed.
+
+
+## Follow-up: consolidated migration artifact recovered — 8 December 2026
+
+This section supersedes the immediately preceding archive-search conclusion only for the combined 0009–0020 Test migration candidate. The other ten unresolved records remain unresolved.
+
+### Source artifact found
+- Setup branch: `setup/jmt-academy-one-shot-db-0009-0020`.
+- Adding commit / branch head: `e82647bcabd30b63802e5a30580f1036d0597907` (2026-11-07 15:02:48 UTC).
+- Recovered path: `supabase/JMT_ACADEMY_REMAINING_DATABASE_SETUP_0009_0020.sql`.
+- Blob: `50be36577e3f6d0d37946d709482df9b14a5f50f` (110,684 bytes).
+- The file header explicitly describes a consolidated Test-project setup for migrations 0009–0020, with 0001–0008 as prerequisites, and says to execute the bundle once rather than then run individual 0009–0020 migrations.
+- Test migration ledger read-only lookup confirms `20261107152209 / jmt_academy_remaining_0009_0020`. Its timestamp is 19m21s after the setup commit. The semantic and temporal match is strong, but the exact basename differs (`...REMAINING_DATABASE_SETUP...` vs ledger `...remaining_0009_0020`), and no direct application record links this blob to that ledger row. Keep it classified as a **strong candidate, not a proven exact mapping**.
+
+### SQL body comparison
+- Fetched the bundle plus individual migration source files 0009–0020 from the same setup branch.
+- Extracted all twelve delimited sections and compared each with its individual source file, removing only the bundle's separator banner.
+- Result: **12/12 sections byte-for-byte equal** after removing that separator. No SQL was modified or executed.
+- The twelve source blob SHAs are recorded in Section 13 of the assignment implementation plan.
+
+### Wider filename scan
+- Current GitHub branch API returned 97 branches and 96 unique branch-head commits.
+- Scanned all 96 unique branch trees for exact occurrences of the remaining Test ledger names across repository paths; no exact-named file was found. The setup bundle above was found by enumerating all SQL paths because its basename contains the additional `DATABASE_SETUP` words.
+- Accessible Project/Library file search and Gmail searches for the distinctive missing migration names and SQL attachments returned no original archive/attachment. This does not rule out an owner-held local backup or unconnected storage.
+- Reconciliation remains: 11 Test ledger entries lack exact filename mappings; one has a strong complete bundle candidate (0009–0020, 12/12 section matches), and ten still lack their exact SQL source artifact. The ledger must not be rewritten or replayed based on this candidate.
+
+### Plan update and verification
+- Updated `docs/JMT_ASSIGNMENT_DEADLINE_AUDIT_IMPLEMENTATION_PLAN_V1.md` on `docs/assignment-audit-implementation-plan-v1`.
+- Commit: `5779d33b2a8d84c8c42be5af045e455f639aa7b2`.
+- Blob: `9bafe23553752cc47b150cac7158860a557b76ad`.
+- Fetched the plan back from GitHub and verified Section 13, the 12/12 comparison result and the ten still-unresolved source artifacts.
+- Plan commit: https://github.com/hk1911369-eng/jmtacademy/commit/5779d33b2a8d84c8c42be5af045e455f639aa7b2
+
+### Changes, tests and safety
+- Changed paths this follow-up: only the implementation-plan documentation and this handoff documentation.
+- Exact verification performed: 12 section-to-file SQL text comparisons (12/12 equal after removing section separator banners); Test migration ledger metadata read-only lookup; GitHub tree/path and commit metadata inspections; accessible file and Gmail archive searches.
+- No local unit tests, pgTAP, authenticated Test E2E, browser/device QA, accessibility checks or Production verification were run.
+- No SQL was applied. No Test or Production database, migration ledger, Auth, RLS, Storage, payment, app source, Render setting or deployment was changed.
+- All prior PRs remain open/draft/unmerged; no merge or release was performed. Render QA and two Production services remain as last verified, all LIVE on their recorded commits.
+
+**Single next task:** obtain direct owner-held evidence tying the recovered bundle blob `50be36577e3f6d0d37946d709482df9b14a5f50f` to Test ledger version `20261107152209`, and continue source-only recovery for the ten remaining unmatched Test migrations. First concrete action: search the owner's original local SQL export/download/archive for the bundle or the ten exact migration names; do not reconstruct or apply SQL.
