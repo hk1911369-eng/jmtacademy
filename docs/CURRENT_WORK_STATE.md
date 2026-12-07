@@ -1355,3 +1355,34 @@ Fetch the three workflow conclusions for exact head `487b575af9340c1b4336ef3f60b
 - Tests run in this session: no local tests or database tests. Exact-head GitHub workflows for PR #105 passed as listed above. Source inspection only; no live hosted integration or Production verification.
 - No source application code, migration, database, Auth, RLS, Render configuration or deployment was changed.
 - Handoff update was saved and fetched back from the same documentation branch; read-back blob `0326afe475d542355ff04bb3c699a89cc3379056` verified the acceptance, implementation-plan link/commit and single next action.
+
+
+## Authoritative resume checkpoint — 8 December 2026 (latest)
+
+This section supersedes earlier stale checkpoint statements in this file that say PR #105 is awaiting owner acceptance. The owner explicitly accepted PR #105 as a **technical design-only contract** in the conversation on 8 December 2026. “Design” here refers to the database/security contract, not visual UI design.
+
+### Current repository and approval state
+- Canonical `main` remains at `e6c7fb6c66323f1b4493be3bf0a20134026f0f53` (commit message: benchmark-backed course-to-lesson design).
+- Governing documents were re-fetched: North Star blob `c08f794068c7adb2aa8b1707cd2f2407e4bbff11`; benchmark standard blob `2ecd23094396d502f8bbe5c668602c544d53084e`; this handoff's pre-update blob `aa43638aa1940d8754d37025cd88120008022b0b`.
+- PR #105 remains OPEN/DRAFT/UNMERGED/mergeable, head `59b412178efce4c03e217df95cc4c98f6538ad23`, one changed file `docs/JMT_ASSIGNMENT_DEADLINE_AUDIT_DESIGN_V1.md`; no comments or submitted reviews. Exact-head CI, Quality and LMS Quality all SUCCESS: 47782354542, 47782354537, 47782354520.
+- PR #106 remains OPEN/DRAFT/UNMERGED, head `0049a3da6ec24e4830ba2f9ab324974ad7c73d3b`, two changed files (local migration audit script/workflow); no comments or submitted reviews. Exact-head local migration audit, CI, Quality and LMS Quality all SUCCESS: 47773940860, 47773940664, 47773940831, 47773940841. Its normalized migration copies and two local-only compatibility shims do not prove the untouched chain or hosted Test/Production equivalence.
+- A source-only implementation plan exists on branch `docs/assignment-audit-implementation-plan-v1`; file `docs/JMT_ASSIGNMENT_DEADLINE_AUDIT_IMPLEMENTATION_PLAN_V1.md`; latest commit `a4bea80daa37b52956e756472464d3e69e500096`; latest file blob `2d5d445ce7550984cb8bbbdabe947e514cb09ca7`. It now includes a first-pass source inventory and explicit unresolved evidence.
+
+### Source inventory completed in this session (first pass only)
+- `0001_initial.sql` defines `public.audit_logs`: UUID id, nullable profile FK actor_id, action, target_type, nullable target_id, JSONB metadata, created_at. RLS enabled; only source-defined policy is Admin-only SELECT. The base migration does not define an INSERT policy or explicitly establish table owner, FORCE RLS, grants or audit indexes.
+- Source audit writers inspected: `0036_align_mode_aware_billing_schema.sql` (`approve_manual_payment_submission`, SECURITY DEFINER, empty search_path, writes `manual_payment_approved` using `auth.uid()`) and `20261108221907_audit_and_scope_teacher_revision_assignments.sql` (`assign_teacher_revision_task`, SECURITY DEFINER, pinned search_path, writes `teacher_revision_assigned` using `auth.uid()`). These are transactional function writers, not generic audit triggers.
+- `0011_academic_operations.sql` creates assignments and its broad authenticated FOR ALL management policy; SELECT scope is separately defined. Authenticated table grants include SELECT/INSERT/UPDATE/DELETE, with effective row access controlled by RLS.
+- The submission integrity migrations create a BEFORE UPDATE trigger on `public.assignment_submissions`, not `public.assignments`. The practical lab assignment trigger guards a separate entity. No `public.assignments` deadline audit trigger was found in the directly inspected candidate migrations; exhaustive repository-wide confirmation remains open.
+- Base `current_role()` in `0001` returns the profile role and does not itself check active status. Later migrations reference `staff` and `profiles.is_active`; final effective profile schema, helper definition, ownership and ACL still need exhaustive source trace.
+- No SQL migration was authored or applied. No database, RLS, Auth, app code, PR merge or deployment was changed.
+
+### Render read-only refresh
+- QA `jmtacademy-qa-20261116`: auto-deploy OFF; latest deployment remains LIVE on `88daa1381712b0b0e4fc228e17aed9979c0fe5b5`.
+- Primary Production `jmtacademy-web`: auto-deploy ON for commits to main; latest deployment LIVE on `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`.
+- Legacy Production `jmtacademy` / `sanjay-kumar-chemistry-lms.onrender.com`: auto-deploy ON with checksPass trigger; latest deployment LIVE on `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`.
+- Duplicate Production footprint remains unresolved. No Render setting or deployment was changed.
+
+### Tests, blockers and next action
+- Automated checks: only the exact-head GitHub Actions results listed above were refreshed and verified. No local SQL, pgTAP, authenticated hosted Test E2E, browser/device QA or Production verification was run.
+- Remaining blockers: exhaustive source inventory for audit_logs/current_role/profiles.is_active/all assignment policies and triggers; exact owner/ACL/effective audit table privileges; migration-chain defects and Test drift; no authorised Test Auth session/route for authenticated Storage or DB E2E. Hosted Test changes require separate explicit approval. Production migration, merge and deployment remain unauthorised.
+- **Single next task / first concrete action:** finish the exhaustive current-main source inventory by locating every definition, replacement, grant and revoke for `public.audit_logs`, `public.current_role()`, `public.profiles.is_active`, and every policy/trigger on `public.assignments`; fetch each matching full migration and record its blob SHA before drafting any SQL. Do not start a migration until that inventory is complete.
