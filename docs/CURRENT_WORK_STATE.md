@@ -1285,3 +1285,32 @@ Fetch the three workflow conclusions for exact head `487b575af9340c1b4336ef3f60b
 - The creator-controlled ownership/delegation product rule is already recorded as an owner decision. This does **not** approve the audit-trigger design, an implementation migration, RLS changes, or Test execution.
 - The new PR #105 commit is a documentation-only correction. Wait for exact-head checks to finish; do not claim the new head passed until queried.
 - **Single next task:** owner review of revised PR #105. First concrete action: review the corrected row-level trigger semantics and the explicit Admin/Staff assignment-scoped grant rule, then decide whether to accept the audit contract. If accepted, implementation remains separately gated on the local migration/test-harness prerequisite; applying anything to approved Test still requires separate explicit execution approval and a secure owner-controlled authenticated route/session. Production remains untouched.
+
+
+
+## 78. Exact-head checks completed; PR #105 remains owner decision gate — 7 December 2026
+
+### Live recovery
+- Re-fetched the three governing documents from `governance/founder-continuity-v2-clean`: handoff pre-update blob `1fbe03d3d966b5f1f240be9fc97d6883611da61c`, North Star blob `c08f794068c7adb2aa8b1707cd2f2407e4bbff11`, benchmark standard blob `2ecd23094396d502f8bbe5c668602c544d53084e`. Canonical main remains `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`. The repository branch listing includes the existing continuity and assignment-design branches; no new branch was created.
+- Current PR #105 head remains `59b412178efce4c03e217df95cc4c98f6538ad23`, base main `e6c7fb6c...`, open/draft/unmerged/mergeable, one changed file (`docs/JMT_ASSIGNMENT_DEADLINE_AUDIT_DESIGN_V1.md`). Latest issue-comment and review queries return no comments/reviews. The design file blob remains `c407d44eea6c743e8cb106f901d86c815d74485b`.
+- PR #83 continuity head remains `c316a012bd5ce9e5d97f9c5974a60f95207e4587`, open/draft/unmerged, six documentation files.
+- PR #102 (Student Today spec), #104 (assignment deadline source-contract tests), and #106 (local migration-chain audit) remain open/draft/unmerged at heads `1d3cd171e88e075a2827f9b8eb1925518929d8a5`, `097dd95ffd523ab7a2aa5637e2a3ad6ba8b0182c`, and `0049a3da6ec24e4830ba2f9ab324974ad7c73d3b`, respectively. PR #100 remains open/draft/unmerged at `02826045639c810470c571962890a4f2f8b5c480). PR #73 remains open/draft/unmerged at `ed7eda05e944c274511e79205fc446faa8153470`; hosted Storage E2E remains outstanding.
+
+### Exact-head workflows — fresh live query
+- PR #105 head `59b412178efce4c03e217df95cc4c98f6538ad23`: CI `47782354542` SUCCESS; LMS Quality `47782354520` SUCCESS; Quality `47782354537` SUCCESS.
+- PR #83 head `c316a012bd5ce9e5d97f9c5974a60f95207e4587`: CI `47782432703` SUCCESS; LMS Quality `47782432665` SUCCESS; Quality `47782432600` SUCCESS.
+- These are GitHub-hosted automated workflows only. No local test, hosted Test E2E, browser/device, accessibility or Production verification was run during this checkpoint.
+
+### Design review conclusion
+- Re-read the full current PR #105 design, including Sections 9–13. The contract correctly separates audit instrumentation from authorization, preserves immutable creator provenance, makes creator-issued assignment-scoped edit-only grants explicit, excludes Teacher until a separate owner decision, limits DELETE to creator, and requires operation-specific policies plus a narrow helper/API. The pgTAP role matrix and audit-value/atomicity matrix are concrete and measurable.
+- The two previously corrected ambiguities remain resolved: use row-level `AFTER UPDATE` with `WHEN (OLD.due_at IS DISTINCT FROM NEW.due_at)`; delegated Admin/Staff authority comes from the active assignment-scoped creator grant, not course assignment alone.
+- One implementation prerequisite is now more precisely evidenced by PR #106: local migration-chain replay reached 117 entries only after two temporary compatibility shims (migration 55 guard-text formatting and migration 116 scheduler-function target). This is not a clean replay of unchanged source migrations and does not remove the requirement for an isolated, reproducible pgTAP/local-test strategy. PR #106 is still draft/unmerged; no hosted Test/Production migration was run.
+- Technical review recommendation: the revised PR #105 design is internally coherent enough for owner acceptance as a *design contract*, with no additional change justified before the owner decision. This is not implementation approval. Implementation remains gated on a separately reviewed migration/pgTAP plan, exact current-schema review, and local test-harness readiness. Hosted Test execution still requires separate explicit approval and secure owner-controlled Auth route/session.
+
+### Render read-only verification
+- QA `jmtacademy-qa-20261116` (`srv-dbt15jt6e07s73b50l50`) remains on `feat/student-academic-calendar`, auto-deploy OFF, latest live deploy commit `88daa1381712b0b0e4fc228e17aed9979c0fe5b5`.
+- Primary Production `jmtacademy-web` (`srv-dbs2jbm7bikc73ee5c10`) remains on `main`, auto-deploy ON, latest live deploy commit `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`.
+- Legacy Production `jmtacademy` (`srv-dbn8v2hsrm7s738nntrg`) remains on `main`, auto-deploy ON (checks-pass trigger), latest live deploy commit `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`. Duplicate Production footprint remains unresolved. No Render settings or deploys were changed.
+
+### Single next task
+- **Owner decision on PR #105:** accept or reject the revised audit-trigger design contract. First concrete action: review the revised PR #105 document and explicitly state whether the design is accepted. Do not create/apply an implementation migration or alter RLS before that decision. If accepted, next work is a separate local migration/pgTAP implementation plan; Test execution remains separately gated. Production remains untouched.
