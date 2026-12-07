@@ -62,7 +62,7 @@ jobs:
 
           const versions = new Map();
           const mapping = files.map((name, index) => {
-            const match = name.match(/^(\\d+)_([^/]+\\.sql)$/);
+            const match = name.match(/^([0-9]+)_([^/]+[.]sql)$/);
             if (!match) throw new Error(`Unsupported migration filename: ${name}`);
             const originalVersion = match[1];
             const normalizedVersion = String(index + 1).padStart(14, '0');
