@@ -32,7 +32,7 @@ Emit only for an actual due-date value change, including NULL-to-value and value
 
 | Field | Proposed value |
 |---|---|
-| `audit_logs.actor_id` | `auth.uid()` for authenticated staff/Admin update |
+| `audit_logs.actor_id` | `auth.uid()` for the authenticated creator or explicitly delegated Admin/Staff editor |
 | `action` | `assignment_due_date_changed` |
 | `target_type` | `assignment` |
 | `target_id` | Assignment UUID as text |
@@ -55,7 +55,7 @@ Requirements:
 
 ### Actor identity boundary
 
-The initial contract covers authenticated Admin/assigned teaching-staff updates using a user JWT. A future service-role mutation path must not be treated as an attributable staff action unless it supplies a separately verified actor identity through a trusted, non-client-spoofable mechanism. Do not silently record an unattributed service-role deadline change as a normal staff event.
+The contract covers authenticated creator updates and authenticated Admin/Staff updates backed by an active creator-issued edit grant, using the acting user's JWT. A role or course assignment alone does not authorize a non-creator update. A future service-role mutation path must not be treated as an attributable creator/delegate action unless it supplies a separately verified actor identity through a trusted, non-client-spoofable mechanism. Do not silently record an unattributed service-role deadline change as a normal owner/delegate event.
 
 ## 4. Authorization contract and owner decision
 
@@ -81,7 +81,7 @@ No Admin or Staff override, implicit delegation, delegation chaining, or self-gr
 - Updating title, instructions, attachment, publication or marks without changing `due_at` produces no deadline event.
 - A no-op update where `due_at` remains identical produces no event.
 - Audit event and assignment update are atomic: forced audit insert failure rolls back the assignment change.
-- Student, anonymous, unassigned staff, revoked staff and cross-course attempts cannot change `due_at`.
+- Student, anonymous, Admin/Staff without an explicit grant, revoked/expired grants, role-ineligible grantees and cross-assignment attempts cannot change `due_at`.
 - Current creator-attribution UPDATE behavior is tested and documented; no silent creator rewrite.
 - Authenticated clients cannot insert, update or delete audit rows directly; only Admin can read them under current policy.
 - No deadline-editing control is exposed to students.
@@ -92,7 +92,7 @@ No Admin or Staff override, implicit delegation, delegation chaining, or self-gr
 Use synthetic fixtures only in the approved Test project `cullxqklmbdiosibgois`, after a separate owner-authorised Test execution approval and a secure authenticated test route/session are available.
 
 1. Catalog inspection: verify effective trigger, function owner, function ACL, table grants and RLS policies after migration.
-2. Role matrix: anonymous, student, assigned creator, assigned non-creator, unassigned teacher/staff, Admin creator, Admin non-creator, revoked assignment.
+2. Role matrix: anonymous, student, creator, explicitly delegated Admin, explicitly delegated Staff, ungranted Admin, ungranted Staff, revoked/expired grant, role-ineligible grantee.
 3. Value matrix: NULL-to-date, date-to-NULL, changed date, no-op, non-deadline update.
 4. Atomicity: induce an audit write failure in an isolated transaction and verify assignment deadline rollback.
 5. Tampering: attempt direct audit row insert/update/delete from authenticated student and staff sessions.
