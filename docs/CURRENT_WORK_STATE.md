@@ -62,7 +62,7 @@ Repository has 29 open PRs in the latest GitHub search. The relevant current PRs
 - **PR #100** — https://github.com/hk1911369-eng/jmtacademy/pull/100 — open/draft/unmerged/mergeable; head `02826045639c810470c571962890a4f2f8b5c480`; base PR #84 head; 4 files. Exact-head CI `47736308990`, Quality `47736308993`, LMS Quality `47736308958` all SUCCESS. No comments or submitted reviews.
 - **PR #64** — https://github.com/hk1911369-eng/jmtacademy/pull/64 — open/draft/unmerged/non-mergeable; branch `docs/jmt-academy-project-north-star` at `3ec1d1159f965768c1fb002e2c3a55e308473bb6`, base main at stale `141d49343d80452c0871cec77fbc02367346e847`, 19 files. It contains a separate Section 88 Auth audit but not the Founder Constitution/Archive/Master Resume records. Keep it distinct from the governing continuity branch.
 - **PR #101** was a temporary exact-head validation PR for #100; closed unmerged after all three workflows passed. Do not reopen it.
-- Relevant PRs #65, #81, #83, #96, #97, #99 and #100 have no submitted reviews or discussion comments in the latest queries. PR #81 specifically has no owner review. All listed feature PRs remain drafts; CI success is not approval.
+- Relevant PRs #65–#68, #73, #78, #81, #83, #84, #96, #97, #99 and #100 have no submitted reviews or discussion comments in the latest queries; changed-file lists were inspected for the core Student Today stack and recent adjacent PRs. PR #81 specifically has no owner review. All listed feature PRs remain drafts; CI success is not approval.
 - Canonical main remains `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`. No PR is merged.
 
 ## 4. The single next action (do this first on resume)
