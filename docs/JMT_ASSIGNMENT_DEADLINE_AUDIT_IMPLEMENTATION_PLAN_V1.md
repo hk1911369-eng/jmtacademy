@@ -144,3 +144,79 @@ This section records source-level facts verified after the owner accepted the de
 5. Reconcile migration-chain defects and Test drift before any Test migration; PR #106's normalized/shimmed replay is diagnostic only.
 
 **No SQL has been authored or applied.** The next safe action is to finish this source inventory, not to start a migration.
+
+
+## 9. Exhaustive current-main source inventory and Test catalog comparison — 8 December 2026
+
+This section supersedes the first-pass findings and remaining-source-inventory checklist in Section 8. The current-main migration tree was enumerated at `e6c7fb6c66323f1b4493be3bf0a20134026f0f53` (116 SQL migration files, tree not truncated). Relevant definitions, replacements, grants/revokes, assignment policies and trigger candidates were searched across that migration set; the files listed below were fetched and their blob SHAs recorded. This is a source inventory, not a claim that Production has the same catalog.
+
+### 9.1 Audit table, policy and source writers
+
+- `0001_initial.sql` (blob `f757ec92be131b0c1f876121aa0d600bc7d065cd`) defines `public.audit_logs`: UUID primary key/default, nullable `actor_id` FK to profiles, non-null `action` and `target_type`, nullable text `target_id`, non-null JSONB `metadata` defaulting to `{}`, and non-null `created_at` defaulting to `now()`. RLS is enabled. The only policy created here is Admin-only SELECT named `staff read audit`.
+- `20261108131404_scope_user_and_staff_policies_to_authenticated.sql` (blob `f140e8230b6e70fe767c68b66a330a9c4359e896`) changes that policy's target to `authenticated`; it does not add an audit write policy.
+- `0023_restrict_anonymous_table_privileges.sql` (blob `16b564cfaa975d2d1139b5dee6dfcf23beb430fa`) revokes all table privileges in `public` from `anon`; it does not grant audit-log DML to authenticated.
+- `0026_index_uncovered_foreign_keys.sql` (blob `c48d9ff6be5721203773fc9187e173271a0d14c2`) adds `audit_logs_actor_id_idx`.
+- The complete source writer history identified:
+  1. `0004_secure_manual_payment_workflow.sql` (blob `c24fc4a0546bc59bd99543c0150267eb34fca8c6`) first defines SECURITY DEFINER approve/reject manual-payment functions that insert audit rows. The reject function remains the source definition; the approve function is replaced by later migrations.
+  2. `0007_learning_content_and_teacher_scope.sql` (blob `b2699dcdfbbf70a8d3b9dfa4976e13eb17aa61e0`), `0008_admission_and_monthly_fees.sql` (blob `0546989289c8a2ebc54996329a1cd78e42dcaa16`), and `0019_mode_aware_enrolment_billing.sql` (blob `ad11e161383493a3078da96dd9a897eb5d3794bd`) successively replace the manual-payment approval writer; these are historical definitions, not additional final writer paths.
+  3. `0017_finance_entries.sql` (blob `a0b67bed6af6cfeb7f3a028b5fe9fb84d85c4ff4`) defines the SECURITY DEFINER `audit_finance_entry_insert()` trigger function and an AFTER INSERT trigger on `finance_entries`. It uses `NEW.recorded_by` as actor, pins an empty source search_path, and revokes direct EXECUTE from PUBLIC/anon/authenticated.
+  4. `0036_align_mode_aware_billing_schema.sql` (blob `88bf10b602a9cc3ec66d4164cb12c1fd7a2a25cb`) is the final current-main definition of `approve_manual_payment_submission(uuid,text)`; SECURITY DEFINER, empty source search_path, authenticated actor via `auth.uid()`, explicit PUBLIC/anon EXECUTE revocation and authenticated EXECUTE grant.
+  5. `0047_course_archive_student_deactivation.sql` (blob `29129b8874a49830ed218a91a243c2ce847275f7`) defines `set_student_account_active(uuid,boolean)` and `set_course_archived(uuid,boolean)`; both are SECURITY DEFINER, use empty source search_path, require an authenticated Admin, and write attributable audit events using `auth.uid()`.
+  6. `20261108221907_audit_and_scope_teacher_revision_assignments.sql` (blob `77addf9d786eb39d30b54419c24de2c8df405466`) defines `assign_teacher_revision_task(...)`; SECURITY DEFINER with `search_path TO pg_catalog, public, pg_temp`, validates active staff/student/course/paid entitlement, and writes `teacher_revision_assigned` using `auth.uid()`.
+- `0002_manual_payment_review.sql` (blob `8b804f8bce0b71f4bf253bf28702ea97b2619ebe`) contains an audit reference in a comment, not an additional writer.
+- No generic all-table audit trigger and no current-main trigger on `public.assignments` that records deadline changes were found. The existing finance trigger and narrow RPC writers are separate patterns; do not convert them into a generic audit framework.
+
+### 9.2 Role and active-profile source state
+
+- `0001_initial.sql` (blob above) initially defines `public.app_role` as `student, teacher, admin` and an initial SECURITY DEFINER `current_role()` that returns the profile role for `auth.uid()`, without checking active status.
+- `0009_student_management.sql` (blob `40b600653004b4415255f7fd91f605c86a62f920`) introduces Staff-role usage and staff-aware policies/guards.
+- `0047_course_archive_student_deactivation.sql` adds `profiles.is_active boolean NOT NULL DEFAULT true` and replaces `current_role()` with a SECURITY DEFINER SQL function that returns a role only for the authenticated profile when `is_active IS TRUE`. It revokes PUBLIC/anon execution and grants authenticated/service_role execution.
+- `0024_restrict_anonymous_role_helper_execution.sql` (blob `20638ab4ea88c5f26b4e0bea0c62f5368e283c9b`) earlier revokes PUBLIC/anon execution of `current_role()` and `is_staff()`; `0043_staff_notice_visibility.sql` (blob `a7bb9e07d1a3aced06d856e89ea86cec02c228e4`) replaces `is_staff()` and grants it to authenticated after revoking PUBLIC/anon.
+- `20261108184125_restrict_profile_update_columns.sql` (blob `5106f42cf526c904351835cd4471ad13825fe235`) revokes broad authenticated profile UPDATE and re-grants only a safe column list; `is_active` is not in that list.
+- Current-main source establishes the above definitions. Live Test catalog below independently confirms role enum and active-profile column/default.
+
+### 9.3 Assignment policy and trigger history on current main
+
+- `0011_academic_operations.sql` (blob `d2bed0b7da3b7e3bae9546a111436823e0747bd0`) creates `public.assignments` with `course_id`, nullable `chapter_id`, title/instructions/attachment, nullable `due_at timestamptz`, marks, publication flag, non-null `created_by`, and timestamps. It enables RLS, creates a scoped SELECT policy, and creates the broad authenticated `assigned staff manage assignments` FOR ALL policy. It grants authenticated SELECT/INSERT/UPDATE/DELETE.
+- `0019_mode_aware_enrolment_billing.sql` (blob above) and `0036_align_mode_aware_billing_schema.sql` replace the assignment SELECT policy as enrolment/billing rules evolve; neither replaces the broad assignment management policy.
+- `0012_in_app_notifications.sql` (blob `c1ed68b9d3cddaad3397ff04745d1d77dab05455`) creates `assignment_published_notification`, an AFTER INSERT OR UPDATE OF published notification trigger. It is not an audit trigger.
+- `0049_student_submission_role_guards.sql` (blob `911de77f455567600b905f4086ddcfa259b09596`) changes student submission policies; its references to `public.assignments` are lookup predicates, not policies on the assignment table.
+- `20261108183319_protect_student_submission_integrity.sql` (blob `52f7bf05da23362542b3980b14806c3b9d6e1565`) and `20261108183352_fail_closed_submission_role_guards.sql` (blob `172f2d8c19101f011dbf0050f17e27a2661af9b2`) guard `assignment_submissions`, not `assignments`.
+- `20261108205040_revoke_client_execution_of_new_trigger_functions.sql` revokes client EXECUTE on submission-guard functions; `20261108205520_fail_closed_course_assignment_admin_guard.sql` (blob `1f1dbd303940b0fb277769c1b23cac6af9545a4f`) hardens the separate `course_assignments` replacement RPC; `20261110251000_fix_practical_assignment_publication_timestamp_integrity.sql` (blob `06de26695998d25ef9576bc0d98d5527e995d2a7`) concerns a separate practical-lab assignment entity.
+- Across the current-main migration set, no assignment due-date audit trigger or later replacement of the broad assignment-management policy was found. This conclusion is limited to the enumerated current-main source tree; it does not describe Test's additional branch-only migrations.
+
+### 9.4 Approved Test catalog — read-only SQL, 8 December 2026
+
+Project `cullxqklmbdiosibgois` was confirmed `ACTIVE_HEALTHY`. Two successful read-only catalog queries inspected owners, ACLs, RLS flags, policies, columns, function definitions/configuration, triggers and indexes. An initial query using unsupported `has_table_privilege(...,'ALL')` failed with PostgreSQL error 22023; it made no changes. The corrected SELECT queries succeeded. No Test schema/data writes were performed.
+
+- `public.audit_logs`: owner `postgres`; RLS enabled; FORCE RLS false; anon has no table privileges; authenticated and service_role have table-level CRUD privileges. Its only policy is authenticated Admin-only SELECT. There are no authenticated INSERT/UPDATE/DELETE policies, so table grants alone do not authorize direct client DML under RLS. Columns match the source definition; primary-key and actor_id indexes exist.
+- `public.current_role()`: owner `postgres`; SECURITY DEFINER; live search_path `pg_catalog, public, pg_temp`; effective EXECUTE ACL includes postgres, authenticated and service_role, not PUBLIC or anon.
+- Current Test `app_role` enum is `student, teacher, admin, staff`. `profiles.is_active` is boolean, NOT NULL, default true.
+- Audit writer function catalog: `approve_manual_payment_submission`, `reject_manual_payment_submission`, `set_student_account_active`, `set_course_archived` and `assign_teacher_revision_task` are owned by postgres, SECURITY DEFINER, with the live pinned search_path and EXECUTE restricted to postgres/authenticated/service_role. `audit_finance_entry_insert()` is owned by postgres, SECURITY DEFINER, with EXECUTE restricted to postgres/service_role only. No PUBLIC/anon EXECUTE was present for these functions.
+- `public.assignments`: owner postgres; RLS enabled; FORCE RLS false; authenticated has table-level CRUD, anon has none. Its live columns include nullable `due_at timestamptz` and non-null `created_by uuid`.
+- Test has four operation-specific assignment policies: scoped SELECT; constrained staff/Admin INSERT; Admin-only UPDATE; Admin-only DELETE. This is materially different from current-main migration 0011's broad FOR ALL policy.
+- Test has two triggers on `public.assignments`: AFTER INSERT OR UPDATE OF `published` notification; and BEFORE INSERT OR UPDATE OR DELETE `lock_assignment_content_after_publish`. The latter invokes `enforce_assessment_content_draft_integrity()`, which is SECURITY INVOKER, owner postgres, pinned search_path, and rejects non-Admin edits/deletes of published assessment content and course moves by non-Admin teaching staff. There is no due-date audit trigger.
+- Test's `assignment_submissions` has separate BEFORE INSERT/UPDATE integrity triggers and an AFTER version-history/graded-notification path. Do not confuse these with assignment-row triggers.
+
+### 9.5 Why Test differs from current main — traced branch source
+
+- Test's migration ledger contains 259 applied entries. It includes `20261110115355 lock_published_assessment_content` and `20261110115408 restrict_teacher_direct_writes_to_supported_workflows`, as well as the already-approved offline migrations `20261126072557` and `20261126073045`.
+- The first two assessment migrations are present on the unmerged branch `audit/jmt-master-prompt-follow-through` (PR #42), not in the current-main tree:
+  - `20261110115355_lock_published_assessment_content.sql`, blob `539092e41653a1f808dbabe48fd7ee536462c66d`, creates the published-content integrity trigger observed in Test.
+  - `20261110115408_restrict_teacher_direct_writes_to_supported_workflows.sql`, blob `63b3c8326c72f9a55ad1d132d0aa101af2100aff`, drops the broad `assigned staff manage assignments` policy and creates the exact three assignment DML policies observed in Test.
+- PR #42 is still OPEN/DRAFT/UNMERGED, head `5574013d5ee2e6f02a7a487ca30ecd4e7ca3927a`, base recorded as `883b07a2c8abf916df96c5f2a68db9877aaaad65`; it is a large, older-base branch and must not be merged as a shortcut. Its exact-head Quality workflow `43616049719` completed SUCCESS; no submitted reviews; five issue comments.
+- This explains the specific assignment-policy/trigger difference: Test contains behavior sourced from PR #42's unmerged branch. The migration ledger also contains many other Test-applied migrations not represented in current main, including offline-recording migrations from PR #73.
+- Current main has 116 migration files; Test's migration ledger has 259 entries. Do not treat those counts as equivalent schema versions or assume the PR #106 normalized/shimmed local replay proves the unmodified main chain matches Test.
+
+### 9.6 Implementation implications and remaining gates
+
+1. The accepted creator/delegation contract must be implemented against both known assignment baselines: current-main's broad FOR ALL policy and Test's separate INSERT/UPDATE/DELETE policies. The migration must explicitly remove whichever legacy policy names exist and create one consistent operation-specific policy set without leaving permissive policy OR-combinations behind.
+2. Preserve the Test published-content integrity trigger. The owner-approved assignment edit/delegation model does not approve weakening published assessment immutability. Define and test the exact draft/published behavior for creator and delegated Admin/Staff; a delegated Staff member must not bypass the existing published-content guard.
+3. Add a dedicated immutable-`created_by` guard and delegated course-move restriction. A creator-initiated course move must revoke existing grants atomically, as required by the accepted contract.
+4. Keep deadline audit instrumentation separate from assignment authorization. The trigger must record only authenticated actor and deadline-change metadata, and must fail closed on an unattributed write.
+5. Reconcile the 259-entry Test migration ledger against the current-main 116-file migration tree and the relevant unmerged branch sources before any hosted Test execution. Do not rewrite or reset the Test migration ledger. Production catalog was not queried; the old cleaned project remains untouched.
+6. The Test read-only catalog queries do not constitute authenticated role-matrix E2E, pgTAP, browser/device QA or Production verification.
+
+**Source inventory status:** complete for the current-main migration tree and relevant Test catalog objects listed above. **Migration implementation status:** not started; no SQL migration or pgTAP test has been authored/applied.
+
+**Single next task:** reconcile the full Test migration ledger with current-main and unmerged branch migration sources. First action: build a version-to-file/branch mapping for all 259 Test migration entries, starting with the Test-only assessment migrations already traced to PR #42 and the offline migrations already traced to PR #73; identify the exact clean migration baseline for a future draft implementation without changing any database.
