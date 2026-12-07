@@ -220,3 +220,18 @@ Project `cullxqklmbdiosibgois` was confirmed `ACTIVE_HEALTHY`. Two successful re
 **Source inventory status:** complete for the current-main migration tree and relevant Test catalog objects listed above. **Migration implementation status:** not started; no SQL migration or pgTAP test has been authored/applied.
 
 **Single next task:** reconcile the full Test migration ledger with current-main and unmerged branch migration sources. First action: build a version-to-file/branch mapping for all 259 Test migration entries, starting with the Test-only assessment migrations already traced to PR #42 and the offline migrations already traced to PR #73; identify the exact clean migration baseline for a future draft implementation without changing any database.
+
+
+## 10. Initial Test migration-ledger mapping — 8 December 2026
+
+A first name-based reconciliation was run against the 259 Test migration ledger entries and migration trees from current `main`, PR #42's `audit/jmt-master-prompt-follow-through` head, and PR #73's `feat/offline-recording-entitlements` head. Matching normalized migration basenames (not version prefixes, because the Test ledger contains generated timestamps) produced:
+
+- 101 Test entries whose migration names match files present on current `main`.
+- 142 entries whose names match files present on PR #42's branch but absent from current `main`.
+- 4 entries whose names match files present only on PR #73's branch.
+- 12 entries not matched in those three trees.
+- A follow-up search across selected candidate branches located `0047_profile_active_flag.sql` (blob `8eb83f47cfd97e8cc18f29217ba9ac88c78c99b3`) on `fix/align-profile-active-flag`. Therefore 11 ledger entries remain unmapped after that additional branch check.
+
+This is a name-based first-pass reconciliation, not a claim that all 259 migration SQL bodies have been compared byte-for-byte or that migration ordering is safe. Several ledger entries reuse the same migration name under different version IDs; duplicates must remain separate ledger records and be reconciled, not silently deduplicated. The combined `jmt_academy_remaining_0009_0020` entry and the remaining unmatched names still require source provenance. The exact source for the Test-only assessment policies is already established: PR #42's migrations `20261110115355` and `20261110115408`. The two offline migrations are established on PR #73.
+
+**Next reconciliation action:** locate the remaining 11 source files/temporary migration artifacts and map every Test ledger version to its exact source commit/blob and application order. Then compare relevant SQL bodies where the same logical migration exists on multiple branches. Do not edit the Test ledger, reset the project, or apply any migration during reconciliation.
