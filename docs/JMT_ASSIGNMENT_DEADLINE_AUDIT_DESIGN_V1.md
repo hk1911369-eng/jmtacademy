@@ -70,7 +70,7 @@ The existing broad `FOR ALL` policy is not compatible with this rule: its `USING
 - INSERT: creator attribution must be `auth.uid()`; require the existing valid course-management/creation constraints.
 - SELECT: preserve the existing role/enrollment visibility rules.
 - Students and anonymous users: never edit or delete assignments.
-- Revoked, expired, role-ineligible, unassigned (where current course assignment is required), or cross-course delegated access: deny.
+- Revoked, expired, or role-ineligible delegated access: deny. A direct creator-issued grant is the authority for that one assignment; ordinary course assignment alone never substitutes for a grant.
 
 No Admin or Staff override, implicit delegation, delegation chaining, or self-grant is permitted. This records the product rule; it does not authorize a migration or Test database write.
 
@@ -157,9 +157,9 @@ This decision approves the authorization model, not a database migration, Test e
 
 - Replace the existing broad assignment `FOR ALL` policy with distinct SELECT, INSERT, UPDATE and DELETE policies. In particular, eliminate the existing unintended path by which Admin/currently assigned Teacher/Staff can delete a non-owned assignment.
 - Represent delegation as a dedicated assignment-scoped grant record, keyed so duplicate active grants cannot accumulate. Record assignment ID, grantee user ID, grantor/creator user ID, permission (`edit` only), creation time and revocation state/time. The grantor must equal the assignment's immutable `created_by`.
-- Grant/revoke operations must be authenticated and creator-authorized. The target must satisfy the allowed role and current course-scope requirements at grant time and at every later edit. Do not permit client-supplied grantor identity.
+- Grant/revoke operations must be authenticated and creator-authorized. The target must have an active Admin or Staff role at grant time and every later edit. The explicit grant is scoped to the single assignment and does not depend on unrelated course-assignment membership. Do not permit client-supplied grantor identity.
 - Evaluate delegation server-side and in RLS. Client-side UI visibility is not authorization. Any helper function used to avoid RLS recursion must be narrowly scoped, schema-qualified, use a pinned safe `search_path`, have explicit EXECUTE ACLs, and expose only the boolean authorization check needed. Do not expose a general privileged data API.
-- Add an immutable-column guard for `created_by`; RLS `WITH CHECK` alone cannot compare OLD and NEW. Also prevent a delegated editor from moving an assignment into another course or altering permission/grant records. Decide whether `course_id` is immutable for all editors or validate both old and new course scope without weakening the boundary.
+- Add an immutable-column guard for `created_by`; RLS `WITH CHECK` alone cannot compare OLD and NEW. Also prevent a delegated editor from moving an assignment into another course or altering permission/grant records. Keep `course_id` immutable for delegated editors; a creator-initiated course move must invalidate/revoke existing grants or require them to be reissued.
 - Preserve existing student SELECT behavior and assignment-submission ownership/grade protections. Do not change audit-log read access.
 - The due-date audit trigger remains separate from authorization. Its actor must be the authenticated user who actually performed the permitted update.
 
@@ -172,7 +172,7 @@ Use synthetic identities and rows only. The tests must prove both affected-row b
 - Creator grants edit to an eligible Staff user: same narrow behavior.
 - Admin/Staff without a grant: UPDATE denied and row unchanged; DELETE denied and row unchanged.
 - Grant revoked: next UPDATE denied and row unchanged.
-- Grantee loses required role or course assignment: access denied.
+- Grantee loses Admin/Staff role or grant is revoked/expired: access denied.
 - Grant for assignment A cannot edit assignment B, including another assignment in the same course.
 - Cross-course reassignment or unauthorized destination course: denied.
 - Grantee attempts to change `created_by`, grantor, grantee, permission, or revocation fields directly: denied.
