@@ -1,0 +1,50 @@
+name: Supabase local migration-chain audit
+
+on:
+  push:
+    branches:
+      - audit/local-supabase-migration-chain
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "supabase/migrations/**"
+      - ".github/workflows/supabase-migration-chain-audit.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  migration-chain:
+    name: Apply all migrations to disposable local Postgres
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up pinned Supabase CLI
+        uses: supabase/setup-cli@v3
+        with:
+          version: 3.5.0
+
+      - name: Record toolchain
+        run: |
+          supabase --version
+          docker --version
+          docker info
+
+      - name: Initialize disposable local Supabase configuration
+        run: |
+          if [ -e supabase/.temp/project-ref ]; then
+            echo "Refusing to run: a hosted Supabase project link is present."
+            exit 1
+          fi
+          supabase init --force
+
+      - name: Apply the complete migration chain to local Postgres
+        run: supabase db start
+
+      - name: Verify local migration ledger
+        run: supabase migration list --local
