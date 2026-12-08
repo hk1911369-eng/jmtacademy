@@ -97,7 +97,13 @@ for (const outcome of ['failed', 'skipped', 'flaky', 'unavailable', 'inconclusiv
 }
 
 test('requires Test-environment evidence for authorization claims', () => {
+  const ciOnly = validEvidence({
+    evidence_id: 'EVD-AUTH-CI',
+    claim_id: 'AUTH-001',
+    claim_type: 'authorization',
+  });
   const result = verify({
+    ledger: validLedger([ciOnly]),
     claimId: 'AUTH-001',
     claimType: 'authorization',
   });
