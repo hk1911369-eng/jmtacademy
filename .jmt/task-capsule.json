@@ -2,7 +2,7 @@
   "version": 1,
   "task_id": "EIRS-EVIDENCE-001",
   "created_at": "2026-12-09T00:00:00.000Z",
-  "objective": "Create a versioned evidence ledger and fail-closed claim verifier that prevents unsupported software-quality claims.",
+  "objective": "Create a versioned evidence ledger and fail-closed claim verifier, including independent GitHub API checks for recorded CI evidence.",
   "repository": {
     "full_name": "hk1911369-eng/jmtacademy",
     "branch": "feat/jmt-eirs-evidence-ledger",
@@ -39,16 +39,19 @@
     "Conflicting latest results at the same timestamp fail closed.",
     "The tool does not claim to authenticate manual evidence or act as a cryptographic attestation.",
     "CI evidence includes the exact GitHub workflow run ID and check-run ID, not just a check name.",
-    "Each record names a specific environment_id in addition to the environment class."
+    "Each record names a specific environment_id in addition to the environment class.",
+    "CI records include workflow ID, run attempt and PR identity, and the API verifier checks the exact run, job and check-run against GitHub.",
+    "The API verifier fails closed on missing, stale, mismatched, failed or unavailable GitHub evidence and does not authenticate non-CI evidence."
   ],
   "verification": [
     "npm test",
     "npm run lint",
     "npm run typecheck",
     "npm run eirs:evidence:validate",
-    "CLI integration tests for validate and verify commands."
+    "CLI integration tests for validate and verify commands.",
+    "npm run eirs:evidence:verify-github against the six recorded GitHub CI evidence records."
   ],
   "recovery_plan": "Revert the isolated feature branch; it changes no application behavior, database schema, credentials or Production state.",
-  "resume_instruction": "Read docs/JMT_EIRS_EVIDENCE_LEDGER_V1.md, inspect the exact branch diff, run the EIRS evidence tests and verify the exact-head GitHub checks.",
+  "resume_instruction": "Read docs/JMT_EIRS_EVIDENCE_LEDGER_V1.md, run npm test, npm run eirs:evidence:validate and npm run eirs:evidence:verify-github, then inspect exact-head checks.",
   "owner_decisions": []
 }
