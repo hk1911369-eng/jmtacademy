@@ -37,7 +37,8 @@
     "Claim types enforce appropriate evidence classes; build evidence cannot satisfy RLS, accessibility, mobile or Production-observation claims.",
     "Evidence expiry is bounded by class-specific maximum freshness windows.",
     "Conflicting latest results at the same timestamp fail closed.",
-    "The tool does not claim to authenticate manual evidence or act as a cryptographic attestation."
+    "The tool does not claim to authenticate manual evidence or act as a cryptographic attestation.",
+    "CI evidence includes the exact GitHub workflow run ID and check-run ID, not just a check name."
   ],
   "verification": [
     "npm test",
