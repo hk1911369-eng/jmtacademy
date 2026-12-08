@@ -5,11 +5,19 @@
   "objective": "State the outcome in one sentence.",
   "repository": {
     "branch": "feat/replace-with-task-branch",
-    "starting_commit": "0000000000000000000000000000000000000000"
+    "starting_commit": "0000000000000000000000000000000000000000",
+    "full_name": "hk1911369-eng/jmtacademy"
   },
   "scope": {
-    "allowed_paths": ["path/to/allowed-file", "path/to/allowed-area/**"],
-    "prohibited_paths": ["supabase/**", ".env*", "render.yaml"]
+    "allowed_paths": [
+      "path/to/allowed-file",
+      "path/to/allowed-area/**"
+    ],
+    "prohibited_paths": [
+      "supabase/**",
+      ".env*",
+      "render.yaml"
+    ]
   },
   "risk_level": "low",
   "dependencies": [],
