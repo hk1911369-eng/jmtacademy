@@ -751,3 +751,21 @@ test('GitHub API verifier rejects evidence from a PR targeting a non-main base',
   });
   assert.equal(result.ok, false);
 });
+
+
+test('CLI dispatches verify-github and fails closed when the ledger has no CI evidence', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'jmt-eirs-github-cli-'));
+  const ledgerPath = join(directory, 'ledger.json');
+  const scriptPath = fileURLToPath(new URL('../scripts/jmt-eirs-evidence-ledger.mjs', import.meta.url));
+  try {
+    await writeFile(ledgerPath, JSON.stringify({ version: 1, records: [] }));
+    const result = spawnSync(process.execPath, [
+      scriptPath, 'verify-github', '--ledger', ledgerPath,
+    ], { encoding: 'utf8' });
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /No CI evidence records exist to verify/);
+    assert.doesNotMatch(result.stderr, /Unknown command/);
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
