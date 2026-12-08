@@ -1798,3 +1798,26 @@ G. Conduct independent verification and update this handoff with exact evidence.
 - Completed the source/metadata review of all 23 SECURITY DEFINER functions executable by authenticated users in Test. Their bodies contain explicit actor/role and relevant ownership/course/enrollment checks; `current_role()` and `is_staff()` are helper functions; the only anon-executable function is the deliberate public course-teacher listing RPC. This explains the Supabase advisor warnings but does not replace dynamic negative tests.
 - All reviewed functions use `search_path=pg_catalog, public, pg_temp`; anon/authenticated have no CREATE privilege on `public`. `record_simulation_completion` explicitly marks duration as client-reported, so it must not be treated as verified time-on-task.
 - The full detail and limits are in Section 7 of the research pass memo. The remaining owner decision is the exact staff/student-profile field-access and historical-enrollment policy. Next: agree that least-privilege matrix, then design/execute owner-authorized Test actor tests. No schema, code, Auth, RLS, Storage or Production changes.
+
+
+### New owner direction — build an AI-resilient engineering system (8 December 2026)
+
+**Owner clarification:** The priority is not to rush JMT Academy feature delivery. The owner wants permanent engineering capabilities that compensate for AI weaknesses observed during this project: forgetting context, losing decisions, misunderstanding requirements, producing flawed code, missing security/UX edge cases, overclaiming completion and failing to recover cleanly. The goal is to make the AI-assisted development process substantially more reliable, not to promise zero errors or zero vulnerabilities.
+
+**Architecture specification created:** [JMT Engineering Intelligence & Reliability System V1](https://github.com/hk1911369-eng/jmtacademy/blob/governance/founder-continuity-v2-clean/docs/JMT_ENGINEERING_INTELLIGENCE_RELIABILITY_SYSTEM_V1.md). Commit: c079a45027f7f952148950a8d3adba022afea9b7. This is a documentation-only architecture specification; it is not an implementation or proof that controls exist.
+
+**Eight proposed capabilities:**
+1. Continuity Kernel — durable task capsules, compact context packs, stale-head detection and conflict handling.
+2. Task Contract & Change Planner — explicit scope, allowed/prohibited paths, dependencies, impact map and acceptance criteria.
+3. Evidence Ledger & Claim Verifier — exact-commit, environment-specific evidence; no unsupported “passed/fixed/secure” claims.
+4. Permission Firewall & Safe Tooling — read-only by default, task-scoped permissions, explicit approval for sensitive operations and branch-pinned writes.
+5. Independent Verification Mesh — unit/integration/authorization/browser/accessibility/visual/device tests and independent adversarial review.
+6. Runtime & Performance Observatory — mobile/weak-network testing, route budgets, errors, latency and safe retry states.
+7. Recovery, Backup & Incident System — tested restore, RPO/RTO, runbooks, containment and provider exit strategy.
+8. Domain Truth & Human Review — explicit JMT business rules, teacher-reviewed educational correctness, privacy and consequential human approvals.
+
+**Required implementation sequence:** Phase 0 inventory existing controls before coding; Phase 1 build the low-risk continuity/evidence MVP; Phase 2 change/permission gates; Phase 3 independent test mesh; Phase 4 runtime/recovery; Phase 5 educational/product assurance. Reuse existing working controls; do not duplicate them. Start with the continuity/evidence MVP because context loss is an observed failure and this work does not require risky schema or Production changes.
+
+**Next action:** inspect the live repository for existing agent instructions, CI workflows, PR templates, scripts, Playwright/browser setup, dependency checks and release gates. Produce an exists/partial/missing/unknown inventory. Then implement only the first small Phase 1 slice on a dedicated non-main branch/PR, with tests. Do not make application/Auth/RLS/Storage/payment/migration/Production changes as part of this work without the existing explicit approval gates.
+
+**Important boundary:** no engineering process can guarantee zero vulnerabilities, bugs or outages. JMT-EIRS aims to prevent, detect, contain and recover from failures, and must report residual risk honestly. The architecture document is not yet implemented or independently verified. Existing Test migration-provenance blocker, security/privacy owner decision and all prior project guardrails remain active and unchanged.
