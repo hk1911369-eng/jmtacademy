@@ -1,0 +1,156 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  validateEvidenceRecord,
+  validateLedger,
+  verifyClaim,
+} from '../scripts/jmt-eirs-evidence-ledger.mjs';
+
+const commit = 'a'.repeat(40);
+const validEvidence = (overrides = {}) => ({
+  evidence_id: 'EVD-001',
+  claim_id: 'BUILD-001',
+  claim_type: 'build',
+  repository: 'hk1911369-eng/jmtacademy',
+  commit_sha: commit,
+  branch: 'feat/jmt-eirs-evidence-ledger',
+  workflow: {
+    name: 'Quality checks',
+    run_id: 48128510994,
+    check_name: 'Test, lint, typecheck and build',
+  },
+  command: 'npm run build',
+  environment: 'ci',
+  evidence_class: 'ci-tested',
+  observed_at: '2026-12-08T18:00:00.000Z',
+  result: 'passed',
+  artifact_ref: 'https://github.com/hk1911369-eng/jmtacademy/actions/runs/48128510994',
+  scope: 'Typecheck, regression tests, lint and production build.',
+  limitations: ['No browser, real-device or Production functional testing.'],
+  expires_at: '2026-12-15T18:00:00.000Z',
+  verifier: 'GitHub Actions workflow',
+  ...overrides,
+});
+
+const validLedger = (records = [validEvidence()]) => ({ version: 1, records });
+const verify = (overrides = {}) => verifyClaim({
+  ledger: validLedger(),
+  claimId: 'BUILD-001',
+  claimType: 'build',
+  repository: 'hk1911369-eng/jmtacademy',
+  commitSha: commit,
+  branch: 'feat/jmt-eirs-evidence-ledger',
+  now: '2026-12-09T00:00:00.000Z',
+  ...overrides,
+});
+
+test('accepts a complete evidence record', () => {
+  assert.deepEqual(validateEvidenceRecord(validEvidence()), []);
+});
+
+test('rejects missing artifact references and timezone-free timestamps', () => {
+  const record = validEvidence({ artifact_ref: '', observed_at: '2026-12-08T18:00:00' });
+  const errors = validateEvidenceRecord(record);
+  assert.ok(errors.some((error) => error.includes('artifact_ref')));
+  assert.ok(errors.some((error) => error.includes('observed_at')));
+});
+
+test('rejects CI evidence without workflow identity', () => {
+  const record = validEvidence({ workflow: undefined });
+  assert.ok(validateEvidenceRecord(record).some((error) => error.includes('workflow metadata')));
+});
+
+test('rejects environment/class mismatches', () => {
+  const record = validEvidence({ environment: 'production' });
+  assert.ok(validateEvidenceRecord(record).some((error) => error.includes('does not match evidence_class')));
+});
+
+test('rejects duplicate evidence identifiers', () => {
+  assert.ok(validateLedger(validLedger([validEvidence(), validEvidence()]))
+    .some((error) => error.includes('Duplicate evidence_id')));
+});
+
+test('supports a build claim only with fresh CI evidence for the exact commit', () => {
+  const result = verify();
+  assert.equal(result.ok, true, result.errors.join('; '));
+});
+
+test('rejects evidence from a different commit SHA', () => {
+  const result = verify({ commitSha: 'b'.repeat(40) });
+  assert.equal(result.ok, false);
+  assert.ok(result.errors.some((error) => error.includes('wrong-commit evidence')));
+});
+
+test('rejects expired evidence', () => {
+  const result = verify({ now: '2026-12-16T00:00:00.000Z' });
+  assert.equal(result.ok, false);
+  assert.ok(result.errors.some((error) => error.includes('stale/expired')));
+});
+
+for (const outcome of ['failed', 'skipped', 'flaky', 'unavailable', 'inconclusive']) {
+  test('does not accept latest evidence with result ' + outcome, () => {
+    const ledger = validLedger([validEvidence({ result: outcome })]);
+    const result = verify({ ledger });
+    assert.equal(result.ok, false);
+    assert.ok(result.errors.some((error) => error.includes('result is ' + outcome)));
+  });
+}
+
+test('requires Test-environment evidence for authorization claims', () => {
+  const result = verify({
+    claimId: 'AUTH-001',
+    claimType: 'authorization',
+  });
+  assert.equal(result.ok, false);
+  assert.ok(result.errors.some((error) => error.includes('Missing required evidence class: test-environment-tested')));
+});
+
+test('requires both browser and human review evidence for accessibility claims', () => {
+  const browser = validEvidence({
+    evidence_id: 'EVD-BROWSER',
+    claim_id: 'A11Y-001',
+    claim_type: 'accessibility',
+    environment: 'browser',
+    evidence_class: 'browser-tested',
+    workflow: undefined,
+  });
+  const result = verify({
+    ledger: validLedger([browser]),
+    claimId: 'A11Y-001',
+    claimType: 'accessibility',
+  });
+  assert.equal(result.ok, false);
+  assert.ok(result.errors.some((error) => error.includes('Missing required evidence class: human-reviewed')));
+});
+
+test('a newer passed result supersedes an older failed result of the same class', () => {
+  const failed = validEvidence({
+    evidence_id: 'EVD-OLD',
+    result: 'failed',
+    observed_at: '2026-12-08T17:00:00.000Z',
+  });
+  const passed = validEvidence({
+    evidence_id: 'EVD-NEW',
+    observed_at: '2026-12-08T18:00:00.000Z',
+  });
+  const result = verify({ ledger: validLedger([failed, passed]) });
+  assert.equal(result.ok, true, result.errors.join('; '));
+});
+
+test('rejects future-dated evidence', () => {
+  const result = verify({
+    ledger: validLedger([validEvidence({ observed_at: '2026-12-10T00:00:00.000Z' })]),
+  });
+  assert.equal(result.ok, false);
+  assert.ok(result.errors.some((error) => error.includes('from the future')));
+});
+
+test('rejects unsupported claim types', () => {
+  const result = verify({ claimType: 'world-class' });
+  assert.equal(result.ok, false);
+  assert.ok(result.errors.some((error) => error.includes('Unsupported claim type')));
+});
+
+test('rejects an invalid ledger version', () => {
+  assert.ok(validateLedger({ version: 99, records: [] }).some((error) => error.includes('version must be 1')));
+});
