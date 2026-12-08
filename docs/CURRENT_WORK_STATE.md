@@ -50,66 +50,52 @@ At the start of every JMT work session, including a new chat:
 
 **Evidence boundary:** GitHub Actions exact-head checks are automated source/build checks only. They do not establish authenticated browser/device journeys, hosted RLS authorization, Storage lifecycle, accessibility conformance, student comprehension or Production verification. Keep all feature PRs draft/unmerged pending the required review and evidence.
 
-## 3. Related active PRs, branches and deployments — refreshed 8 December 2026
+## 3. Live repository, PR and deployment state — refreshed 8 December 2026, 23:13 Asia/Dhaka
 
-Repository snapshot: 97 branches; 33 open PRs; main is `da34ecc404e25a0462570682e95838cbfa4446b7` (documentation-only inventory commit). No PR was merged in this session.
+**GitHub snapshot**
+- Canonical repository: `hk1911369-eng/jmtacademy`.
+- `main`: `da34ecc404e25a0462570682e95838cbfa4446b7`. This is the documentation-only migration inventory commit; no application or SQL migration changes were made in it.
+- Documentation branch: `governance/founder-continuity-v2-clean`, current head before this handoff refresh: `1f93a538195171b1367c1ef0b5cedc988c36217e`.
+- This handoff's current blob before update: `426d2d20fb91b2900fb81721a05be10e7cd23fce`; North Star blob: `c08f794068c7adb2aa8b1707cd2f2407e4bbff11`; benchmark standard blob: `2ecd23094396d502f8bbe5c668602c544d53084e`.
+- Repository branch list returned 97 branches; open-PR list returned 33. Do not treat the historical branch/PR counts embedded later in this file as current.
 
-Relevant open/draft/unmerged PRs and latest heads checked:
-- #65 `8abc8193c726b34518134f4e8cc71847c30a3c38` — public identity/eligibility copy.
-- #73 `ed7eda05e944c274511e79205fc446faa8153470` — offline recording entitlements; hosted Storage verification remains blocked.
-- #81 `0ad17e900f356df45608ebf3c631060029edfbd1` — benchmark/market audit.
-- #83 — governance/continuity; latest branch head at this refresh `46afba2f4c9273fdede0346de3c9efb247ccd704` (the handoff update itself advances this branch; refresh exact-head checks after each update).
-- #99 `901227d57b158d3e371af56fb34656b4e0b58cd8` — lesson resource preview resilience.
-- #100 `02826045639c810470c571962890a4f2f8b5c480` — deterministic next-action tie-break.
-- #102 `1d3cd171e88e075a2827f9b8eb1925518929d8a5` — Student Today specification and gap audit.
-- #104 `097dd95ffd523ab7a2aa5637e2a3ad6ba8b0182c` — assignment deadline integrity source tests.
-- #105 `59b412178efce4c03e217df95cc4c98f6538ad23` — accepted design-only assignment deadline audit contract.
-- #106 `0049a3da6ec24e4830ba2f9ab324974ad7c73d3b` — local migration-chain audit.
+**Relevant PRs — all open, draft and unmerged**
+| PR | Current head | Changed files | Exact-head workflow result |
+|---|---|---:|---|
+| [#73 Offline recording entitlements](https://github.com/hk1911369-eng/jmtacademy/pull/73) | `ed7eda05e944c274511e79205fc446faa8153470` | 14 | LMS Quality `46858526382`, CI `46858526386`, Quality `46858526405`: all SUCCESS |
+| [#83 Governance / continuity](https://github.com/hk1911369-eng/jmtacademy/pull/83) | `1f93a538195171b1367c1ef0b5cedc988c36217e` | 7 | CI `48031251865`, LMS Quality `48031251889`, Quality `48031251890`: all SUCCESS |
+| [#105 Assignment deadline audit design](https://github.com/hk1911369-eng/jmtacademy/pull/105) | `59b412178efce4c03e217df95cc4c98f6538ad23` | 1 | LMS Quality `47782354520`, Quality `47782354537`, CI `47782354542`: all SUCCESS |
+| [#106 Local migration-chain audit](https://github.com/hk1911369-eng/jmtacademy/pull/106) | `0049a3da6ec24e4830ba2f9ab324974ad7c73d3b` | 2 | Local migration audit `47773940860`, CI `47773940664`, LMS Quality `47773940841`, Quality `47773940831`: all SUCCESS |
 
-Exact-head GitHub Actions queried for these ten PRs: CI, LMS Quality and Quality checks all SUCCESS; PR #106's additional Supabase local migration-chain audit also SUCCESS. These results do not prove hosted Test/Production behavior. PR discussion/review timelines queried for these PRs returned no comments/review submissions. Relevant changed-file lists were inspected for #73, #99, #100, #102, #104, #105, #106 and #83.
+- PR #73 changed files include the two already-applied offline-recording migrations, offline actions/UI and the entitlement test. Keep it draft until authenticated hosted Storage lifecycle evidence exists.
+- PR #83 changes only governance/continuity documents, including this handoff and the assignment migration inventory.
+- PR #105 changes only `docs/JMT_ASSIGNMENT_DEADLINE_AUDIT_DESIGN_V1.md`; design acceptance is not SQL execution approval.
+- PR #106 changes only `.github/scripts/prepare-supabase-migration-audit.cjs` and `.github/workflows/supabase-migration-chain-audit.yml`; its successful workflow is a disposable local migration-chain check, not proof of hosted Test provenance.
+- GitHub REST review and issue-comment endpoints were queried for #73, #83, #105 and #106: zero submitted reviews and zero issue comments for each at this refresh.
+- The latest PR #83 exact-head checks have now completed SUCCESS. Earlier notes in this file about its previous head being pending are historical and superseded.
 
-**Resume verification refresh — 8 December 2026, later session:**
-- Re-fetched all three mandatory continuity documents from this branch. Handoff blob before this update: `25718d1ff438b4457bc61d26da05d85bdd8fa7ab`; North Star blob `c08f794068c7adb2aa8b1707cd2f2407e4bbff11`; benchmark standard blob `2ecd23094396d502f8bbe5c668602c544d53084e`. Canonical main remains `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`; docs branch before this update was `f2779ac91f72d3bd49f7feebc46ea9cc4ac86890`.
-- PR #83 exact-head checks for `f2779ac91f72d3bd49f7feebc46ea9cc4ac86890` have now completed: CI run `48026167633` SUCCESS; LMS Quality run `48026167627` SUCCESS; Quality run `48026167645` SUCCESS. PR #83 remains open/draft/unmerged. Review submissions and review comments are both empty; no PR issue comments were returned.
-- Render configuration was re-read (read-only): QA `jmtacademy-qa-20261116` is on `feat/student-academic-calendar`, auto-deploy off, URL `https://jmtacademy-qa-20261116.onrender.com`; primary Production `jmtacademy-web` is on `main`, auto-deploy on commit, URL `https://jmtacademy-web.onrender.com`; legacy Production `jmtacademy` is on `main`, auto-deploy after checks, URL `https://sanjay-kumar-chemistry-lms.onrender.com`. All three latest deploy records remain LIVE: QA `88daa1381712b0b0e4fc228e17aed9979c0fe5b5`; both Production services `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`. Duplicate Production footprint and legacy URL remain unresolved. No service settings or deployments were changed.
-- No new application tests, local tests, hosted Test integration tests, browser/mobile QA or Production tests were run in this refresh. The three PR #83 GitHub Actions results above are the only new automated checks verified.
-- The original owner-held SQL export/application evidence was not supplied in this turn. The migration-provenance next action is therefore unchanged; no migration replay or database write was attempted.
-- Refreshed current PR #83 exact-head workflows on `16a188f0a4ffcb1068cc0a20c24f7dd556083abe`: LMS quality checks `48026736828` SUCCESS, CI `48026736868` SUCCESS, Quality checks `48026736887` SUCCESS. PR #83 changed files were enumerated; its combined issue/review timeline returned zero comments/reviews. PR #106 exact-head workflows `47773940860` (local migration audit), `47773940664` (CI), `47773940841` (LMS quality), and `47773940831` (Quality) remain SUCCESS; PR #105 exact-head workflows `47782354520` (LMS quality), `47782354537` (Quality), and `47782354542` (CI) remain SUCCESS. PR #105 and #106 discussion/review timelines returned zero comments/reviews.
-- Render deploy records were refreshed read-only: QA remains LIVE on `88daa1381712b0b0e4fc228e17aed9979c0fe5b5`; primary Production and legacy Production remain LIVE on `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`. Service configuration remains QA auto-deploy off, primary Production auto-deploy on commit, legacy Production auto-deploy after checks. No deploy or configuration was changed.
-- After the handoff commit `46afba2f4c9273fdede0346de3c9efb247ccd704` became PR #83's exact head, a fresh exact-head poll returned CI run `48027999683` IN_PROGRESS; LMS Quality and Quality runs had not yet appeared, and commit status was PENDING with no completed statuses. The earlier head `16a188f...` had all three workflows SUCCESS. Do not transfer those earlier successes to the newer head.
-
-
-**Assignment audit plan branch:** `docs/assignment-audit-implementation-plan-v1` now contains the source-only implementation plan and the 259-row migration-ledger map. Latest plan branch commit after this session's map and plan update: see the branch head in GitHub; no PR was opened or merged for that branch.
-
-**Render read-only state:**
-- QA `jmtacademy-qa-20261116` — LIVE on `88daa1381712b0b0e4fc228e17aed9979c0fe5b5`.
-- Primary Production `jmtacademy-web` — LIVE on `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`.
-- Legacy Production `jmtacademy` — LIVE on the same main commit.
-- Duplicate Production footprint remains unresolved. No Render settings or deployments changed.
+**Render — read-only refresh**
+- Primary Production `jmtacademy-web`, service `srv-dbs2jbm7bikc73ee5c10`: branch `main`, auto-deploy on commit, URL https://jmtacademy-web.onrender.com. Latest deploy `dep-dcbsonlg1s2s73eb6jcg` is LIVE on `da34ecc404e25a0462570682e95838cbfa4446b7`.
+- Legacy Production `jmtacademy`, service `srv-dbn8v2hsrm7s738nntrg`: branch `main`, auto-deploy after checks, URL https://sanjay-kumar-chemistry-lms.onrender.com. Latest deploy `dep-dcbspioae00c73bbqd5g` is LIVE on the same `da34ecc...` commit.
+- QA `jmtacademy-qa-20261116`, service `srv-dbt15jt6e07s73b50l50`: branch `feat/student-academic-calendar`, auto-deploy off, URL https://jmtacademy-qa-20261116.onrender.com. Latest deploy `dep-dc26hemk1f9s73c9k18g` is LIVE on `88daa1381712b0b0e4fc228e17aed9979c0fe5b5`.
+- Both Production services are LIVE on the documentation-only `da34ecc...` commit because the prior branch-target mistake triggered their configured auto-deploys. No rollback, redeploy, suspend/stop, service configuration change or Production database operation was performed. Duplicate Production footprint remains unresolved.
+- These are deployment status checks only; no new browser, application health, student-flow, security, accessibility or Production functional tests were run.
 
 ## 4. The single next action (do this first on resume)
 
-**Production incident — settled, no remediation performed:** the accidental documentation-only commit `da34ecc404e25a0462570682e95838cbfa4446b7` advanced main from `e6c7fb6c66323f1b4493be3bf0a20134026f0f53` and triggered both Production Render services. Read-only status checks on 8 December confirm:
-- Primary Production `jmtacademy-web`, deployment `dep-dcbsonlg1s2s73eb6jcg`: **LIVE** on `da34ecc404e25a0462570682e95838cbfa4446b7`.
-- Legacy Production `jmtacademy`, deployment `dep-dcbspioae00c73bbqd5g`: **LIVE** on the same commit; finished at `2026-12-08T09:27:05.371037Z`.
-- QA `jmtacademy-qa-20261116`: remains on its separate `feat/student-academic-calendar` branch with auto-deploy off. Its service configuration was read-only checked; prior recorded LIVE commit remains `88daa1381712b0b0e4fc228e17aed9979c0fe5b5`.
-- No rollback, redeploy, service stop/suspend, configuration change or Production mutation was attempted. No application code, SQL migration, secrets or database state changed in the accidental commit. Do not remove/revert the main copy without explicit owner approval.
+**Resolve Test migration provenance using original owner-held evidence; do not implement or apply assignment SQL yet.**
 
-**Completed source-only privileged-access trace (8 December 2026):**
-- Enumerated and inspected all 123 TypeScript/JavaScript source files from the current main tree at `da34ecc...`. Matches for `supabase-admin`, `supabaseAdmin`, or `SUPABASE_SERVICE_ROLE_KEY` were confined to `lib/supabase-admin.ts`, `lib/auth-rate-limit.ts`, and a guard assertion in `tests/project-guardrails.test.mjs`. No browser/UI source referenced the service-role secret.
-- `lib/supabase-admin.ts` is marked `server-only`; it reads the server environment key and creates a Supabase client with session persistence and auto-refresh disabled.
-- `lib/auth-rate-limit.ts` is the only application module importing the helper. `app/actions/auth.ts` invokes the limiter for sign-in, sign-up and password-reset actions. The initial `0021` SQL supports sign-in/sign-up; later `0038_atomic_course_assignments_and_password_reset_limit.sql` adds password-reset support and restricts `consume_auth_rate_limit` execution to `service_role`. The source path is internally consistent; no password-reset mismatch remains in current main.
-- Private-schema convention inspected on PR #73 branch `feat/offline-recording-entitlements`, migration `20261126072557_offline_recording_entitlements.sql`: schema usage is granted to authenticated/service_role; RLS-facing helpers `private.can_manage_offline_batch(uuid)` and `private.has_active_offline_recording_entitlement(uuid,uuid)` are `SECURITY DEFINER`, use `SET search_path = ''`, schema-qualify referenced objects, revoke PUBLIC/anon execution and grant only authenticated execution. Trigger-only privileged functions also use empty search_path and revoke execution from PUBLIC/anon/authenticated. The migration is PR-branch source, not mainline code.
-- Mainline privileged-function conventions also inspected: `20261108122640_harden_security_definer_search_paths.sql` pins public SECURITY DEFINER functions to `pg_catalog, public, pg_temp`; `0024_restrict_anonymous_role_helper_execution.sql` narrows role-helper ACLs; `0038` restricts the auth-rate-limit SECURITY DEFINER RPC to service_role.
-- Fresh read-only Test migration list on approved project `cullxqklmbdiosibgois` confirms ledger row `20261108224837 / extend_auth_rate_limit_actions` and the existing large ledger. This metadata does not recover the exact SQL body for unmatched rows or choose between divergent source variants.
-- This was source inspection and a read-only migration-list query only. No tests, SQL execution, migration replay, schema/data/Auth/RLS/Storage writes, or authenticated Storage operations were run.
+Fresh read-only Test migration listing on approved project `cullxqklmbdiosibgois` confirms the ledger row `20261107152209 / jmt_academy_remaining_0009_0020` and the previously catalogued migration set. The source map remains on `docs/assignment-audit-implementation-plan-v1`:
+- Map branch head: `ed08328f8de7b22f3d553b61ac30eee6cf8eb4f3`.
+- Map blob: `d4a3249f4aa76b32763172bcaec66e220821b832`.
+- It records 259 ledger rows: 244 with one source blob, four same-name rows with divergent source bodies, and 11 rows without exact filename matches.
+- Candidate consolidated bundle: `setup/jmt-academy-one-shot-db-0009-0020`, file `supabase/JMT_ACADEMY_REMAINING_DATABASE_SETUP_0009_0020.sql`, blob `50be36577e3f6d0d37946d709482df9b14a5f50f`. Its 12 delimited sections match migrations 0009–0020 byte-for-byte after separator removal, but there is no application record proving that this bundle was applied for Test ledger version `20261107152209`.
+- Other semantic candidates in the map are hypotheses only. Four divergent source pairs are explicitly listed there; no current ledger metadata can establish which blob was executed.
+- A search of the available conversation and personal Library files for the bundle/export/application evidence did not find an original SQL export, deployment log or migration-application record. This does not prove the owner lacks it; it means it is not currently available in the connected file context.
 
-**Current PR/check refresh:**
-- 97 branches and 33 open PRs. PR #73, #83, #105 and #106 remain open/draft/unmerged.
-- Exact-head workflows all SUCCESS: #73 head `ed7eda05e944c274511e79205fc446faa8153470` — LMS Quality `46858526382`, CI `46858526386`, Quality `46858526405`; #83 head `bca76f59f8ea153c1b2dfdee548f4df53ccb0c05` — CI `48029440600`, LMS Quality `48029440587`, Quality `48029440690`; #105 head `59b412178efce4c03e217df95cc4c98f6538ad23` — LMS Quality `47782354520`, Quality `47782354537`, CI `47782354542`; #106 head `0049a3da6ec24e4830ba2f9ab324974ad7c73d3b` — local migration-chain audit `47773940860`, CI `47773940664`, LMS Quality `47773940841`, Quality `47773940831`.
-- PR discussion/review timelines for #73, #83, #105 and #106 returned zero comments/review submissions. These automated checks do not establish hosted RLS, Storage, browser/mobile or Production behavior.
+**First concrete action when evidence becomes available:** compare the original owner-held Test SQL export or migration-application record against bundle blob `50be36577e3f6d0d37946d709482df9b14a5f50f` and ledger version `20261107152209`; then repeat that evidence-based reconciliation for the remaining ten unmatched records and four divergent variants. Do not infer applied SQL from names, current schema, branch presence or semantic similarity. Do not rewrite the migration ledger, replay migrations, author/apply assignment-audit SQL, or change hosted schema without resolved provenance and separate explicit execution approval.
 
-**Single next action:** obtain direct owner-held provenance evidence for the 11 unmatched Test migration ledger rows and four divergent same-name SQL variants. First concrete item: evidence tying candidate bundle blob `50be36577e3f6d0d37946d709482df9b14a5f50f` to Test ledger version `20261107152209 / jmt_academy_remaining_0009_0020`; then recover exact SQL/application records for the remaining unmatched rows and identify which divergent blobs were applied. Do not reconstruct by guessing, rewrite the Test ledger, author/apply assignment SQL, or change hosted schema until provenance and separate execution approvals are resolved.
+**This session's verification scope:** fetched all three governing documents from the current documentation branch; refreshed repository branches, main and docs branch heads, PR state/changed files/exact-head workflows/reviews/comments, Render service configuration/deployments, and the approved Test migration list. No application code, SQL, Test/Production data, Auth, RLS, Storage, fixtures, payment configuration or deployment was changed. No automated application tests, pgTAP, hosted role/Storage tests, browser/mobile QA or Production functional tests were run.
 
 ## 5. Pending / unresolved / approval gates
 
