@@ -93,7 +93,8 @@ export async function verifyGitHubEvidence({
 
   async function requestJson(url, expectedPath) {
     const parsed = new URL(url);
-    if (parsed.origin !== apiBase.origin || !parsed.pathname.startsWith(expectedPath)) {
+    if (parsed.origin !== apiBase.origin || parsed.username || parsed.password || parsed.hash ||
+        !(parsed.pathname === expectedPath || (expectedPath.endsWith('/') && parsed.pathname.startsWith(expectedPath)))) {
       throw new Error('GitHub API pagination returned an unexpected URL; verification stopped.');
     }
     let response;
@@ -134,7 +135,8 @@ export async function verifyGitHubEvidence({
       const next = nextLink(response.link);
       if (!next) return values;
       const parsedNext = new URL(next, current);
-      if (parsedNext.origin !== apiBase.origin || !parsedNext.pathname.startsWith(expectedPath)) {
+      if (parsedNext.origin !== apiBase.origin || parsedNext.username || parsedNext.password || parsedNext.hash ||
+          !(parsedNext.pathname === expectedPath || (expectedPath.endsWith('/') && parsedNext.pathname.startsWith(expectedPath)))) {
         throw new Error('GitHub API pagination escaped the expected repository endpoint.');
       }
       current = parsedNext.toString();
