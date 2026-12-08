@@ -2,6 +2,7 @@
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { verifyGitHubEvidence } from './jmt-eirs-github-evidence.mjs';
 
 const SHA_PATTERN = /^[a-f0-9]{40}$/i;
 const CLAIM_TYPES = new Set([
@@ -121,6 +122,15 @@ export function validateEvidenceRecord(record) {
       errors.push('CI evidence requires workflow metadata.');
     } else {
       if (!nonEmptyString(record.workflow.name)) errors.push('workflow.name is required for CI evidence.');
+      if (!Number.isSafeInteger(record.workflow.workflow_id) || record.workflow.workflow_id < 1) {
+        errors.push('workflow.workflow_id must be a positive integer for CI evidence.');
+      }
+      if (!Number.isSafeInteger(record.workflow.run_attempt) || record.workflow.run_attempt < 1) {
+        errors.push('workflow.run_attempt must be a positive integer for CI evidence.');
+      }
+      if (!Number.isInteger(record.pull_request_number) || record.pull_request_number < 1) {
+        errors.push('pull_request_number must be a positive integer for CI evidence.');
+      }
       if (!Number.isSafeInteger(record.workflow.run_id) || record.workflow.run_id < 1) {
         errors.push('workflow.run_id must be a positive integer for CI evidence.');
       }
@@ -227,7 +237,7 @@ async function readLedger(path) {
 
 async function main(argv) {
   if (argv.includes('--help') || argv.includes('-h') || argv.length === 0) {
-    process.stdout.write('Usage:\n  npm run eirs:evidence:validate -- [--ledger path]\n  npm run eirs:evidence:verify -- --claim ID --type TYPE --repo owner/repository --commit SHA [--branch name] [--ledger path] [--now ISO]\n');
+    process.stdout.write('Usage:\n  npm run eirs:evidence:validate -- [--ledger path]\n  npm run eirs:evidence:verify -- --claim ID --type TYPE --repo owner/repository --commit SHA [--branch name] [--ledger path] [--now ISO]\n  npm run eirs:evidence:verify-github -- [--ledger path]\n');
     return 0;
   }
   const command = argv[0];
@@ -235,9 +245,28 @@ async function main(argv) {
     ? new Set(['ledger'])
     : command === 'verify'
       ? new Set(['ledger', 'claim', 'type', 'repo', 'commit', 'branch', 'now'])
-      : new Set();
+      : command === 'verify-github'
+        ? new Set(['ledger'])
+        : new Set();
   if (allowedOptions.size === 0) {
-    process.stderr.write('Unknown command: ' + command + '\n');
+    if (command === 'verify-github') {
+    const result = await verifyGitHubEvidence({
+      ledger,
+      validateLedger,
+      now: new Date().toISOString(),
+    });
+    if (!result.ok) {
+      for (const error of result.errors) process.stderr.write('BLOCKED: ' + error + '\n');
+      return 1;
+    }
+    process.stdout.write(
+      'GITHUB API VERIFIED: ' + result.verifiedCiCount + '/' + result.totalCiCount +
+      ' CI evidence records. Non-CI records not authenticated: ' + result.unverifiedNonCiCount +
+      '. ' + result.note + '\n'
+    );
+    return 0;
+  }
+  process.stderr.write('Unknown command: ' + command + '\n');
     return 2;
   }
   const options = {};
@@ -286,7 +315,7 @@ async function main(argv) {
       for (const error of result.errors) process.stderr.write('BLOCKED: ' + error + '\n');
       return 1;
     }
-    process.stdout.write('CLAIM SUPPORTED: ' + options.claim + ' (' + options.type + ') on ' + options.commit + '.\n');
+    process.stdout.write('CLAIM POLICY SATISFIED (record authenticity not checked): ' + options.claim + ' (' + options.type + ') on ' + options.commit + '.\n');
     return 0;
   }
   process.stderr.write('Unknown command: ' + command + '\n');
