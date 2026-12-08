@@ -234,3 +234,21 @@ Deliverable for this first pass: a cited claim-verification memo and a JMT-speci
 ## 9. Next action
 
 Conduct the first independent primary-source research pass on security/authorization claims, then inspect the relevant JMT source paths and tests read-only. Report only verified facts, uncertainties and proposed tests. Do not implement fixes yet.
+
+
+## 10. First independent research pass — security and authorization (8 December 2026)
+
+Detailed evidence, JMT Test observations, positive controls, privacy findings, primary-source links and the first actor matrix are preserved in [JMT_SECURITY_AUTHORIZATION_RESEARCH_PASS_1_2026-12-08.md](https://github.com/hk1911369-eng/jmtacademy/blob/governance/founder-continuity-v2-clean/docs/JMT_SECURITY_AUTHORIZATION_RESEARCH_PASS_1_2026-12-08.md).
+
+Key corrections:
+- Stanford/ACM CCS 2023 recruited 54 participants and analyzed 47 after exclusions (33 AI-assisted, 14 control); it studied five constrained tasks, not production apps.
+- Veracode's 45% result comes from 80 single-function completion tasks, four languages and four CWEs across 100+ models. It is not a 45% production-app vulnerability rate and does not measure RLS/BOLA.
+- OWASP API Top 10 and ASVS, PostgreSQL policy/function docs and Supabase RLS/views/column grants/Storage docs are the primary control references.
+
+First JMT finding:
+- The Test project's profile SELECT policy lets assigned Teachers/Staff read a student's full profile if any enrollment row exists in their assigned course or the student has a pending payment there. It does not filter enrollment status. The profile includes guardian contact, DOB, blood group and emergency contact; authenticated can SELECT these columns; the student-management page queries and displays them to Teacher/Staff. This is a confirmed broad-access path, but whether it violates the intended academy privacy policy requires an explicit owner-approved field-by-role decision.
+- A public SECURITY DEFINER RPC exposes active Teacher/Staff IDs and full names for published, non-archived courses. Likely intentional; confirm public disclosure.
+- Supabase Security Advisor on Test showed zero critical findings, but warnings for one anon-executable SECURITY DEFINER RPC, 23 authenticated-executable SECURITY DEFINER RPCs, and disabled leaked-password protection. These are review items, not automatically confirmed exploits. No authenticated actor tests were available.
+- Positive control: profile role and `is_active` are not updateable by authenticated users because UPDATE grants are column-limited; the RLS self-update check also preserves role. The 23 RPCs must still be reviewed individually.
+
+**Next research action:** finish per-function review and agree the staff/student-profile privacy contract, then design a Test-only authorization suite. No code/SQL/config changes or Test data reads occurred.
