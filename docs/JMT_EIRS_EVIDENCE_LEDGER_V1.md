@@ -4,7 +4,7 @@
 
 ## Purpose
 
-Prevent a code change, green build or confident statement from being mistaken for proof of a broader quality claim. Each evidence record binds one claim to a repository, exact commit, environment, result, timestamp, artifact/log reference, scope, limitations, expiry and verifier.
+Prevent a code change, green build or confident statement from being mistaken for proof of a broader quality claim. Each evidence record binds one claim to a repository, exact commit, environment class plus a specific environment ID, result, timestamp, artifact/log reference, scope, limitations, expiry and verifier.
 
 The ledger is deliberately conservative:
 - missing evidence is not a pass;
@@ -71,7 +71,7 @@ These are initial operational defaults, not universal scientific constants. Revi
 
 Required fields:
 - evidence_id, claim_id, claim_type
-- repository, exact 40-character commit_sha, branch, optional pull_request_number
+- repository, exact 40-character commit_sha, branch, environment class and specific environment_id, optional pull_request_number
 - workflow name/run_id/check_run_id/check_name for ci-tested evidence
 - command, environment, evidence_class, observed_at, result
 - artifact_ref, scope, limitations, expires_at, verifier
