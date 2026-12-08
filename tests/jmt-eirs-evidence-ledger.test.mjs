@@ -20,6 +20,7 @@ const validEvidence = (overrides = {}) => ({
   repository: 'hk1911369-eng/jmtacademy',
   commit_sha: commit,
   branch: 'feat/jmt-eirs-evidence-ledger',
+  pull_request_number: 108,
   workflow: {
     name: 'Quality checks',
     workflow_id: 411121607,
