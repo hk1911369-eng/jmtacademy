@@ -18,7 +18,7 @@ const validCapsule = () => ({
   },
   scope: {
     allowed_paths: ['scripts/jmt-eirs-preflight.mjs', 'tests/jmt-eirs-preflight.test.mjs', 'package.json', '.jmt/**'],
-    prohibited_paths: ['supabase/**', '.env*', 'render.yaml'],
+    prohibited_paths: ['supabase/**', '.env*', 'render.yaml', 'app/**'],
   },
   risk_level: 'low',
   dependencies: [],
