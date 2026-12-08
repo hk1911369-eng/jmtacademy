@@ -67,7 +67,7 @@ export async function verifyGitHubEvidence({
   } catch {
     return { ok: false, errors: ['GitHub API base URL is invalid.'], records: [], unverifiedNonCiCount: 0 };
   }
-  if (apiBase.protocol !== 'https:' || apiBase.username || apiBase.password || apiBase.search || apiBase.hash) {
+  if (apiBase.protocol !== 'https:' || apiBase.pathname !== '/' || apiBase.username || apiBase.password || apiBase.search || apiBase.hash) {
     return { ok: false, errors: ['GitHub API base URL must be HTTPS without credentials, query or fragment.'], records: [], unverifiedNonCiCount: 0 };
   }
   const base = apiBase.toString().replace(/\/+$/, '');
@@ -99,7 +99,12 @@ export async function verifyGitHubEvidence({
     }
     let response;
     try {
-      response = await fetchImpl(url, { method: 'GET', headers, redirect: 'error' });
+      response = await fetchImpl(url, {
+        method: 'GET',
+        headers,
+        redirect: 'error',
+        signal: AbortSignal.timeout(15_000),
+      });
     } catch {
       throw new Error('GitHub API request was unavailable; network, TLS or redirect failure.');
     }
@@ -207,6 +212,8 @@ export async function verifyGitHubEvidence({
         errors.push('The exact GitHub Actions job/check-run ID was not found in this workflow run.');
       } else {
         if (job.run_id !== runId) errors.push('Job belongs to a different workflow run.');
+        if (job.run_url !== run.url) errors.push('Job API record points to a different workflow run URL.');
+        if (job.run_attempt !== record.workflow.run_attempt) errors.push('Job run attempt does not match the ledger.');
         if (job.head_sha !== sha) errors.push('Job commit SHA does not match the ledger.');
         if (job.head_branch !== record.branch) errors.push('Job branch does not match the ledger.');
         if (job.name !== record.workflow.check_name) errors.push('Job/check name does not match the ledger.');
