@@ -72,7 +72,7 @@ These are initial operational defaults, not universal scientific constants. Revi
 Required fields:
 - evidence_id, claim_id, claim_type
 - repository, exact 40-character commit_sha, branch, environment class and specific environment_id, optional pull_request_number
-- workflow name/run_id/check_run_id/check_name for ci-tested evidence
+- workflow name, immutable workflow_id, run_id, run_attempt, check_run_id and check_name for ci-tested evidence
 - command, environment, evidence_class, observed_at, result
 - artifact_ref, scope, limitations, expires_at, verifier
 
@@ -88,7 +88,15 @@ Verify a claim against a specific commit:
 
     npm run eirs:evidence:verify -- --claim BUILD-001 --type build --repo hk1911369-eng/jmtacademy --commit <40-char-sha> --branch <branch>
 
-The verifier is read-only. It reports whether the recorded evidence meets the local claim policy; it does not mutate the ledger.
+The local verifier is read-only. It reports whether records meet the local claim policy; it does not authenticate them.
+
+Verify every CI record against GitHub's live REST API:
+
+    npm run eirs:evidence:verify-github
+
+This command independently retrieves each workflow run, its jobs and the commit's check-runs. It cross-checks the canonical repository, PR/head branch/commit association, workflow ID/name, run attempt, exact job/check-run IDs, check suite, GitHub Actions app, completed-success conclusions, timestamps and exact job URL. It fails closed on API errors, missing records, mismatches, expired evidence and rate limits. Set `GITHUB_TOKEN` or `GH_TOKEN` in the environment to use an existing read-capable token; never put tokens in command-line arguments or the ledger. Public-repository unauthenticated access may work but is subject to GitHub's lower API rate limit.
+
+The API command authenticates only GitHub-hosted CI metadata. It does not inspect test-log contents, prove test quality, authenticate Test/browser/device/human evidence, or verify cryptographic build provenance. Non-CI records are reported as unauthenticated. GitHub API metadata is not a signed build attestation.
 
 ## Trust boundary — important
 
