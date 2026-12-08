@@ -86,7 +86,11 @@ export function validateCapsule(capsule) {
   if (!capsule.repository || typeof capsule.repository !== 'object') {
     errors.push('repository is required.');
   } else {
-    if (!nonEmptyString(capsule.repository.branch)) errors.push('repository.branch is required.');
+    if (!nonEmptyString(capsule.repository.branch)) {
+      errors.push('repository.branch is required.');
+    } else if (['main', 'master'].includes(capsule.repository.branch.toLowerCase())) {
+      errors.push('repository.branch must be a feature or governance branch; direct main/master work is prohibited.');
+    }
     if (!nonEmptyString(capsule.repository.full_name) || !/^[a-z0-9_.-]+\/[a-z0-9_.-]+$/i.test(capsule.repository.full_name)) {
       errors.push('repository.full_name must identify the owner/repository.');
     }
