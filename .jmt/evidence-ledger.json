@@ -13,7 +13,9 @@
         "name": "CI",
         "run_id": 48128511200,
         "check_run_id": 147697997744,
-        "check_name": "Typecheck, tests and lint"
+        "check_name": "Typecheck, tests and lint",
+        "workflow_id": 411501793,
+        "run_attempt": 1
       },
       "command": "TypeScript check, regression tests (154/154) and ESLint",
       "environment": "ci",
@@ -42,7 +44,9 @@
         "name": "Quality checks",
         "run_id": 48128510994,
         "check_run_id": 147698005470,
-        "check_name": "Test, lint, typecheck and build"
+        "check_name": "Test, lint, typecheck and build",
+        "workflow_id": 411121607,
+        "run_attempt": 1
       },
       "command": "154/154 tests, ESLint, TypeScript, production build and production dependency audit",
       "environment": "ci",
@@ -71,7 +75,9 @@
         "name": "LMS quality checks",
         "run_id": 48128510996,
         "check_run_id": 147698033003,
-        "check_name": "verify"
+        "check_name": "verify",
+        "workflow_id": 409874692,
+        "run_attempt": 1
       },
       "command": "154/154 tests, ESLint, TypeScript, production build and dependency audit",
       "environment": "ci",
@@ -100,7 +106,9 @@
         "name": "CI",
         "run_id": 48130737517,
         "check_run_id": 147705920251,
-        "check_name": "Typecheck, tests and lint"
+        "check_name": "Typecheck, tests and lint",
+        "workflow_id": 411501793,
+        "run_attempt": 1
       },
       "command": "TypeScript check, regression tests (167/167) and ESLint",
       "environment": "ci",
@@ -129,7 +137,9 @@
         "name": "Quality checks",
         "run_id": 48130737142,
         "check_run_id": 147705952281,
-        "check_name": "Test, lint, typecheck and build"
+        "check_name": "Test, lint, typecheck and build",
+        "workflow_id": 411121607,
+        "run_attempt": 1
       },
       "command": "167/167 tests, ESLint, TypeScript, production build and production dependency audit",
       "environment": "ci",
@@ -158,7 +168,9 @@
         "name": "LMS quality checks",
         "run_id": 48130737205,
         "check_run_id": 147706000380,
-        "check_name": "verify"
+        "check_name": "verify",
+        "workflow_id": 409874692,
+        "run_attempt": 1
       },
       "command": "167/167 tests, ESLint, TypeScript, production build and dependency audit",
       "environment": "ci",
