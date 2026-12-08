@@ -249,24 +249,7 @@ async function main(argv) {
         ? new Set(['ledger'])
         : new Set();
   if (allowedOptions.size === 0) {
-    if (command === 'verify-github') {
-    const result = await verifyGitHubEvidence({
-      ledger,
-      validateLedger,
-      now: new Date().toISOString(),
-    });
-    if (!result.ok) {
-      for (const error of result.errors) process.stderr.write('BLOCKED: ' + error + '\n');
-      return 1;
-    }
-    process.stdout.write(
-      'GITHUB API VERIFIED: ' + result.verifiedCiCount + '/' + result.totalCiCount +
-      ' CI evidence records. Non-CI records not authenticated: ' + result.unverifiedNonCiCount +
-      '. ' + result.note + '\n'
-    );
-    return 0;
-  }
-  process.stderr.write('Unknown command: ' + command + '\n');
+    process.stderr.write('Unknown command: ' + command + '\n');
     return 2;
   }
   const options = {};
@@ -292,6 +275,23 @@ async function main(argv) {
     return 1;
   }
 
+  if (command === 'verify-github') {
+    const result = await verifyGitHubEvidence({
+      ledger,
+      validateLedger,
+      now: new Date().toISOString(),
+    });
+    if (!result.ok) {
+      for (const error of result.errors) process.stderr.write('BLOCKED: ' + error + '\n');
+      return 1;
+    }
+    process.stdout.write(
+      'GITHUB API VERIFIED: ' + result.verifiedCiCount + '/' + result.totalCiCount +
+      ' CI evidence records. Non-CI records not authenticated: ' + result.unverifiedNonCiCount +
+      '. ' + result.note + '\n'
+    );
+    return 0;
+  }
   if (command === 'validate') {
     const errors = validateLedger(ledger);
     if (errors.length) {
