@@ -35,7 +35,7 @@ export function validateCapsule(capsule) {
     errors.push('repository is required.');
   } else {
     if (!nonEmptyString(capsule.repository.branch)) errors.push('repository.branch is required.');
-    if (!nonEmptyString(capsule.repository.full_name) || !/^[a-z0-9_.-]+\\/[a-z0-9_.-]+$/i.test(capsule.repository.full_name)) {
+    if (!nonEmptyString(capsule.repository.full_name) || !/^[a-z0-9_.-]+\/[a-z0-9_.-]+$/i.test(capsule.repository.full_name)) {
       errors.push('repository.full_name must identify the owner/repository.');
     }
     if (!SHA_PATTERN.test(capsule.repository.starting_commit ?? '')) {
@@ -106,7 +106,7 @@ function readGitState(cwd) {
   const branch = run(['branch', '--show-current']);
   const head = run(['rev-parse', 'HEAD']);
   const remoteUrl = run(['remote', 'get-url', 'origin']);
-  const remoteMatch = remoteUrl.replace(/\\.git$/i, '').match(/github\\.com[:/]([^/]+\\/[^/]+)$/i);
+  const remoteMatch = remoteUrl.replace(/\.git$/i, '').match(/github\.com[:/]([^/]+\/[^/]+)$/i);
   const repositoryFullName = remoteMatch?.[1] ?? '';
   return { root, branch, head, repositoryFullName, isAncestor: (sha) => {
     try {
