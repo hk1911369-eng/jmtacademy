@@ -83,7 +83,28 @@ At the start of every JMT work session, including a new chat:
 
 ## 4. The single next action (do this first on resume)
 
-**Resolve Test migration provenance using original owner-held evidence; do not implement or apply assignment SQL yet.**
+**Active task: continue Phase 1 of JMT Engineering Intelligence & Reliability System (JMT-EIRS), starting with final review of draft PR #107. Do not merge.**
+
+The owner explicitly reprioritized the work on 8 December 2026: do not rush LMS feature delivery; build permanent mechanisms that compensate for AI context loss, instruction drift, flawed code, weak verification, unsafe tool use, security/UX omissions and poor recovery. The governing architecture is [JMT_ENGINEERING_INTELLIGENCE_RELIABILITY_SYSTEM_V1.md](https://github.com/hk1911369-eng/jmtacademy/blob/governance/founder-continuity-v2-clean/docs/JMT_ENGINEERING_INTELLIGENCE_RELIABILITY_SYSTEM_V1.md).
+
+**Phase 0 inventory:** [JMT_EIRS_PHASE_0_REPOSITORY_INVENTORY_2026-12-08.md](https://github.com/hk1911369-eng/jmtacademy/blob/governance/founder-continuity-v2-clean/docs/JMT_EIRS_PHASE_0_REPOSITORY_INVENTORY_2026-12-08.md). Confirmed in the inspected main repository surface: three overlapping CI workflows; 32 Node test files; no root AGENTS.md; no root or .github PR template; no e2e directory or Playwright declaration in package.json; and main branch API reports protected=false with no required status checks. These are bounded inventory findings, not a full repository audit. No repository settings were changed.
+
+**Phase 1 feature in progress:** draft PR [#107 — JMT EIRS continuity preflight MVP](https://github.com/hk1911369-eng/jmtacademy/pull/107), branch feat/jmt-eirs-continuity-mvp, base main, exact head 30eebdcbb43420839f66cd6aebc7a6ef5a493b25. It adds a JSON task capsule, reusable template, Node-only preflight command and tests. The validator checks required task fields, canonical GitHub origin, expected branch, starting-commit ancestry and changed/staged/unstaged/untracked file paths against explicit allow/prohibit lists. It adds npm run eirs:preflight and has no new dependencies.
+
+**Exact-head verification:** at head 30eebdcbb43420839f66cd6aebc7a6ef5a493b25, GitHub reports SUCCESS for:
+- Test, lint, typecheck and build
+- Typecheck, tests and lint
+- LMS quality verify
+
+An earlier run failed because the test fixture did not list app/** as prohibited while asserting a prohibited-path error. The fixture was corrected, and all three checks passed on the latest exact head. This is CI evidence only; no local clone/browser/device/hosted authorization test was performed. PR #107 remains draft, open and unmerged.
+
+**Next concrete action:** perform a final independent review of PR #107's exact diff and task-capsule edge cases. If clean, keep it draft pending owner review; do not merge or deploy. Then build the next Phase 1 slice: evidence manifest/claim verifier that binds each reported result to an exact commit, workflow run, environment, timestamp and limitations. After that, add a compact root agent instruction map and PR template only after confirming no equivalent nested files exist.
+
+**Safety boundary:** no application UI/business logic, SQL, migration, Test/Production data, Auth, RLS, Storage, payment configuration, secrets, Render settings, deployment or merge was changed in this EIRS work. Existing privacy-policy owner decision and Test migration-provenance blocker remain unresolved and separate. The retired Supabase project jpoxrxjixkcgjqvyyznw remains untouched.
+
+### Preserved blocker detail — Test migration provenance
+
+**This remains an unresolved prerequisite for future assignment-audit SQL. It is not the active task while the owner prioritizes JMT-EIRS.**
 
 Fresh read-only Test migration listing on approved project `cullxqklmbdiosibgois` confirms the ledger row `20261107152209 / jmt_academy_remaining_0009_0020` and the previously catalogued migration set. The source map remains on `docs/assignment-audit-implementation-plan-v1`:
 - Map branch head: `ed08328f8de7b22f3d553b61ac30eee6cf8eb4f3`.
@@ -96,6 +117,8 @@ Fresh read-only Test migration listing on approved project `cullxqklmbdiosibgois
 **First concrete action when evidence becomes available:** compare the original owner-held Test SQL export or migration-application record against bundle blob `50be36577e3f6d0d37946d709482df9b14a5f50f` and ledger version `20261107152209`; then repeat that evidence-based reconciliation for the remaining ten unmatched records and four divergent variants. Do not infer applied SQL from names, current schema, branch presence or semantic similarity. Do not rewrite the migration ledger, replay migrations, author/apply assignment-audit SQL, or change hosted schema without resolved provenance and separate explicit execution approval.
 
 **This session's verification scope (8 December 2026, refreshed after prior handoff):** fetched all three governing documents from the documentation branch; verified current docs branch head `f3d35c7e087fb56af58fc9096ec14f72add244ae`, main `da34ecc404e25a0462570682e95838cbfa4446b7`, 97 branches and 33 open PRs; refreshed focus PR heads, changed paths, exact-head workflows, review/issue-comment counts; read-only queried the approved Test migration ledger; refreshed the three known Render deployment records; searched available conversation/Library files for the original Test SQL export/application record. Search returned older master prompts but no export, SQL dump or application log. PR #83 current head workflows are IN PROGRESS (CI `48116030821`, Quality `48116030890`, LMS Quality `48116031052`); #73/#105/#106 exact-head workflows remain SUCCESS. No app code, SQL, Test/Production data, Auth, RLS, Storage, fixtures, payment configuration or deployment was changed. No automated application tests, pgTAP, hosted role/Storage tests, browser/mobile QA or Production functional tests were run.
+
+
 
 ## 5. Pending / unresolved / approval gates
 
