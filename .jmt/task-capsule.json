@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "task_id": "EIRS-EVIDENCE-001",
+  "created_at": "2026-12-09T00:00:00.000Z",
+  "objective": "Create a versioned evidence ledger and fail-closed claim verifier that prevents unsupported software-quality claims.",
+  "repository": {
+    "full_name": "hk1911369-eng/jmtacademy",
+    "branch": "feat/jmt-eirs-evidence-ledger",
+    "starting_commit": "da34ecc404e25a0462570682e95838cbfa4446b7"
+  },
+  "scope": {
+    "allowed_paths": [
+      ".jmt/task-capsule.json",
+      ".jmt/evidence-ledger.json",
+      "docs/templates/JMT_EVIDENCE_RECORD_TEMPLATE.json",
+      "docs/JMT_EIRS_EVIDENCE_LEDGER_V1.md",
+      "package.json",
+      "scripts/jmt-eirs-evidence-ledger.mjs",
+      "tests/jmt-eirs-evidence-ledger.test.mjs"
+    ],
+    "prohibited_paths": [
+      "supabase/**",
+      ".env*",
+      "render.yaml",
+      "app/**",
+      "lib/**",
+      "components/**",
+      "middleware.ts"
+    ]
+  },
+  "risk_level": "low",
+  "dependencies": [],
+  "acceptance_criteria": [
+    "Evidence records bind claims to repository, exact commit SHA, branch, environment, result, timestamp, artifact, scope, limitations, expiry and verifier.",
+    "Wrong-SHA, stale, future-dated, missing-artifact, missing-environment and malformed evidence cannot satisfy a claim.",
+    "Failed, skipped, flaky, unavailable and inconclusive evidence remain visible and do not satisfy a claim.",
+    "Claim types enforce appropriate evidence classes; build evidence cannot satisfy RLS, accessibility, mobile or Production-observation claims.",
+    "Evidence expiry is bounded by class-specific maximum freshness windows.",
+    "Conflicting latest results at the same timestamp fail closed.",
+    "The tool does not claim to authenticate manual evidence or act as a cryptographic attestation."
+  ],
+  "verification": [
+    "npm test",
+    "npm run lint",
+    "npm run typecheck",
+    "npm run eirs:evidence:validate",
+    "CLI integration tests for validate and verify commands."
+  ],
+  "recovery_plan": "Revert the isolated feature branch; it changes no application behavior, database schema, credentials or Production state.",
+  "resume_instruction": "Read docs/JMT_EIRS_EVIDENCE_LEDGER_V1.md, inspect the exact branch diff, run the EIRS evidence tests and verify the exact-head GitHub checks.",
+  "owner_decisions": []
+}
