@@ -48,26 +48,37 @@ The three inspected workflows do not define CodeQL/SAST, secret scanning, depend
 
 The main branch's tests directory contained 32 Node test files. The project-guardrails suite checks selected business/security contracts, including admin-created courses, student-owned payment submissions, teacher course scoping, browser-source service-role exclusion, payment review behavior, safe redirects, discussion identity/pinning and authentication throttling. These are valuable regression controls, but many are static source assertions; they do not replace live authenticated actor tests, browser journeys, real-device checks or penetration testing.
 
-## 4. EIRS Phase 1 implementation in progress
+## 4. EIRS Phase 1 implementation — continuity and evidence verifier
 
-Draft PR #107: https://github.com/hk1911369-eng/jmtacademy/pull/107  
-Branch: feat/jmt-eirs-continuity-mvp  
-Base: main  
-Scope: developer tooling, JSON task capsule, Node tests and package script only.
+### PR #107 — Continuity preflight MVP
+- Draft PR: https://github.com/hk1911369-eng/jmtacademy/pull/107
+- Branch: \`feat/jmt-eirs-continuity-mvp\`; base: \`main\`
+- Exact head: \`a1010252a64fe373771850957741f4adf8c05798\`
+- Adds a JSON task capsule, reusable template, Node-only preflight command, explicit branch/repository/ancestry/scope checks and real temporary-Git-worktree integration tests.
+- Independent review fixed exact GitHub host parsing, rename path concealment, zero-directory double-star glob semantics and main/master branch rejection.
+- Exact-head CI: CI \`48128511200\`, Quality \`48128510994\`, LMS Quality \`48128510996\` — all SUCCESS; 154/154 tests, zero failures; lint, typecheck, production build and dependency audit passed.
+- Known limits: ignored untracked files are intentionally excluded; symlink target resolution is not enforced; preflight is not a sandbox or permission boundary.
+- Remains open, draft and unmerged.
 
-The initial slice adds:
-- a reusable task-capsule template;
-- required objective, branch, canonical repository, starting commit, risk, allowed/prohibited paths, acceptance criteria, verification, recovery and resume instruction fields;
-- a preflight command that checks the canonical GitHub origin, expected branch, starting-commit ancestry and changed/staged/unstaged/untracked file scope;
-- unit tests and a temporary real-Git-worktree integration test.
+### PR #108 — Evidence Ledger / API-backed Claim Verifier
+- Draft PR: https://github.com/hk1911369-eng/jmtacademy/pull/108
+- Branch: \`feat/jmt-eirs-evidence-ledger\`; base: \`main\`
+- Exact head: \`a1a826e58c59276334e44c96bfbc705a8ba5d7f7\`
+- Adds a versioned JSON ledger, record/task templates, claim-specific evidence policy, freshness validation and Node-only commands for ledger validation and claim-policy checks.
+- CI evidence requires workflow ID/name, run ID/attempt, PR number, exact check-run ID/name, commit SHA, branch, environment, result, timestamp, artifact, scope and limitations.
+- \`npm run eirs:evidence:verify-github\` retrieves workflow runs, jobs and commit check-runs and cross-checks the canonical repository, PR/head/branch/SHA, workflow identity, run attempt, exact job/check IDs, check suite, GitHub Actions app, conclusion, completion timestamp and exact job URL.
+- It fails closed on API/network/rate-limit/pagination errors, missing/mismatched records, stale evidence and non-passing ledger results. Optional token is read from \`GITHUB_TOKEN\` or \`GH_TOKEN\`, never CLI arguments or files.
+- Six stored CI records were manually cross-checked against live GitHub REST data and all matched. The Node verifier has deterministic mocked API tests for all six record identities and adversarial cases; its CLI has not yet been run from a trusted checkout against live GitHub.
+- Exact-head CI: CI \`48135345300\`, Quality \`48135345217\`, LMS Quality \`48135345378\` — all SUCCESS; 183/183 tests, zero failures; lint, typecheck, production build and production dependency audits passed.
+- Critical boundary: API metadata verification does not inspect test logs, prove test quality, authenticate non-CI evidence or verify signed build provenance. It is a developer report, not a CI gate, cryptographic attestation or security boundary.
+- Remains open, draft and unmerged.
 
-**Verification status:** an early exact-head CI run failed because the integration test expected a prohibited-path message while its fixture had not marked that path prohibited. The fixture was corrected. At latest exact PR head 30eebdcbb43420839f66cd6aebc7a6ef5a493b25, all three GitHub checks passed: Test/lint/typecheck/build; typecheck/tests/lint; and LMS quality verify. The EIRS integration test passed against a temporary real Git worktree; the suite reported 150/150 tests passing. The container could not clone GitHub in this session, so no separate local clone run was completed. No app code, database, Auth/RLS/Storage, payment, secret or Production state was changed.
+No new dependencies. No application UI/business logic, database, migrations, Auth/RLS/Storage, payment, student data, secrets, Render configuration or Production state changed in these PRs.
 
 ## 5. Next actions
 
-1. Verify the latest PR #107 exact-head CI result after the test-fixture correction. Fix any genuine defects; do not merge.
-2. Complete the repository instruction-map and PR-template inventory; then implement only if equivalent controls are absent.
-3. Design an evidence manifest that binds each check to commit SHA, workflow run, environment, timestamp and limitations.
-4. Review main branch protection and propose settings for explicit owner approval; do not silently change settings.
-5. Add browser E2E only after selecting a free, maintainable tool and identifying the highest-risk student journeys.
-6. Keep existing migration-provenance, privacy-policy and Test actor-identity blockers separate; EIRS work does not resolve them.
+1. Execute \`npm run eirs:evidence:verify-github\` from a trusted Node 20+ checkout of PR #108's exact branch. Capture the exact output and reconcile any API mismatch; use a read-capable token only if public API rate limits require it.
+2. Investigate signed GitHub Artifact Attestations/SLSA provenance for actual build artifacts. Verify subject digest, source commit, workflow/builder identity and invocation; do not equate a green check with provenance.
+3. Keep PR #107 and #108 draft/unmerged pending owner review. Re-fetch live heads, diffs and exact-head checks before further edits. Do not merge or deploy.
+4. Continue the EIRS harness inventory: context-pack generator design, change/permission gates, independent verification mesh, runtime/performance and recovery. Reuse existing controls; avoid duplicate systems.
+5. Keep the migration-provenance, staff/student privacy-policy and hosted Test actor-identity blockers separate. EIRS does not resolve them.
