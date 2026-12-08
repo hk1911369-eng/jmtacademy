@@ -4,12 +4,13 @@
 
 **Last prepared:** 9 December 2026  
 **Canonical repository:** https://github.com/hk1911369-eng/jmtacademy  
-**Current governance branch:** `governance/founder-continuity-v2-clean`  
-**Active implementation PR:** https://github.com/hk1911369-eng/jmtacademy/pull/107  
-**PR branch:** `feat/jmt-eirs-continuity-mvp`  
-**PR base:** `main`  
-**Last verified PR head:** `30eebdcbb43420839f66cd6aebc7a6ef5a493b25`  
-**PR state at last check:** open, draft, unmerged. Re-check live state before acting.
+**Current governance branch:** \`governance/founder-continuity-v2-clean\`  
+**Active implementation PR:** [#108 — Evidence Ledger / API-backed verifier](https://github.com/hk1911369-eng/jmtacademy/pull/108)  
+**Related implementation PR:** [#107 — Continuity preflight](https://github.com/hk1911369-eng/jmtacademy/pull/107)  
+**PR #108 branch:** \`feat/jmt-eirs-evidence-ledger\`  
+**PR base:** \`main\`  
+**Last verified PR #108 head:** \`a1a826e58c59276334e44c96bfbc705a8ba5d7f7\`  
+**PR #108 state at last check:** open, draft, unmerged. Re-check live state before acting.
 
 ---
 
@@ -33,9 +34,9 @@ Read these files in this order:
 2. `docs/JMT_ENGINEERING_INTELLIGENCE_RELIABILITY_SYSTEM_V1.md`
 3. `docs/JMT_EIRS_PHASE_0_REPOSITORY_INVENTORY_2026-12-08.md`
 4. `docs/JMT_RESILIENCE_AND_HARNESS_RESEARCH_REGISTER_2026-12-08.md`
-5. `docs/JMT_SECURITY_AUTHORIZATION_RESEARCH_PASS_1_2026-12-08.md)
+5. `docs/JMT_SECURITY_AUTHORIZATION_RESEARCH_PASS_1_2026-12-08.md
 6. `docs/JMT_ACADEMY_PROJECT_NORTH_STAR.md`
-7. `docs/JMT_BEST_IN_CLASS_FEATURE_BENCHMARK_STANDARD_2026-11-14.md)
+7. `docs/JMT_BEST_IN_CLASS_FEATURE_BENCHMARK_STANDARD_2026-11-14.md
 8. This file: `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md)
 
 If a path has moved or a file is missing, search the repository; do not invent its contents. Read relevant `AGENTS.md` files at root and nested directories before editing. Check current branch, commit, worktree state, open PRs, latest PR comments/reviews, changed files, exact-head workflow/check results and deployment status as applicable. Trust live repository evidence over this dated snapshot.
@@ -68,42 +69,42 @@ Do not turn these into eight documents only. Build working controls, tests and o
 - Remains open, draft and unmerged. No owner review/comments at last refresh.
 - Known limits: ignored untracked files are intentionally excluded; symlink target resolution is not enforced; preflight is not a security sandbox or permission boundary.
 
-**PR #108 — Evidence Ledger / Claim Verifier MVP**
+**PR #108 — Evidence Ledger / API-backed Claim Verifier**
 - Draft PR: https://github.com/hk1911369-eng/jmtacademy/pull/108
 - Branch: feat/jmt-eirs-evidence-ledger; base: main
-- Exact head: 2c87e18deedb1104e08fa35be8ef89f904474139
+- Exact head: a1a826e58c59276334e44c96bfbc705a8ba5d7f7
 - Adds a versioned JSON evidence ledger, task capsule, reusable template, policy documentation and Node-only validator/claim verifier. No new dependencies.
-- Records bind claim ID/type to repository, exact commit SHA, branch, environment class plus specific environment ID, workflow/run/check-run IDs, command, timestamp, result, artifact/log reference, scope, limitations, expiry and verifier.
+- CI records bind claim ID/type to repository, exact commit SHA, branch, PR number, workflow ID/name, run ID/attempt, exact check-run ID/name, environment class and ID, command, timestamp, result, artifact reference, scope, limitations, expiry and verifier.
 - Claim policy distinguishes build/unit-test/source/security/authorization/RLS/browser/accessibility/mobile/Production-observation/recovery/domain/performance/data-integrity/privacy claims. Stronger claims require stronger evidence classes.
-- Rejects wrong SHA, stale/future evidence, missing artifact/environment, duplicate IDs, unsupported claims, failed/skipped/flaky/unavailable/inconclusive results and conflicting latest timestamps. Expiry is capped by class-specific freshness windows.
-- Six actual GitHub check-run records are stored for PR #107 and PR #108 baseline commits; each includes exact commit/run/check IDs and source link.
-- Exact-head CI: CI 48131419466, Quality 48131419456, LMS Quality 48131419335 — all SUCCESS; 168/168 tests, zero failures; lint, typecheck, production build and dependency audits passed.
+- Rejects wrong SHA, stale/future evidence, missing artifact/environment, duplicate IDs, unsupported claims, failed/skipped/flaky/unavailable/inconclusive results and conflicting latest timestamps.
+- Adds \`npm run eirs:evidence:verify-github\`, which fetches workflow runs, jobs and commit check-runs from GitHub's API and cross-checks repository, PR/head/branch/SHA, workflow ID/name, run attempt, exact job/check IDs, suite, app, conclusion, timestamps and canonical job URL.
+- API failures, rate limits, pagination anomalies, mismatches and expired evidence fail closed. Optional token comes only from \`GITHUB_TOKEN\` or \`GH_TOKEN\`; no secret is stored or printed.
+- Six actual GitHub CI records are stored for PR #107 and PR #108 baseline commits. All six were manually cross-checked against live GitHub REST data and matched.
+- Exact-head CI on a1a826e58c59276334e44c96bfbc705a8ba5d7f7: CI 48135345300, Quality 48135345217, LMS Quality 48135345378 — all SUCCESS; 183/183 tests, zero failures; lint, typecheck, production build and dependency audits passed.
 - Remains open, draft and unmerged. No submitted reviews/comments at latest refresh.
 
 **Critical trust limitation:** the Evidence Ledger validates consistency and policy but does not authenticate manually entered evidence or independently fetch GitHub workflow/check results. It is not a signed attestation, trusted audit trail, security boundary or CI gate. Build success does not prove RLS, accessibility, mobile or Production readiness. Later hardening must independently query GitHub run/check APIs and verify signed artifact attestations/SLSA provenance where available.
 
 ### 4. The next task — proceed in this order
 
-**First: independently review PR #107 and PR #108.**
-- Re-fetch live PR heads and exact diffs; do not assume the recorded SHAs remain current.
-- Check all changed files, tests, task capsules, claim policy and evidence references.
-- Keep both PRs draft and unmerged pending owner review. Do not merge or deploy.
-- Main branch protection was last observed disabled with no required checks; recheck, but do not change repository settings without explicit approval.
+**First: execute the API-backed verifier against live GitHub.**
+- In a trusted Node 20+ checkout of branch \`feat/jmt-eirs-evidence-ledger\`, run \`npm run eirs:evidence:verify-github\`.
+- Use a read-capable \`GITHUB_TOKEN\` or \`GH_TOKEN\` only if unauthenticated public API rate limits are exceeded. Never put a token in command-line arguments or files.
+- Capture the exact output and reconcile any API mismatch. The verifier has deterministic mocked-response tests, including all six stored evidence identities, but its CLI has not yet been executed from a trusted checkout against live GitHub.
+- The six existing records were independently manually cross-checked using GitHub's live workflow-run, jobs and commit check-runs APIs; all repository, PR, SHA, branch, workflow ID/name, attempt, job/check IDs, suite, app, conclusion, timestamp and URL values matched.
 
-**Second: build the API-backed Evidence Verifier.**
-- Fetch the recorded GitHub workflow run and exact check-run IDs from GitHub's API.
-- Verify repository, commit SHA, branch/PR association, workflow/check identity, completed status, conclusion, timestamps and exact artifact/log URL.
-- Reject missing IDs, mismatched commits, cancelled/skipped/failed checks, stale evidence and records from the wrong repository.
-- Keep source-inspected, inferred, unknown, failed and unavailable evidence visibly distinct.
-- Where available, verify GitHub artifact attestations and SLSA provenance; do not imply manual JSON is cryptographically authentic.
-- Keep the verifier as a developer report first. No mandatory CI gate until reviewed.
+**Second: assess signed build provenance.**
+- Investigate GitHub Artifact Attestations and SLSA provenance for the actual workflows/build artifacts.
+- Verify subject digest, source repository/commit, workflow identity, builder identity, invocation and dependencies; do not infer provenance from a green check.
+- Keep this as a developer report. No mandatory CI gate until independently reviewed.
 
 **Third: strengthen the continuity and execution harness.**
-- Reconfirm whether root or nested AGENTS.md files exist before adding a root instruction map.
-- Reconfirm no equivalent PR template exists before adding one.
-- Design a context-pack generator only after mapping authoritative handoff docs and deciding which fields are generated versus owner-authored.
+- Reconfirm root/nested AGENTS.md and PR-template inventory before adding anything.
+- Design a context-pack generator only after mapping authoritative handoff docs and deciding generated versus owner-authored fields.
 
-**Fourth: continue remaining EIRS capabilities** using the architecture and research register. Inventory existing controls before adding new ones. Prefer reuse and integration over duplicate tools.
+**Fourth: continue remaining EIRS capabilities** using the architecture and research register. Inventory existing controls before adding duplicates.
+
+**PR review status:** independent diff/source review of #107 and #108 has been performed. Both remain draft/unmerged; no owner approval or submitted GitHub review exists. Re-fetch exact heads/diffs/checks before any further action.
 
 ### 5. Non-negotiable safety boundaries
 
@@ -159,7 +160,7 @@ Update `docs/CURRENT_WORK_STATE.md` and this resume file when the active branch,
 
 Never write “done”, “secure”, “fixed”, “world-class” or “production-ready” without specifying the evidence level and limitations.
 
-**The first thing to do in a new session is recover live repository state, then independently review PR #107. Do not ask the owner to repeat this prompt or reconstruct the project from chat memory.**
+**The first thing to do in a new session is recover live repository state, then run `npm run eirs:evidence:verify-github` against the live ledger. Re-check PR #107 and #108 only if their heads or diffs have changed. Do not ask the owner to repeat this prompt or reconstruct the project from chat memory.**
 
 ---
 
