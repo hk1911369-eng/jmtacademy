@@ -464,3 +464,25 @@ References:
 - Validate whether current server actions or any other application mutation path uses a service-role client. Ordinary edits must use the authenticated actor session so audit attribution is trustworthy.
 - Confirm the exact grant table and helper-function ACL/search_path design against the repository's latest private-schema conventions before authoring SQL.
 - Hosted Test migration provenance remains unresolved (11 unmatched ledger rows, four divergent variants). No SQL authoring/application or hosted schema change is authorised by this matrix.
+
+## 10. Application mutation-path inspection — 8 December 2026
+
+Current-main source blobs inspected:
+
+- `lib/supabase/server.ts` blob `6a5b68597cd32775c42c2c163c7b302284bf7182`: creates the cookie-backed Supabase SSR client with the public anon key, preserving the user's authenticated session.
+- `app/actions/academic.ts` blob `2beb8062f199ef63e589e76f2a09e1f37170ff38`: the shared `actor()` helper obtains the authenticated user through `auth.getUser()`, reads the profile role, and returns the session-bound SSR client. `createAssignment` writes with that client and sets `created_by` from the authenticated user ID. `submitAssignment` is student-only at the action layer and writes only to `assignment_submissions`.
+- The inspected academic action file contains no assignment UPDATE, DELETE, grant, or revoke action. No application editor/delegation flow currently exists in this file.
+- `lib/supabase-admin.ts` blob `6f982871afb680e669115e78356acf46e91a3756` defines a server-only service-role client helper. It is not imported by the inspected `app/actions/academic.ts`. This does not establish that no other repository path uses it; the GitHub code-search connector returned no indexed matches for `supabaseAdmin` or `SUPABASE_SERVICE_ROLE_KEY`, so repository-wide usage remains unverified.
+- `lib/supabase/public.ts` blob `aa54530ef7b08e9e7ef777d5b7b4d4c6f8598661` creates a public anon client without a user session. It must not be used for authenticated assignment edit/delegation mutations.
+- `actor()` reads the profile role but does not explicitly select `is_active`. The current database `current_role()` helper is active-profile-aware in later migrations, so database RLS must remain authoritative. New application actions should also fail closed for inactive profiles rather than treating the raw profile role alone as sufficient.
+
+### Application implementation constraints
+
+1. Implement edit, grant and revoke actions with the cookie-backed authenticated SSR client, not the service-role helper or public anon client.
+2. Derive actor identity only from `auth.getUser()`; never accept actor, creator, grantor, or role IDs from FormData.
+3. Re-check creator/grantee authorization in PostgreSQL/RLS for every mutation. UI state and TypeScript role checks are not the security boundary.
+4. Explicitly check active-profile status in the action flow for a clear failure path, while retaining the database's active-profile and grant checks as the final authority.
+5. Keep student submission action separate; it must never update `public.assignments`.
+6. Before claiming repository-wide service-role isolation, perform a complete source usage scan or a reliable code-search/index refresh. The current evidence is scoped to the inspected files.
+
+No application code was changed and no runtime tests were executed in this inspection.
