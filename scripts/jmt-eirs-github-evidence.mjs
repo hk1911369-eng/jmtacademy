@@ -26,6 +26,7 @@ function prAssociationMatches(items, record, repository, repositoryApiUrl) {
   return Array.isArray(items) && items.some((item) =>
     item?.number === record.pull_request_number &&
     item?.head?.ref === record.branch &&
+    item?.base?.ref === 'main' &&
     repositoryReferenceMatches(item?.head?.repo, repository, repositoryApiUrl) &&
     repositoryReferenceMatches(item?.base?.repo, repository, repositoryApiUrl)
   );
