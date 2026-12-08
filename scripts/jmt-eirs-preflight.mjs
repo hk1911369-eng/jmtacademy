@@ -17,6 +17,31 @@ function safeRepositoryPath(value) {
   return parts.every((part) => part !== '' && part !== '.' && part !== '..');
 }
 
+export function parseGitHubRepository(remoteUrl) {
+  if (!nonEmptyString(remoteUrl)) return '';
+  const value = remoteUrl.trim();
+  const scp = /^git@github\.com:([^/]+)\/([^/]+?)(?:\.git)?$/i.exec(value);
+  if (scp) return scp[1] + '/' + scp[2];
+
+  let parsed;
+  try {
+    parsed = new URL(value);
+  } catch {
+    return '';
+  }
+  if (!['https:', 'ssh:'].includes(parsed.protocol) ||
+      parsed.hostname.toLowerCase() !== 'github.com' ||
+      parsed.port || parsed.search || parsed.hash) return '';
+  if (parsed.protocol === 'https:' && (parsed.username || parsed.password)) return '';
+  if (parsed.protocol === 'ssh:' && parsed.username && parsed.username.toLowerCase() !== 'git') return '';
+
+  const parts = parsed.pathname.replace(/^\/|\/$/g, '').split('/');
+  if (parts.length !== 2) return '';
+  const owner = parts[0];
+  const repository = parts[1].endsWith('.git') ? parts[1].slice(0, -4) : parts[1];
+  if (!/^[a-z0-9_.-]+$/i.test(owner) || !/^[a-z0-9_.-]+$/i.test(repository)) return '';
+  return owner + '/' + repository;
+}
 
 function matchesPathPattern(filePath, pattern) {
   let expression = '^';
@@ -25,8 +50,13 @@ function matchesPathPattern(filePath, pattern) {
   for (let index = 0; index < pattern.length; index += 1) {
     const character = pattern[index];
     if (character === '*' && pattern[index + 1] === '*') {
-      expression += '.*';
-      index += 1;
+      if (pattern[index + 2] === '/') {
+        expression += '(?:.*/)?';
+        index += 2;
+      } else {
+        expression += '.*';
+        index += 1;
+      }
     } else if (character === '*') {
       expression += '[^/]*';
     } else if (character === '?') {
@@ -142,11 +172,7 @@ function readGitState(cwd, startingCommit) {
   const branch = run(['branch', '--show-current']);
   const head = run(['rev-parse', 'HEAD']);
   const remoteUrl = run(['remote', 'get-url', 'origin']);
-  const hostIndex = remoteUrl.toLowerCase().indexOf('github.com');
-  const remotePath = hostIndex >= 0 ? remoteUrl.slice(hostIndex + 'github.com'.length).replace(/^[:/]/, '') : '';
-  const normalizedRemotePath = remotePath.endsWith('.git') ? remotePath.slice(0, -4) : remotePath;
-  const remoteParts = normalizedRemotePath.split('/');
-  const repositoryFullName = remoteParts.length === 2 ? remoteParts.join('/') : '';
+  const repositoryFullName = parseGitHubRepository(remoteUrl);
 
   const changedFiles = new Set();
   const collectPaths = (args) => {
@@ -155,9 +181,9 @@ function readGitState(cwd, startingCommit) {
       if (filePath) changedFiles.add(filePath);
     }
   };
-  collectPaths(['diff', '--name-only', '-z', startingCommit, head]);
-  collectPaths(['diff', '--name-only', '-z', 'HEAD']);
-  collectPaths(['diff', '--cached', '--name-only', '-z']);
+  collectPaths(['diff', '--name-only', '--no-renames', '-z', startingCommit, head]);
+  collectPaths(['diff', '--name-only', '--no-renames', '-z', 'HEAD']);
+  collectPaths(['diff', '--cached', '--name-only', '--no-renames', '-z']);
   collectPaths(['ls-files', '--others', '--exclude-standard', '-z']);
 
   let startingCommitIsAncestor = false;
