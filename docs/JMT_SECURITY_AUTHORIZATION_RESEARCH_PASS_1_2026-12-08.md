@@ -134,3 +134,20 @@ No actor JWTs or authenticated E2E route were available in this pass. Do not sim
 ## 6. Next action
 
 Before changing anything, finish the per-function review of all 23 authenticated SECURITY DEFINER RPCs and decide the staff/student-profile privacy contract. Then design a safe Test-only authorization suite using owner-authorized accounts/JWTs. Do not apply a migration or change Auth configuration until the owner approves the exact countermeasure and test plan.
+
+
+## 7. SECURITY DEFINER review completion — source/metadata level
+
+The Test project's complete list of 23 authenticated-executable SECURITY DEFINER functions was enumerated and their definitions inspected. This closes the initial source/metadata review, not dynamic authorization verification.
+
+- The 22 non-public helper/RPC functions are not anonymously executable. Their definitions include explicit actor/role checks and relevant ownership, assigned-course, active-paid-enrollment, or Admin checks. Examples include Admin-only payment review/account activation/course archival; student-owned quiz/practice/revision actions; assigned-staff grading, course analytics and lesson moderation; and active paid enrollment checks for learning actions.
+- `current_role()` and `is_staff()` are helper functions returning the caller's active role classification; their authenticated execution is expected.
+- `get_public_course_teachers(uuid)` is the one intentionally anonymous SECURITY DEFINER RPC. It returns only teacher/staff UUID and full name for active staff assigned to a published, non-archived course. Its public nature is a product/privacy decision, not an accidental authorization bypass based on the inspected body.
+- The reviewed functions use `search_path = pg_catalog, public, pg_temp`. The Test project's schema ACL shows anon/authenticated have no CREATE privilege on `public`, reducing object-shadowing exposure from those API roles. Keep fully qualified object references and secure search_path settings as a required invariant.
+- The Supabase advisor's 23 authenticated-function warnings therefore represent a callable privileged-RPC surface requiring ongoing review; they are not 23 confirmed vulnerabilities. Dynamic negative tests are still mandatory.
+- `record_simulation_completion` accepts a client-reported duration and explicitly records `duration_is_client_reported = true`. Treat it as a self-reported event, not proof that a simulation was genuinely completed or that time was spent.
+- No reviewed function body or policy was changed.
+
+## 8. Revised next step
+
+The per-function source/metadata review is complete. The next substantive task is to define the owner-approved staff/student-profile field-access and historical-enrollment policy, then prepare the authorized Test actor matrix. After the owner approves the policy and provides/authorizes suitable Test identities or JWT-based E2E access, run negative tests for cross-course, expired-enrollment, revoked-staff, sensitive-column and RPC access. Do not change RLS, grants, Auth configuration or migrations before that decision and test plan.
