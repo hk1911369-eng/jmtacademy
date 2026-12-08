@@ -282,10 +282,11 @@ function githubApiFixture(record, overrides = {}) {
   const runUrl = 'https://api.github.test/repos/' + owner + '/' + repo + '/actions/runs/' + runId;
   const checkUrl = 'https://api.github.test/repos/' + owner + '/' + repo + '/check-runs/' + checkId;
   const jobUrl = 'https://github.com/' + repository + '/actions/runs/' + runId + '/job/' + checkId;
+  const repositoryApiUrl = 'https://api.github.test/repos/' + owner + '/' + repo;
   const pr = {
     number: prNumber,
-    head: { sha, ref: record.branch, repo: { full_name: repository } },
-    base: { ref: 'main', repo: { full_name: repository } },
+    head: { sha, ref: record.branch, repo: { url: repositoryApiUrl, name: repo } },
+    base: { ref: 'main', repo: { url: repositoryApiUrl, name: repo } },
   };
   const completedAt = record.observed_at;
   const startedAt = new Date(Date.parse(completedAt) - 60_000).toISOString();
