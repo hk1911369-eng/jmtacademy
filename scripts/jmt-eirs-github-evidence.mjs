@@ -162,6 +162,9 @@ export async function verifyGitHubEvidence({
     if (record.repository !== DEFAULT_REPOSITORY) {
       return { evidence_id: record.evidence_id, ok: false, errors: ['Record repository is not the canonical JMT Academy repository.'] };
     }
+    if (record.result !== 'passed') {
+      return { evidence_id: record.evidence_id, ok: false, errors: ['Ledger result is ' + record.result + ', not passed.'] };
+    }
     if (!Number.isInteger(record.pull_request_number) || record.pull_request_number < 1) {
       return { evidence_id: record.evidence_id, ok: false, errors: ['CI evidence must identify its pull request.'] };
     }
