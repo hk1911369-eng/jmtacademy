@@ -9,7 +9,7 @@
 **Related implementation PR:** [#107 — Continuity preflight](https://github.com/hk1911369-eng/jmtacademy/pull/107)  
 **PR #108 branch:** `feat/jmt-eirs-evidence-ledger`  
 **PR base:** `main`  
-**Last verified PR #108 head:** `a1a826e58c59276334e44c96bfbc705a8ba5d7f7`  
+**Last verified PR #108 head:** `4fab2ee2b72e60e6b247487e8259b086fc56eea4`  
 **PR #108 state at last check:** open, draft, unmerged. Re-check live state before acting.
 
 ---
@@ -80,7 +80,7 @@ Do not turn these into eight documents only. Build working controls, tests and o
 - Adds `npm run eirs:evidence:verify-github`, which fetches workflow runs, jobs and commit check-runs from GitHub's API and cross-checks repository, PR/head/branch/SHA, workflow ID/name, run attempt, exact job/check IDs, suite, app, conclusion, timestamps and canonical job URL.
 - API failures, rate limits, pagination anomalies, mismatches and expired evidence fail closed. Optional token comes only from `GITHUB_TOKEN` or `GH_TOKEN`; no secret is stored or printed.
 - Six actual GitHub CI records are stored for PR #107 and PR #108 baseline commits. All six were manually cross-checked against live GitHub REST data and matched.
-- Exact-head CI on a1a826e58c59276334e44c96bfbc705a8ba5d7f7: CI 48135345300, Quality 48135345217, LMS Quality 48135345378 — all SUCCESS; 183/183 tests, zero failures; lint, typecheck, production build and dependency audits passed.
+- Exact-head CI on a1a826e58c59276334e44c96bfbc705a8ba5d7f7: CI 48137869034, Quality 48137869123, LMS Quality 48137869294 — all SUCCESS; 185/185 tests, zero failures; lint, typecheck, production build and dependency audits passed.
 - Remains open, draft and unmerged. No submitted reviews/comments at latest refresh.
 
 **Critical trust limitation:** the Evidence Ledger validates consistency and policy but does not authenticate manually entered evidence or independently fetch GitHub workflow/check results. It is not a signed attestation, trusted audit trail, security boundary or CI gate. Build success does not prove RLS, accessibility, mobile or Production readiness. Later hardening must independently query GitHub run/check APIs and verify signed artifact attestations/SLSA provenance where available.
