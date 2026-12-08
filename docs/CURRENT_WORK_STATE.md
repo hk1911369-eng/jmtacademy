@@ -68,6 +68,14 @@ Relevant open/draft/unmerged PRs and latest heads checked:
 
 Exact-head GitHub Actions queried for these ten PRs: CI, LMS Quality and Quality checks all SUCCESS; PR #106's additional Supabase local migration-chain audit also SUCCESS. These results do not prove hosted Test/Production behavior. PR discussion/review timelines queried for these PRs returned no comments/review submissions. Relevant changed-file lists were inspected for #73, #99, #100, #102, #104, #105, #106 and #83.
 
+**Resume verification refresh — 8 December 2026, later session:**
+- Re-fetched all three mandatory continuity documents from this branch. Handoff blob before this update: `25718d1ff438b4457bc61d26da05d85bdd8fa7ab`; North Star blob `c08f794068c7adb2aa8b1707cd2f2407e4bbff11`; benchmark standard blob `2ecd23094396d502f8bbe5c668602c544d53084e`. Canonical main remains `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`; docs branch before this update was `f2779ac91f72d3bd49f7feebc46ea9cc4ac86890`.
+- PR #83 exact-head checks for `f2779ac91f72d3bd49f7feebc46ea9cc4ac86890` have now completed: CI run `48026167633` SUCCESS; LMS Quality run `48026167627` SUCCESS; Quality run `48026167645` SUCCESS. PR #83 remains open/draft/unmerged. Review submissions and review comments are both empty; no PR issue comments were returned.
+- Render configuration was re-read (read-only): QA `jmtacademy-qa-20261116` is on `feat/student-academic-calendar`, auto-deploy off, URL `https://jmtacademy-qa-20261116.onrender.com`; primary Production `jmtacademy-web` is on `main`, auto-deploy on commit, URL `https://jmtacademy-web.onrender.com`; legacy Production `jmtacademy` is on `main`, auto-deploy after checks, URL `https://sanjay-kumar-chemistry-lms.onrender.com`. All three latest deploy records remain LIVE: QA `88daa1381712b0b0e4fc228e17aed9979c0fe5b5`; both Production services `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`. Duplicate Production footprint and legacy URL remain unresolved. No service settings or deployments were changed.
+- No new application tests, local tests, hosted Test integration tests, browser/mobile QA or Production tests were run in this refresh. The three PR #83 GitHub Actions results above are the only new automated checks verified.
+- The original owner-held SQL export/application evidence was not supplied in this turn. The migration-provenance next action is therefore unchanged; no migration replay or database write was attempted.
+
+
 **Assignment audit plan branch:** `docs/assignment-audit-implementation-plan-v1` now contains the source-only implementation plan and the 259-row migration-ledger map. Latest plan branch commit after this session's map and plan update: see the branch head in GitHub; no PR was opened or merged for that branch.
 
 **Render read-only state:**
