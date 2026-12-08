@@ -3,7 +3,7 @@
 > **This is the one authoritative, replaceable handoff for the active work.**
 > Update this file whenever a meaningful task starts, changes, finishes, is blocked, or a new feature request is accepted. Replace the previous active-task state; do not leave stale “next task” instructions active. Keep durable product requirements in the North Star and benchmark standard, not duplicated here.
 
-**Last updated:** 8 December 2026 (Asia/Dhaka; current-head checks refreshed; assignment audit source-only verification addendum recorded)
+**Last updated:** 8 December 2026 (Asia/Dhaka; Production deployment incident settled; privileged-access source trace completed; Test provenance remains blocked)
 **Canonical repository:** https://github.com/hk1911369-eng/jmtacademy  
 **Branch containing this handoff:** `governance/founder-continuity-v2-clean`
 
@@ -52,7 +52,7 @@ At the start of every JMT work session, including a new chat:
 
 ## 3. Related active PRs, branches and deployments — refreshed 8 December 2026
 
-Repository snapshot: 97 branches; 33 open PRs; main remains `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`. No PR was merged in this session.
+Repository snapshot: 97 branches; 33 open PRs; main is `da34ecc404e25a0462570682e95838cbfa4446b7` (documentation-only inventory commit). No PR was merged in this session.
 
 Relevant open/draft/unmerged PRs and latest heads checked:
 - #65 `8abc8193c726b34518134f4e8cc71847c30a3c38` — public identity/eligibility copy.
@@ -89,16 +89,27 @@ Exact-head GitHub Actions queried for these ten PRs: CI, LMS Quality and Quality
 
 ## 4. The single next action (do this first on resume)
 
-**Operational incident — monitor before further work:** inventory file creation was accidentally committed to main because the create-file operation omitted its branch argument. Commit da34ecc404e25a0462570682e95838cbfa4446b7 changed exactly one file, docs/JMT_ASSIGNMENT_AUDIT_MIGRATION_INVENTORY_2026-12-08.md (158 additions, no deletions). This advanced main from e6c7fb6c66323f1b4493be3bf0a20134026f0f53 and triggered Render auto-deploy. Primary Production jmtacademy-web is LIVE on da34ecc; legacy Production jmtacademy deployment dep-dcbspioae00c73bbqd5g is still build_in_progress at last poll; QA remains unchanged. No rollback or further Production change has been attempted. The same inventory has been copied to the canonical documentation branch in commit a9e50aa58f167e6257d678f1c94762a6be226df7. The main-branch copy remains; do not attempt to delete/revert it without explicit owner approval.
+**Production incident — settled, no remediation performed:** the accidental documentation-only commit `da34ecc404e25a0462570682e95838cbfa4446b7` advanced main from `e6c7fb6c66323f1b4493be3bf0a20134026f0f53` and triggered both Production Render services. Read-only status checks on 8 December confirm:
+- Primary Production `jmtacademy-web`, deployment `dep-dcbsonlg1s2s73eb6jcg`: **LIVE** on `da34ecc404e25a0462570682e95838cbfa4446b7`.
+- Legacy Production `jmtacademy`, deployment `dep-dcbspioae00c73bbqd5g`: **LIVE** on the same commit; finished at `2026-12-08T09:27:05.371037Z`.
+- QA `jmtacademy-qa-20261116`: remains on its separate `feat/student-academic-calendar` branch with auto-deploy off. Its service configuration was read-only checked; prior recorded LIVE commit remains `88daa1381712b0b0e4fc228e17aed9979c0fe5b5`.
+- No rollback, redeploy, service stop/suspend, configuration change or Production mutation was attempted. No application code, SQL migration, secrets or database state changed in the accidental commit. Do not remove/revert the main copy without explicit owner approval.
 
-**Single next action:** monitor the already-triggered legacy Production deployment dep-dcbspioae00c73bbqd5g to a terminal state using read-only Render status checks; verify primary Production remains LIVE on da34ecc and QA remains unchanged. Do not trigger, stop, suspend, roll back or otherwise alter any service. After the deployment state is settled, resume the previously queued source-only trace of service-role client usage and private-schema SECURITY DEFINER conventions.
+**Completed source-only privileged-access trace (8 December 2026):**
+- Enumerated and inspected all 123 TypeScript/JavaScript source files from the current main tree at `da34ecc...`. Matches for `supabase-admin`, `supabaseAdmin`, or `SUPABASE_SERVICE_ROLE_KEY` were confined to `lib/supabase-admin.ts`, `lib/auth-rate-limit.ts`, and a guard assertion in `tests/project-guardrails.test.mjs`. No browser/UI source referenced the service-role secret.
+- `lib/supabase-admin.ts` is marked `server-only`; it reads the server environment key and creates a Supabase client with session persistence and auto-refresh disabled.
+- `lib/auth-rate-limit.ts` is the only application module importing the helper. `app/actions/auth.ts` invokes the limiter for sign-in, sign-up and password-reset actions. The initial `0021` SQL supports sign-in/sign-up; later `0038_atomic_course_assignments_and_password_reset_limit.sql` adds password-reset support and restricts `consume_auth_rate_limit` execution to `service_role`. The source path is internally consistent; no password-reset mismatch remains in current main.
+- Private-schema convention inspected on PR #73 branch `feat/offline-recording-entitlements`, migration `20261126072557_offline_recording_entitlements.sql`: schema usage is granted to authenticated/service_role; RLS-facing helpers `private.can_manage_offline_batch(uuid)` and `private.has_active_offline_recording_entitlement(uuid,uuid)` are `SECURITY DEFINER`, use `SET search_path = ''`, schema-qualify referenced objects, revoke PUBLIC/anon execution and grant only authenticated execution. Trigger-only privileged functions also use empty search_path and revoke execution from PUBLIC/anon/authenticated. The migration is PR-branch source, not mainline code.
+- Mainline privileged-function conventions also inspected: `20261108122640_harden_security_definer_search_paths.sql` pins public SECURITY DEFINER functions to `pg_catalog, public, pg_temp`; `0024_restrict_anonymous_role_helper_execution.sql` narrows role-helper ACLs; `0038` restricts the auth-rate-limit SECURITY DEFINER RPC to service_role.
+- Fresh read-only Test migration list on approved project `cullxqklmbdiosibgois` confirms ledger row `20261108224837 / extend_auth_rate_limit_actions` and the existing large ledger. This metadata does not recover the exact SQL body for unmatched rows or choose between divergent source variants.
+- This was source inspection and a read-only migration-list query only. No tests, SQL execution, migration replay, schema/data/Auth/RLS/Storage writes, or authenticated Storage operations were run.
 
-The source-only project work completed before the incident:
-- Full current-main migration inventory: docs/JMT_ASSIGNMENT_AUDIT_MIGRATION_INVENTORY_2026-12-08.md; 116 SQL files, 39 filename-targeted and 77 remaining. No later main migration was found to replace the public.assignments FOR ALL policy from 0011 or add its due-date audit trigger.
-- Assignment role/operation matrix, acceptance cases, and application mutation-path inspection are documented in docs/JMT_ASSIGNMENT_DEADLINE_AUDIT_IMPLEMENTATION_PLAN_V1.md, plan commit ed08328f8de7b22f3d553b61ac30eee6cf8eb4f3, blob 6df5ef6f720d717f04d1fdc7ca3d093b215a1f53.
-- PR #105 owner-approved rule remains: creator controls; no Admin/Staff role-only override; active Admin/Staff only as explicit edit-only grantees; delete creator-only; Teacher cannot be a grantee but may retain creator rights; student writes stay on assignment_submissions.
+**Current PR/check refresh:**
+- 97 branches and 33 open PRs. PR #73, #83, #105 and #106 remain open/draft/unmerged.
+- Exact-head workflows all SUCCESS: #73 head `ed7eda05e944c274511e79205fc446faa8153470` — LMS Quality `46858526382`, CI `46858526386`, Quality `46858526405`; #83 head `bca76f59f8ea153c1b2dfdee548f4df53ccb0c05` — CI `48029440600`, LMS Quality `48029440587`, Quality `48029440690`; #105 head `59b412178efce4c03e217df95cc4c98f6538ad23` — LMS Quality `47782354520`, Quality `47782354537`, CI `47782354542`; #106 head `0049a3da6ec24e4830ba2f9ab324974ad7c73d3b` — local migration-chain audit `47773940860`, CI `47773940664`, LMS Quality `47773940841`, Quality `47773940831`.
+- PR discussion/review timelines for #73, #83, #105 and #106 returned zero comments/review submissions. These automated checks do not establish hosted RLS, Storage, browser/mobile or Production behavior.
 
-Hosted Test provenance remains unresolved: 11 unmatched migration ledger rows and four divergent filename matches. Do not author/apply SQL, alter hosted Test/Production schema, merge PRs or deploy. No user approval for rollback has been given.
+**Single next action:** obtain direct owner-held provenance evidence for the 11 unmatched Test migration ledger rows and four divergent same-name SQL variants. First concrete item: evidence tying candidate bundle blob `50be36577e3f6d0d37946d709482df9b14a5f50f` to Test ledger version `20261107152209 / jmt_academy_remaining_0009_0020`; then recover exact SQL/application records for the remaining unmatched rows and identify which divergent blobs were applied. Do not reconstruct by guessing, rewrite the Test ledger, author/apply assignment SQL, or change hosted schema until provenance and separate execution approvals are resolved.
 
 ## 5. Pending / unresolved / approval gates
 
@@ -1671,3 +1682,12 @@ This section supersedes the immediately preceding archive-search conclusion only
 - Render QA jmtacademy-qa-20261116 remains LIVE on 88daa1381712b0b0e4fc228e17aed9979c0fe5b5; no QA configuration/deployment change.
 - The inventory was copied to governance/founder-continuity-v2-clean, commit a9e50aa58f167e6257d678f1c94762a6be226df7. The accidental main copy has not been removed. No rollback, deploy trigger, service stop/suspend or configuration change was attempted.
 - Required approval boundary: no rollback or further Production change without explicit owner approval. Next operation is read-only deployment monitoring only.
+
+### Privileged Supabase access and SECURITY DEFINER source trace — 8 December 2026
+
+- Full source tree scan at main `da34ecc404e25a0462570682e95838cbfa4446b7`: 123 TypeScript/JavaScript files fetched and inspected. Only runtime service-role helper definition and caller were `lib/supabase-admin.ts` and `lib/auth-rate-limit.ts`; `tests/project-guardrails.test.mjs` contains assertions. No client/browser source referenced the secret.
+- Verified password-reset support is present in `0038_atomic_course_assignments_and_password_reset_limit.sql`, correcting the earlier two-action function in `0021`. No code change was needed.
+- Inspected offline-recording private helper and trigger ACL/search_path patterns on PR #73 branch, plus mainline hardening migrations `0024`, `0038`, and `20261108122640`. Notes and boundaries are recorded in Section 4.
+- Read-only Test migration list refreshed for approved project `cullxqklmbdiosibgois`; no DB writes. Exact historical SQL provenance remains unresolved: 11 unmatched rows and four divergent variants.
+- No app code or SQL changed. No unit/integration/pgTAP/browser/mobile tests were run. PR exact-head workflows and review timeline results are listed in Section 4.
+- Next task: obtain owner-held source/application evidence for the 11 unmatched ledger rows and four divergent SQL variants, beginning with the 0009–0020 bundle mapping. Keep assignment-audit migration work and hosted execution blocked.
