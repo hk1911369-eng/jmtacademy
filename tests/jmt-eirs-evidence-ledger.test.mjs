@@ -87,6 +87,19 @@ test('rejects expired evidence', () => {
   assert.ok(result.errors.some((error) => error.includes('stale/expired')));
 });
 
+test('caps the maximum freshness window so evidence cannot self-extend indefinitely', () => {
+  const record = validEvidence({ expires_at: '2027-01-01T00:00:00.000Z' });
+  assert.ok(validateEvidenceRecord(record).some((error) => error.includes('maximum freshness window')));
+});
+
+test('blocks conflicting pass/fail evidence with the same latest timestamp', () => {
+  const failed = validEvidence({ evidence_id: 'EVD-FAIL', result: 'failed' });
+  const passed = validEvidence({ evidence_id: 'EVD-PASS', result: 'passed' });
+  const result = verify({ ledger: validLedger([failed, passed]) });
+  assert.equal(result.ok, false);
+  assert.ok(result.errors.some((error) => error.includes('Conflicting results share the latest timestamp')));
+});
+
 for (const outcome of ['failed', 'skipped', 'flaky', 'unavailable', 'inconclusive']) {
   test('does not accept latest evidence with result ' + outcome, () => {
     const ledger = validLedger([validEvidence({ result: outcome })]);
@@ -151,10 +164,12 @@ test('rejects future-dated evidence', () => {
   assert.ok(result.errors.some((error) => error.includes('from the future')));
 });
 
-test('rejects unsupported claim types', () => {
-  const result = verify({ claimType: 'world-class' });
-  assert.equal(result.ok, false);
-  assert.ok(result.errors.some((error) => error.includes('Unsupported claim type')));
+test('rejects unsupported and overbroad claim types', () => {
+  for (const claimType of ['world-class', 'production']) {
+    const result = verify({ claimType });
+    assert.equal(result.ok, false);
+    assert.ok(result.errors.some((error) => error.includes('Unsupported claim type')));
+  }
 });
 
 test('rejects an invalid ledger version', () => {
