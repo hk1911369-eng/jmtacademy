@@ -87,6 +87,93 @@
       ],
       "expires_at": "2026-12-15T18:19:39.000Z",
       "verifier": "GitHub REST check-runs readback; exact head SHA verified"
+    },
+    {
+      "evidence_id": "EVD-PR108-CI-01",
+      "claim_id": "PR108-CI-BASELINE",
+      "claim_type": "build",
+      "repository": "hk1911369-eng/jmtacademy",
+      "commit_sha": "cb81afa008d2491af763c317f318ced5c5da8b70",
+      "branch": "feat/jmt-eirs-evidence-ledger",
+      "pull_request_number": 108,
+      "workflow": {
+        "name": "CI",
+        "run_id": 48130737517,
+        "check_run_id": 147705920251,
+        "check_name": "Typecheck, tests and lint"
+      },
+      "command": "TypeScript check, regression tests (167/167) and ESLint",
+      "environment": "ci",
+      "environment_id": "github-actions:ubuntu-latest:node20",
+      "evidence_class": "ci-tested",
+      "observed_at": "2026-12-08T18:30:09.000Z",
+      "result": "passed",
+      "artifact_ref": "https://github.com/hk1911369-eng/jmtacademy/actions/runs/48130737517/job/147705920251",
+      "scope": "TypeScript check, regression tests (167/167) and ESLint",
+      "limitations": [
+        "Does not establish browser or real-device behavior.",
+        "Does not establish hosted Test authorization/RLS, penetration or Production functional readiness."
+      ],
+      "expires_at": "2026-12-15T18:30:09.000Z",
+      "verifier": "GitHub REST check-runs readback; exact head SHA verified"
+    },
+    {
+      "evidence_id": "EVD-PR108-CI-02",
+      "claim_id": "PR108-CI-BASELINE",
+      "claim_type": "build",
+      "repository": "hk1911369-eng/jmtacademy",
+      "commit_sha": "cb81afa008d2491af763c317f318ced5c5da8b70",
+      "branch": "feat/jmt-eirs-evidence-ledger",
+      "pull_request_number": 108,
+      "workflow": {
+        "name": "Quality checks",
+        "run_id": 48130737142,
+        "check_run_id": 147705952281,
+        "check_name": "Test, lint, typecheck and build"
+      },
+      "command": "167/167 tests, ESLint, TypeScript, production build and production dependency audit",
+      "environment": "ci",
+      "environment_id": "github-actions:ubuntu-latest:node22",
+      "evidence_class": "ci-tested",
+      "observed_at": "2026-12-08T18:31:02.000Z",
+      "result": "passed",
+      "artifact_ref": "https://github.com/hk1911369-eng/jmtacademy/actions/runs/48130737142/job/147705952281",
+      "scope": "167/167 tests, ESLint, TypeScript, production build and production dependency audit",
+      "limitations": [
+        "Does not establish browser or real-device behavior.",
+        "Does not establish hosted Test authorization/RLS, penetration or Production functional readiness."
+      ],
+      "expires_at": "2026-12-15T18:31:02.000Z",
+      "verifier": "GitHub REST check-runs readback; exact head SHA verified"
+    },
+    {
+      "evidence_id": "EVD-PR108-CI-03",
+      "claim_id": "PR108-CI-BASELINE",
+      "claim_type": "build",
+      "repository": "hk1911369-eng/jmtacademy",
+      "commit_sha": "cb81afa008d2491af763c317f318ced5c5da8b70",
+      "branch": "feat/jmt-eirs-evidence-ledger",
+      "pull_request_number": 108,
+      "workflow": {
+        "name": "LMS quality checks",
+        "run_id": 48130737205,
+        "check_run_id": 147706000380,
+        "check_name": "verify"
+      },
+      "command": "167/167 tests, ESLint, TypeScript, production build and dependency audit",
+      "environment": "ci",
+      "environment_id": "github-actions:ubuntu-latest:node22",
+      "evidence_class": "ci-tested",
+      "observed_at": "2026-12-08T18:30:45.000Z",
+      "result": "passed",
+      "artifact_ref": "https://github.com/hk1911369-eng/jmtacademy/actions/runs/48130737205/job/147706000380",
+      "scope": "167/167 tests, ESLint, TypeScript, production build and dependency audit",
+      "limitations": [
+        "Does not establish browser or real-device behavior.",
+        "Does not establish hosted Test authorization/RLS, penetration or Production functional readiness."
+      ],
+      "expires_at": "2026-12-15T18:30:45.000Z",
+      "verifier": "GitHub REST check-runs readback; exact head SHA verified"
     }
   ]
 }
