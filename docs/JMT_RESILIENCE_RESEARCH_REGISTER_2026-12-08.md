@@ -126,3 +126,105 @@ Start with:
 6. Frontend craft, SEO and design system (report domain 3; R-014).
 
 **Current status:** Research workstream opened. No JMT application changes made as part of this workstream. The next session must continue by verifying primary sources and constructing the evidence-backed risk register, then inspect the actual JMT system.
+
+## 9. Independent primary-source research — first pass (8 December 2026)
+
+This is a research checkpoint, not a JMT security audit. The findings below establish standards and mechanisms; they do not establish whether JMT currently violates them.
+
+### Finding RS-001 — Supabase RLS is mandatory on exposed-schema tables
+- **Primary source:** Supabase official RLS documentation: https://supabase.com/docs/guides/database/postgres/row-level-security
+- **Evidence:** Supabase states that RLS must always be enabled on tables in exposed schemas (by default, `public`); raw-SQL-created tables require explicit enablement and appropriate grants. It also documents that `service_role`/secret-key access can bypass RLS, and that `SECURITY DEFINER` runs with its owner's privileges.
+- **Assessment:** Established platform security requirement. A publishable/anon key is not itself an authorization policy. Correctness depends on grants, RLS policies, function ownership/privileges and the actual JWT used for each request.
+- **JMT exposure:** Not re-audited in this research pass. Prior project work has inspected selected tables/functions, but that is not a complete current-schema security assessment.
+- **Countermeasure candidate:** Inventory every exposed table, view, RPC and Storage bucket; record grants, RLS enabled/forced state, policy expressions, function owner, SECURITY DEFINER, search_path and EXECUTE ACL. Build an actor matrix (anonymous, student A/B, teacher, staff, admin) with allow and deny assertions for SELECT/INSERT/UPDATE/DELETE and RPCs.
+- **Acceptance criteria candidate:** Every sensitive object has an explicit documented access contract; anonymous and wrong-owner/wrong-cohort actors are denied; field-level privilege changes cannot be client-forged; all privileged functions have reviewed owner/search_path/EXECUTE ACL; test suite proves both expected allows and expected denials.
+- **Status:** Research established; JMT-wide exposure unverified.
+
+### Finding RS-002 — PostgreSQL permissive RLS policies combine with OR
+- **Primary source:** PostgreSQL 18 CREATE POLICY documentation: https://www.postgresql.org/docs/18/sql-createpolicy.html
+- **Evidence:** Permissive policies are the default and applicable permissive policies are OR-combined. Restrictive policies are AND-combined, but at least one permissive policy must grant access. UPDATE uses `USING` to determine rows that may be targeted and `WITH CHECK` to validate the resulting row; when omitted, the USING expression is reused. UPDATE can also require a SELECT policy.
+- **Assessment:** Established database behavior and a high-value audit trap. Adding a narrow-looking policy does not necessarily narrow access if another permissive policy still grants broader access.
+- **JMT exposure:** Prior assignment-policy review found an older broad `FOR ALL` policy and noted creator-attribution/delete nuances; exact current hosted provenance remains a separate blocker. This makes policy-composition review especially important, but no new vulnerability is asserted here.
+- **Countermeasure candidate:** For each table and operation, compute the complete effective policy expression across all policies, roles and grants. Explicitly inspect UPDATE old-row/new-row constraints, SELECT prerequisites, views and RPC paths. Add negative tests that would fail if any broad policy ORs in unintended access.
+- **Acceptance criteria candidate:** Effective authorization is demonstrably least-privilege for every actor/action pair; adding a new policy cannot silently widen access without a failing regression test and review.
+- **Status:** Mechanism established; JMT-wide exposure unverified.
+
+### Finding RS-003 — API authorization must be object-, property- and function-specific
+- **Primary sources:** OWASP API Security Top 10 2023: https://owasp.org/www-project-api-security/ and https://api-security.owasp.org/editions/2023/en/0x11-t10/
+- **Evidence:** OWASP explicitly identifies Broken Object Level Authorization (BOLA), Broken Object Property Level Authorization (BOPLA), Broken Function Level Authorization (BFLA), unrestricted resource consumption and unrestricted access to sensitive business flows. It says object-level checks are needed in every function that accesses a data source using a user-provided ID.
+- **Assessment:** Established security taxonomy. Authentication (who the caller is) does not prove authorization (which record, field or operation they may access).
+- **JMT exposure:** Not fully mapped yet. JMT's sensitive objects include profiles, guardian data, enrollment/cohort membership, payment/dues, assignments/submissions, results, recordings and staff/admin operations.
+- **Countermeasure candidate:** Create an endpoint/action × role × object-owner × cohort × field × state matrix. Test ID substitution, hidden-field writes (e.g. role, paid, entitlement, owner IDs), direct invocation of privileged server actions and cross-cohort access.
+- **Acceptance criteria candidate:** Student A cannot read or mutate Student B's private records by changing IDs; a student cannot set privileged fields; teacher/staff/admin operations require explicit server-side permission; every denial is tested at the actual API/database boundary.
+- **Status:** Standard established; JMT exposure not yet inspected comprehensively.
+
+### Finding RS-004 — The 45% Veracode statistic is real but bounded
+- **Primary source:** Veracode 2025 GenAI Code Security Report: https://view.ceros.com/veracode/genai-code-security-report2025 and Veracode's report summary https://www.veracode.com/blog/genai-code-security-report/
+- **Evidence:** Veracode reports testing 100+ models across 80 coding tasks and says 45% of generation tasks introduced a detectable known security flaw / failed security tests. The headline is a task-level benchmark result, not a field study of all deployed AI-built products.
+- **Assessment:** Supported within the report's task design. It justifies independent review and security testing of generated code; it does not quantify JMT's probability of compromise or imply that 45% of JMT code is vulnerable.
+- **Countermeasure candidate:** Treat AI-generated code as untrusted until reviewed and tested; apply threat modeling, ASVS requirements, SAST/dependency checks, authorization tests and human review to security-sensitive changes.
+- **Status:** Study result recorded with scope caveat.
+
+### Finding RS-005 — Context degradation is observed; its mechanism is not settled
+- **Primary source:** Chroma Technical Report, “Context Rot: How Increasing Input Tokens Impacts LLM Performance” (14 July 2025): https://www.trychroma.com/research/context-rot
+- **Evidence:** The report evaluates 18 models and finds non-uniform performance as context length increases. In its LongMemEval experiment it compares 306 cleaned questions, full prompts averaging about 113k tokens, and focused prompts averaging about 300 tokens; focused prompts perform better across the tested model families. The report explicitly says it does not explain the mechanism, calls the evaluation non-exhaustive, and notes that input length and task difficulty are often conflated in prior work.
+- **Assessment:** Supported empirical result for these tasks/models. It does not prove a universal n²-attention explanation, nor does it establish a universal 35-minute agent-session failure threshold.
+- **JMT implication:** Short, authoritative handoffs; explicit current-state evidence; task-scoped context; source citations; and fresh verification are rational controls. A handoff reduces context retrieval burden but cannot guarantee perfect continuity.
+- **Countermeasure candidate:** Maintain one concise authoritative handoff plus linked detailed evidence; ask agents to retrieve only task-relevant files; require a pre-change evidence checklist and post-change verification; isolate research from implementation.
+- **Acceptance criteria candidate:** On a standard set of continuation tasks, an agent must correctly identify current branch/head, constraints, blockers and next action from the handoff, and must not invent stale state. Measure errors and omissions rather than assuming a prompt format solves them.
+- **Status:** Supported, with mechanism and generalization caveats.
+
+### Finding RS-006 — Offline/background sync support is not universal
+- **Primary source:** MDN Background Synchronization API: https://developer.mozilla.org/en-US/docs/Web/API/Background_Synchronization_API
+- **Evidence:** MDN labels Background Sync as limited availability / not Baseline because it does not work in some widely used browsers. It lets a service worker defer work until connectivity returns, in supported browsers and secure contexts.
+- **Assessment:** Established compatibility limitation. A PWA cannot assume background sync exists or will always execute promptly.
+- **JMT implication:** Learning continuity and assignment submission cannot depend solely on Background Sync. Users need clear local pending/sent/confirmed states and a foreground retry path.
+- **Countermeasure candidate:** Use durable local outbox where justified, unique operation/idempotency keys, server-side deduplication, retry/backoff, conflict handling, explicit acknowledgement and manual retry. Feature-detect background sync and treat it only as an enhancement.
+- **Acceptance criteria candidate:** Disconnect before submit, during submit, after server commit but before response, and during retry; verify exactly one logical submission, no false “submitted” state, and recoverable user feedback on supported and unsupported browsers.
+- **Status:** Browser limitation established; JMT behavior not inspected in this pass.
+
+### Finding RS-007 — Disaster recovery requires a tested plan, not merely a backup toggle
+- **Primary source:** NIST SP 800-34 Rev. 1, Contingency Planning Guide for Federal Information Systems: https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final
+- **Evidence:** NIST frames contingency planning as evaluating system/operational requirements and priorities, with recovery strategies, plans, testing/training/exercises and maintenance. Its guidance is older (2010) but remains a primary reference for the planning process.
+- **Assessment:** Established planning guidance; not a JMT-specific technical control checklist. Current provider backup capabilities and contractual terms must be checked separately.
+- **JMT implication:** JMT must plan recovery of both database and user-uploaded learning assets, plus secrets/configuration, source code and identity/access. A database restore alone may not restore a usable academy.
+- **Countermeasure candidate:** Define business impact, RPO/RTO, independent backup/export strategy, recovery order, credential escrow/rotation, restore runbook and scheduled restore drills in an isolated environment.
+- **Acceptance criteria candidate:** Demonstrate restoration of database and representative Storage assets into an isolated Test environment; verify referential integrity and login/critical learning flows; record achieved RPO/RTO and missing data.
+- **Status:** Planning principle established; JMT recovery capability not inspected.
+
+### Finding RS-008 — WCAG 2.2 supplies testable accessibility requirements
+- **Primary source:** W3C Recommendation WCAG 2.2 (5 October 2023): https://www.w3.org/TR/WCAG22/
+- **Evidence:** WCAG 2.2 defines testable, technology-neutral success criteria. Level AA includes keyboard operability, no keyboard traps, and reflow without loss of content/functionality at a 320 CSS-pixel viewport (with defined exceptions). W3C advises using the most current WCAG version.
+- **Assessment:** Normative standard, not proof that an automated checker can establish full conformance.
+- **JMT implication:** Test the student and teacher critical journeys, not just the landing page. Bangla text, equations, forms, media controls, dialogs, navigation and validation messages need keyboard, screen-reader and small-viewport checks.
+- **Countermeasure candidate:** Adopt WCAG 2.2 AA as a baseline; combine automated checks with keyboard-only, screen-reader and real-user testing; document exceptions.
+- **Acceptance criteria candidate:** Critical journeys can be completed by keyboard; no focus traps; visible focus; content reflows at 320 CSS px without loss; manual screen-reader review passes agreed tasks.
+- **Status:** Standard established; JMT conformance unverified.
+
+### Finding RS-009 — Core Web Vitals thresholds are field-based percentile targets
+- **Primary sources:** web.dev INP guidance https://web.dev/articles/optimize-inp and threshold rationale https://web.dev/articles/defining-core-web-vitals-thresholds
+- **Evidence:** Google's guidance defines good INP as ≤200 ms, poor as >500 ms, and recommends evaluating the 75th percentile separately for mobile and desktop. The current Core Web Vitals thresholds are LCP ≤2.5 s, INP ≤200 ms and CLS ≤0.1 at the 75th percentile.
+- **Assessment:** Established web performance guidance. It does not validate the report's specific 8–15 second JavaScript parsing estimate or CoreDash device-memory numbers; those require their original dataset and reproducible methodology.
+- **JMT implication:** Measure real JMT pages and key actions on mobile. Lab throttling is useful for diagnosis, but field data is needed to understand actual users.
+- **Countermeasure candidate:** Establish route-level payload budgets after measuring baseline; collect privacy-conscious real-user metrics; test representative low-end Android devices and constrained network profiles; fix largest contributors before arbitrary bundle-size targets.
+- **Acceptance criteria candidate:** Each key route meets CWV good thresholds at p75 for mobile and desktop when field volume permits; lab test cases cover cold load, low CPU, slow network and interaction-heavy workflows.
+- **Status:** Thresholds established; JMT measurements not yet collected.
+
+### Finding RS-010 — Security verification needs an explicit, inspectable standard
+- **Primary sources:** OWASP ASVS 5.0.0 https://asvs.owasp.org/ and OWASP ASVS V16 logging requirements https://github.com/OWASP/ASVS/blob/master/5.0/en/0x25-V16-Security-Logging-and-Error-Handling.md
+- **Evidence:** ASVS 5.0.0 is a framework of security requirements for designing, developing and testing web applications/services. Its logging requirements call for structured metadata, authentication and failed-authorization events, safe handling of sensitive data, and protected logs.
+- **Assessment:** A useful verification catalogue, not an automatic certification and not a substitute for threat modeling or penetration testing.
+- **JMT implication:** Use a selected, justified ASVS level as a checklist baseline; include logging/incident response and avoid logging passwords, tokens or payment secrets.
+- **Countermeasure candidate:** Build a JMT security verification profile by selecting applicable ASVS controls and recording evidence/exceptions. Do not claim “ASVS certified”; OWASP does not certify vendors or products.
+- **Status:** Standard identified; JMT control mapping pending.
+
+## 10. Immediate conclusions from this first pass
+
+1. The highest-leverage risk is authorization correctness across objects, fields, operations and cohorts—not simply whether login works.
+2. Supabase RLS policy composition must be evaluated as a whole. A broad permissive policy can continue to grant access even after a narrow policy is added.
+3. Offline support must be designed around idempotent server operations and explicit acknowledgement; Background Sync is only an optional browser capability.
+4. Recovery must be demonstrated by restoring a usable system, not inferred from the existence of backups.
+5. Accessibility and performance should use recognized measurable standards, then be validated on real JMT journeys/devices.
+6. AI agent continuity should be treated as a controlled evidence-retrieval process, not a promise that a longer prompt or larger context window will solve drift.
+
+**Next research step:** verify remaining primary-source claims on code dependency/supply-chain security, Next.js progressive rendering and data-fetching guidance, security logging/incident response, privacy/data lifecycle, webhook/idempotency patterns, and AI educational evaluation. Then map these findings to the actual JMT repository and approved Test environment. No application code or hosted state has been changed in this workstream.
