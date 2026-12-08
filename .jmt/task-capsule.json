@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "task_id": "EIRS-CONTINUITY-001",
+  "created_at": "2026-12-08T18:00:00.000Z",
+  "objective": "Add a task capsule validator that detects incomplete instructions, unsafe paths, wrong branches and stale repository ancestry.",
+  "repository": {
+    "branch": "feat/jmt-eirs-continuity-mvp",
+    "starting_commit": "da34ecc404e25a0462570682e95838cbfa4446b7"
+  },
+  "scope": {
+    "allowed_paths": [
+      "scripts/jmt-eirs-preflight.mjs",
+      "tests/jmt-eirs-preflight.test.mjs",
+      "docs/templates/JMT_TASK_CAPSULE_TEMPLATE.json",
+      ".jmt/task-capsule.json",
+      "package.json"
+    ],
+    "prohibited_paths": [
+      "supabase/**",
+      ".env*",
+      "render.yaml",
+      "app/**",
+      "lib/**",
+      "components/**"
+    ]
+  },
+  "risk_level": "low",
+  "dependencies": [],
+  "acceptance_criteria": [
+    "Incomplete or malformed task capsules are rejected.",
+    "Wrong-branch, detached-HEAD and rewritten-history states are blocked.",
+    "The validator uses only Node built-ins and has automated tests."
+  ],
+  "verification": [
+    "npm test",
+    "npm run eirs:preflight"
+  ],
+  "recovery_plan": "Revert the isolated feature branch. This task does not change application behavior, database schema, credentials or Production.",
+  "resume_instruction": "Read this capsule and the JMT-EIRS V1 architecture, run npm test and npm run eirs:preflight, then inspect the exact diff before proposing the next slice.",
+  "owner_decisions": []
+}
