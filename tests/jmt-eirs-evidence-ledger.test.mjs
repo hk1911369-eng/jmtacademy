@@ -730,3 +730,24 @@ test('GitHub API verifier accepts a later PR head while preserving the exact wor
   });
   assert.equal(result.ok, true, result.errors.join('; '));
 });
+
+
+test('GitHub API verifier rejects evidence from a PR targeting a non-main base', async () => {
+  const record = validEvidence({
+    pull_request_number: 108,
+    artifact_ref: 'https://github.com/hk1911369-eng/jmtacademy/actions/runs/123/job/456',
+  });
+  const fixture = githubApiFixture(record);
+  const alternateBase = {
+    ...fixture.run.pull_requests[0],
+    base: { ...fixture.run.pull_requests[0].base, ref: 'release' },
+  };
+  fixture.run.pull_requests = [alternateBase];
+  fixture.checks.check_runs[0].pull_requests = [alternateBase];
+  const { fetchImpl } = githubFetchFor(record, fixture);
+  const result = await verifyGitHubEvidence({
+    ledger: validLedger([record]), validateLedger, fetchImpl,
+    apiBaseUrl: 'https://api.github.test', now: '2026-12-09T00:00:00.000Z',
+  });
+  assert.equal(result.ok, false);
+});
