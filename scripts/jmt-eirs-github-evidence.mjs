@@ -18,13 +18,17 @@ function isObject(value) {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
 
-function prAssociationMatches(items, record, repository) {
+function repositoryReferenceMatches(reference, repository, repositoryApiUrl) {
+  return reference?.full_name === repository || reference?.url === repositoryApiUrl;
+}
+
+function prAssociationMatches(items, record, repository, repositoryApiUrl) {
   return Array.isArray(items) && items.some((item) =>
     item?.number === record.pull_request_number &&
     item?.head?.sha === record.commit_sha &&
     item?.head?.ref === record.branch &&
-    item?.head?.repo?.full_name === repository &&
-    item?.base?.repo?.full_name === repository
+    repositoryReferenceMatches(item?.head?.repo, repository, repositoryApiUrl) &&
+    repositoryReferenceMatches(item?.base?.repo, repository, repositoryApiUrl)
   );
 }
 
@@ -175,6 +179,7 @@ export async function verifyGitHubEvidence({
     const runUrl = base + repoPath + '/actions/runs/' + runId;
     const jobsPath = repoPath + '/actions/runs/' + runId + '/jobs';
     const checksPath = repoPath + '/commits/' + sha + '/check-runs';
+    const repositoryApiUrl = base + repoPath;
     const expectedJobUrl = 'https://github.com/' + DEFAULT_REPOSITORY + '/actions/runs/' + runId + '/job/' + checkRunId;
     const expectedCheckRunUrl = base + repoPath + '/check-runs/' + checkRunId;
 
@@ -207,7 +212,7 @@ export async function verifyGitHubEvidence({
         errors.push('Workflow run is not completed successfully.');
       }
       if (run.event !== 'pull_request') errors.push('Workflow run was not triggered by a pull_request event.');
-      if (!prAssociationMatches(run.pull_requests, record, DEFAULT_REPOSITORY)) {
+      if (!prAssociationMatches(run.pull_requests, record, DEFAULT_REPOSITORY, repositoryApiUrl)) {
         errors.push('Workflow run is not associated with the recorded pull request, branch and commit.');
       }
 
@@ -244,7 +249,7 @@ export async function verifyGitHubEvidence({
         if (check.url !== expectedCheckRunUrl) errors.push('Check-run API URL does not match its exact ID.');
         if (check.check_suite?.id !== run.check_suite_id) errors.push('Check run and workflow run belong to different check suites.');
         if (check.app?.slug !== 'github-actions') errors.push('Check run was not created by the GitHub Actions app.');
-        if (!prAssociationMatches(check.pull_requests, record, DEFAULT_REPOSITORY)) {
+        if (!prAssociationMatches(check.pull_requests, record, DEFAULT_REPOSITORY, repositoryApiUrl)) {
           errors.push('Check run is not associated with the recorded pull request, branch and commit.');
         }
         if (!sameTimestamp(check.completed_at, record.observed_at)) {
