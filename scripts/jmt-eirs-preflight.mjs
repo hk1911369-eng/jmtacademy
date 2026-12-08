@@ -96,23 +96,13 @@ function readGitState(cwd) {
   const root = run(['rev-parse', '--show-toplevel']);
   const branch = run(['branch', '--show-current']);
   const head = run(['rev-parse', 'HEAD']);
-  let startingCommitIsAncestor = false;
-  try {
-    execFileSync('git', ['merge-base', '--is-ancestor', 'HEAD_PLACEHOLDER', 'HEAD'], {
-      cwd: root,
-      stdio: 'ignore',
-    });
-  } catch {
-    // The placeholder call is intentionally never used; the actual SHA is checked below.
-  }
   return { root, branch, head, isAncestor: (sha) => {
     try {
       execFileSync('git', ['merge-base', '--is-ancestor', sha, head], { cwd: root, stdio: 'ignore' });
-      startingCommitIsAncestor = true;
+      return true;
     } catch {
-      startingCommitIsAncestor = false;
+      return false;
     }
-    return startingCommitIsAncestor;
   }};
 }
 
