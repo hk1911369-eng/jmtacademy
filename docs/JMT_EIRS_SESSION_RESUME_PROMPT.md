@@ -70,13 +70,13 @@ It adds:
 - expected feature/governance branch enforcement (main/master rejected);
 - starting-commit ancestry/stale-history check;
 - changed-file checks covering committed, staged, unstaged and untracked non-ignored paths;
-- prohibited-path precedence and glob matching, including zero-directory **/ patterns;
+- prohibited-path precedence and glob matching, including zero-directory double-star slash patterns;
 - rename detection disabled during path collection so both removed and added paths are checked;
 - npm run eirs:preflight;
 - Node tests including temporary real-Git-worktree integration tests;
 - no new dependencies.
 
-Independent review found and fixed four defects: substring-based GitHub host matching, rename source-path concealment, incorrect **/ glob behavior for direct children, and acceptance of main/master as task branches.
+Independent review found and fixed four defects: substring-based GitHub host matching, rename source-path concealment, incorrect double-star slash glob behavior for direct children, and acceptance of main/master as task branches.
 
 At exact head a1010252a64fe373771850957741f4adf8c05798, all three GitHub workflows passed:
 - CI run 48128511200 — success;
