@@ -2424,3 +2424,42 @@ No Production change, deployment, merge, migration, secret change, payment activ
 ### Exact next task and first action
 - Task: complete the authenticated QA Storage lifecycle matrix for PR #73, then return to the Learning Experience OS stack (PR #81 benchmark/walkthrough work).
 - First action: finish the isolated QA admin sign-in setup using the new setup handoff for the existing synthetic Test account, then verify the saved session is actually recognised before any authenticated Storage operation. Student-role coverage must use the separate synthetic student profile. Do not treat a visual login screenshot alone as proof that the automation session has persisted.
+
+
+## 91. 8 December 2026 — authenticated QA setup handoff initiated
+
+### Repository and governing-record recovery
+- Canonical repository `hk1911369-eng/jmtacademy` remains public with push/admin permissions on the connected GitHub account; default branch is `main`.
+- Current `main` tip is `da34ecc404e25a0462570682e95838cbfa4446b7` (8 Dec 09:22 UTC), a new commit after the previous handoff's `e6c7fb6` baseline. Its message is `docs: inventory all main migrations for assignment audit`; it is a direct child of the previous baseline. No assumption is made that Production has deployed this new commit.
+- Documentation branch tip is `67a70b544dfc5d80babee568d9b04ac21e79af10` (7 Dec 11:24 UTC), whose parent is `0bab9bd4a3f79a657cc84753ce9d7b5ee75ecac7`. The handoff file fetched before this update had blob `9ae74b805765bb3ddc3c0d589ab2ed29db6af488`.
+- Re-read the current handoff, North Star and benchmark standard from the documentation branch. Their fetched blob IDs at session start: handoff `9ae74b805765bb3ddc3c0d589ab2ed29db6af488`, North Star `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`, benchmark `525c4df279e770b830a66aa46975790d16d0462e`. Section 90 remains the active task checkpoint.
+
+### Live PR evidence
+- PR #73 remains open/draft/unmerged/mergeable: head `ed7eda05e944c274511e79205fc446faa8153470`, base `feat/student-academic-calendar`, 19 commits, 14 files. Its 14 changed paths were fetched; discussion comments, submitted reviews and review threads each returned zero.
+- PR #73 exact-head workflow runs remain historical completed-success results: CI `46858526386`, LMS Quality `46858526382`, Quality `46858526405`. No workflow run was started in this session; combined commit-status endpoint returned no status entries. Do not represent these as fresh tests.
+- PR #81 remains open/draft/unmerged, head `0ad17e900f356df45608ebf3c631060029edfbd1`, one changed file, benchmark/research document only. PR #83 is also open/draft/unmerged and contains the newer governance/continuity system; latest PR search also surfaced #104, #105 and #106 among the active drafts. No PR was merged or retargeted.
+- Repository branch search returned a long branch inventory including the existing docs branch, `feat/offline-recording-entitlements`, `feat/jmt-learning-experience-os-first-pass`, `feat/student-today-next-action` and numerous prior audit/validation branches. The search result cursor indicates the enumeration is paginated; it is not claimed to be a complete branch census.
+
+### Authenticated QA setup attempt
+- Read-only TinyFish profile inventory found four existing isolated/default browser profiles, none with `jmtacademy-qa-20261116.onrender.com` recorded in `signed_in_sites`. This confirms the automation browser still has no saved QA sign-in; it does not prove the owner's interactive browser is signed out.
+- Initiated a manual setup handoff for the existing isolated QA admin browser context at the QA login page. The setup tool returned a one-time sign-in handoff link to the owner. It has not been completed or saved yet; no login was performed by the automation.
+- No password, JWT, service-role key or other credential was requested or exposed. No synthetic account was created, no Auth configuration changed, no Storage object/metadata was written, and no authentication or access control was bypassed.
+
+### Supabase / Storage and benchmark
+- Supabase project listing confirms JMT Test `cullxqklmbdiosibgois` is `ACTIVE_HEALTHY`. The legacy project `jpoxrxjixkcgjqvyyznw` appeared only in the list response; no project-specific call was made against it.
+- Connector inventory still offers no Auth session creation and no Storage object upload/download/signed-URL operation. Therefore effective project-wide upload ceiling, upload/metadata ordering, eligible GET/Range, negative entitlement matrix, signed URL expiry, browser/CDN cache and interrupted TUS recovery remain NOT VERIFIED in this session.
+- Fresh official Supabase documentation research: resumable TUS is recommended above 6 MB or on unstable networks; TUS requests are policy-checked on each POST/PATCH/DELETE and at completion for user JWT uploads; abandoned partial uploads are automatically cleaned up; a resumable URL can remain valid up to 24 hours. Sources: https://supabase.com/docs/guides/storage/uploads/resumable-uploads and https://supabase.com/docs/guides/storage/uploads/faq.
+- Signed download URLs skip per-request RLS checks after issuance; a single signed URL cannot be revoked individually. Authenticated endpoint responses can be served from browser/CDN caches after entitlement removal, and CDN purge can take up to 60 seconds; browser cache is separate. Sources: https://supabase.com/docs/guides/storage/security/access-control, https://supabase.com/kb/troubleshooting/storage-private-bucket-files-still-accessible-after-remove-access-or-logout and https://supabase.com/docs/guides/storage/security/signing-keys.
+- No migration, fixture, index or bucket work was repeated. The two approved migrations and all ten FK indexes remain previously completed evidence from Sections 89–90.
+
+### Deployment / workspace limitation
+- GitHub now shows `main` at `da34ecc`, newer than the Production SHA recorded in Section 90. This session did not refresh Render service metadata because the connected Render account had no workspace selected; the connector explicitly requires the owner to choose a workspace. No Render resource was changed. Previously recorded Production/QA deployment SHAs are therefore historical, not freshly reconfirmed for this session.
+
+### Tests, failures and safety
+- PASS: repository/default-branch metadata read; documentation branch and governing files fetched; PR #73 diff inventory/discussion/review/thread state fetched; exact-head workflow history read; Supabase project listing; browser-profile sign-in-state inventory; manual QA setup handoff created.
+- NOT RUN: local tests/build, fresh GitHub Actions, authenticated QA browser journey, hosted Storage upload/download/Range/signed-link/cache/TUS tests, Render health/deployment refresh.
+- BLOCKED: owner must complete the manual QA admin sign-in handoff and save the browser context; then the automation must independently verify the saved sign-in before using it. A separate synthetic student session is still required for student-side entitlement tests. Render workspace selection is also required for a fresh deployment metadata read.
+- No code, migrations, database data, Storage objects, PR metadata, secrets, payments, Production settings or deployments changed. No merge/release occurred. The 26 November Test-only migration approval is not reused for any new migration.
+
+### Single next action
+- Owner: complete the QA admin sign-in handoff provided in this session and save the browser context. First automation action after it is saved: inspect the isolated QA browser state and prove the session is authenticated as the synthetic admin without exposing credentials; then separately set up/verify the synthetic student profile. Only then begin the hosted Storage lifecycle matrix. Keep PR #73 draft/unmerged; after Storage evidence, return to PR #81 / Learning Experience OS.
