@@ -89,15 +89,16 @@ Exact-head GitHub Actions queried for these ten PRs: CI, LMS Quality and Quality
 
 ## 4. The single next action (do this first on resume)
 
-**Completed:** the full current-main migration-history scan and the assignment authorization matrix are now documented. Full 116-file migration inventory: docs/JMT_ASSIGNMENT_AUDIT_MIGRATION_INVENTORY_2026-12-08.md, commit da34ecc404e25a0462570682e95838cbfa4446b7. The role/operation matrix and app mutation-path findings are in docs/JMT_ASSIGNMENT_DEADLINE_AUDIT_IMPLEMENTATION_PLAN_V1.md, latest plan commit ed08328f8de7b22f3d553b61ac30eee6cf8eb4f3, blob 6df5ef6f720d717f04d1fdc7ca3d093b215a1f53.
+**Operational incident — monitor before further work:** inventory file creation was accidentally committed to main because the create-file operation omitted its branch argument. Commit da34ecc404e25a0462570682e95838cbfa4446b7 changed exactly one file, docs/JMT_ASSIGNMENT_AUDIT_MIGRATION_INVENTORY_2026-12-08.md (158 additions, no deletions). This advanced main from e6c7fb6c66323f1b4493be3bf0a20134026f0f53 and triggered Render auto-deploy. Primary Production jmtacademy-web is LIVE on da34ecc; legacy Production jmtacademy deployment dep-dcbspioae00c73bbqd5g is still build_in_progress at last poll; QA remains unchanged. No rollback or further Production change has been attempted. The same inventory has been copied to the canonical documentation branch in commit a9e50aa58f167e6257d678f1c94762a6be226df7. The main-branch copy remains; do not attempt to delete/revert it without explicit owner approval.
 
-**Single next action:** complete a repository-wide source-only trace of privileged Supabase client usage and the narrow SECURITY DEFINER/private-schema helper conventions before any SQL is authored. First concrete action: enumerate all current-main TypeScript/JavaScript source files that import or reference lib/supabase-admin.ts, supabaseAdmin, or SUPABASE_SERVICE_ROLE_KEY; verify each usage's caller and purpose, then inspect the exact private-schema helper ACL/search_path conventions used by the offline-recording and other privileged database functions. The GitHub code-search connector returned no indexed matches, which is inconclusive; do not treat that as proof of no service-role usages.
+**Single next action:** monitor the already-triggered legacy Production deployment dep-dcbspioae00c73bbqd5g to a terminal state using read-only Render status checks; verify primary Production remains LIVE on da34ecc and QA remains unchanged. Do not trigger, stop, suspend, roll back or otherwise alter any service. After the deployment state is settled, resume the previously queued source-only trace of service-role client usage and private-schema SECURITY DEFINER conventions.
 
-The assignment matrix now follows PR #105's explicit owner decision: creator is the authority; Admin role alone is not an override; only explicitly delegated active Admin/Staff can edit one assignment; delegated editors cannot delete, re-delegate, or move course; delete is creator-only; Teacher is excluded as a delegation target but a Teacher who created the assignment retains creator rights. Course-assigned Teacher/Staff may create their own assignments under existing rules but cannot edit another creator's row without an explicit grant. Students submit only through assignment_submissions.
+The source-only project work completed before the incident:
+- Full current-main migration inventory: docs/JMT_ASSIGNMENT_AUDIT_MIGRATION_INVENTORY_2026-12-08.md; 116 SQL files, 39 filename-targeted and 77 remaining. No later main migration was found to replace the public.assignments FOR ALL policy from 0011 or add its due-date audit trigger.
+- Assignment role/operation matrix, acceptance cases, and application mutation-path inspection are documented in docs/JMT_ASSIGNMENT_DEADLINE_AUDIT_IMPLEMENTATION_PLAN_V1.md, plan commit ed08328f8de7b22f3d553b61ac30eee6cf8eb4f3, blob 6df5ef6f720d717f04d1fdc7ca3d093b215a1f53.
+- PR #105 owner-approved rule remains: creator controls; no Admin/Staff role-only override; active Admin/Staff only as explicit edit-only grantees; delete creator-only; Teacher cannot be a grantee but may retain creator rights; student writes stay on assignment_submissions.
 
-The 116-file main-source scan found no later migration replacing the public.assignments broad FOR ALL policy from 0011_academic_operations.sql or adding a due-date audit trigger for that table. This resolves repository source lineage only, not hosted Test migration provenance. The Test migration ledger still has 11 unmatched names and four divergent filename matches; the consolidated 0009–0020 bundle remains only a candidate for Test ledger version 20261107152209, not proven application evidence.
-
-Do not author/apply SQL, change the Test migration ledger, modify hosted Test/Production schema, merge PRs or deploy until the provenance and owner-authorised execution gates are resolved.
+Hosted Test provenance remains unresolved: 11 unmatched migration ledger rows and four divergent filename matches. Do not author/apply SQL, alter hosted Test/Production schema, merge PRs or deploy. No user approval for rollback has been given.
 
 ## 5. Pending / unresolved / approval gates
 
@@ -1658,3 +1659,15 @@ This section supersedes the immediately preceding archive-search conclusion only
 - lib/supabase-admin.ts defines a server-only service-role helper; it was not imported by the inspected academic action file. A connector code search returned no indexed usages, which is inconclusive; full repository usage trace remains next.
 - No app code was changed. No tests or runtime execution were run. No SQL was authored/applied, no Test/Production DB operation, no merge/deploy, no secrets exposed.
 - Official implementation mechanics reviewed: Supabase RLS guidance recommends operation-specific policies, pgTAP allow/deny assertions and warns UPDATE needs SELECT policy; PostgreSQL CREATE POLICY docs explain USING/WITH CHECK and permissive-policy OR composition. These mechanics are now recorded in the plan with official references.
+
+
+### Production auto-deploy incident — 8 December 2026
+
+- Operational error: the GitHub create-file operation for the migration inventory omitted the target branch and therefore committed directly to default branch main. This was not intended; the owner had not approved a Production release/deployment.
+- Commit da34ecc404e25a0462570682e95838cbfa4446b7 changed exactly one file: docs/JMT_ASSIGNMENT_AUDIT_MIGRATION_INVENTORY_2026-12-08.md (+158 lines, zero deletions). No application code, SQL migration, secret, configuration or database state changed in that commit.
+- Main advanced from e6c7fb6c66323f1b4493be3bf0a20134026f0f53 to da34ecc404e25a0462570682e95838cbfa4446b7.
+- Render primary Production service jmtacademy-web (service srv-dbs2jbm7bikc73ee5c10, auto-deploy yes) deployed da34ecc and reports LIVE; prior e6c7fb6 deployment is deactivated.
+- Render legacy Production service jmtacademy (service srv-dbn8v2hsrm7s738nntrg, auto-deploy yes) started deployment dep-dcbspioae00c73bbqd5g for da34ecc and remained build_in_progress at last read-only poll.
+- Render QA jmtacademy-qa-20261116 remains LIVE on 88daa1381712b0b0e4fc228e17aed9979c0fe5b5; no QA configuration/deployment change.
+- The inventory was copied to governance/founder-continuity-v2-clean, commit a9e50aa58f167e6257d678f1c94762a6be226df7. The accidental main copy has not been removed. No rollback, deploy trigger, service stop/suspend or configuration change was attempted.
+- Required approval boundary: no rollback or further Production change without explicit owner approval. Next operation is read-only deployment monitoring only.
