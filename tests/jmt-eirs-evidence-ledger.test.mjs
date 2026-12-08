@@ -660,7 +660,7 @@ test('GitHub API verifier rejects job attempt, run URL and check PR mismatches',
   }
 });
 
-test('GitHub API verifier independently checks all six stored real CI record identities', async () => {
+test('GitHub API verifier independently checks all nine stored real CI record identities', async () => {
   const ledgerPath = new URL('../.jmt/evidence-ledger.json', import.meta.url);
   const ledger = JSON.parse(await readFile(ledgerPath, 'utf8'));
   const fixtures = new Map(ledger.records.map((record) => [
@@ -689,8 +689,8 @@ test('GitHub API verifier independently checks all six stored real CI record ide
     now: '2026-12-09T19:00:00.000Z',
   });
   assert.equal(result.ok, true, result.errors.join('; '));
-  assert.equal(result.verifiedCiCount, 6);
-  assert.equal(result.totalCiCount, 6);
+  assert.equal(result.verifiedCiCount, 9);
+  assert.equal(result.totalCiCount, 9);
 });
 
 
