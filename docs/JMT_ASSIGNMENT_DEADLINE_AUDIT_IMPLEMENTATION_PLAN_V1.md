@@ -385,3 +385,27 @@ A filename-filtered pass over 39 current-main migration files covering assignmen
 - The targeted 39-file pass found no later migration explicitly replacing the parent public.assignments management policy. This is not a claim that all 116 SQL files have been exhaustively content-scanned; the remaining generic-name migrations still require the complete inventory pass before implementation.
 
 The current source picture therefore remains: public.assignments is created and governed by the broad 0011 FOR ALL policy, with 0027's caller-context wrappers and no later explicit replacement found in the targeted pass; 0049 modifies only student submissions. Confirm the complete chain before writing a migration.
+
+## 8. Complete current-main migration scan — 8 December 2026
+
+The complete migration inventory is recorded in `docs/JMT_ASSIGNMENT_AUDIT_MIGRATION_INVENTORY_2026-12-08.md` (creation commit `da34ecc404e25a0462570682e95838cbfa4446b7`). It records all 116 migration paths and Git blob SHAs at main `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`: 39 filename-targeted migrations and 77 remaining migrations. All 116 were fetched and inspected for assignment, audit-log, role, active-profile, policy, submission, and auth-related source effects.
+
+### 8.1 Final lineage result
+
+- No later migration in this complete 116-file current-main snapshot was found to replace the `public.assignments` management policy created by `0011_academic_operations.sql`.
+- No later migration was found to add a deadline-change audit trigger for `public.assignments`.
+- `0027_optimize_rls_auth_initplans.sql` rewrites stable auth/helper calls in policy expressions; it does not create creator/delegate assignment authorization.
+- `0049_student_submission_role_guards.sql` hardens student submission policy only, not parent assignment management.
+- `20261108221907_audit_and_scope_teacher_revision_assignments.sql` audits the distinct teacher revision-assignment workflow, not `public.assignments`.
+- `20261110251000_fix_practical_assignment_publication_timestamp_integrity.sql` applies to the separate `lab_practical_assignments` table/workflow.
+- Later Learning OS migrations contain many `current_role()` guards for student/staff workflows, but no matching parent-assignment management or audit-log change was identified.
+
+### 8.2 Implementation consequences
+
+The implementation plan can now treat the current-main source lineage for `public.assignments` as resolved at the repository snapshot level. It must still treat hosted Test schema/provenance as unresolved. Before implementation, the remaining source design work is to specify the exact operation matrix and policy behavior for: Admin create/update/delete; creator update/delete; explicitly delegated active Staff update; non-owner Staff denial; Teacher denial unless separately authorised by a future product decision; student read of published active-course assignments; and student submission-only writes. Preserve creator SELECT visibility so PostgreSQL's UPDATE RLS prerequisite is satisfied. The deadline audit trigger must reject missing `auth.uid()`, write only trusted assignment/course IDs and old/new deadline values, and remain inaccessible to client roles.
+
+The Test migration ledger still has 11 unmatched rows and four divergent matches. The current-main source scan does not prove which exact SQL was applied to Test, and does not justify migration replay or hosted schema changes. Do not author/apply the migration until owner-held provenance evidence or a separately approved, verified schema-reconciliation path resolves that gap.
+
+### 8.3 Verification boundary
+
+This was Git-source inspection only. No local tests, SQL parser/pgTAP tests, Supabase Test/Production queries or writes, migration replay, application tests, browser/mobile QA, merge, or deployment occurred. The successful PR #106 local migration-chain workflow remains its previously documented disposable-copy check with compatibility shims; it is not hosted migration provenance evidence.
