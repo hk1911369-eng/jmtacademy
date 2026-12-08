@@ -63,13 +63,13 @@ The main branch's tests directory contained 32 Node test files. The project-guar
 ### PR #108 — Evidence Ledger / API-backed Claim Verifier
 - Draft PR: https://github.com/hk1911369-eng/jmtacademy/pull/108
 - Branch: `feat/jmt-eirs-evidence-ledger`; base: `main`
-- Exact head: `a1a826e58c59276334e44c96bfbc705a8ba5d7f7`
+- Exact head: `4fab2ee2b72e60e6b247487e8259b086fc56eea4`
 - Adds a versioned JSON ledger, record/task templates, claim-specific evidence policy, freshness validation and Node-only commands for ledger validation and claim-policy checks.
 - CI evidence requires workflow ID/name, run ID/attempt, PR number, exact check-run ID/name, commit SHA, branch, environment, result, timestamp, artifact, scope and limitations.
 - `npm run eirs:evidence:verify-github` retrieves workflow runs, jobs and commit check-runs and cross-checks the canonical repository, PR/head/branch/SHA, workflow identity, run attempt, exact job/check IDs, check suite, GitHub Actions app, conclusion, completion timestamp and exact job URL.
 - It fails closed on API/network/rate-limit/pagination errors, missing/mismatched records, stale evidence and non-passing ledger results. Optional token is read from `GITHUB_TOKEN` or `GH_TOKEN`, never CLI arguments or files.
-- Six stored CI records were manually cross-checked against live GitHub REST data and all matched. The Node verifier has deterministic mocked API tests for all six record identities and adversarial cases; its CLI has not yet been run from a trusted checkout against live GitHub.
-- Exact-head CI: CI `48135345300`, Quality `48135345217`, LMS Quality `48135345378` — all SUCCESS; 183/183 tests, zero failures; lint, typecheck, production build and production dependency audits passed.
+- Six stored CI records were manually cross-checked against live GitHub REST data and all matched. The check accounts for GitHub PR objects reflecting a newer head than an older run; the exact historical SHA is verified on the run, job and check-run. The Node verifier has deterministic mocked API tests for all six record identities and adversarial cases. Its CLI has not yet been run from a trusted checkout because this container could not resolve github.com.
+- Exact-head CI: CI `48137869034`, Quality `48137869123`, LMS Quality `48137869294` — all SUCCESS; 185/185 tests, zero failures; lint, typecheck, production build and production dependency audits passed.
 - Critical boundary: API metadata verification does not inspect test logs, prove test quality, authenticate non-CI evidence or verify signed build provenance. It is a developer report, not a CI gate, cryptographic attestation or security boundary.
 - Remains open, draft and unmerged.
 
