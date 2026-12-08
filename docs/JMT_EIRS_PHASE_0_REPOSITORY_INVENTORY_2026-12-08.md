@@ -61,7 +61,7 @@ The initial slice adds:
 - a preflight command that checks the canonical GitHub origin, expected branch, starting-commit ancestry and changed/staged/unstaged/untracked file scope;
 - unit tests and a temporary real-Git-worktree integration test.
 
-**Verification status:** an early exact-head CI run failed because the integration test expected a prohibited-path message while its fixture had not marked that path prohibited. The fixture was corrected. The latest PR head must be checked again; do not call the feature passed until exact-head CI is green. The container could not clone GitHub in this session, so no independent local run was completed. No app code, database, Auth/RLS/Storage, payment, secret or Production state was changed.
+**Verification status:** an early exact-head CI run failed because the integration test expected a prohibited-path message while its fixture had not marked that path prohibited. The fixture was corrected. At latest exact PR head 30eebdcbb43420839f66cd6aebc7a6ef5a493b25, all three GitHub checks passed: Test/lint/typecheck/build; typecheck/tests/lint; and LMS quality verify. The EIRS integration test passed against a temporary real Git worktree; the suite reported 150/150 tests passing. The container could not clone GitHub in this session, so no separate local clone run was completed. No app code, database, Auth/RLS/Storage, payment, secret or Production state was changed.
 
 ## 5. Next actions
 
