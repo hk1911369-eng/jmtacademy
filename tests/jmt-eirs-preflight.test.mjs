@@ -48,6 +48,14 @@ test('rejects unsafe paths that escape the repository', () => {
   assert.ok(validateCapsule(capsule).some((error) => error.includes('unsafe path')));
 });
 
+test('rejects task capsules that target protected default branches', () => {
+  const capsule = validCapsule();
+  capsule.repository.branch = 'main';
+  assert.ok(validateCapsule(capsule).some((error) => error.includes('direct main/master work is prohibited')));
+  capsule.repository.branch = 'master';
+  assert.ok(validateCapsule(capsule).some((error) => error.includes('direct main/master work is prohibited')));
+});
+
 test('blocks a branch mismatch', () => {
   const errors = checkRepositoryState(validCapsule(), {
     repositoryFullName: 'hk1911369-eng/jmtacademy',
