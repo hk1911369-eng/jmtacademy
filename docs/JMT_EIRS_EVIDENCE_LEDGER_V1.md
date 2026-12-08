@@ -72,7 +72,7 @@ These are initial operational defaults, not universal scientific constants. Revi
 Required fields:
 - evidence_id, claim_id, claim_type
 - repository, exact 40-character commit_sha, branch, optional pull_request_number
-- workflow name/run_id/check_name for ci-tested evidence
+- workflow name/run_id/check_run_id/check_name for ci-tested evidence
 - command, environment, evidence_class, observed_at, result
 - artifact_ref, scope, limitations, expires_at, verifier
 
