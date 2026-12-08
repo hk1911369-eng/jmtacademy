@@ -1,0 +1,26 @@
+{
+  "evidence_id": "EVD-REPLACE-ME",
+  "claim_id": "BUILD-REPLACE-ME",
+  "claim_type": "build",
+  "repository": "hk1911369-eng/jmtacademy",
+  "commit_sha": "0000000000000000000000000000000000000000",
+  "branch": "feat/replace-with-evidence-branch",
+  "pull_request_number": 1,
+  "workflow": {
+    "name": "Quality checks",
+    "run_id": 1,
+    "check_name": "Replace with exact GitHub check name"
+  },
+  "command": "npm run build",
+  "environment": "ci",
+  "evidence_class": "ci-tested",
+  "observed_at": "2026-12-09T00:00:00.000Z",
+  "result": "passed",
+  "artifact_ref": "https://github.com/hk1911369-eng/jmtacademy/actions/runs/1",
+  "scope": "Describe exactly what this evidence covers.",
+  "limitations": [
+    "List what this evidence does not establish."
+  ],
+  "expires_at": "2026-12-16T00:00:00.000Z",
+  "verifier": "Name the person or system that checked the evidence."
+}
