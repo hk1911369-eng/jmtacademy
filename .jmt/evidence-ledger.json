@@ -186,6 +186,101 @@
       ],
       "expires_at": "2026-12-15T18:30:45.000Z",
       "verifier": "GitHub REST check-runs readback; exact head SHA verified"
+    },
+    {
+      "evidence_id": "EVD-PR108-FIX-CI-01",
+      "claim_id": "PR108-CLI-FIX-UNIT-TESTS",
+      "claim_type": "unit-tests",
+      "repository": "hk1911369-eng/jmtacademy",
+      "commit_sha": "56a0b8cd982445b9d0f77cf6ec323a6ebd1cdc2b",
+      "branch": "feat/jmt-eirs-evidence-ledger",
+      "pull_request_number": 108,
+      "workflow": {
+        "name": "CI",
+        "run_id": 48138770281,
+        "check_run_id": 147734334880,
+        "check_name": "Typecheck, tests and lint",
+        "workflow_id": 411501793,
+        "run_attempt": 1
+      },
+      "command": "GitHub Actions CI: TypeScript check, node --test tests/*.test.mjs (186/186), ESLint",
+      "environment": "ci",
+      "environment_id": "github-actions:ubuntu-latest",
+      "evidence_class": "ci-tested",
+      "observed_at": "2026-12-08T19:10:46.000Z",
+      "result": "passed",
+      "artifact_ref": "https://github.com/hk1911369-eng/jmtacademy/actions/runs/48138770281/job/147734334880",
+      "scope": "Full automated regression suite (186/186), TypeScript and ESLint on exact PR #108 fix commit",
+      "limitations": [
+        "CI metadata and logs do not prove browser, real-device, hosted Test authorization/RLS or Production behavior.",
+        "The test suite does not itself execute the live GitHub API CLI path; that command remains pending trusted-checkout execution."
+      ],
+      "expires_at": "2026-12-15T19:10:46.000Z",
+      "verifier": "GitHub REST workflow/run/job/check-run readback; exact SHA, PR #108 association and successful conclusion independently matched"
+    },
+    {
+      "evidence_id": "EVD-PR108-FIX-QUALITY-01",
+      "claim_id": "PR108-CLI-FIX-UNIT-TESTS",
+      "claim_type": "unit-tests",
+      "repository": "hk1911369-eng/jmtacademy",
+      "commit_sha": "56a0b8cd982445b9d0f77cf6ec323a6ebd1cdc2b",
+      "branch": "feat/jmt-eirs-evidence-ledger",
+      "pull_request_number": 108,
+      "workflow": {
+        "name": "Quality checks",
+        "run_id": 48138770179,
+        "check_run_id": 147734335831,
+        "check_name": "Test, lint, typecheck and build",
+        "workflow_id": 411121607,
+        "run_attempt": 1
+      },
+      "command": "GitHub Actions Quality checks: regression suite (186/186), ESLint, TypeScript and production build",
+      "environment": "ci",
+      "environment_id": "github-actions:ubuntu-latest",
+      "evidence_class": "ci-tested",
+      "observed_at": "2026-12-08T19:11:58.000Z",
+      "result": "passed",
+      "artifact_ref": "https://github.com/hk1911369-eng/jmtacademy/actions/runs/48138770179/job/147734335831",
+      "scope": "Full automated regression suite (186/186), ESLint, TypeScript, Next.js production build (39/39 static pages) and production-only npm audit (0 vulnerabilities) on exact PR #108 fix commit",
+      "limitations": [
+        "Production-only npm audit does not establish that the full development dependency tree is vulnerability-free; npm install reported 12 advisories (11 moderate, 1 critical).",
+        "CI metadata and logs do not prove browser, real-device, hosted Test authorization/RLS or Production behavior.",
+        "The test suite does not itself execute the live GitHub API CLI path; that command remains pending trusted-checkout execution."
+      ],
+      "expires_at": "2026-12-15T19:11:58.000Z",
+      "verifier": "GitHub REST workflow/run/job/check-run readback; exact SHA, PR #108 association and successful conclusion independently matched"
+    },
+    {
+      "evidence_id": "EVD-PR108-FIX-LMS-01",
+      "claim_id": "PR108-CLI-FIX-UNIT-TESTS",
+      "claim_type": "unit-tests",
+      "repository": "hk1911369-eng/jmtacademy",
+      "commit_sha": "56a0b8cd982445b9d0f77cf6ec323a6ebd1cdc2b",
+      "branch": "feat/jmt-eirs-evidence-ledger",
+      "pull_request_number": 108,
+      "workflow": {
+        "name": "LMS quality checks",
+        "run_id": 48138770350,
+        "check_run_id": 147734338775,
+        "check_name": "verify",
+        "workflow_id": 409874692,
+        "run_attempt": 1
+      },
+      "command": "GitHub Actions LMS quality checks: regression suite (186/186), ESLint, TypeScript and production build",
+      "environment": "ci",
+      "environment_id": "github-actions:ubuntu-latest",
+      "evidence_class": "ci-tested",
+      "observed_at": "2026-12-08T19:11:05.000Z",
+      "result": "passed",
+      "artifact_ref": "https://github.com/hk1911369-eng/jmtacademy/actions/runs/48138770350/job/147734338775",
+      "scope": "Full automated regression suite (186/186), ESLint, TypeScript, Next.js production build (39/39 static pages) and production-only npm audit (0 vulnerabilities) on exact PR #108 fix commit",
+      "limitations": [
+        "Production-only npm audit does not establish that the full development dependency tree is vulnerability-free; npm install reported 12 advisories (11 moderate, 1 critical).",
+        "CI metadata and logs do not prove browser, real-device, hosted Test authorization/RLS or Production behavior.",
+        "The test suite does not itself execute the live GitHub API CLI path; that command remains pending trusted-checkout execution."
+      ],
+      "expires_at": "2026-12-15T19:11:05.000Z",
+      "verifier": "GitHub REST workflow/run/job/check-run readback; exact SHA, PR #108 association and successful conclusion independently matched"
     }
   ]
 }
