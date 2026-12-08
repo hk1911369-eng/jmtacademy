@@ -9,7 +9,9 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "eirs:evidence:validate": "node scripts/jmt-eirs-evidence-ledger.mjs validate",
+    "eirs:evidence:verify": "node scripts/jmt-eirs-evidence-ledger.mjs verify"
   },
   "dependencies": {
     "@supabase/ssr": "^0.6.1",
