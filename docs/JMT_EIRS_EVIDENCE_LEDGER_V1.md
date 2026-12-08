@@ -20,7 +20,7 @@ The ledger is deliberately conservative:
 |---|---|---|
 | source-inspected | source | Human/source review; not execution proof |
 | locally-tested | local | Test run on a developer machine |
-| ci-tested | ci | Automated workflow/check; workflow name, run ID and check name required |
+| ci-tested | ci | GitHub Actions workflow/check; workflow ID, run ID, attempt, PR number, job/check-run ID and names required |
 | test-environment-tested | test | Test-environment behavior, such as authenticated authorization/RLS |
 | browser-tested | browser | Browser journey or accessibility automation |
 | real-device-tested | real-device | Actual device verification |
@@ -71,7 +71,7 @@ These are initial operational defaults, not universal scientific constants. Revi
 
 Required fields:
 - evidence_id, claim_id, claim_type
-- repository, exact 40-character commit_sha, branch, environment class and specific environment_id, optional pull_request_number
+- repository, exact 40-character commit_sha, branch, environment class and specific environment_id; pull_request_number is required for CI evidence in this verifier
 - workflow name, immutable workflow_id, run_id, run_attempt, check_run_id and check_name for ci-tested evidence
 - command, environment, evidence_class, observed_at, result
 - artifact_ref, scope, limitations, expires_at, verifier
@@ -100,14 +100,14 @@ The API command independently cross-checks only GitHub-hosted CI metadata. It do
 
 ## Trust boundary — important
 
-This MVP validates consistency and policy, not authenticity. A person with repository write access can edit JSON and invent an artifact reference. The tool does not independently fetch GitHub workflow/check state, validate log contents, verify a signature, prove who ran a test or protect the ledger from tampering.
+This MVP validates consistency and policy, not complete authenticity. The local verifier does not independently fetch GitHub state. The API verifier independently cross-checks live GitHub workflow, job and check-run metadata, but a person with repository write access can still edit the ledger and its claims. The API verifier does not inspect test-log contents, prove test quality, authenticate non-CI evidence, verify a cryptographic signature or protect the ledger from tampering.
 
 Therefore:
 - do not call this a trusted audit trail or proof of security;
 - do not make it a required CI gate yet;
 - do not use manual records as authorization to change Production;
 - preserve original workflow logs and review links;
-- next hardening layer should independently query GitHub workflow/check results and verify signed GitHub artifact attestations / SLSA provenance where available;
+- next hardening layer should verify signed GitHub artifact attestations / SLSA provenance where available and bind them to the exact source/build artifacts;
 - consider append-only storage, signatures and protected ownership for higher-assurance evidence.
 
 Benchmark references:
