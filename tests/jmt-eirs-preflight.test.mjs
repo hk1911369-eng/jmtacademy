@@ -76,6 +76,7 @@ test('blocks detached HEAD and unreadable commit state', () => {
     branch: '',
     head: '',
     startingCommitIsAncestor: false,
+    changedFiles: [],
   });
   assert.ok(errors.some((error) => error.includes('detached HEAD')));
   assert.ok(errors.some((error) => error.includes('HEAD could not be read')));
@@ -121,6 +122,18 @@ test('blocks a worktree whose origin is not the canonical JMT repository', () =>
     branch: 'feat/jmt-eirs-continuity-mvp',
     head: 'da34ecc404e25a0462570682e95838cbfa4446b7',
     startingCommitIsAncestor: true,
+    changedFiles: [],
   });
   assert.ok(errors.some((error) => error.includes('Repository mismatch')));
+});
+
+test('blocks a non-prohibited file outside the explicit allowlist', () => {
+  const errors = checkRepositoryState(validCapsule(), {
+    repositoryFullName: 'hk1911369-eng/jmtacademy',
+    branch: 'feat/jmt-eirs-continuity-mvp',
+    head: 'da34ecc404e25a0462570682e95838cbfa4446b7',
+    startingCommitIsAncestor: true,
+    changedFiles: ['README.md'],
+  });
+  assert.ok(errors.some((error) => error.includes('outside allowed scope')));
 });
