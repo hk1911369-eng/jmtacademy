@@ -75,7 +75,7 @@ export function validateEvidenceRecord(record) {
   }
   for (const field of [
     'evidence_id', 'claim_id', 'claim_type', 'repository', 'commit_sha',
-    'branch', 'command', 'environment', 'evidence_class', 'observed_at',
+    'branch', 'command', 'environment', 'environment_id', 'evidence_class', 'observed_at',
     'result', 'artifact_ref', 'scope', 'verifier', 'expires_at',
   ]) {
     if (!nonEmptyString(record[field])) errors.push(field + ' is required.');
@@ -92,6 +92,9 @@ export function validateEvidenceRecord(record) {
   if (!EVIDENCE_CLASSES.has(record.evidence_class)) errors.push('evidence_class is unsupported.');
   if (!RESULTS.has(record.result)) errors.push('result is unsupported.');
   if (!ENVIRONMENTS.has(record.environment)) errors.push('environment is unsupported.');
+  if (!/^[a-z0-9][a-z0-9._:/-]{1,159}$/i.test(record.environment_id ?? '')) {
+    errors.push('environment_id must identify the specific runner, service or environment without whitespace.');
+  }
   if (CLASS_ENVIRONMENT[record.evidence_class] && record.environment !== CLASS_ENVIRONMENT[record.evidence_class]) {
     errors.push('environment does not match evidence_class.');
   }
