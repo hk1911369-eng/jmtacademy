@@ -10,6 +10,7 @@ import {
   validateLedger,
   verifyClaim,
 } from '../scripts/jmt-eirs-evidence-ledger.mjs';
+import { verifyGitHubEvidence } from '../scripts/jmt-eirs-github-evidence.mjs';
 
 const commit = 'a'.repeat(40);
 const validEvidence = (overrides = {}) => ({
@@ -21,7 +22,9 @@ const validEvidence = (overrides = {}) => ({
   branch: 'feat/jmt-eirs-evidence-ledger',
   workflow: {
     name: 'Quality checks',
+    workflow_id: 411121607,
     run_id: 123,
+    run_attempt: 1,
     check_run_id: 456,
     check_name: 'Test, lint, typecheck and build',
   },
@@ -217,7 +220,7 @@ test('CLI validates an empty ledger and verifies a fresh exact-commit claim', as
       '--now', '2026-12-09T00:00:00.000Z',
     ], { encoding: 'utf8' });
     assert.equal(verifyResult.status, 0, verifyResult.stderr);
-    assert.match(verifyResult.stdout, /CLAIM SUPPORTED/);
+    assert.match(verifyResult.stdout, /CLAIM POLICY SATISFIED/);
   } finally {
     await rm(directory, { recursive: true, force: true });
   }
