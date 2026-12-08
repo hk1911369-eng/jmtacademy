@@ -691,3 +691,20 @@ test('GitHub API verifier independently checks all six stored real CI record ide
   assert.equal(result.verifiedCiCount, 6);
   assert.equal(result.totalCiCount, 6);
 });
+
+
+test('GitHub API verifier rejects a ledger record whose own result is not passed', async () => {
+  const record = validEvidence({
+    pull_request_number: 108,
+    result: 'failed',
+    artifact_ref: 'https://github.com/hk1911369-eng/jmtacademy/actions/runs/123/job/456',
+  });
+  const fixture = githubApiFixture(record);
+  const { fetchImpl } = githubFetchFor(record, fixture);
+  const result = await verifyGitHubEvidence({
+    ledger: validLedger([record]), validateLedger, fetchImpl,
+    apiBaseUrl: 'https://api.github.test', now: '2026-12-09T00:00:00.000Z',
+  });
+  assert.equal(result.ok, false);
+  assert.ok(result.errors.some((error) => error.includes('Ledger result is failed')));
+});
