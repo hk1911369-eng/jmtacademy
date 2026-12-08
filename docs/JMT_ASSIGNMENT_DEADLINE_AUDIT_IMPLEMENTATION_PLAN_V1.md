@@ -343,3 +343,32 @@ Fresh read-only reconciliation:
 No database writes, migration replay, Test ledger edits, SQL authoring, merge, or deployment occurred.
 
 **Updated single next action:** obtain the owner-held original SQL export/application record or other direct provenance evidence for the 11 unmatched rows and four divergent source variants, beginning with evidence tying bundle blob `50be36577e3f6d0d37946d709482df9b14a5f50f` to Test ledger version `20261107152209`. Until then, keep assignment-audit migration implementation and hosted execution blocked.
+
+## 7. Source-only verification addendum — 8 December 2026
+
+This addendum records additional direct inspection of the current main source at e6c7fb6c66323f1b4493be3bf0a20134026f0f53. It does not resolve the Test migration-provenance gap and does not author or authorize SQL.
+
+### 7.1 Direct source evidence
+
+- supabase/migrations/0001_initial.sql (blob f757ec92be131b0c1f876121aa0d600bc7d065cd) creates public.audit_logs with actor_id nullable, action, target_type, text target_id, JSONB metadata and created_at; RLS is enabled and the only initial read policy is Admin-only. The same migration creates current_role() as SECURITY DEFINER.
+- supabase/migrations/0017_finance_entries.sql (blob a0b67bed6af6cfeb7f3a028b5fe9fb84d85c4ff4) provides an existing audit-trigger precedent: SECURITY DEFINER, empty search_path, schema-qualified insert into public.audit_logs, and EXECUTE revoked from PUBLIC/anon/authenticated. It attributes the event from the trusted NEW.recorded_by field rather than auth.uid(); it is a precedent for hardening, not a drop-in implementation.
+- supabase/migrations/0047_course_archive_student_deactivation.sql (blob 29129b8874a49830ed218a91a243c2ce847275f7) introduces profiles.is_active, replaces current_role() to return a role only for active profiles, and writes audit events using auth.uid() inside trusted SECURITY DEFINER functions. This confirms the active-profile dependency exists in current main source.
+- supabase/migrations/0009_student_management.sql (blob 40b600653004b4415255f7fd91f605c86a62f920) adds the distinct staff role. Teacher and Staff remain separate enum values.
+- supabase/migrations/0011_academic_operations.sql (blob d2bed0b7da3b7e3bae9546a111436823e0747bd0) creates assignments and the current broad FOR ALL management policy. Its USING admits Admin or course-assigned Teacher/Staff; its WITH CHECK additionally requires created_by = auth.uid(). Therefore a non-creator may have a DELETE path through USING, while the policy does not provide a sound delegated UPDATE model. The separate SELECT policy does not explicitly preserve creator visibility when the creator is no longer Admin or course-assigned.
+- app/actions/academic.ts (blob 2beb8062f199ef63e589e76f2a09e1f37170ff38) has assignment creation, student submission and grading actions, but no edit/delete/grant/revoke action. app/academic/page.tsx (blob 38a58b343c1f2f5c167dbacff8e9dcfc4987bb16) exposes assignment creation and student submission, not an existing creator/delegate editing workflow.
+- supabase/migrations/20261108122640_harden_security_definer_search_paths.sql (blob 4675bf2a2fa80f1c8dabab984f3d10f63cc44a95) records the repository's later hardened convention for privileged functions: pg_catalog, public, pg_temp. The finance audit trigger's empty search path and full qualification are also a valid narrower precedent.
+
+### 7.2 Design consequences and remaining checks
+
+1. Keep the deadline audit trigger and assignment authorization/delegation migration logically separate, as already specified.
+2. The trigger must explicitly reject a null auth.uid(); audit_logs.actor_id is nullable at the schema level, so the table alone cannot enforce attributable events. Store only assignment/course identifiers and old/new deadline values in metadata.
+3. Preserve Admin-only audit-log reads; do not add a client INSERT policy or expose a general audit-writing RPC.
+4. Preserve creator visibility in assignment SELECT so the creator can perform UPDATE under PostgreSQL's RLS SELECT prerequisite, even if course assignment changes.
+5. Replace the broad FOR ALL assignment policy with operation-specific policies. Explicitly test and close the non-owner DELETE path, as well as creator/delegate UPDATE behavior.
+6. Keep delegation eligibility literal: active admin and staff only; do not silently include the distinct teacher role.
+7. Before choosing any SECURITY DEFINER helper, inspect exposed-schema configuration and function ACLs. Prefer a non-exposed private schema for internal privileged helpers where repository architecture permits; if a public-schema helper is unavoidable, explicitly revoke PUBLIC/anon execution, grant only the minimum required role, validate auth.uid() inside the function, pin search_path, and inspect with Supabase advisors. SECURITY DEFINER is not a generic RLS workaround.
+8. A full migration-history scan for any later assignment/audit alterations and the required hosted Test provenance evidence remain outstanding. The targeted source reads above are not represented as a complete scan.
+
+### 7.3 Verification boundary
+
+Source inspection only. No local tests, PostgreSQL/pgTAP tests, Supabase SQL, Test/Production writes, migration replay, browser/mobile QA, merge or deployment were performed in this addendum. The existing PR #106 local replay result remains limited to its two documented disposable-copy compatibility shims; it does not validate the original unmodified migration chain.
