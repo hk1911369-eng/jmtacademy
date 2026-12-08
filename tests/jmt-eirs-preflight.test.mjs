@@ -12,6 +12,7 @@ const validCapsule = () => ({
   created_at: '2026-12-08T18:00:00.000Z',
   objective: 'Build a safe task continuity preflight.',
   repository: {
+    full_name: 'hk1911369-eng/jmtacademy',
     branch: 'feat/jmt-eirs-continuity-mvp',
     starting_commit: 'da34ecc404e25a0462570682e95838cbfa4446b7',
   },
@@ -49,6 +50,7 @@ test('rejects unsafe paths that escape the repository', () => {
 
 test('blocks a branch mismatch', () => {
   const errors = checkRepositoryState(validCapsule(), {
+    repositoryFullName: 'hk1911369-eng/jmtacademy',
     branch: 'main',
     head: 'da34ecc404e25a0462570682e95838cbfa4446b7',
     startingCommitIsAncestor: true,
@@ -58,6 +60,7 @@ test('blocks a branch mismatch', () => {
 
 test('blocks stale or rewritten starting commits', () => {
   const errors = checkRepositoryState(validCapsule(), {
+    repositoryFullName: 'hk1911369-eng/jmtacademy',
     branch: 'feat/jmt-eirs-continuity-mvp',
     head: 'f'.repeat(40),
     startingCommitIsAncestor: false,
@@ -67,6 +70,7 @@ test('blocks stale or rewritten starting commits', () => {
 
 test('blocks detached HEAD and unreadable commit state', () => {
   const errors = checkRepositoryState(validCapsule(), {
+    repositoryFullName: 'hk1911369-eng/jmtacademy',
     branch: '',
     head: '',
     startingCommitIsAncestor: false,
@@ -82,6 +86,7 @@ test('preflight accepts a real Git worktree when the recorded starting commit is
     git(['init', '-b', 'feat/test-task']);
     git(['config', 'user.name', 'JMT EIRS Test']);
     git(['config', 'user.email', 'eirs-test@example.invalid']);
+    git(['remote', 'add', 'origin', 'https://github.com/hk1911369-eng/jmtacademy.git']);
     await writeFile(join(directory, 'README.md'), 'initial\n');
     git(['add', 'README.md']);
     git(['commit', '-m', 'initial']);
@@ -100,4 +105,14 @@ test('preflight accepts a real Git worktree when the recorded starting commit is
   } finally {
     await rm(directory, { recursive: true, force: true });
   }
+});
+
+test('blocks a worktree whose origin is not the canonical JMT repository', () => {
+  const errors = checkRepositoryState(validCapsule(), {
+    repositoryFullName: 'someone-else/fork',
+    branch: 'feat/jmt-eirs-continuity-mvp',
+    head: 'da34ecc404e25a0462570682e95838cbfa4446b7',
+    startingCommitIsAncestor: true,
+  });
+  assert.ok(errors.some((error) => error.includes('Repository mismatch')));
 });
