@@ -35,6 +35,9 @@ export function validateCapsule(capsule) {
     errors.push('repository is required.');
   } else {
     if (!nonEmptyString(capsule.repository.branch)) errors.push('repository.branch is required.');
+    if (!nonEmptyString(capsule.repository.full_name) || !/^[a-z0-9_.-]+\\/[a-z0-9_.-]+$/i.test(capsule.repository.full_name)) {
+      errors.push('repository.full_name must identify the owner/repository.');
+    }
     if (!SHA_PATTERN.test(capsule.repository.starting_commit ?? '')) {
       errors.push('repository.starting_commit must be a 40-character Git commit SHA.');
     }
@@ -76,6 +79,12 @@ export function validateCapsule(capsule) {
 export function checkRepositoryState(capsule, gitState) {
   const errors = [];
   const expectedBranch = capsule?.repository?.branch;
+  if (!nonEmptyString(gitState?.repositoryFullName)) {
+    errors.push('Git origin does not identify the expected GitHub repository.');
+  } else if (gitState.repositoryFullName.toLowerCase() !== String(capsule?.repository?.full_name ?? '').toLowerCase()) {
+    errors.push('Repository mismatch: capsule expects ' + capsule.repository.full_name + ' but origin identifies ' + gitState.repositoryFullName + '.');
+  }
+
   if (!nonEmptyString(gitState?.branch)) {
     errors.push('Git branch is unavailable (detached HEAD or not inside a Git repository).');
   } else if (gitState.branch !== expectedBranch) {
@@ -96,7 +105,10 @@ function readGitState(cwd) {
   const root = run(['rev-parse', '--show-toplevel']);
   const branch = run(['branch', '--show-current']);
   const head = run(['rev-parse', 'HEAD']);
-  return { root, branch, head, isAncestor: (sha) => {
+  const remoteUrl = run(['remote', 'get-url', 'origin']);
+  const remoteMatch = remoteUrl.replace(/\\.git$/i, '').match(/github\\.com[:/]([^/]+\\/[^/]+)$/i);
+  const repositoryFullName = remoteMatch?.[1] ?? '';
+  return { root, branch, head, repositoryFullName, isAncestor: (sha) => {
     try {
       execFileSync('git', ['merge-base', '--is-ancestor', sha, head], { cwd: root, stdio: 'ignore' });
       return true;
@@ -128,6 +140,7 @@ export async function runPreflight(capsulePath = '.jmt/task-capsule.json', cwd =
   const gitErrors = checkRepositoryState(capsule, {
     branch: state.branch,
     head: state.head,
+    repositoryFullName: state.repositoryFullName,
     startingCommitIsAncestor: state.isAncestor(capsule.repository.starting_commit),
   });
   return { ok: gitErrors.length === 0, errors: gitErrors, branch: state.branch, head: state.head };
