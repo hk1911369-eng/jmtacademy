@@ -409,3 +409,58 @@ The Test migration ledger still has 11 unmatched rows and four divergent matches
 ### 8.3 Verification boundary
 
 This was Git-source inspection only. No local tests, SQL parser/pgTAP tests, Supabase Test/Production queries or writes, migration replay, application tests, browser/mobile QA, merge, or deployment occurred. The successful PR #106 local migration-chain workflow remains its previously documented disposable-copy check with compatibility shims; it is not hosted migration provenance evidence.
+
+## 9. Explicit operation-by-role authorization matrix — 8 December 2026
+
+This matrix transcribes the owner-approved contract in PR #105 (design branch `docs/assignment-deadline-audit-design-v1`, document Section 11) and its concrete implementation contract in Section 13. It is not a new permission grant.
+
+| Actor state | SELECT assignment | INSERT assignment | UPDATE assignment | DELETE assignment | Grant/revoke editor |
+|---|---|---|---|---|---|
+| Active creator (Admin, Staff or Teacher who created the row) | Own row, even if course assignment later changes | Existing creation rules only | Own row | Own row only | Own row only |
+| Active Admin, explicitly delegated by creator | Row covered by active grant | Existing Admin creation rule; creator is self | Edit-only on granted row | No | No |
+| Active Staff, explicitly delegated by creator | Row covered by active grant | Existing course-assigned Staff creation rule; creator is self | Edit-only on granted row | No | No |
+| Admin without a grant and not creator | Admin read visibility | Existing Admin creation rule | No | No | No |
+| Staff without a grant and not creator | Existing course-assigned staff read visibility | Existing course-assigned Staff creation rule | No | No | No |
+| Teacher who did not create the row | Existing course-assigned teaching read visibility | Existing course-assigned Teacher creation rule; creator is self | No | No | No |
+| Active enrolled Student | Published assignment in active enrolled course | No | No | No | No |
+| Anonymous / inactive / unknown role | No | No | No | No | No |
+
+### 9.1 Critical invariants
+
+1. **Creator ownership is the authority.** A valid creator can be Admin, Staff or Teacher, depending on the existing creation policy. Teacher is excluded only as a *delegation target*; a Teacher who created an assignment remains its creator and retains creator permissions.
+2. **Admin is not a bypass.** An Admin who did not create the assignment and has no explicit grant cannot update or delete it. Admin read visibility and Admin assignment creation remain separate permissions.
+3. **Delegation is one-assignment, edit-only.** An active Admin or Staff grantee may update that assignment only. The grant does not require course-assignment membership, does not extend to another assignment in the same course, and does not grant delete, re-delegation, grant management, or course reassignment.
+4. **Creator SELECT must survive course unassignment.** The creator must still be able to read their own row. Active grantee SELECT must be available while the grant is valid. Otherwise an UPDATE can fail even when its UPDATE policy would allow it.
+5. **Creator and delegate field boundaries differ.** All actors are blocked from changing `created_by`. A delegate is blocked from changing `course_id`; a creator-initiated course move must revoke all active grants atomically.
+6. **Creation is not editing.** Course-assigned Teacher/Staff may create their own assignments under existing creation rules. That does not give them edit/delete authority over another creator's assignment.
+7. **Student writes stay on submissions.** Student submission and resubmission remain scoped to the student's own `assignment_submissions` row and do not grant UPDATE on `public.assignments`.
+8. **RLS is not the whole privilege model.** Verify table GRANT/REVOKE state as well as policies. Remove the old broad `FOR ALL` policy; do not leave a permissive policy that OR-combines with the new operation-specific rules.
+
+### 9.2 Required positive and negative regression cases
+
+- Creator Admin, creator Staff and creator Teacher each update their own row; all retain the same `created_by`.
+- Creator deletes own row; no non-creator, including an ungranted Admin, can delete it.
+- Creator grants an active Admin and active Staff separately; each can update only the granted assignment and neither can delete, re-delegate, modify grant rows, rewrite creator, or move the assignment to another course.
+- Admin/Staff without a grant cannot update or delete another creator's row, even if Admin has global read access or Staff is assigned to the course.
+- Teacher who did not create the assignment cannot update/delete it and cannot be a grantee under the literal-role decision.
+- Revoked grant, inactive grantee, role changed away from Admin/Staff, invalid grantor, wrong assignment, and cross-assignment/cross-course attempts all deny.
+- Creator retains SELECT and UPDATE after losing course assignment; a grantee's UPDATE works only while the active grant and eligible profile remain valid.
+- Creator course move revokes all active grants in the same transaction; delegate course move is denied.
+- Student sees only published assignments in active enrolled courses and can submit only their own submission row; no assignment mutation path exists.
+- For each permitted due-date change, exactly one audit event records the actual authenticated actor and exact old/new values. Denied, no-op and non-deadline updates produce no deadline event. Audit insertion failure rolls back the due-date change.
+
+### 9.3 PostgreSQL/Supabase policy mechanics to preserve
+
+Supabase's current RLS guide recommends operation-specific policies and pgTAP allow/deny assertions for SELECT, INSERT, UPDATE and DELETE. It explicitly notes that UPDATE requires a corresponding SELECT policy. PostgreSQL's CREATE POLICY reference explains that UPDATE's USING checks the existing row and WITH CHECK checks the resulting row; SELECT policies also filter rows used by UPDATE/DELETE statements. Multiple permissive policies combine with OR, so leaving the old broad FOR ALL policy would undermine the new matrix. These are implementation mechanics, not permission decisions.
+
+References:
+- Supabase RLS guide: https://supabase.com/docs/guides/database/postgres/row-level-security
+- PostgreSQL CREATE POLICY: https://www.postgresql.org/docs/current/sql-createpolicy.html
+- PostgreSQL row security: https://www.postgresql.org/docs/current/ddl-rowsecurity.html
+
+### 9.4 Remaining design gates
+
+- Confirm exact table privileges and whether assignment policies are PERMISSIVE or RESTRICTIVE in the final target schema; source migrations alone do not prove hosted Test ACLs.
+- Validate whether current server actions or any other application mutation path uses a service-role client. Ordinary edits must use the authenticated actor session so audit attribution is trustworthy.
+- Confirm the exact grant table and helper-function ACL/search_path design against the repository's latest private-schema conventions before authoring SQL.
+- Hosted Test migration provenance remains unresolved (11 unmatched ledger rows, four divergent variants). No SQL authoring/application or hosted schema change is authorised by this matrix.
