@@ -59,63 +59,51 @@ Do not turn these into eight documents only. Build working controls, tests and o
 
 ### 3. Current implementation baseline — verify before relying on it
 
-Draft PR #107, **JMT EIRS Continuity Preflight MVP**, is currently at exact head:
+**PR #107 — continuity preflight MVP**
+- Draft PR: https://github.com/hk1911369-eng/jmtacademy/pull/107
+- Branch: feat/jmt-eirs-continuity-mvp; base: main
+- Exact head: a1010252a64fe373771850957741f4adf8c05798
+- Independent review found and fixed four defects: lookalike GitHub host acceptance, rename source-path concealment, zero-directory double-star glob behavior and acceptance of main/master task branches.
+- Exact-head CI: CI 48128511200, Quality 48128510994, LMS Quality 48128510996 — all SUCCESS; 154/154 tests, zero failures; lint, typecheck, build and dependency audit passed.
+- Remains open, draft and unmerged. No owner review/comments at last refresh.
+- Known limits: ignored untracked files are intentionally excluded; symlink target resolution is not enforced; preflight is not a security sandbox or permission boundary.
 
-a1010252a64fe373771850957741f4adf8c05798
+**PR #108 — Evidence Ledger / Claim Verifier MVP**
+- Draft PR: https://github.com/hk1911369-eng/jmtacademy/pull/108
+- Branch: feat/jmt-eirs-evidence-ledger; base: main
+- Exact head: 2c87e18deedb1104e08fa35be8ef89f904474139
+- Adds a versioned JSON evidence ledger, task capsule, reusable template, policy documentation and Node-only validator/claim verifier. No new dependencies.
+- Records bind claim ID/type to repository, exact commit SHA, branch, environment class plus specific environment ID, workflow/run/check-run IDs, command, timestamp, result, artifact/log reference, scope, limitations, expiry and verifier.
+- Claim policy distinguishes build/unit-test/source/security/authorization/RLS/browser/accessibility/mobile/Production-observation/recovery/domain/performance/data-integrity/privacy claims. Stronger claims require stronger evidence classes.
+- Rejects wrong SHA, stale/future evidence, missing artifact/environment, duplicate IDs, unsupported claims, failed/skipped/flaky/unavailable/inconclusive results and conflicting latest timestamps. Expiry is capped by class-specific freshness windows.
+- Six actual GitHub check-run records are stored for PR #107 and PR #108 baseline commits; each includes exact commit/run/check IDs and source link.
+- Exact-head CI: CI 48131419466, Quality 48131419456, LMS Quality 48131419335 — all SUCCESS; 168/168 tests, zero failures; lint, typecheck, production build and dependency audits passed.
+- Remains open, draft and unmerged. No submitted reviews/comments at latest refresh.
 
-It adds:
-- JSON task capsule and reusable template;
-- required objective, scope, risk, acceptance, verification, recovery and resume fields;
-- exact GitHub HTTPS/SSH origin parsing (lookalike hosts rejected);
-- expected feature/governance branch enforcement (main/master rejected);
-- starting-commit ancestry/stale-history check;
-- changed-file checks covering committed, staged, unstaged and untracked non-ignored paths;
-- prohibited-path precedence and glob matching, including zero-directory double-star slash patterns;
-- rename detection disabled during path collection so both removed and added paths are checked;
-- npm run eirs:preflight;
-- Node tests including temporary real-Git-worktree integration tests;
-- no new dependencies.
-
-Independent review found and fixed four defects: substring-based GitHub host matching, rename source-path concealment, incorrect double-star slash glob behavior for direct children, and acceptance of main/master as task branches.
-
-At exact head a1010252a64fe373771850957741f4adf8c05798, all three GitHub workflows passed:
-- CI run 48128511200 — success;
-- Quality checks run 48128510994 — success;
-- LMS quality checks run 48128510996 — success.
-
-The CI logs report 154/154 tests passing, zero failures. Quality workflows also completed lint, typecheck, production build and dependency audit successfully. Build logs include a non-fatal existing webpack CSS-cache warning; Node/toolchain deprecation warnings were also present.
-
-This is exact-head GitHub CI evidence only. It is not proof of browser, mobile, hosted authorization/RLS, penetration, Production or disaster-recovery readiness. The PR remains open, draft and unmerged. No submitted PR reviews or comments were present at the latest refresh.
-
-Known limitations still under review:
-- ignored untracked files are excluded by git ls-files --others --exclude-standard; explicitly staged ignored files are included in staged diffs;
-- symlink target resolution is not checked, so this preflight is not a security sandbox;
-- no separate local clone run was completed.
+**Critical trust limitation:** the Evidence Ledger validates consistency and policy but does not authenticate manually entered evidence or independently fetch GitHub workflow/check results. It is not a signed attestation, trusted audit trail, security boundary or CI gate. Build success does not prove RLS, accessibility, mobile or Production readiness. Later hardening must independently query GitHub run/check APIs and verify signed artifact attestations/SLSA provenance where available.
 
 ### 4. The next task — proceed in this order
 
-**First: finish the independent review of PR #107.**
-- Review the exact current diff and all five changed files at the current head; re-fetch the live head before acting.
-- Focus on symlink/path traversal semantics, ignored-file policy, malformed capsule edge cases, branch/origin parsing and read-only behavior.
-- Confirm that the preflight does not mutate the worktree and that errors fail closed.
-- Exact-head CI passed at a1010252a64fe373771850957741f4adf8c05798; if the branch changes again, do not reuse that evidence.
-- Keep the PR draft and unmerged pending owner review. Do not merge or deploy.
+**First: independently review PR #107 and PR #108.**
+- Re-fetch live PR heads and exact diffs; do not assume the recorded SHAs remain current.
+- Check all changed files, tests, task capsules, claim policy and evidence references.
+- Keep both PRs draft and unmerged pending owner review. Do not merge or deploy.
+- Main branch protection was last observed disabled with no required checks; recheck, but do not change repository settings without explicit approval.
 
-**Second: build the Evidence Ledger / Claim Verifier as the next small feature.**
-- Define a machine-readable evidence record with: evidence ID, claim/requirement ID, claim type, repository, exact commit SHA, branch/PR, workflow/run/check ID, command or test name, environment, timestamp, result, artifact/log reference, scope, limitations, freshness/expiry and verifier.
-- Distinguish at least: source-inspected, locally-tested, CI-tested, Test-environment-tested, browser-tested, real-device-tested, Production-observed, inferred, unknown, failed, skipped and flaky.
-- Do not let a green build prove security, RLS, accessibility, mobile behavior or Production readiness.
-- A verifier must reject evidence from the wrong commit, stale evidence, missing environment, skipped/failed jobs and unsupported claim classes.
-- Keep failed and unavailable evidence visible; never silently convert unknown to pass.
-- Add unit tests and fixtures for valid, stale, wrong-SHA, missing-log, failed, skipped, flaky and insufficient-evidence cases.
-- Start as a developer tool/report. Do not make it a mandatory CI gate until its behavior and integration are reviewed.
+**Second: build the API-backed Evidence Verifier.**
+- Fetch the recorded GitHub workflow run and exact check-run IDs from GitHub's API.
+- Verify repository, commit SHA, branch/PR association, workflow/check identity, completed status, conclusion, timestamps and exact artifact/log URL.
+- Reject missing IDs, mismatched commits, cancelled/skipped/failed checks, stale evidence and records from the wrong repository.
+- Keep source-inspected, inferred, unknown, failed and unavailable evidence visibly distinct.
+- Where available, verify GitHub artifact attestations and SLSA provenance; do not imply manual JSON is cryptographically authentic.
+- Keep the verifier as a developer report first. No mandatory CI gate until reviewed.
 
-**Third: improve continuity and change discipline.**
-- The latest repository tree at the PR head contained no root or nested AGENTS.md; confirm again before adding a concise root instruction map.
-- No root or .github PR template was found in the inspected main tree; confirm again before adding one.
+**Third: strengthen the continuity and execution harness.**
+- Reconfirm whether root or nested AGENTS.md files exist before adding a root instruction map.
+- Reconfirm no equivalent PR template exists before adding one.
 - Design a context-pack generator only after mapping authoritative handoff docs and deciding which fields are generated versus owner-authored.
 
-**Fourth: proceed through remaining EIRS capabilities** using the architecture's phases and research register. Inventory existing controls before adding new ones. Prefer reuse and integration over duplicate tools.
+**Fourth: continue remaining EIRS capabilities** using the architecture and research register. Inventory existing controls before adding new ones. Prefer reuse and integration over duplicate tools.
 
 ### 5. Non-negotiable safety boundaries
 
