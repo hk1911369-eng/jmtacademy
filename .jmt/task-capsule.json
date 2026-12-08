@@ -34,13 +34,15 @@
     "Changed, staged, unstaged and untracked files outside the allowed scope are blocked.",
     "Only exact github.com HTTPS and SSH origins are accepted; lookalike hosts are rejected.",
     "Renames report both the removed and added paths so prohibited source paths cannot be hidden.",
-    "Double-star directory globs match both direct children and nested descendants."
+    "Double-star directory globs match both direct children and nested descendants.",
+    "Task capsules targeting main or master are rejected; implementation must use a feature or governance branch."
   ],
   "verification": [
     "npm test",
     "npm run eirs:preflight",
     "The real-Git integration test verifies allowed changes pass and prohibited untracked changes fail.",
-    "Regression tests cover lookalike GitHub hosts, double-star glob semantics and tracked renames out of prohibited paths."
+    "Regression tests cover lookalike GitHub hosts, double-star glob semantics and tracked renames out of prohibited paths.",
+    "Regression test rejects main and master as task target branches."
   ],
   "recovery_plan": "Revert the isolated feature branch. This task does not change application behavior, database schema, credentials or Production.",
   "resume_instruction": "Read this capsule and the JMT-EIRS V1 architecture, run npm test and npm run eirs:preflight, then inspect the exact diff before proposing the next slice.",
