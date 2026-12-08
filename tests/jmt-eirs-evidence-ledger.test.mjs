@@ -669,8 +669,8 @@ test('GitHub API verifier independently checks all six stored real CI record ide
   const repositoryPath = '/repos/hk1911369-eng/jmtacademy';
   const fetchImpl = async (url) => {
     const parsed = new URL(String(url));
-    const runMatch = new RegExp('^' + repositoryPath + '/actions/runs/(\\\\d+)$').exec(parsed.pathname);
-    const jobsMatch = new RegExp('^' + repositoryPath + '/actions/runs/(\\\\d+)/jobs$').exec(parsed.pathname);
+    const runMatch = new RegExp('^' + repositoryPath + '/actions/runs/(\\d+)$').exec(parsed.pathname);
+    const jobsMatch = new RegExp('^' + repositoryPath + '/actions/runs/(\\d+)/jobs$').exec(parsed.pathname);
     const checksMatch = new RegExp('^' + repositoryPath + '/commits/([a-f0-9]{40})/check-runs$').exec(parsed.pathname);
     if (runMatch) return new Response(JSON.stringify(fixtures.get(Number(runMatch[1])).run), { status: 200 });
     if (jobsMatch) return new Response(JSON.stringify(fixtures.get(Number(jobsMatch[1])).jobs), { status: 200 });
