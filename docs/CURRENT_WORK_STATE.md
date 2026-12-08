@@ -3,7 +3,7 @@
 > **This is the one authoritative, replaceable handoff for the active work.**
 > Update this file whenever a meaningful task starts, changes, finishes, is blocked, or a new feature request is accepted. Replace the previous active-task state; do not leave stale “next task” instructions active. Keep durable product requirements in the North Star and benchmark standard, not duplicated here.
 
-**Last updated:** 8 December 2026 (Asia/Dhaka; Production deployment incident settled; privileged-access source trace completed; Test provenance remains blocked)
+**Last updated:** 8 December 2026 (Asia/Dhaka; resilience research workstream opened; prior Test migration-provenance blocker preserved)
 **Canonical repository:** https://github.com/hk1911369-eng/jmtacademy  
 **Branch containing this handoff:** `governance/founder-continuity-v2-clean`
 
@@ -1691,3 +1691,65 @@ This section supersedes the immediately preceding archive-search conclusion only
 - **Single next action remains:** obtain the owner-held Test SQL export or migration-application record for ledger version `20261107152209`, compare it to bundle blob `50be365...`, then reconcile the remaining 10 unmatched rows and 4 divergent variants. Do not reconstruct, replay, or apply SQL without evidence and separate approval.
 
 **Latest handoff commit check boundary:** this refresh created commit `1fa1b5b03d2f0e47bd66688abab6d870a9ff0406` on PR #83. An immediate exact-head workflow query returned no runs yet. The preceding head `f3d35c7e087fb56af58fc9096ec14f72add244ae` had CI, Quality and LMS Quality IN PROGRESS at the time checked. Refresh checks for the new exact head before treating them as passed.
+
+
+## 7. New owner-approved workstream — JMT resilience, security and world-class quality research
+
+**Owner instruction received 8 December 2026:** Before further feature implementation, study the owner's supplied research titled *“What Breaks AI Software Projects—and Whether Fixing Everything Could Yield a World-Class Website”*. Then independently research important omissions, verify claims against original papers, standards and primary technical documentation, map verified risks to the actual JMT system, and develop countermeasures with tests. The owner explicitly asked that this research and its intent be preserved in this handoff so a future conversation can resume without asking them to repeat it.
+
+**Source preservation:** The full user-supplied report is preserved in the conversation immediately preceding this handoff update. This document records its scope, key claims, caveats and research plan; do not claim that the complete report itself has been uploaded as a separate file. A dedicated working register is being created at `docs/JMT_RESILIENCE_RESEARCH_REGISTER_2026-12-08.md`.
+
+**Core research domains from the owner's report**
+1. Weak networks and low-powered mobile devices: blank SPA screens, JS parse/hydration stalls, oversized assets/fonts, data waterfalls, silent action loss and poor offline/network recovery.
+2. AI agent reliability: context rot, lost-in-the-middle retrieval, instruction/persona drift, blind UI coding, destructive tool access and weak verification.
+3. Codebase maintainability: copy/paste growth, abandoned refactoring, error masking, dependency hallucination/slopsquatting, fragile edits and missing module boundaries.
+4. Frontend quality: bundle bloat, Core Web Vitals, layout instability, generic/template-driven design, accessibility failures, edge states and technical SEO.
+5. Backend architecture: N+1 queries, blocking request paths, algorithmic bottlenecks, missing indexes, unbounded queries, weak staging/CI, rate limiting and untested backups.
+6. Security: exposed secrets, permissive/missing Supabase RLS, authorization gaps, insecure views/functions, client-controlled privileged fields, unprotected Server Actions/Edge Functions, storage exposure and webhook validation.
+7. Product distinction: original design direction, deliberate restraint, domain-specific business rules, documentation/API quality and human judgment.
+8. Harness engineering: short focused context, sub-agent isolation, live browser inspection, design tokens, automated security gates, dependency controls, test agents and progressive delivery.
+
+**Important corrections / evidence discipline**
+- Do not treat vendor summaries, consultancy blogs, AI-generated citations or striking statistics as primary evidence. Trace material claims to the original study, paper, standard or vendor dataset and record study scope, sample, date, limitations and conflicts of interest.
+- Attention's theoretical complexity does not prove a universal quadratic context-rot law. Treat context degradation as an empirical reliability problem; test retrieval and instruction adherence under realistic task contexts.
+- A service worker alone does not provide safe offline behavior. Test queued writes, idempotency, synchronization, conflict handling and user-visible acknowledgement.
+- A universal 250 KB JavaScript budget is not established by the report. Measure route-specific payloads and performance on representative devices/networks before setting budgets.
+- “45% OWASP flaw rate” is a study-specific result, not JMT's breach probability or the fraction of all production AI software that is vulnerable.
+- AI writing almost all source code does not establish correctness, security, maintainability or product quality. Measure verified behavior, not authorship percentage.
+- The claim that AI cannot originate taste is philosophical and not established engineering fact. The actionable requirement is human-owned product vision, domain truth and evaluation.
+- Passing automated scans or CI is not proof of accessibility, security, usability or Production readiness. Use manual and real-user verification where required.
+
+**Additional risk domains to investigate beyond the supplied report**
+- Object-, property- and function-level authorization; IDOR/BOLA; role and cohort boundary testing.
+- Business-logic abuse, entitlement manipulation, deadline bypass, replay, rate abuse and idempotency.
+- Database integrity, transaction boundaries, concurrency, race conditions and auditability.
+- Backup independence, restore drills, RPO/RTO and disaster recovery.
+- Monitoring, security logging, alerting, incident response and operational ownership.
+- Student/guardian privacy, data minimization, retention, export and deletion.
+- AI Teacher / Exam Question Predictor educational correctness, curriculum alignment, citations, uncertainty and expert evaluation.
+- Vendor/provider outage, portability, exportability and exit strategy.
+- Bangla, mathematics, accessibility, assistive technology and low-end Android usability.
+- Administrative error, credential recovery, deployment safety and reversible operations.
+
+**Required method for every material failure mode**
+Record: unique ID; source and source quality; exact claim; evidence strength (established / supported / uncertain / unsupported); mechanism; JMT exposure and evidence; current controls; countermeasure; measurable acceptance criteria; test method; implementation/verification status; residual risk; and accountable owner. Keep “not inspected” separate from “no vulnerability found.” Do not mark an item fixed merely because code exists or CI passes.
+
+**Verification states**
+`Unverified → Confirmed exposure (if evidence supports it) → Mitigation implemented → Verified by relevant test → Continuously monitored`.
+A risk may also be classified as not applicable only with a documented reason. A negative test result is bounded by the test's scope.
+
+**Work sequence**
+A. Preserve and decompose the supplied report.
+B. Independently research primary sources and omissions; correct claims and record citations.
+C. Create a JMT risk register and map each risk to real repository code, Supabase Test configuration, Render deployment, user journeys and operational processes.
+D. Prioritize by severity, likelihood, exposure, impact on students/data and dependency.
+E. Define countermeasures and reproducible acceptance tests.
+F. Implement only after evidence and design review, through explicit branches/PRs; test in approved Test; do not touch Production without separate explicit approval.
+G. Conduct independent verification and update this handoff with exact evidence.
+
+**Project-specific guardrails remain active:** preserve the existing JMT codebase; no rebuild or speculative migration; no Production changes, merges or releases without explicit approval; use only approved Test Supabase ref `cullxqklmbdiosibgois`; never touch cleaned-up Supabase ref `jpoxrxjixkcgjqvyyznw`; do not expose secrets or bypass Auth/RLS. Every GitHub file write must explicitly specify the documentation branch when updating this handoff.
+
+**Active next action:** begin research validation and register construction from the owner's supplied report. Do not begin application changes yet. First independently verify the report's highest-impact claims and research the omitted authorization, data-integrity, recovery, privacy, monitoring and AI educational-correctness domains. After research, map findings to JMT's actual system.
+
+**Unrelated pre-existing blocker preserved, not erased:** Test migration provenance for ledger version `20261107152209 / jmt_academy_remaining_0009_0020` remains unresolved as documented in Section 4. It is not a reason to abandon or conflate the new research workstream. Do not reconstruct/replay migrations or alter hosted schema. When assignment-audit SQL work resumes, the original owner-held export/application evidence and separate execution approval are still required.
+
