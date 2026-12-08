@@ -9,7 +9,8 @@
   "workflow": {
     "name": "Quality checks",
     "run_id": 1,
-    "check_name": "Replace with exact GitHub check name"
+    "check_name": "Replace with exact GitHub check name",
+    "check_run_id": 1
   },
   "command": "npm run build",
   "environment": "ci",
