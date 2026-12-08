@@ -325,3 +325,21 @@ A fresh branch-head scan covered all 96 unique commit heads represented by the 9
 **No database writes or migration replay occurred.** No Test/Production catalog, migration ledger, Auth, RLS, Storage or application data was changed.
 
 **Next action:** seek direct owner-held evidence that the recovered bundle blob was the artifact applied for Test ledger version `20261107152209`; meanwhile, continue source-only recovery for the ten remaining unmatched records. Do not apply or reconstruct anything.
+
+
+## 14. Full Test migration-ledger source map — 8 December 2026
+
+Created companion artifact: [JMT_TEST_MIGRATION_LEDGER_SOURCE_MAP_2026-12-08.md](JMT_TEST_MIGRATION_LEDGER_SOURCE_MAP_2026-12-08.md), commit `a3803f86e2a3c2be2e53eaf83324f4aa1d905b1c`. It contains all 259 Test ledger rows, preserves duplicate version/name records, and records candidate source path, blob SHA and branch for each exact filename match.
+
+Fresh read-only reconciliation:
+- 259 Test ledger rows.
+- 248 rows have an exact normalized filename match across the inspected source trees.
+- 11 rows have no exact filename match.
+- Four of the matched rows have multiple distinct source blobs under the same normalized name. One pair differs only in comments/whitespace; three pairs differ materially in SQL body.
+- 244 rows map to a single source blob by normalized filename; four rows remain ambiguous between divergent same-name source bodies.
+- Five source trees were inspected: current main, PR #42, PR #73, `fix/align-profile-active-flag`, and the setup branch containing the consolidated 0009–0020 bundle.
+- The mapping is a source-filename/blob reconciliation, not proof of historical application. It does not identify exact applied bodies for the 11 unmatched rows or the four divergent variants, and does not establish Production equivalence.
+
+No database writes, migration replay, Test ledger edits, SQL authoring, merge, or deployment occurred.
+
+**Updated single next action:** obtain the owner-held original SQL export/application record or other direct provenance evidence for the 11 unmatched rows and four divergent source variants, beginning with evidence tying bundle blob `50be36577e3f6d0d37946d709482df9b14a5f50f` to Test ledger version `20261107152209`. Until then, keep assignment-audit migration implementation and hosted execution blocked.
