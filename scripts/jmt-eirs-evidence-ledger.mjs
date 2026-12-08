@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 const SHA_PATTERN = /^[a-f0-9]{40}$/i;
 const CLAIM_TYPES = new Set([
   'build', 'unit-tests', 'source-contract', 'security', 'authorization', 'rls',
-  'browser', 'accessibility', 'mobile', 'production', 'recovery',
+  'browser', 'accessibility', 'mobile', 'recovery',
   'domain-correctness', 'performance', 'data-integrity', 'privacy', 'production-observation',
 ]);
 const EVIDENCE_CLASSES = new Set([
