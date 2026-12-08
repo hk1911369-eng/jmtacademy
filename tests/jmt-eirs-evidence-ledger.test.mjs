@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, writeFile, rm } from 'node:fs/promises';
+import { mkdtemp, writeFile, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -227,4 +227,22 @@ test('CLI rejects unknown options instead of silently ignoring typos', () => {
   const result = spawnSync(process.execPath, [scriptPath, 'validate', '--ledgr', 'missing.json'], { encoding: 'utf8' });
   assert.equal(result.status, 2);
   assert.match(result.stderr, /Unknown option/);
+});
+
+
+test('validates and verifies the real exact-head PR #107 CI records in the project ledger', async () => {
+  const ledgerPath = new URL('../.jmt/evidence-ledger.json', import.meta.url);
+  const ledger = JSON.parse(await readFile(ledgerPath, 'utf8'));
+  assert.deepEqual(validateLedger(ledger), []);
+  const result = verifyClaim({
+    ledger,
+    claimId: 'PR107-CI-BASELINE',
+    claimType: 'build',
+    repository: 'hk1911369-eng/jmtacademy',
+    commitSha: 'a1010252a64fe373771850957741f4adf8c05798',
+    branch: 'feat/jmt-eirs-continuity-mvp',
+    now: '2026-12-09T18:20:00.000Z',
+  });
+  assert.equal(result.ok, true, result.errors.join('; '));
+  assert.equal(result.evidence.length, 3);
 });
