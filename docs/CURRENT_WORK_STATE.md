@@ -1800,17 +1800,6 @@ G. Conduct independent verification and update this handoff with exact evidence.
 
 
 
-### JMT-EIRS Phase 1 checkpoint — API-backed GitHub CI evidence verifier (9 December 2026)
-
-- PR #107 continuity preflight and PR #108 evidence ledger remain open, draft and unmerged. Exact heads/checks are recorded in Section 4.
-- PR #108 now includes \`scripts/jmt-eirs-github-evidence.mjs\` and \`npm run eirs:evidence:verify-github\`. It verifies live GitHub workflow-run, job and commit check-run metadata for each CI ledger record, including repository, PR association, SHA, branch, workflow ID/name, attempt, job/check ID, suite, app, conclusion, timestamps and exact job URL. It fails closed on API errors, pagination anomalies, rate limits, stale records and mismatches.
-- CI evidence records now require workflow_id, run_attempt and pull_request_number. The task capsule allowlist includes the new verifier module.
-- Deterministic tests include mocked API payloads for all six real ledger records plus adversarial mismatch, missing-check, failed-result, expiry, pagination, rate-limit, network and non-CI boundary cases.
-- All six current ledger records were independently cross-checked against live GitHub REST data. This was a manual API cross-check; the new Node CLI has not yet been executed from a trusted checkout against live GitHub.
-- Exact PR #108 head \`a1a826e58c59276334e44c96bfbc705a8ba5d7f7\`: CI \`48135345300\`, Quality \`48135345217\`, LMS Quality \`48135345378\` all SUCCESS; 183/183 tests, zero failures; lint, typecheck, production build and dependency audit passed.
-- No new dependencies. No app, SQL, database, Auth/RLS/Storage, payment, student data, secrets, Render, Production or retired Supabase changes.
-- **Next action:** execute \`npm run eirs:evidence:verify-github\` in a trusted Node 20+ checkout against the live six-record ledger and record the exact output. Then investigate signed GitHub Artifact Attestations/SLSA provenance as a separate, non-gating slice.
-
 ### New owner direction — build an AI-resilient engineering system (8 December 2026)
 
 **Owner clarification:** The priority is not to rush JMT Academy feature delivery. The owner wants permanent engineering capabilities that compensate for AI weaknesses observed during this project: forgetting context, losing decisions, misunderstanding requirements, producing flawed code, missing security/UX edge cases, overclaiming completion and failing to recover cleanly. The goal is to make the AI-assisted development process substantially more reliable, not to promise zero errors or zero vulnerabilities.
@@ -1832,3 +1821,15 @@ G. Conduct independent verification and update this handoff with exact evidence.
 **Next action:** inspect the live repository for existing agent instructions, CI workflows, PR templates, scripts, Playwright/browser setup, dependency checks and release gates. Produce an exists/partial/missing/unknown inventory. Then implement only the first small Phase 1 slice on a dedicated non-main branch/PR, with tests. Do not make application/Auth/RLS/Storage/payment/migration/Production changes as part of this work without the existing explicit approval gates.
 
 **Important boundary:** no engineering process can guarantee zero vulnerabilities, bugs or outages. JMT-EIRS aims to prevent, detect, contain and recover from failures, and must report residual risk honestly. The architecture document is not yet implemented or independently verified. Existing Test migration-provenance blocker, security/privacy owner decision and all prior project guardrails remain active and unchanged.
+
+
+### JMT-EIRS Phase 1 checkpoint — API-backed GitHub CI evidence verifier (9 December 2026)
+
+- PR #107 continuity preflight and PR #108 evidence ledger remain open, draft and unmerged. Exact heads/checks are recorded in Section 4.
+- PR #108 now includes \`scripts/jmt-eirs-github-evidence.mjs\` and \`npm run eirs:evidence:verify-github\`. It verifies live GitHub workflow-run, job and commit check-run metadata for each CI ledger record, including repository, PR association, SHA, branch, workflow ID/name, attempt, job/check ID, suite, app, conclusion, timestamps and exact job URL. It fails closed on API errors, pagination anomalies, rate limits, stale records and mismatches.
+- CI evidence records now require workflow_id, run_attempt and pull_request_number. The task capsule allowlist includes the new verifier module.
+- Deterministic tests include mocked API payloads for all six real ledger records plus adversarial mismatch, missing-check, failed-result, expiry, pagination, rate-limit, network and non-CI boundary cases.
+- All six current ledger records were independently cross-checked against live GitHub REST data. This was a manual API cross-check; the new Node CLI has not yet been executed from a trusted checkout against live GitHub.
+- Exact PR #108 head \`a1a826e58c59276334e44c96bfbc705a8ba5d7f7\`: CI \`48135345300\`, Quality \`48135345217\`, LMS Quality \`48135345378\` all SUCCESS; 183/183 tests, zero failures; lint, typecheck, production build and dependency audit passed.
+- No new dependencies. No app, SQL, database, Auth/RLS/Storage, payment, student data, secrets, Render, Production or retired Supabase changes.
+- **Next action:** execute \`npm run eirs:evidence:verify-github\` in a trusted Node 20+ checkout against the live six-record ledger and record the exact output. Then investigate signed GitHub Artifact Attestations/SLSA provenance as a separate, non-gating slice.
