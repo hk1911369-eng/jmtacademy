@@ -372,3 +372,16 @@ This addendum records additional direct inspection of the current main source at
 ### 7.3 Verification boundary
 
 Source inspection only. No local tests, PostgreSQL/pgTAP tests, Supabase SQL, Test/Production writes, migration replay, browser/mobile QA, merge or deployment were performed in this addendum. The existing PR #106 local replay result remains limited to its two documented disposable-copy compatibility shims; it does not validate the original unmodified migration chain.
+
+### 7.4 Additional later-migration findings — 8 December 2026
+
+A filename-filtered pass over 39 current-main migration files covering assignment, audit, role, profile, policy, submission, active-account, security, auth, academic and enrollment terms identified these additional relevant effects:
+
+- supabase/migrations/0027_optimize_rls_auth_initplans.sql (blob 400b05af980ac321bb1017322c31c2f678689af3) dynamically rewrites existing public policies to wrap stable auth.uid()/current_role()/is_staff() calls in scalar SELECTs. Its stated intent and generated statements preserve policy predicates; it does not introduce a creator/delegate assignment authorization model.
+- supabase/migrations/0049_student_submission_role_guards.sql (blob 911de77f455567600b905f4086ddcfa259b09596) tightens student assignment-submission eligibility and ownership. It changes the submission policy, not the parent public.assignments management policy.
+- supabase/migrations/20261108131404_scope_user_and_staff_policies_to_authenticated.sql (blob f140e8230b6e70fe767c68b66a330a9c4359e896) changes the existing audit-log read policy target to authenticated. It does not create a client audit-write policy.
+- supabase/migrations/20261108221907_audit_and_scope_teacher_revision_assignments.sql (blob 77addf9d786eb39d30b54419c24de2c8df405466) writes an attributable audit_logs event from a SECURITY DEFINER function using auth.uid(), a pinned pg_catalog/public/pg_temp search_path, and a narrowly granted function. This is a useful current-main precedent for authenticated actor attribution; it audits revision-task assignment, not due-date changes to public.assignments.
+- supabase/migrations/20261110251000_fix_practical_assignment_publication_timestamp_integrity.sql (blob 06de26695998d25ef9576bc0d98d5527e995d2a7) governs a separate lab_practical_assignments workflow. Do not confuse that table or its trigger with public.assignments.
+- The targeted 39-file pass found no later migration explicitly replacing the parent public.assignments management policy. This is not a claim that all 116 SQL files have been exhaustively content-scanned; the remaining generic-name migrations still require the complete inventory pass before implementation.
+
+The current source picture therefore remains: public.assignments is created and governed by the broad 0011 FOR ALL policy, with 0027's caller-context wrappers and no later explicit replacement found in the targeted pass; 0049 modifies only student submissions. Confirm the complete chain before writing a migration.
