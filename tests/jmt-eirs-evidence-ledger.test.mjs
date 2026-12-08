@@ -22,6 +22,7 @@ const validEvidence = (overrides = {}) => ({
   workflow: {
     name: 'Quality checks',
     run_id: 48128510994,
+    check_run_id: 147703359196,
     check_name: 'Test, lint, typecheck and build',
   },
   command: 'npm run build',
@@ -63,6 +64,13 @@ test('rejects missing artifact references and timezone-free timestamps', () => {
 test('rejects CI evidence without workflow identity', () => {
   const record = validEvidence({ workflow: undefined });
   assert.ok(validateEvidenceRecord(record).some((error) => error.includes('workflow metadata')));
+});
+
+test('rejects CI evidence without the exact check-run ID', () => {
+  const record = validEvidence({
+    workflow: { name: 'CI', run_id: 10, check_name: 'Tests' },
+  });
+  assert.ok(validateEvidenceRecord(record).some((error) => error.includes('workflow.check_run_id')));
 });
 
 test('rejects environment/class mismatches', () => {
