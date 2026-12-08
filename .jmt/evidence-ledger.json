@@ -1,4 +1,92 @@
 {
   "version": 1,
-  "records": []
+  "records": [
+    {
+      "evidence_id": "EVD-PR107-CI-01",
+      "claim_id": "PR107-CI-BASELINE",
+      "claim_type": "build",
+      "repository": "hk1911369-eng/jmtacademy",
+      "commit_sha": "a1010252a64fe373771850957741f4adf8c05798",
+      "branch": "feat/jmt-eirs-continuity-mvp",
+      "pull_request_number": 107,
+      "workflow": {
+        "name": "CI",
+        "run_id": 48128511200,
+        "check_run_id": 147697997744,
+        "check_name": "Typecheck, tests and lint"
+      },
+      "command": "TypeScript check, regression tests (154/154) and ESLint",
+      "environment": "ci",
+      "environment_id": "github-actions:ubuntu-latest:node20",
+      "evidence_class": "ci-tested",
+      "observed_at": "2026-12-08T18:18:58.000Z",
+      "result": "passed",
+      "artifact_ref": "https://github.com/hk1911369-eng/jmtacademy/actions/runs/48128511200/job/147697997744",
+      "scope": "TypeScript check, regression tests (154/154) and ESLint",
+      "limitations": [
+        "Does not establish browser or real-device behavior.",
+        "Does not establish hosted Test authorization/RLS, penetration or Production functional readiness."
+      ],
+      "expires_at": "2026-12-15T18:18:58.000Z",
+      "verifier": "GitHub REST check-runs readback; exact head SHA verified"
+    },
+    {
+      "evidence_id": "EVD-PR107-CI-02",
+      "claim_id": "PR107-CI-BASELINE",
+      "claim_type": "build",
+      "repository": "hk1911369-eng/jmtacademy",
+      "commit_sha": "a1010252a64fe373771850957741f4adf8c05798",
+      "branch": "feat/jmt-eirs-continuity-mvp",
+      "pull_request_number": 107,
+      "workflow": {
+        "name": "Quality checks",
+        "run_id": 48128510994,
+        "check_run_id": 147698005470,
+        "check_name": "Test, lint, typecheck and build"
+      },
+      "command": "154/154 tests, ESLint, TypeScript, production build and production dependency audit",
+      "environment": "ci",
+      "environment_id": "github-actions:ubuntu-latest:node22",
+      "evidence_class": "ci-tested",
+      "observed_at": "2026-12-08T18:19:41.000Z",
+      "result": "passed",
+      "artifact_ref": "https://github.com/hk1911369-eng/jmtacademy/actions/runs/48128510994/job/147698005470",
+      "scope": "154/154 tests, ESLint, TypeScript, production build and production dependency audit",
+      "limitations": [
+        "Does not establish browser or real-device behavior.",
+        "Does not establish hosted Test authorization/RLS, penetration or Production functional readiness."
+      ],
+      "expires_at": "2026-12-15T18:19:41.000Z",
+      "verifier": "GitHub REST check-runs readback; exact head SHA verified"
+    },
+    {
+      "evidence_id": "EVD-PR107-CI-03",
+      "claim_id": "PR107-CI-BASELINE",
+      "claim_type": "build",
+      "repository": "hk1911369-eng/jmtacademy",
+      "commit_sha": "a1010252a64fe373771850957741f4adf8c05798",
+      "branch": "feat/jmt-eirs-continuity-mvp",
+      "pull_request_number": 107,
+      "workflow": {
+        "name": "LMS quality checks",
+        "run_id": 48128510996,
+        "check_run_id": 147698033003,
+        "check_name": "verify"
+      },
+      "command": "154/154 tests, ESLint, TypeScript, production build and dependency audit",
+      "environment": "ci",
+      "environment_id": "github-actions:ubuntu-latest:node22",
+      "evidence_class": "ci-tested",
+      "observed_at": "2026-12-08T18:19:39.000Z",
+      "result": "passed",
+      "artifact_ref": "https://github.com/hk1911369-eng/jmtacademy/actions/runs/48128510996/job/147698033003",
+      "scope": "154/154 tests, ESLint, TypeScript, production build and dependency audit",
+      "limitations": [
+        "Does not establish browser or real-device behavior.",
+        "Does not establish hosted Test authorization/RLS, penetration or Production functional readiness."
+      ],
+      "expires_at": "2026-12-15T18:19:39.000Z",
+      "verifier": "GitHub REST check-runs readback; exact head SHA verified"
+    }
+  ]
 }
