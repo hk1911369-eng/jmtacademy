@@ -4,7 +4,7 @@ import { mkdtemp, mkdir, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { checkRepositoryState, runPreflight, validateCapsule } from '../scripts/jmt-eirs-preflight.mjs';
+import { checkRepositoryState, parseGitHubRepository, runPreflight, validateCapsule } from '../scripts/jmt-eirs-preflight.mjs';
 
 const validCapsule = () => ({
   version: 1,
@@ -136,4 +136,58 @@ test('blocks a non-prohibited file outside the explicit allowlist', () => {
     changedFiles: ['README.md'],
   });
   assert.ok(errors.some((error) => error.includes('outside allowed scope')));
+});
+
+
+test('parses only exact GitHub hosts for HTTPS and SSH remotes', () => {
+  assert.equal(parseGitHubRepository('https://github.com/hk1911369-eng/jmtacademy.git'), 'hk1911369-eng/jmtacademy');
+  assert.equal(parseGitHubRepository('git@github.com:hk1911369-eng/jmtacademy.git'), 'hk1911369-eng/jmtacademy');
+  assert.equal(parseGitHubRepository('ssh://git@github.com/hk1911369-eng/jmtacademy.git'), 'hk1911369-eng/jmtacademy');
+  assert.equal(parseGitHubRepository('https://evilgithub.com/hk1911369-eng/jmtacademy.git'), '');
+  assert.equal(parseGitHubRepository('https://github.com.evil.example/hk1911369-eng/jmtacademy.git'), '');
+  assert.equal(parseGitHubRepository('https://github.com/other/repository'), 'other/repository');
+});
+
+test('supports zero or more directories in a double-star glob', () => {
+  const capsule = validCapsule();
+  capsule.scope.allowed_paths = ['docs/**/*.md'];
+  capsule.scope.prohibited_paths = [];
+  const errors = checkRepositoryState(capsule, {
+    repositoryFullName: 'hk1911369-eng/jmtacademy',
+    branch: 'feat/jmt-eirs-continuity-mvp',
+    head: 'da34ecc404e25a0462570682e95838cbfa4446b7',
+    startingCommitIsAncestor: true,
+    changedFiles: ['docs/README.md', 'docs/nested/guide.md'],
+  });
+  assert.deepEqual(errors, []);
+});
+
+test('blocks a tracked rename out of a prohibited path', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'jmt-eirs-rename-'));
+  const git = (args) => execFileSync('git', args, { cwd: directory, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+  try {
+    git(['init', '-b', 'feat/test-rename']);
+    git(['config', 'user.name', 'JMT EIRS Test']);
+    git(['config', 'user.email', 'eirs-test@example.invalid']);
+    git(['remote', 'add', 'origin', 'https://github.com/hk1911369-eng/jmtacademy.git']);
+    await mkdir(join(directory, 'app'), { recursive: true });
+    await mkdir(join(directory, 'scripts'), { recursive: true });
+    await writeFile(join(directory, 'README.md'), 'initial\n');
+    await writeFile(join(directory, 'app/guarded.tsx'), 'protected\n');
+    git(['add', 'README.md', 'app/guarded.tsx']);
+    git(['commit', '-m', 'initial']);
+    const startingCommit = git(['rev-parse', 'HEAD']);
+    git(['mv', 'app/guarded.tsx', 'scripts/renamed.ts']);
+    git(['commit', '-m', 'move protected file']);
+    await mkdir(join(directory, '.jmt'), { recursive: true });
+    const capsule = validCapsule();
+    capsule.repository.branch = 'feat/test-rename';
+    capsule.repository.starting_commit = startingCommit;
+    await writeFile(join(directory, '.jmt/task-capsule.json'), JSON.stringify(capsule));
+    const result = await runPreflight('.jmt/task-capsule.json', directory);
+    assert.equal(result.ok, false);
+    assert.ok(result.errors.some((error) => error.includes('Prohibited path changed: app/guarded.tsx')));
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
 });
