@@ -23,5 +23,6 @@
     "List what this evidence does not establish."
   ],
   "expires_at": "2026-12-16T00:00:00.000Z",
-  "verifier": "Name the person or system that checked the evidence."
+  "verifier": "Name the person or system that checked the evidence.",
+  "environment_id": "github-actions:ubuntu-latest"
 }
