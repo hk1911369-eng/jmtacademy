@@ -72,15 +72,15 @@ Do not turn these into eight documents only. Build working controls, tests and o
 **PR #108 — Evidence Ledger / API-backed Claim Verifier**
 - Draft PR: https://github.com/hk1911369-eng/jmtacademy/pull/108
 - Branch: feat/jmt-eirs-evidence-ledger; base: main
-- Exact head: a1a826e58c59276334e44c96bfbc705a8ba5d7f7
+- Exact head: 4fab2ee2b72e60e6b247487e8259b086fc56eea4
 - Adds a versioned JSON evidence ledger, task capsule, reusable template, policy documentation and Node-only validator/claim verifier. No new dependencies.
 - CI records bind claim ID/type to repository, exact commit SHA, branch, PR number, workflow ID/name, run ID/attempt, exact check-run ID/name, environment class and ID, command, timestamp, result, artifact reference, scope, limitations, expiry and verifier.
 - Claim policy distinguishes build/unit-test/source/security/authorization/RLS/browser/accessibility/mobile/Production-observation/recovery/domain/performance/data-integrity/privacy claims. Stronger claims require stronger evidence classes.
 - Rejects wrong SHA, stale/future evidence, missing artifact/environment, duplicate IDs, unsupported claims, failed/skipped/flaky/unavailable/inconclusive results and conflicting latest timestamps.
-- Adds `npm run eirs:evidence:verify-github`, which fetches workflow runs, jobs and commit check-runs from GitHub's API and cross-checks repository, PR/head/branch/SHA, workflow ID/name, run attempt, exact job/check IDs, suite, app, conclusion, timestamps and canonical job URL.
+- Adds `npm run eirs:evidence:verify-github`, which fetches workflow runs, jobs and commit check-runs from GitHub's API and cross-checks the canonical repository, PR number, head branch/repository and `main` base; the run, job and check-run separately bind the exact historical commit SHA. It also checks workflow ID/name, run attempt, exact job/check IDs, suite, app, conclusion, timestamps and canonical job URL. It allows a PR's current head to advance after an older workflow run.
 - API failures, rate limits, pagination anomalies, mismatches and expired evidence fail closed. Optional token comes only from `GITHUB_TOKEN` or `GH_TOKEN`; no secret is stored or printed.
-- Six actual GitHub CI records are stored for PR #107 and PR #108 baseline commits. All six were manually cross-checked against live GitHub REST data and matched.
-- Exact-head CI on a1a826e58c59276334e44c96bfbc705a8ba5d7f7: CI 48137869034, Quality 48137869123, LMS Quality 48137869294 — all SUCCESS; 185/185 tests, zero failures; lint, typecheck, production build and dependency audits passed.
+- Six actual GitHub CI records are stored for PR #107 and PR #108 baseline commits. All six were manually cross-checked against live GitHub REST data and matched, including PR number/branch/repository/main-base association and exact historical SHA on the run/job/check.
+- Exact-head CI on 4fab2ee2b72e60e6b247487e8259b086fc56eea4: CI 48137869034, Quality 48137869123, LMS Quality 48137869294 — all SUCCESS; 185/185 tests, zero failures; lint, typecheck, production build and dependency audits passed.
 - Remains open, draft and unmerged. No submitted reviews/comments at latest refresh.
 
 **Critical trust limitation:** the Evidence Ledger validates consistency and policy but does not authenticate manually entered evidence or independently fetch GitHub workflow/check results. It is not a signed attestation, trusted audit trail, security boundary or CI gate. Build success does not prove RLS, accessibility, mobile or Production readiness. Later hardening must independently query GitHub run/check APIs and verify signed artifact attestations/SLSA provenance where available.
@@ -90,8 +90,8 @@ Do not turn these into eight documents only. Build working controls, tests and o
 **First: execute the API-backed verifier against live GitHub.**
 - In a trusted Node 20+ checkout of branch `feat/jmt-eirs-evidence-ledger`, run `npm run eirs:evidence:verify-github`.
 - Use a read-capable `GITHUB_TOKEN` or `GH_TOKEN` only if unauthenticated public API rate limits are exceeded. Never put a token in command-line arguments or files.
-- Capture the exact output and reconcile any API mismatch. The verifier has deterministic mocked-response tests, including all six stored evidence identities, but its CLI has not yet been executed from a trusted checkout against live GitHub.
-- The six existing records were independently manually cross-checked using GitHub's live workflow-run, jobs and commit check-runs APIs; all repository, PR, SHA, branch, workflow ID/name, attempt, job/check IDs, suite, app, conclusion, timestamp and URL values matched.
+- Capture the exact output and reconcile any API mismatch. The verifier has deterministic mocked-response tests, including all six stored evidence identities, but its CLI has not yet been executed from a trusted checkout against live GitHub because the current container could not resolve github.com.
+- The six existing records were independently manually cross-checked using GitHub's live workflow-run, jobs and commit check-runs APIs; all repository, PR number, branch/repository/main-base association, exact run/job/check SHA, workflow ID/name, attempt, job/check IDs, suite, app, conclusion, timestamp and URL values matched.
 
 **Second: assess signed build provenance.**
 - Investigate GitHub Artifact Attestations and SLSA provenance for the actual workflows/build artifacts.
