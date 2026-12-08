@@ -76,7 +76,7 @@ Required fields:
 - command, environment, evidence_class, observed_at, result
 - artifact_ref, scope, limitations, expires_at, verifier
 
-The template is docs/templates/JMT_EVIDENCE_RECORD_TEMPLATE.json. The active ledger begins empty at .jmt/evidence-ledger.json; do not populate it with fabricated evidence.
+The template is docs/templates/JMT_EVIDENCE_RECORD_TEMPLATE.json. The active ledger is .jmt/evidence-ledger.json and currently contains six GitHub check-run records for the exact baseline commits of PR #107 and PR #108. Each record links to the exact workflow run/check, commit and result. These records are time-limited and are not cryptographically signed; add future records only after independently reading the underlying evidence.
 
 ## Commands
 
