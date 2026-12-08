@@ -27,6 +27,7 @@ const validEvidence = (overrides = {}) => ({
   },
   command: 'npm run build',
   environment: 'ci',
+  environment_id: 'github-actions:ubuntu-latest',
   evidence_class: 'ci-tested',
   observed_at: '2026-12-08T18:00:00.000Z',
   result: 'passed',
@@ -76,6 +77,11 @@ test('rejects CI evidence without the exact check-run ID', () => {
 test('rejects environment/class mismatches', () => {
   const record = validEvidence({ environment: 'production' });
   assert.ok(validateEvidenceRecord(record).some((error) => error.includes('does not match evidence_class')));
+});
+
+test('requires a specific environment identity, not only a generic environment class', () => {
+  const record = validEvidence({ environment_id: '' });
+  assert.ok(validateEvidenceRecord(record).some((error) => error.includes('environment_id')));
 });
 
 test('rejects duplicate evidence identifiers', () => {
