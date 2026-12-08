@@ -47,7 +47,7 @@
 - Canonical live handoff branch: `docs/jmt-academy-project-north-star`.
 - **PR #107 — JMT-EIRS continuity preflight:** open/draft/unmerged; head `a1010252a64fe373771850957741f4adf8c05798`; base current main `da34ecc404e25a0462570682e95838cbfa4446b7`; 5 changed files; exact-head CI/Quality/LMS Quality all succeeded.
 - **PR #108 — JMT-EIRS evidence ledger:** open/draft/unmerged; head `62ab2d5d32d968b156417562583b53c4be3a440f`; base current main `da34ecc404e25a0462570682e95838cbfa4446b7`; 8 changed files; exact-head CI/Quality/LMS Quality all succeeded. See Section 2 and Section 95.
-- **PR #64 — canonical handoff branch:** open/draft/unmerged; head `e9437fcf8d1b3ae818be9487715ad60ddb564cde`; base remains old main `141d49343d80452c0871cec77fbc02367346e847`; mergeable=false. Do not merge until its base divergence is reconciled.
+- **PR #64 — canonical handoff branch:** open/draft/unmerged; head `e9437fcf8d1b3ae818be9487715ad60ddb564cde`; base remains old main `141d49343d80452c0871cec77fbc02367346e847`; GitHub's current mergeable field was null at readback. Do not merge until its base divergence is reconciled.
 
 - North Star blob on that branch: `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`; benchmark-standard blob: `525c4df279e770b830a66aa46975790d16d0462e`; 15 November continuity checkpoint blob: `826d7b36773aa03b4704b2d98d420e45cf6b876e`; cross-role visual audit blob: `b66fe05d2e59fd975d8ce8a59d7928c677b54122`.
 
@@ -2526,7 +2526,7 @@ No Production change, deployment, merge, migration, secret change, payment activ
 
 ## 95. 9 December 2026 — JMT-EIRS evidence expansion, failed-check diagnosis and recovery
 
-- Recovered the current repository and canonical handoff directly from GitHub. Main tip is `da34ecc404e25a0462570682e95838cbfa4446b7`; the docs handoff branch is at `e9437fcf8d1b3ae818be9487715ad60ddb564cde`. PR #107 and #108 remain independent main-based draft branches; PR #64 remains based on old main `141d493...` and is not mergeable.
+- Recovered the current repository and canonical handoff directly from GitHub. Main tip is `da34ecc404e25a0462570682e95838cbfa4446b7`; the docs handoff branch is at `e9437fcf8d1b3ae818be9487715ad60ddb564cde`. PR #107 and #108 remain independent main-based draft branches; PR #64 remains based on old main `141d493...`; GitHub's mergeable field was null at readback, so do not merge until the base divergence is reconciled.
 - Re-attempted to locate `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md`. It is absent from main, the canonical handoff branch and the inspected EIRS feature branch trees. The V1 architecture document referenced by PR #107's task capsule is also absent from that branch. This requested resume prompt could not be read; no substitute document was misrepresented as that file.
 - Re-read the current handoff, North Star and benchmark standard; read PR #107 and #108 task capsules, PR #108 evidence-ledger documentation, current scripts, tests, package scripts and evidence ledger. The live next action remained trusted-checkout CLI verification.
 - Independently checked the three GitHub Actions runs/jobs/check-runs for PR #108's CLI-fix commit `56a0b8cd982445b9d0f77cf6ec323a6ebd1cdc2b`: CI `48138770281` / job `147734334880`, Quality `48138770179` / job `147734335831`, LMS Quality `48138770350` / job `147734338775`. All run, job and check-run fields required by the API verifier matched, including PR #108 association and completion timestamps.
