@@ -119,25 +119,55 @@ export function checkRepositoryState(capsule, gitState) {
     errors.push('Starting commit is not an ancestor of HEAD; the capsule may be stale or the branch was rewritten.');
   }
 
+  if (!Array.isArray(gitState?.changedFiles)) {
+    errors.push('Changed-file scope could not be determined.');
+  } else {
+    for (const changedFile of gitState.changedFiles) {
+      const prohibited = capsule.scope.prohibited_paths.some((pattern) => matchesPathPattern(changedFile, pattern));
+      if (prohibited) {
+        errors.push('Prohibited path changed: ' + changedFile + '.');
+        continue;
+      }
+      const allowed = capsule.scope.allowed_paths.some((pattern) => matchesPathPattern(changedFile, pattern));
+      if (!allowed) errors.push('Changed path outside allowed scope: ' + changedFile + '.');
+    }
+  }
+
   return errors;
 }
 
-function readGitState(cwd) {
+function readGitState(cwd, startingCommit) {
   const run = (args) => execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
   const root = run(['rev-parse', '--show-toplevel']);
   const branch = run(['branch', '--show-current']);
   const head = run(['rev-parse', 'HEAD']);
   const remoteUrl = run(['remote', 'get-url', 'origin']);
-  const remoteMatch = remoteUrl.replace(/\.git$/i, '').match(/github\.com[:/]([^/]+\/[^/]+)$/i);
-  const repositoryFullName = remoteMatch?.[1] ?? '';
-  return { root, branch, head, repositoryFullName, isAncestor: (sha) => {
-    try {
-      execFileSync('git', ['merge-base', '--is-ancestor', sha, head], { cwd: root, stdio: 'ignore' });
-      return true;
-    } catch {
-      return false;
+  const hostIndex = remoteUrl.toLowerCase().indexOf('github.com');
+  const remotePath = hostIndex >= 0 ? remoteUrl.slice(hostIndex + 'github.com'.length).replace(/^[:/]/, '') : '';
+  const normalizedRemotePath = remotePath.endsWith('.git') ? remotePath.slice(0, -4) : remotePath;
+  const remoteParts = normalizedRemotePath.split('/');
+  const repositoryFullName = remoteParts.length === 2 ? remoteParts.join('/') : '';
+
+  const changedFiles = new Set();
+  const collectPaths = (args) => {
+    const output = execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+    for (const filePath of output.split(String.fromCharCode(0))) {
+      if (filePath) changedFiles.add(filePath);
     }
-  }};
+  };
+  collectPaths(['diff', '--name-only', '-z', startingCommit, head]);
+  collectPaths(['diff', '--name-only', '-z', 'HEAD']);
+  collectPaths(['diff', '--cached', '--name-only', '-z']);
+  collectPaths(['ls-files', '--others', '--exclude-standard', '-z']);
+
+  let startingCommitIsAncestor = false;
+  try {
+    execFileSync('git', ['merge-base', '--is-ancestor', startingCommit, head], { cwd: root, stdio: 'ignore' });
+    startingCommitIsAncestor = true;
+  } catch {
+    startingCommitIsAncestor = false;
+  }
+  return { root, branch, head, repositoryFullName, changedFiles: [...changedFiles], startingCommitIsAncestor };
 }
 
 export async function runPreflight(capsulePath = '.jmt/task-capsule.json', cwd = process.cwd()) {
@@ -154,7 +184,7 @@ export async function runPreflight(capsulePath = '.jmt/task-capsule.json', cwd =
 
   let state;
   try {
-    state = readGitState(cwd);
+    state = readGitState(cwd, capsule.repository.starting_commit);
   } catch {
     return { ok: false, errors: ['Cannot inspect Git state. Run this command inside the JMT repository.'] };
   }
@@ -163,7 +193,8 @@ export async function runPreflight(capsulePath = '.jmt/task-capsule.json', cwd =
     branch: state.branch,
     head: state.head,
     repositoryFullName: state.repositoryFullName,
-    startingCommitIsAncestor: state.isAncestor(capsule.repository.starting_commit),
+    changedFiles: state.changedFiles,
+    startingCommitIsAncestor: state.startingCommitIsAncestor,
   });
   return { ok: gitErrors.length === 0, errors: gitErrors, branch: state.branch, head: state.head };
 }
