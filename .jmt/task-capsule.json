@@ -31,12 +31,16 @@
     "Incomplete or malformed task capsules are rejected.",
     "Wrong-branch, detached-HEAD and rewritten-history states are blocked.",
     "The validator uses only Node built-ins and has automated tests.",
-    "Changed, staged, unstaged and untracked files outside the allowed scope are blocked."
+    "Changed, staged, unstaged and untracked files outside the allowed scope are blocked.",
+    "Only exact github.com HTTPS and SSH origins are accepted; lookalike hosts are rejected.",
+    "Renames report both the removed and added paths so prohibited source paths cannot be hidden.",
+    "Double-star directory globs match both direct children and nested descendants."
   ],
   "verification": [
     "npm test",
     "npm run eirs:preflight",
-    "The real-Git integration test verifies allowed changes pass and prohibited untracked changes fail."
+    "The real-Git integration test verifies allowed changes pass and prohibited untracked changes fail.",
+    "Regression tests cover lookalike GitHub hosts, double-star glob semantics and tracked renames out of prohibited paths."
   ],
   "recovery_plan": "Revert the isolated feature branch. This task does not change application behavior, database schema, credentials or Production.",
   "resume_instruction": "Read this capsule and the JMT-EIRS V1 architecture, run npm test and npm run eirs:preflight, then inspect the exact diff before proposing the next slice.",
