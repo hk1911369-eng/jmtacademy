@@ -58,7 +58,7 @@ Relevant open/draft/unmerged PRs and latest heads checked:
 - #65 `8abc8193c726b34518134f4e8cc71847c30a3c38` — public identity/eligibility copy.
 - #73 `ed7eda05e944c274511e79205fc446faa8153470` — offline recording entitlements; hosted Storage verification remains blocked.
 - #81 `0ad17e900f356df45608ebf3c631060029edfbd1` — benchmark/market audit.
-- #83 — governance/continuity; current head `16a188f0a4ffcb1068cc0a20c24f7dd556083abe`.
+- #83 — governance/continuity; latest branch head at this refresh `46afba2f4c9273fdede0346de3c9efb247ccd704` (the handoff update itself advances this branch; refresh exact-head checks after each update).
 - #99 `901227d57b158d3e371af56fb34656b4e0b58cd8` — lesson resource preview resilience.
 - #100 `02826045639c810470c571962890a4f2f8b5c480` — deterministic next-action tie-break.
 - #102 `1d3cd171e88e075a2827f9b8eb1925518929d8a5` — Student Today specification and gap audit.
@@ -76,6 +76,7 @@ Exact-head GitHub Actions queried for these ten PRs: CI, LMS Quality and Quality
 - The original owner-held SQL export/application evidence was not supplied in this turn. The migration-provenance next action is therefore unchanged; no migration replay or database write was attempted.
 - Refreshed current PR #83 exact-head workflows on `16a188f0a4ffcb1068cc0a20c24f7dd556083abe`: LMS quality checks `48026736828` SUCCESS, CI `48026736868` SUCCESS, Quality checks `48026736887` SUCCESS. PR #83 changed files were enumerated; its combined issue/review timeline returned zero comments/reviews. PR #106 exact-head workflows `47773940860` (local migration audit), `47773940664` (CI), `47773940841` (LMS quality), and `47773940831` (Quality) remain SUCCESS; PR #105 exact-head workflows `47782354520` (LMS quality), `47782354537` (Quality), and `47782354542` (CI) remain SUCCESS. PR #105 and #106 discussion/review timelines returned zero comments/reviews.
 - Render deploy records were refreshed read-only: QA remains LIVE on `88daa1381712b0b0e4fc228e17aed9979c0fe5b5`; primary Production and legacy Production remain LIVE on `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`. Service configuration remains QA auto-deploy off, primary Production auto-deploy on commit, legacy Production auto-deploy after checks. No deploy or configuration was changed.
+- After the handoff commit `46afba2f4c9273fdede0346de3c9efb247ccd704` became PR #83's exact head, a fresh exact-head poll returned CI run `48027999683` IN_PROGRESS; LMS Quality and Quality runs had not yet appeared, and commit status was PENDING with no completed statuses. The earlier head `16a188f...` had all three workflows SUCCESS. Do not transfer those earlier successes to the newer head.
 
 
 **Assignment audit plan branch:** `docs/assignment-audit-implementation-plan-v1` now contains the source-only implementation plan and the 259-row migration-ledger map. Latest plan branch commit after this session's map and plan update: see the branch head in GitHub; no PR was opened or merged for that branch.
