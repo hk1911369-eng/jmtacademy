@@ -313,6 +313,7 @@ function githubApiFixture(record, overrides = {}) {
       jobs: [{
         id: checkId,
         run_id: runId,
+        run_attempt: record.workflow.run_attempt,
         head_sha: sha,
         head_branch: record.branch,
         name: record.workflow.check_name,
@@ -635,4 +636,58 @@ test('API verifier keeps non-CI records explicitly outside its verified count', 
   assert.equal(result.ok, true, result.errors.join('; '));
   assert.equal(result.verifiedCiCount, 1);
   assert.equal(result.unverifiedNonCiCount, 1);
+});
+
+
+test('GitHub API verifier rejects job attempt, run URL and check PR mismatches', async () => {
+  const record = validEvidence({
+    pull_request_number: 108,
+    artifact_ref: 'https://github.com/hk1911369-eng/jmtacademy/actions/runs/123/job/456',
+  });
+  for (const overrides of [
+    { job: { run_attempt: 2 } },
+    { job: { run_url: 'https://api.github.test/repos/other/repo/actions/runs/123' } },
+    { check: { pull_requests: [] } },
+  ]) {
+    const fixture = githubApiFixture(record, overrides);
+    const { fetchImpl } = githubFetchFor(record, fixture);
+    const result = await verifyGitHubEvidence({
+      ledger: validLedger([record]), validateLedger, fetchImpl,
+      apiBaseUrl: 'https://api.github.test', now: '2026-12-09T00:00:00.000Z',
+    });
+    assert.equal(result.ok, false);
+  }
+});
+
+test('GitHub API verifier independently checks all six stored real CI record identities', async () => {
+  const ledgerPath = new URL('../.jmt/evidence-ledger.json', import.meta.url);
+  const ledger = JSON.parse(await readFile(ledgerPath, 'utf8'));
+  const fixtures = new Map(ledger.records.map((record) => [
+    record.workflow.run_id,
+    githubApiFixture(record),
+  ]));
+  const repositoryPath = '/repos/hk1911369-eng/jmtacademy';
+  const fetchImpl = async (url) => {
+    const parsed = new URL(String(url));
+    const runMatch = new RegExp('^' + repositoryPath + '/actions/runs/(\\\\d+)$').exec(parsed.pathname);
+    const jobsMatch = new RegExp('^' + repositoryPath + '/actions/runs/(\\\\d+)/jobs$').exec(parsed.pathname);
+    const checksMatch = new RegExp('^' + repositoryPath + '/commits/([a-f0-9]{40})/check-runs$').exec(parsed.pathname);
+    if (runMatch) return new Response(JSON.stringify(fixtures.get(Number(runMatch[1])).run), { status: 200 });
+    if (jobsMatch) return new Response(JSON.stringify(fixtures.get(Number(jobsMatch[1])).jobs), { status: 200 });
+    if (checksMatch) {
+      const checkRuns = ledger.records
+        .filter((record) => record.commit_sha === checksMatch[1])
+        .map((record) => fixtures.get(record.workflow.run_id).checks.check_runs[0]);
+      return new Response(JSON.stringify({ total_count: checkRuns.length, check_runs: checkRuns }), { status: 200 });
+    }
+    return new Response(JSON.stringify({ message: 'not found' }), { status: 404 });
+  };
+  const result = await verifyGitHubEvidence({
+    ledger, validateLedger, fetchImpl,
+    apiBaseUrl: 'https://api.github.test',
+    now: '2026-12-09T19:00:00.000Z',
+  });
+  assert.equal(result.ok, true, result.errors.join('; '));
+  assert.equal(result.verifiedCiCount, 6);
+  assert.equal(result.totalCiCount, 6);
 });
