@@ -54,6 +54,7 @@ test('blocks a branch mismatch', () => {
     branch: 'main',
     head: 'da34ecc404e25a0462570682e95838cbfa4446b7',
     startingCommitIsAncestor: true,
+    changedFiles: [],
   });
   assert.ok(errors.some((error) => error.includes('Branch mismatch')));
 });
@@ -64,6 +65,7 @@ test('blocks stale or rewritten starting commits', () => {
     branch: 'feat/jmt-eirs-continuity-mvp',
     head: 'f'.repeat(40),
     startingCommitIsAncestor: false,
+    changedFiles: [],
   });
   assert.ok(errors.some((error) => error.includes('not an ancestor')));
 });
@@ -91,8 +93,9 @@ test('preflight accepts a real Git worktree when the recorded starting commit is
     git(['add', 'README.md']);
     git(['commit', '-m', 'initial']);
     const startingCommit = git(['rev-parse', 'HEAD']);
-    await writeFile(join(directory, 'README.md'), 'follow-up\n');
-    git(['add', 'README.md']);
+    await mkdir(join(directory, 'scripts'), { recursive: true });
+    await writeFile(join(directory, 'scripts/jmt-eirs-preflight.mjs'), 'test fixture\n');
+    git(['add', 'scripts/jmt-eirs-preflight.mjs']);
     git(['commit', '-m', 'follow-up']);
     await mkdir(join(directory, '.jmt'), { recursive: true });
     const capsule = validCapsule();
@@ -102,6 +105,11 @@ test('preflight accepts a real Git worktree when the recorded starting commit is
     const result = await runPreflight('.jmt/task-capsule.json', directory);
     assert.equal(result.ok, true, result.errors?.join('; '));
     assert.equal(result.branch, 'feat/test-task');
+    await mkdir(join(directory, 'app'), { recursive: true });
+    await writeFile(join(directory, 'app/unauthorized-change.tsx'), 'not allowed\n');
+    const blocked = await runPreflight('.jmt/task-capsule.json', directory);
+    assert.equal(blocked.ok, false);
+    assert.ok(blocked.errors.some((error) => error.includes('Prohibited path changed')));
   } finally {
     await rm(directory, { recursive: true, force: true });
   }
