@@ -55,7 +55,7 @@ At the start of every JMT work session, including a new chat:
 **GitHub snapshot**
 - Canonical repository: `hk1911369-eng/jmtacademy`.
 - `main`: `da34ecc404e25a0462570682e95838cbfa4446b7`. This is the documentation-only migration inventory commit; no application or SQL migration changes were made in it.
-- Documentation branch: `governance/founder-continuity-v2-clean`, current head before this handoff refresh: `1f93a538195171b1367c1ef0b5cedc988c36217e`.
+- Documentation branch: `governance/founder-continuity-v2-clean`, current head at the start of this refresh: `f3d35c7e087fb56af58fc9096ec14f72add244ae`.
 - This handoff's current blob before update: `426d2d20fb91b2900fb81721a05be10e7cd23fce`; North Star blob: `c08f794068c7adb2aa8b1707cd2f2407e4bbff11`; benchmark standard blob: `2ecd23094396d502f8bbe5c668602c544d53084e`.
 - Repository branch list returned 97 branches; open-PR list returned 33. Do not treat the historical branch/PR counts embedded later in this file as current.
 
@@ -63,7 +63,7 @@ At the start of every JMT work session, including a new chat:
 | PR | Current head | Changed files | Exact-head workflow result |
 |---|---|---:|---|
 | [#73 Offline recording entitlements](https://github.com/hk1911369-eng/jmtacademy/pull/73) | `ed7eda05e944c274511e79205fc446faa8153470` | 14 | LMS Quality `46858526382`, CI `46858526386`, Quality `46858526405`: all SUCCESS |
-| [#83 Governance / continuity](https://github.com/hk1911369-eng/jmtacademy/pull/83) | `1f93a538195171b1367c1ef0b5cedc988c36217e` | 7 | CI `48031251865`, LMS Quality `48031251889`, Quality `48031251890`: all SUCCESS |
+| [#83 Governance / continuity](https://github.com/hk1911369-eng/jmtacademy/pull/83) | `f3d35c7e087fb56af58fc9096ec14f72add244ae` | 7 | CI `48116030821`, Quality `48116030890`, LMS Quality `48116031052`: IN PROGRESS at 8 Dec refresh; do not report success until completed |
 | [#105 Assignment deadline audit design](https://github.com/hk1911369-eng/jmtacademy/pull/105) | `59b412178efce4c03e217df95cc4c98f6538ad23` | 1 | LMS Quality `47782354520`, Quality `47782354537`, CI `47782354542`: all SUCCESS |
 | [#106 Local migration-chain audit](https://github.com/hk1911369-eng/jmtacademy/pull/106) | `0049a3da6ec24e4830ba2f9ab324974ad7c73d3b` | 2 | Local migration audit `47773940860`, CI `47773940664`, LMS Quality `47773940841`, Quality `47773940831`: all SUCCESS |
 
@@ -72,7 +72,7 @@ At the start of every JMT work session, including a new chat:
 - PR #105 changes only `docs/JMT_ASSIGNMENT_DEADLINE_AUDIT_DESIGN_V1.md`; design acceptance is not SQL execution approval.
 - PR #106 changes only `.github/scripts/prepare-supabase-migration-audit.cjs` and `.github/workflows/supabase-migration-chain-audit.yml`; its successful workflow is a disposable local migration-chain check, not proof of hosted Test provenance.
 - GitHub REST review and issue-comment endpoints were queried for #73, #83, #105 and #106: zero submitted reviews and zero issue comments for each at this refresh.
-- The latest PR #83 exact-head checks have now completed SUCCESS. Earlier notes in this file about its previous head being pending are historical and superseded.
+- PR #83 checks on its preceding head `1f93a538...` were SUCCESS, but the current exact head `f3d35c7...` has three workflows IN PROGRESS. Do not transfer success from the previous commit.
 
 **Render — read-only refresh**
 - Primary Production `jmtacademy-web`, service `srv-dbs2jbm7bikc73ee5c10`: branch `main`, auto-deploy on commit, URL https://jmtacademy-web.onrender.com. Latest deploy `dep-dcbsonlg1s2s73eb6jcg` is LIVE on `da34ecc404e25a0462570682e95838cbfa4446b7`.
@@ -95,7 +95,7 @@ Fresh read-only Test migration listing on approved project `cullxqklmbdiosibgois
 
 **First concrete action when evidence becomes available:** compare the original owner-held Test SQL export or migration-application record against bundle blob `50be36577e3f6d0d37946d709482df9b14a5f50f` and ledger version `20261107152209`; then repeat that evidence-based reconciliation for the remaining ten unmatched records and four divergent variants. Do not infer applied SQL from names, current schema, branch presence or semantic similarity. Do not rewrite the migration ledger, replay migrations, author/apply assignment-audit SQL, or change hosted schema without resolved provenance and separate explicit execution approval.
 
-**This session's verification scope:** fetched all three governing documents from the current documentation branch; refreshed repository branches, main and docs branch heads, PR state/changed files/exact-head workflows/reviews/comments, Render service configuration/deployments, and the approved Test migration list. No application code, SQL, Test/Production data, Auth, RLS, Storage, fixtures, payment configuration or deployment was changed. No automated application tests, pgTAP, hosted role/Storage tests, browser/mobile QA or Production functional tests were run.
+**This session's verification scope (8 December 2026, refreshed after prior handoff):** fetched all three governing documents from the documentation branch; verified current docs branch head `f3d35c7e087fb56af58fc9096ec14f72add244ae`, main `da34ecc404e25a0462570682e95838cbfa4446b7`, 97 branches and 33 open PRs; refreshed focus PR heads, changed paths, exact-head workflows, review/issue-comment counts; read-only queried the approved Test migration ledger; refreshed the three known Render deployment records; searched available conversation/Library files for the original Test SQL export/application record. Search returned older master prompts but no export, SQL dump or application log. PR #83 current head workflows are IN PROGRESS (CI `48116030821`, Quality `48116030890`, LMS Quality `48116031052`); #73/#105/#106 exact-head workflows remain SUCCESS. No app code, SQL, Test/Production data, Auth, RLS, Storage, fixtures, payment configuration or deployment was changed. No automated application tests, pgTAP, hosted role/Storage tests, browser/mobile QA or Production functional tests were run.
 
 ## 5. Pending / unresolved / approval gates
 
@@ -1680,3 +1680,12 @@ This section supersedes the immediately preceding archive-search conclusion only
 - The handoff update itself advances PR #83 beyond the previously checked head `bca76f59f8ea153c1b2dfdee548f4df53ccb0c05`. The first poll for that prior head's successor commit `6550d1b52a635375fbc0878e04973adc8f2d5e10` showed CI run `48031172603` QUEUED; do not transfer the prior head's successful checks to a newer commit. Refresh exact-head workflows after this handoff commit.
 
 **Handoff-head check boundary:** this refresh created commit `3e10e6462e8909e47071d90e651de110cbf2f7cf` on the documentation branch and therefore advanced PR #83 to that exact head. Two immediate exact-head workflow polls returned no workflow rows yet. The preceding head `1f93a538195171b1367c1ef0b5cedc988c36217e` had CI `48031251865`, LMS Quality `48031251889` and Quality `48031251890` all SUCCESS. Do not transfer those results to the new head; refresh the exact-head workflows on resume.
+
+### Resume refresh — 8 December 2026, latest session
+- Re-fetched CURRENT_WORK_STATE, North Star and benchmark standard from `governance/founder-continuity-v2-clean`. Main remains `da34ecc404e25a0462570682e95838cbfa4446b7`; documentation branch before this update was `f3d35c7e087fb56af58fc9096ec14f72add244ae`.
+- PR #83 current exact head `f3d35c7...` has CI `48116030821`, Quality `48116030890`, LMS Quality `48116031052` all IN PROGRESS at the time checked. PR #73, #105 and #106 remain open/draft with their previously checked exact-head workflows SUCCESS. Focus PRs #73/#83/#105/#106 have zero submitted reviews and zero issue comments at this refresh.
+- Read-only Test ledger refresh confirms `20261107152209 / jmt_academy_remaining_0009_0020` and the existing 259-row migration ledger. Source map branch `docs/assignment-audit-implementation-plan-v1` remains at `ed08328f8de7b22f3d553b61ac30eee6cf8eb4f3`, blob `d4a3249f4aa76b32763172bcaec66e220821b832`; 11 rows lack exact filename matches and four filename matches have divergent SQL bodies. The 0009–0020 bundle blob `50be36577e3f6d0d37946d709482df9b14a5f50f` remains a candidate, not proven application evidence.
+- Re-searched available conversation and Library files for the original Test SQL export or migration-application log. Results included earlier project prompts only; no original export, SQL dump or application log was found. No source evidence was created or inferred.
+- Render deployment records were read-only checked: primary Production and legacy Production remain LIVE on `da34ecc...`; QA remains LIVE on `88daa138...`. No Render mutation.
+- No code/SQL/database changes and no app, pgTAP, authenticated Storage, browser, mobile or Production functional tests were run.
+- **Single next action remains:** obtain the owner-held Test SQL export or migration-application record for ledger version `20261107152209`, compare it to bundle blob `50be365...`, then reconcile the remaining 10 unmatched rows and 4 divergent variants. Do not reconstruct, replay, or apply SQL without evidence and separate approval.
