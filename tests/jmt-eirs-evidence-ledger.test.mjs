@@ -268,3 +268,370 @@ test('validates and verifies the real exact-head PR #108 CI records in the proje
   assert.equal(result.ok, true, result.errors.join('; '));
   assert.equal(result.evidence.length, 3);
 });
+
+
+function githubApiFixture(record, overrides = {}) {
+  const repository = 'hk1911369-eng/jmtacademy';
+  const owner = 'hk1911369-eng';
+  const repo = 'jmtacademy';
+  const runId = record.workflow.run_id;
+  const checkId = record.workflow.check_run_id;
+  const sha = record.commit_sha;
+  const prNumber = record.pull_request_number;
+  const runUrl = 'https://api.github.test/repos/' + owner + '/' + repo + '/actions/runs/' + runId;
+  const checkUrl = 'https://api.github.test/repos/' + owner + '/' + repo + '/check-runs/' + checkId;
+  const jobUrl = 'https://github.com/' + repository + '/actions/runs/' + runId + '/job/' + checkId;
+  const pr = {
+    number: prNumber,
+    head: { sha, ref: record.branch, repo: { full_name: repository } },
+    base: { ref: 'main', repo: { full_name: repository } },
+  };
+  const completedAt = record.observed_at;
+  const startedAt = new Date(Date.parse(completedAt) - 60_000).toISOString();
+  return {
+    run: {
+      id: runId,
+      name: record.workflow.name,
+      head_branch: record.branch,
+      head_sha: sha,
+      event: 'pull_request',
+      status: 'completed',
+      conclusion: 'success',
+      workflow_id: record.workflow.workflow_id,
+      run_attempt: record.workflow.run_attempt,
+      check_suite_id: 777,
+      repository: { full_name: repository },
+      head_repository: { full_name: repository },
+      pull_requests: [pr],
+      url: runUrl,
+      html_url: 'https://github.com/' + repository + '/actions/runs/' + runId,
+      ...overrides.run,
+    },
+    jobs: {
+      total_count: 1,
+      jobs: [{
+        id: checkId,
+        run_id: runId,
+        head_sha: sha,
+        head_branch: record.branch,
+        name: record.workflow.check_name,
+        status: 'completed',
+        conclusion: 'success',
+        completed_at: completedAt,
+        html_url: jobUrl,
+        check_run_url: checkUrl,
+        run_url: runUrl,
+        ...overrides.job,
+      }],
+    },
+    checks: {
+      total_count: 1,
+      check_runs: [{
+        id: checkId,
+        name: record.workflow.check_name,
+        head_sha: sha,
+        status: 'completed',
+        conclusion: 'success',
+        started_at: startedAt,
+        completed_at: completedAt,
+        details_url: jobUrl,
+        html_url: jobUrl,
+        url: checkUrl,
+        check_suite: { id: 777 },
+        app: { slug: 'github-actions' },
+        pull_requests: [pr],
+        ...overrides.check,
+      }],
+    },
+    jobUrl,
+    checkUrl,
+    runUrl,
+  };
+}
+
+function githubFetchFor(record, fixture, options = {}) {
+  const owner = 'hk1911369-eng';
+  const repo = 'jmtacademy';
+  const prefix = '/repos/' + owner + '/' + repo;
+  const calls = [];
+  const fetchImpl = async (url, init = {}) => {
+    calls.push({ url: String(url), init });
+    const parsed = new URL(String(url));
+    if (options.status && parsed.pathname.includes(options.failPath ?? '/check-runs')) {
+      return new Response(JSON.stringify({ message: 'rate limit' }), { status: options.status });
+    }
+    if (parsed.pathname === prefix + '/actions/runs/' + record.workflow.run_id) {
+      return new Response(JSON.stringify(fixture.run), { status: 200 });
+    }
+    if (parsed.pathname === prefix + '/actions/runs/' + record.workflow.run_id + '/jobs') {
+      return new Response(JSON.stringify(fixture.jobs), { status: 200 });
+    }
+    if (parsed.pathname === prefix + '/commits/' + record.commit_sha + '/check-runs') {
+      if (options.paginateChecks && parsed.searchParams.get('page') === '1') {
+        const next = 'https://api.github.test' + prefix + '/commits/' + record.commit_sha + '/check-runs?per_page=100&page=2';
+        return new Response(JSON.stringify({ total_count: 1, check_runs: [] }), {
+          status: 200,
+          headers: { link: '<' + next + '>; rel="next"' },
+        });
+      }
+      return new Response(JSON.stringify(fixture.checks), { status: 200 });
+    }
+    return new Response(JSON.stringify({ message: 'not found' }), { status: 404 });
+  };
+  return { fetchImpl, calls };
+}
+
+test('GitHub API verifier validates run, job and exact check-run metadata for CI evidence', async () => {
+  const record = validEvidence({
+    pull_request_number: 108,
+    artifact_ref: 'https://github.com/hk1911369-eng/jmtacademy/actions/runs/123/job/456',
+  });
+  const fixture = githubApiFixture(record);
+  const { fetchImpl, calls } = githubFetchFor(record, fixture);
+  const result = await verifyGitHubEvidence({
+    ledger: validLedger([record]),
+    validateLedger,
+    fetchImpl,
+    apiBaseUrl: 'https://api.github.test',
+    now: '2026-12-09T00:00:00.000Z',
+  });
+  assert.equal(result.ok, true, result.errors.join('; '));
+  assert.equal(result.verifiedCiCount, 1);
+  assert.equal(result.unverifiedNonCiCount, 0);
+  assert.equal(calls.length, 3);
+  assert.ok(result.note.includes('does not inspect test-log contents'));
+});
+
+test('GitHub API verifier sends an optional read token without exposing it in results', async () => {
+  const record = validEvidence({
+    pull_request_number: 108,
+    artifact_ref: 'https://github.com/hk1911369-eng/jmtacademy/actions/runs/123/job/456',
+  });
+  const fixture = githubApiFixture(record);
+  const { fetchImpl, calls } = githubFetchFor(record, fixture);
+  const result = await verifyGitHubEvidence({
+    ledger: validLedger([record]),
+    validateLedger,
+    fetchImpl,
+    apiBaseUrl: 'https://api.github.test',
+    token: 'test-token-not-for-output',
+    now: '2026-12-09T00:00:00.000Z',
+  });
+  assert.equal(result.ok, true, result.errors.join('; '));
+  assert.equal(calls[0].init.headers.Authorization, 'Bearer test-token-not-for-output');
+  assert.equal(JSON.stringify(result).includes('test-token-not-for-output'), false);
+});
+
+test('GitHub API verifier checks paginated check-run collections', async () => {
+  const record = validEvidence({
+    pull_request_number: 108,
+    artifact_ref: 'https://github.com/hk1911369-eng/jmtacademy/actions/runs/123/job/456',
+  });
+  const fixture = githubApiFixture(record);
+  const { fetchImpl, calls } = githubFetchFor(record, fixture, { paginateChecks: true });
+  const result = await verifyGitHubEvidence({
+    ledger: validLedger([record]),
+    validateLedger,
+    fetchImpl,
+    apiBaseUrl: 'https://api.github.test',
+    now: '2026-12-09T00:00:00.000Z',
+  });
+  assert.equal(result.ok, true, result.errors.join('; '));
+  assert.equal(calls.length, 4);
+  assert.match(calls[3].url, /page=2$/);
+});
+
+test('GitHub API verifier rejects wrong repository, SHA, branch, workflow and PR association', async () => {
+  const mutations = [
+    { run: { repository: { full_name: 'someone-else/repo' } } },
+    { run: { head_sha: 'b'.repeat(40) } },
+    { run: { head_branch: 'main' } },
+    { run: { workflow_id: 999 } },
+    { run: { pull_requests: [] } },
+  ];
+  for (const mutation of mutations) {
+    const record = validEvidence({
+      pull_request_number: 108,
+      artifact_ref: 'https://github.com/hk1911369-eng/jmtacademy/actions/runs/123/job/456',
+    });
+    const fixture = githubApiFixture(record, mutation);
+    const { fetchImpl } = githubFetchFor(record, fixture);
+    const result = await verifyGitHubEvidence({
+      ledger: validLedger([record]), validateLedger, fetchImpl,
+      apiBaseUrl: 'https://api.github.test', now: '2026-12-09T00:00:00.000Z',
+    });
+    assert.equal(result.ok, false);
+  }
+});
+
+test('GitHub API verifier rejects a wrong workflow attempt and unsuccessful run', async () => {
+  for (const overrides of [
+    { run: { run_attempt: 2 } },
+    { run: { status: 'in_progress', conclusion: null } },
+    { run: { conclusion: 'failure' } },
+  ]) {
+    const record = validEvidence({
+      pull_request_number: 108,
+      artifact_ref: 'https://github.com/hk1911369-eng/jmtacademy/actions/runs/123/job/456',
+    });
+    const fixture = githubApiFixture(record, overrides);
+    const { fetchImpl } = githubFetchFor(record, fixture);
+    const result = await verifyGitHubEvidence({
+      ledger: validLedger([record]), validateLedger, fetchImpl,
+      apiBaseUrl: 'https://api.github.test', now: '2026-12-09T00:00:00.000Z',
+    });
+    assert.equal(result.ok, false);
+  }
+});
+
+test('GitHub API verifier rejects a missing or mismatched job/check-run', async () => {
+  const record = validEvidence({
+    pull_request_number: 108,
+    artifact_ref: 'https://github.com/hk1911369-eng/jmtacademy/actions/runs/123/job/456',
+  });
+  const missingFixture = githubApiFixture(record);
+  missingFixture.checks.check_runs = [];
+  const missing = githubFetchFor(record, missingFixture);
+  const missingResult = await verifyGitHubEvidence({
+    ledger: validLedger([record]), validateLedger, fetchImpl: missing.fetchImpl,
+    apiBaseUrl: 'https://api.github.test', now: '2026-12-09T00:00:00.000Z',
+  });
+  assert.equal(missingResult.ok, false);
+  assert.ok(missingResult.errors.some((error) => error.includes('check-run ID was not found')));
+
+  const mismatchFixture = githubApiFixture(record, {
+    job: { name: 'different check' },
+    check: { check_suite: { id: 999 } },
+  });
+  const mismatch = githubFetchFor(record, mismatchFixture);
+  const mismatchResult = await verifyGitHubEvidence({
+    ledger: validLedger([record]), validateLedger, fetchImpl: mismatch.fetchImpl,
+    apiBaseUrl: 'https://api.github.test', now: '2026-12-09T00:00:00.000Z',
+  });
+  assert.equal(mismatchResult.ok, false);
+});
+
+test('GitHub API verifier rejects failed checks, wrong URLs and non-GitHub Actions checks', async () => {
+  const record = validEvidence({
+    pull_request_number: 108,
+    artifact_ref: 'https://github.com/hk1911369-eng/jmtacademy/actions/runs/123/job/456',
+  });
+  const fixture = githubApiFixture(record, {
+    job: { conclusion: 'failure' },
+    check: { app: { slug: 'other-app' }, details_url: 'https://evil.example/job' },
+  });
+  const { fetchImpl } = githubFetchFor(record, fixture);
+  const result = await verifyGitHubEvidence({
+    ledger: validLedger([record]), validateLedger, fetchImpl,
+    apiBaseUrl: 'https://api.github.test', now: '2026-12-09T00:00:00.000Z',
+  });
+  assert.equal(result.ok, false);
+  assert.ok(result.errors.some((error) => error.includes('Job is not completed successfully')));
+  assert.ok(result.errors.some((error) => error.includes('not created by the GitHub Actions app')));
+});
+
+test('GitHub API verifier rejects mismatched completion timestamps and expired evidence', async () => {
+  const record = validEvidence({
+    pull_request_number: 108,
+    artifact_ref: 'https://github.com/hk1911369-eng/jmtacademy/actions/runs/123/job/456',
+  });
+  const fixture = githubApiFixture(record, { check: { completed_at: '2026-12-08T18:01:00.000Z' } });
+  const { fetchImpl } = githubFetchFor(record, fixture);
+  const mismatch = await verifyGitHubEvidence({
+    ledger: validLedger([record]), validateLedger, fetchImpl,
+    apiBaseUrl: 'https://api.github.test', now: '2026-12-09T00:00:00.000Z',
+  });
+  assert.equal(mismatch.ok, false);
+
+  const expired = await verifyGitHubEvidence({
+    ledger: validLedger([record]), validateLedger, fetchImpl,
+    apiBaseUrl: 'https://api.github.test', now: '2026-12-16T00:00:00.000Z',
+  });
+  assert.equal(expired.ok, false);
+  assert.ok(expired.errors.some((error) => error.includes('expired')));
+});
+
+test('GitHub API verifier fails closed on API rate limits and unavailable endpoints', async () => {
+  const record = validEvidence({
+    pull_request_number: 108,
+    artifact_ref: 'https://github.com/hk1911369-eng/jmtacademy/actions/runs/123/job/456',
+  });
+  const fixture = githubApiFixture(record);
+  const rateLimited = githubFetchFor(record, fixture, { status: 403 });
+  const limitedResult = await verifyGitHubEvidence({
+    ledger: validLedger([record]), validateLedger, fetchImpl: rateLimited.fetchImpl,
+    apiBaseUrl: 'https://api.github.test', now: '2026-12-09T00:00:00.000Z',
+  });
+  assert.equal(limitedResult.ok, false);
+  assert.ok(limitedResult.errors.some((error) => error.includes('rate limit')));
+
+  const unavailable = await verifyGitHubEvidence({
+    ledger: validLedger([record]), validateLedger,
+    fetchImpl: async () => { throw new Error('network offline'); },
+    apiBaseUrl: 'https://api.github.test', now: '2026-12-09T00:00:00.000Z',
+  });
+  assert.equal(unavailable.ok, false);
+  assert.ok(unavailable.errors.some((error) => error.includes('unavailable')));
+});
+
+test('GitHub API verifier does not authenticate non-CI evidence or accept an empty CI set', async () => {
+  const nonCi = validEvidence({
+    evidence_id: 'EVD-TEST',
+    evidence_class: 'test-environment-tested',
+    environment: 'test',
+    workflow: undefined,
+  });
+  const empty = await verifyGitHubEvidence({
+    ledger: validLedger([nonCi]), validateLedger,
+    fetchImpl: async () => { throw new Error('should not call'); },
+    apiBaseUrl: 'https://api.github.test', now: '2026-12-09T00:00:00.000Z',
+  });
+  assert.equal(empty.ok, false);
+  assert.ok(empty.errors.some((error) => error.includes('No CI evidence records')));
+  assert.equal(empty.unverifiedNonCiCount, 1);
+});
+
+test('GitHub API verifier rejects non-HTTPS API endpoints and a different repository', async () => {
+  const record = validEvidence({
+    pull_request_number: 108,
+    artifact_ref: 'https://github.com/hk1911369-eng/jmtacademy/actions/runs/123/job/456',
+  });
+  const fixture = githubApiFixture(record);
+  const { fetchImpl } = githubFetchFor(record, fixture);
+  const insecure = await verifyGitHubEvidence({
+    ledger: validLedger([record]), validateLedger, fetchImpl,
+    apiBaseUrl: 'http://api.github.test', now: '2026-12-09T00:00:00.000Z',
+  });
+  assert.equal(insecure.ok, false);
+  const otherRepo = await verifyGitHubEvidence({
+    ledger: validLedger([record]), validateLedger, fetchImpl,
+    apiBaseUrl: 'https://api.github.test', expectedRepository: 'other/repo',
+    now: '2026-12-09T00:00:00.000Z',
+  });
+  assert.equal(otherRepo.ok, false);
+});
+
+test('API verifier keeps non-CI records explicitly outside its verified count', async () => {
+  const ci = validEvidence({
+    pull_request_number: 108,
+    artifact_ref: 'https://github.com/hk1911369-eng/jmtacademy/actions/runs/123/job/456',
+  });
+  const nonCi = validEvidence({
+    evidence_id: 'EVD-MANUAL',
+    claim_id: 'SECURITY-001',
+    claim_type: 'security',
+    environment: 'test',
+    environment_id: 'supabase-test:project-ref',
+    evidence_class: 'test-environment-tested',
+    workflow: undefined,
+  });
+  const fixture = githubApiFixture(ci);
+  const { fetchImpl } = githubFetchFor(ci, fixture);
+  const result = await verifyGitHubEvidence({
+    ledger: validLedger([ci, nonCi]), validateLedger, fetchImpl,
+    apiBaseUrl: 'https://api.github.test', now: '2026-12-09T00:00:00.000Z',
+  });
+  assert.equal(result.ok, true, result.errors.join('; '));
+  assert.equal(result.verifiedCiCount, 1);
+  assert.equal(result.unverifiedNonCiCount, 1);
+});
