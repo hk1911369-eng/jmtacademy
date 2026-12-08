@@ -152,6 +152,7 @@ test('a newer passed result supersedes an older failed result of the same class'
     evidence_id: 'EVD-OLD',
     result: 'failed',
     observed_at: '2026-12-08T17:00:00.000Z',
+    expires_at: '2026-12-15T17:00:00.000Z',
   });
   const passed = validEvidence({
     evidence_id: 'EVD-NEW',
