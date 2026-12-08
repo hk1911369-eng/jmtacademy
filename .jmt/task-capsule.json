@@ -10,12 +10,13 @@
   },
   "scope": {
     "allowed_paths": [
-      ".jmt/task-capsule.json",
       ".jmt/evidence-ledger.json",
-      "docs/templates/JMT_EVIDENCE_RECORD_TEMPLATE.json",
+      ".jmt/task-capsule.json",
       "docs/JMT_EIRS_EVIDENCE_LEDGER_V1.md",
+      "docs/templates/JMT_EVIDENCE_RECORD_TEMPLATE.json",
       "package.json",
       "scripts/jmt-eirs-evidence-ledger.mjs",
+      "scripts/jmt-eirs-github-evidence.mjs",
       "tests/jmt-eirs-evidence-ledger.test.mjs"
     ],
     "prohibited_paths": [
