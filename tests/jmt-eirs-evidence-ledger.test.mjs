@@ -149,6 +149,7 @@ test('requires both browser and human review evidence for accessibility claims',
     claim_id: 'A11Y-001',
     claim_type: 'accessibility',
     environment: 'browser',
+    environment_id: 'browser:chromium-ci',
     evidence_class: 'browser-tested',
     workflow: undefined,
   });
