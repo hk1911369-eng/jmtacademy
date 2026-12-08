@@ -91,24 +91,28 @@ The owner explicitly reprioritized the work on 8 December 2026: do not rush LMS 
 
 **Phase 0 inventory:** [JMT_EIRS_PHASE_0_REPOSITORY_INVENTORY_2026-12-08.md](https://github.com/hk1911369-eng/jmtacademy/blob/governance/founder-continuity-v2-clean/docs/JMT_EIRS_PHASE_0_REPOSITORY_INVENTORY_2026-12-08.md), latest documentation commit 9859cb41f4681ab257aba5ba3df7d2c3c4df4d2f. Confirmed in the inspected main repository surface: three overlapping CI workflows; 32 Node test files; no root AGENTS.md; no root or .github PR template; no e2e directory or Playwright declaration in package.json; and main branch API reports protected=false with no required status checks. These are bounded inventory findings, not a full repository audit. No repository settings were changed.
 
-**Phase 1 feature in progress:** draft PR [#107 — JMT EIRS continuity preflight MVP](https://github.com/hk1911369-eng/jmtacademy/pull/107), branch feat/jmt-eirs-continuity-mvp, base main, exact head a1010252a64fe373771850957741f4adf8c05798. It adds a JSON task capsule, reusable template, Node-only preflight command and regression tests. The validator checks required task fields, exact GitHub HTTPS/SSH host parsing, expected feature/governance branch (rejects main/master), starting-commit ancestry and changed/staged/unstaged/untracked file paths against explicit allow/prohibit lists. Git diff uses --no-renames so both deleted and added names are checked; double-star slash globs support zero or more directories. It adds npm run eirs:preflight and no new dependencies.
+**Phase 1 — continuity preflight, PR #107:** draft PR [#107 — JMT EIRS continuity preflight MVP](https://github.com/hk1911369-eng/jmtacademy/pull/107), branch feat/jmt-eirs-continuity-mvp, base main, exact head a1010252a64fe373771850957741f4adf8c05798. Independent review fixed four defects: lookalike GitHub host acceptance, rename source-path concealment, zero-directory double-star glob behavior, and allowing main/master task branches. Added regression tests. Exact-head GitHub workflows all SUCCESS: CI 48128511200, Quality 48128510994, LMS Quality 48128510996. Logs report 154/154 tests, zero failures; lint, typecheck, build and dependency audit passed. PR remains open, draft and unmerged. No reviews/comments at last refresh.
 
-**Independent review findings fixed on PR #107:**
-- The old origin parser used substring matching and could accept a lookalike host such as evilgithub.com; it now parses URLs and requires the exact github.com hostname.
-- Git rename detection could report only the destination and conceal a prohibited source path; diff collection now disables rename detection and checks both paths.
-- The custom double-star slash glob did not match direct children; zero-directory and nested matching are now tested.
-- The capsule validator previously allowed main/master if the capsule named that branch; it now rejects direct default-branch tasks.
-- Added regression coverage for exact HTTPS/SSH remotes, lookalike hosts, glob behavior, prohibited-path rename and protected-branch rejection.
+Known limits: ignored untracked files are excluded intentionally; staged ignored files are visible. Symlink target resolution is not a security boundary, and the tool is not a sandbox. It was not browser/device/hosted-authorization tested. These limitations are documented; do not claim the preflight prevents a malicious agent with repository write access.
 
-**Exact-head verification:** all three GitHub workflows passed on exact PR head a1010252a64fe373771850957741f4adf8c05798:
-- CI run 48128511200 — SUCCESS (typecheck, tests, lint).
-- Quality checks run 48128510994 — SUCCESS (154/154 tests, lint, typecheck, production build and production dependency audit).
-- LMS quality checks run 48128510996 — SUCCESS (154/154 tests, lint, typecheck, production build and dependency audit).
-The logs explicitly report # tests 154, # pass 154, # fail 0. Build logs contain a non-fatal existing webpack CSS-cache warning; Node/toolchain deprecation warnings also appear. PR #107 remains open, draft and unmerged. No submitted PR reviews or comments were found at the latest refresh.
+**Phase 1 — Evidence Ledger / Claim Verifier, PR #108:** draft PR [#108 — JMT EIRS evidence ledger and claim verifier](https://github.com/hk1911369-eng/jmtacademy/pull/108), branch feat/jmt-eirs-evidence-ledger, base main, exact head 2c87e18deedb1104e08fa35be8ef89f904474139. It is independent of #107 and adds:
+- Versioned JSON evidence ledger, task capsule, record template and policy documentation.
+- Node-only ledger validator and claim verifier; no new dependencies.
+- Records bind repository, exact commit SHA, branch, claim ID/type, environment class and specific environment ID, workflow/run/check-run identity, command, timestamp, result, artifact reference, scope, limitations, expiry and verifier.
+- Claim policy requires stronger evidence for security, authorization/RLS, accessibility, mobile, recovery, privacy and Production observation than a green build.
+- Wrong SHA, expired/future evidence, missing artifact/environment, unsupported claim types, duplicate IDs, failed/skipped/flaky/unavailable/inconclusive results, and conflicting latest timestamps block a claim.
+- Class-specific freshness windows are bounded. The verifier is read-only.
+- Six actual GitHub check-run records are stored for the exact baseline commits of PR #107 and PR #108. The records were read back from GitHub's check-runs API; they are not fabricated.
 
-**Verification limitations and remaining review:** these are exact-head GitHub CI results, not a local clone, browser, real-device, hosted authorization/RLS, penetration or Production test. The preflight intentionally excludes ignored untracked files via git ls-files --others --exclude-standard; explicitly staged ignored files are still visible in the staged diff. It checks repository path names, not symlink target resolution, and is not a security sandbox against an agent with repository write access. Decide whether symlink-target checks are needed for this narrow guard before calling the review complete. Do not overstate this tool as a permission boundary.
+**Exact-head verification for PR #108:** all three workflows passed on exact head 2c87e18deedb1104e08fa35be8ef89f904474139:
+- CI run 48131419466 — SUCCESS.
+- Quality checks run 48131419456 — SUCCESS.
+- LMS quality checks run 48131419335 — SUCCESS.
+Logs report 168/168 tests, zero failures. Lint, typecheck, production build and production dependency audits passed. Non-fatal existing webpack CSS-cache and Node deprecation warnings remain in logs. PR #108 remains open, draft and unmerged; no submitted reviews or issue comments at latest refresh.
 
-**Next concrete action:** finish the independent review of the current #107 diff, focusing on symlink/path traversal semantics, ignored-file policy, malformed capsule edge cases and read-only behavior. Keep it draft and unmerged; do not change repository settings. Once the review is clean, begin the next Phase 1 slice: an Evidence Ledger / Claim Verifier that binds every reported result to exact commit, workflow/check, environment, timestamp, result, artifact and limitations. Add no mandatory CI gate until that verifier itself is reviewed.
+**Evidence trust boundary:** PR #108 validates structure and policy but does not authenticate manually entered evidence or independently fetch GitHub check status. It is not a signed attestation, trusted audit trail, security boundary or CI gate. The next hardening slice is API-backed retrieval/verification of GitHub workflow runs and exact check-run IDs, followed by signed GitHub artifact attestations/SLSA provenance where available. Do not make this a mandatory CI gate until that integration is reviewed.
+
+**Next concrete action:** independently review the exact current diffs of #107 and #108 and keep both draft/unmerged pending owner review. Then build the API-backed evidence verifier that fetches the recorded run/check IDs and confirms repository, commit SHA, completion, conclusion and timestamps. Do not treat the JSON ledger alone as proof.
 
 **Safety boundary:** no application UI/business logic, SQL, migration, Test/Production data, Auth, RLS, Storage, payment configuration, secrets, Render settings, deployment or merge was changed in this EIRS work. Existing privacy-policy owner decision and Test migration-provenance blocker remain unresolved and separate. The retired Supabase project jpoxrxjixkcgjqvyyznw remains untouched.
 
