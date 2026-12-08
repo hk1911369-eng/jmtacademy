@@ -96,6 +96,8 @@ Verify every CI record against GitHub's live REST API:
 
 This command independently retrieves each workflow run, its jobs and the commit's check-runs. It cross-checks the canonical repository, PR/head branch/commit association, workflow ID/name, run attempt, exact job/check-run IDs, check suite, GitHub Actions app, completed-success conclusions, timestamps and exact job URL. It fails closed on API errors, missing records, mismatches, expired evidence and rate limits. Set `GITHUB_TOKEN` or `GH_TOKEN` in the environment to use an existing read-capable token; never put tokens in command-line arguments or the ledger. Public-repository unauthenticated access may work but is subject to GitHub's lower API rate limit.
 
+GitHub's embedded PR object can reflect a newer PR head than the historical workflow run. The verifier therefore checks the PR number, head branch/repository and `main` base separately, while the run, job and check-run each bind the exact historical commit SHA. It deliberately does not require the PR's current head SHA to equal the old workflow SHA. GitHub's nested PR repository objects may expose the canonical repository API URL rather than `full_name`; both representations are checked against the canonical repository.
+
 The API command independently cross-checks only GitHub-hosted CI metadata. It does not inspect test-log contents, prove test quality, authenticate Test/browser/device/human evidence, or verify cryptographic build provenance. Non-CI records are reported as unauthenticated. GitHub API metadata is not a signed build attestation.
 
 ## Trust boundary — important
