@@ -1,0 +1,108 @@
+# JMT-EIRS Evidence Ledger and Claim Verifier — V1
+
+**Status:** developer-tool MVP on draft PR #108. Not a CI gate, cryptographic attestation or security boundary.
+
+## Purpose
+
+Prevent a code change, green build or confident statement from being mistaken for proof of a broader quality claim. Each evidence record binds one claim to a repository, exact commit, environment, result, timestamp, artifact/log reference, scope, limitations, expiry and verifier.
+
+The ledger is deliberately conservative:
+- missing evidence is not a pass;
+- wrong-commit evidence cannot satisfy a claim;
+- expired or future-dated evidence is rejected;
+- failed, skipped, flaky, unavailable and inconclusive results remain visible;
+- only the latest fresh, passed evidence for every required class can support a claim;
+- conflicting latest results with the same timestamp block the claim.
+
+## Evidence classes and environments
+
+| Evidence class | Required environment | Meaning |
+|---|---|---|
+| source-inspected | source | Human/source review; not execution proof |
+| locally-tested | local | Test run on a developer machine |
+| ci-tested | ci | Automated workflow/check; workflow name, run ID and check name required |
+| test-environment-tested | test | Test-environment behavior, such as authenticated authorization/RLS |
+| browser-tested | browser | Browser journey or accessibility automation |
+| real-device-tested | real-device | Actual device verification |
+| production-observed | production | Read-only observation of a named Production commit/service |
+| human-reviewed | review | Explicit human review with scope and limitations |
+| inferred | source | Reasoned but unverified; never satisfies a claim |
+| unknown | source | Evidence unavailable; never satisfies a claim |
+
+## Claim policy
+
+| Claim type | Minimum required evidence |
+|---|---|
+| build | ci-tested |
+| unit-tests | ci-tested |
+| source-contract | source-inspected |
+| security | ci-tested + test-environment-tested |
+| authorization | test-environment-tested |
+| rls | test-environment-tested |
+| browser | browser-tested |
+| accessibility | browser-tested + human-reviewed |
+| mobile | real-device-tested |
+| production-observation | production-observed |
+| recovery | test-environment-tested + human-reviewed |
+| domain-correctness | human-reviewed |
+| performance | real-device-tested |
+| data-integrity | test-environment-tested |
+| privacy | test-environment-tested + human-reviewed |
+
+A build claim is intentionally narrower than a security, RLS, accessibility, mobile or Production-observation claim. Do not rename a build result into a broader claim.
+
+## Freshness policy
+
+Maximum allowed expiry windows are enforced from observed_at, not trusted from arbitrary author input:
+
+- source-inspected: 7 days
+- locally-tested: 3 days
+- ci-tested: 7 days
+- test-environment-tested: 7 days
+- browser-tested: 14 days
+- real-device-tested: 30 days
+- production-observed: 7 days
+- human-reviewed: 30 days
+- inferred / unknown: 1 day
+
+These are initial operational defaults, not universal scientific constants. Revisit them using JMT release cadence, incident data and the risk of each claim.
+
+## Record fields
+
+Required fields:
+- evidence_id, claim_id, claim_type
+- repository, exact 40-character commit_sha, branch, optional pull_request_number
+- workflow name/run_id/check_name for ci-tested evidence
+- command, environment, evidence_class, observed_at, result
+- artifact_ref, scope, limitations, expires_at, verifier
+
+The template is docs/templates/JMT_EVIDENCE_RECORD_TEMPLATE.json. The active ledger begins empty at .jmt/evidence-ledger.json; do not populate it with fabricated evidence.
+
+## Commands
+
+Validate ledger structure:
+
+    npm run eirs:evidence:validate
+
+Verify a claim against a specific commit:
+
+    npm run eirs:evidence:verify -- --claim BUILD-001 --type build --repo hk1911369-eng/jmtacademy --commit <40-char-sha> --branch <branch>
+
+The verifier is read-only. It reports whether the recorded evidence meets the local claim policy; it does not mutate the ledger.
+
+## Trust boundary — important
+
+This MVP validates consistency and policy, not authenticity. A person with repository write access can edit JSON and invent an artifact reference. The tool does not independently fetch GitHub workflow/check state, validate log contents, verify a signature, prove who ran a test or protect the ledger from tampering.
+
+Therefore:
+- do not call this a trusted audit trail or proof of security;
+- do not make it a required CI gate yet;
+- do not use manual records as authorization to change Production;
+- preserve original workflow logs and review links;
+- next hardening layer should independently query GitHub workflow/check results and verify signed GitHub artifact attestations / SLSA provenance where available;
+- consider append-only storage, signatures and protected ownership for higher-assurance evidence.
+
+Benchmark references:
+- GitHub Artifact Attestations: https://docs.github.com/en/actions/concepts/security/artifact-attestations
+- SLSA Build Provenance: https://slsa.dev/spec/v1.2/build-provenance
+- in-toto Attestation Statement: https://github.com/in-toto/attestation/tree/main/spec/v1
