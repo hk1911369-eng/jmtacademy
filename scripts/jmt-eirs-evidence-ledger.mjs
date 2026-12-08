@@ -7,7 +7,7 @@ const SHA_PATTERN = /^[a-f0-9]{40}$/i;
 const CLAIM_TYPES = new Set([
   'build', 'unit-tests', 'source-contract', 'security', 'authorization', 'rls',
   'browser', 'accessibility', 'mobile', 'production', 'recovery',
-  'domain-correctness', 'performance', 'data-integrity',
+  'domain-correctness', 'performance', 'data-integrity', 'privacy', 'production-observation',
 ]);
 const EVIDENCE_CLASSES = new Set([
   'source-inspected', 'locally-tested', 'ci-tested', 'test-environment-tested',
@@ -28,21 +28,34 @@ const CLASS_ENVIRONMENT = {
   inferred: 'source',
   unknown: 'source',
 };
+const MAX_EVIDENCE_AGE_MS = {
+  'source-inspected': 7 * 24 * 60 * 60 * 1000,
+  'locally-tested': 3 * 24 * 60 * 60 * 1000,
+  'ci-tested': 7 * 24 * 60 * 60 * 1000,
+  'test-environment-tested': 7 * 24 * 60 * 60 * 1000,
+  'browser-tested': 14 * 24 * 60 * 60 * 1000,
+  'real-device-tested': 30 * 24 * 60 * 60 * 1000,
+  'production-observed': 7 * 24 * 60 * 60 * 1000,
+  'human-reviewed': 30 * 24 * 60 * 60 * 1000,
+  inferred: 24 * 60 * 60 * 1000,
+  unknown: 24 * 60 * 60 * 1000,
+};
 const REQUIRED_CLASSES = {
   build: ['ci-tested'],
   'unit-tests': ['ci-tested'],
   'source-contract': ['source-inspected'],
-  security: ['test-environment-tested'],
+  security: ['ci-tested', 'test-environment-tested'],
   authorization: ['test-environment-tested'],
   rls: ['test-environment-tested'],
   browser: ['browser-tested'],
   accessibility: ['browser-tested', 'human-reviewed'],
   mobile: ['real-device-tested'],
-  production: ['production-observed'],
+  'production-observation': ['production-observed'],
   recovery: ['test-environment-tested', 'human-reviewed'],
   'domain-correctness': ['human-reviewed'],
   performance: ['real-device-tested'],
   'data-integrity': ['test-environment-tested'],
+  privacy: ['test-environment-tested', 'human-reviewed'],
 };
 
 function nonEmptyString(value) {
@@ -84,9 +97,14 @@ export function validateEvidenceRecord(record) {
   }
   if (parseTimestamp(record.observed_at) === null) errors.push('observed_at must be a timestamp with an explicit timezone.');
   if (parseTimestamp(record.expires_at) === null) errors.push('expires_at must be a timestamp with an explicit timezone.');
-  if (parseTimestamp(record.observed_at) !== null && parseTimestamp(record.expires_at) !== null &&
-      parseTimestamp(record.expires_at) <= parseTimestamp(record.observed_at)) {
-    errors.push('expires_at must be later than observed_at.');
+  if (parseTimestamp(record.observed_at) !== null && parseTimestamp(record.expires_at) !== null) {
+    const observed = parseTimestamp(record.observed_at);
+    const expires = parseTimestamp(record.expires_at);
+    if (expires <= observed) errors.push('expires_at must be later than observed_at.');
+    const maxAge = MAX_EVIDENCE_AGE_MS[record.evidence_class];
+    if (maxAge && expires - observed > maxAge) {
+      errors.push('expires_at exceeds the maximum freshness window for evidence_class.');
+    }
   }
   if (!Array.isArray(record.limitations) || !record.limitations.every(nonEmptyString)) {
     errors.push('limitations must be an array of non-empty strings (use [] when none are known).');
@@ -173,7 +191,14 @@ export function verifyClaim({
       errors.push('Missing required evidence class: ' + evidenceClass + '.');
       continue;
     }
-    const latest = classRecords[0];
+    const latestTimestamp = parseTimestamp(classRecords[0].observed_at);
+    const latestAtSameTime = classRecords.filter((record) => parseTimestamp(record.observed_at) === latestTimestamp);
+    const latestResults = new Set(latestAtSameTime.map((record) => record.result));
+    if (latestResults.size > 1) {
+      errors.push('Conflicting results share the latest timestamp for ' + evidenceClass + '; claim is blocked.');
+      continue;
+    }
+    const latest = latestAtSameTime[0];
     if (parseTimestamp(latest.observed_at) > nowMs) {
       errors.push('Latest ' + evidenceClass + ' evidence is from the future.');
       continue;
@@ -200,13 +225,27 @@ async function main(argv) {
     return 0;
   }
   const command = argv[0];
+  const allowedOptions = command === 'validate'
+    ? new Set(['ledger'])
+    : command === 'verify'
+      ? new Set(['ledger', 'claim', 'type', 'repo', 'commit', 'branch', 'now'])
+      : new Set();
+  if (allowedOptions.size === 0) {
+    process.stderr.write('Unknown command: ' + command + '\n');
+    return 2;
+  }
   const options = {};
   for (let index = 1; index < argv.length; index += 1) {
     if (!argv[index].startsWith('--') || !argv[index + 1]) {
       process.stderr.write('Unknown or incomplete argument: ' + argv[index] + '\n');
       return 2;
     }
-    options[argv[index].slice(2)] = argv[index + 1];
+    const key = argv[index].slice(2);
+    if (!allowedOptions.has(key)) {
+      process.stderr.write('Unknown option: ' + argv[index] + '\n');
+      return 2;
+    }
+    options[key] = argv[index + 1];
     index += 1;
   }
   const ledgerPath = options.ledger ?? '.jmt/evidence-ledger.json';
