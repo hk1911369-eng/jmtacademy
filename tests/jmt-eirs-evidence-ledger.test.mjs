@@ -1,5 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { mkdtemp, writeFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import {
   validateEvidenceRecord,
   validateLedger,
@@ -174,4 +179,37 @@ test('rejects unsupported and overbroad claim types', () => {
 
 test('rejects an invalid ledger version', () => {
   assert.ok(validateLedger({ version: 99, records: [] }).some((error) => error.includes('version must be 1')));
+});
+
+
+test('CLI validates an empty ledger and verifies a fresh exact-commit claim', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'jmt-eirs-ledger-'));
+  const ledgerPath = join(directory, 'ledger.json');
+  const scriptPath = fileURLToPath(new URL('../scripts/jmt-eirs-evidence-ledger.mjs', import.meta.url));
+  try {
+    await writeFile(ledgerPath, JSON.stringify({ version: 1, records: [] }));
+    const validate = spawnSync(process.execPath, [scriptPath, 'validate', '--ledger', ledgerPath], { encoding: 'utf8' });
+    assert.equal(validate.status, 0, validate.stderr);
+    assert.match(validate.stdout, /Evidence ledger valid: 0 record/);
+
+    await writeFile(ledgerPath, JSON.stringify(validLedger()));
+    const verifyResult = spawnSync(process.execPath, [
+      scriptPath, 'verify', '--ledger', ledgerPath,
+      '--claim', 'BUILD-001', '--type', 'build',
+      '--repo', 'hk1911369-eng/jmtacademy', '--commit', commit,
+      '--branch', 'feat/jmt-eirs-evidence-ledger',
+      '--now', '2026-12-09T00:00:00.000Z',
+    ], { encoding: 'utf8' });
+    assert.equal(verifyResult.status, 0, verifyResult.stderr);
+    assert.match(verifyResult.stdout, /CLAIM SUPPORTED/);
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
+test('CLI rejects unknown options instead of silently ignoring typos', () => {
+  const scriptPath = fileURLToPath(new URL('../scripts/jmt-eirs-evidence-ledger.mjs', import.meta.url));
+  const result = spawnSync(process.execPath, [scriptPath, 'validate', '--ledgr', 'missing.json'], { encoding: 'utf8' });
+  assert.equal(result.status, 2);
+  assert.match(result.stderr, /Unknown option/);
 });
