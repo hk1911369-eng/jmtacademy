@@ -1,6 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { checkRepositoryState, validateCapsule } from '../scripts/jmt-eirs-preflight.mjs';
+import { mkdtemp, mkdir, writeFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { checkRepositoryState, runPreflight, validateCapsule } from '../scripts/jmt-eirs-preflight.mjs';
 
 const validCapsule = () => ({
   version: 1,
@@ -69,4 +73,31 @@ test('blocks detached HEAD and unreadable commit state', () => {
   });
   assert.ok(errors.some((error) => error.includes('detached HEAD')));
   assert.ok(errors.some((error) => error.includes('HEAD could not be read')));
+});
+
+test('preflight accepts a real Git worktree when the recorded starting commit is an ancestor', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'jmt-eirs-'));
+  const git = (args) => execFileSync('git', args, { cwd: directory, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+  try {
+    git(['init', '-b', 'feat/test-task']);
+    git(['config', 'user.name', 'JMT EIRS Test']);
+    git(['config', 'user.email', 'eirs-test@example.invalid']);
+    await writeFile(join(directory, 'README.md'), 'initial\n');
+    git(['add', 'README.md']);
+    git(['commit', '-m', 'initial']);
+    const startingCommit = git(['rev-parse', 'HEAD']);
+    await writeFile(join(directory, 'README.md'), 'follow-up\n');
+    git(['add', 'README.md']);
+    git(['commit', '-m', 'follow-up']);
+    await mkdir(join(directory, '.jmt'), { recursive: true });
+    const capsule = validCapsule();
+    capsule.repository.branch = 'feat/test-task';
+    capsule.repository.starting_commit = startingCommit;
+    await writeFile(join(directory, '.jmt/task-capsule.json'), JSON.stringify(capsule));
+    const result = await runPreflight('.jmt/task-capsule.json', directory);
+    assert.equal(result.ok, true, result.errors?.join('; '));
+    assert.equal(result.branch, 'feat/test-task');
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
 });
