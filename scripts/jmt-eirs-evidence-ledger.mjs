@@ -121,6 +121,9 @@ export function validateEvidenceRecord(record) {
       if (!Number.isSafeInteger(record.workflow.run_id) || record.workflow.run_id < 1) {
         errors.push('workflow.run_id must be a positive integer for CI evidence.');
       }
+      if (!Number.isSafeInteger(record.workflow.check_run_id) || record.workflow.check_run_id < 1) {
+        errors.push('workflow.check_run_id must be a positive integer for CI evidence.');
+      }
       if (!nonEmptyString(record.workflow.check_name)) errors.push('workflow.check_name is required for CI evidence.');
     }
   }
