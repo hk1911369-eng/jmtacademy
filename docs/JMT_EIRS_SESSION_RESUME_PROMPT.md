@@ -2,7 +2,7 @@
 
 **Purpose:** This is a self-contained continuation instruction for a new ChatGPT session, a different AI agent, or a human engineer. It must work even if the next agent has zero memory of prior conversations. The repository is the source of truth; chat memory is optional.
 
-**Last prepared:** 8 December 2026  
+**Last prepared:** 9 December 2026  
 **Canonical repository:** https://github.com/hk1911369-eng/jmtacademy  
 **Current governance branch:** `governance/founder-continuity-v2-clean`  
 **Active implementation PR:** https://github.com/hk1911369-eng/jmtacademy/pull/107  
@@ -59,39 +59,47 @@ Do not turn these into eight documents only. Build working controls, tests and o
 
 ### 3. Current implementation baseline — verify before relying on it
 
-Draft PR #107, **JMT EIRS Continuity Preflight MVP**, was last checked at head:
+Draft PR #107, **JMT EIRS Continuity Preflight MVP**, is currently at exact head:
 
-`30eebdcbb43420839f66cd6aebc7a6ef5a493b25`
+a1010252a64fe373771850957741f4adf8c05798
 
 It adds:
 - JSON task capsule and reusable template;
 - required objective, scope, risk, acceptance, verification, recovery and resume fields;
-- canonical GitHub repository/origin check;
-- expected branch check;
+- exact GitHub HTTPS/SSH origin parsing (lookalike hosts rejected);
+- expected feature/governance branch enforcement (main/master rejected);
 - starting-commit ancestry/stale-history check;
-- changed-file checks covering committed, staged, unstaged and untracked paths;
-- allowed and prohibited path patterns;
-- `npm run eirs:preflight`;
-- Node tests including a temporary real-Git-worktree integration test;
-- no new package dependencies.
+- changed-file checks covering committed, staged, unstaged and untracked non-ignored paths;
+- prohibited-path precedence and glob matching, including zero-directory **/ patterns;
+- rename detection disabled during path collection so both removed and added paths are checked;
+- npm run eirs:preflight;
+- Node tests including temporary real-Git-worktree integration tests;
+- no new dependencies.
 
-At the recorded exact head, all three GitHub checks passed:
-- Test, lint, typecheck and build;
-- Typecheck, tests and lint;
-- LMS quality verify.
+Independent review found and fixed four defects: substring-based GitHub host matching, rename source-path concealment, incorrect **/ glob behavior for direct children, and acceptance of main/master as task branches.
 
-The Node test suite reported 150/150 passing, including the real-worktree test. An earlier run failed because the test fixture had not marked `app/**` as prohibited; the fixture was corrected before the green exact-head run.
+At exact head a1010252a64fe373771850957741f4adf8c05798, all three GitHub workflows passed:
+- CI run 48128511200 — success;
+- Quality checks run 48128510994 — success;
+- LMS quality checks run 48128510996 — success.
 
-This is only CI evidence. It is not proof of browser, mobile, hosted authorization, penetration, Production or disaster-recovery readiness. The PR was left open and draft. **Re-fetch its live status and exact head. Do not merge it merely because this prompt says checks passed.**
+The CI logs report 154/154 tests passing, zero failures. Quality workflows also completed lint, typecheck, production build and dependency audit successfully. Build logs include a non-fatal existing webpack CSS-cache warning; Node/toolchain deprecation warnings were also present.
+
+This is exact-head GitHub CI evidence only. It is not proof of browser, mobile, hosted authorization/RLS, penetration, Production or disaster-recovery readiness. The PR remains open, draft and unmerged. No submitted PR reviews or comments were present at the latest refresh.
+
+Known limitations still under review:
+- ignored untracked files are excluded by git ls-files --others --exclude-standard; explicitly staged ignored files are included in staged diffs;
+- symlink target resolution is not checked, so this preflight is not a security sandbox;
+- no separate local clone run was completed.
 
 ### 4. The next task — proceed in this order
 
-**First: independently review PR #107.**
-- Fetch its current diff and every changed file at the exact current head.
-- Review the capsule schema, glob matching, origin parsing (HTTPS and SSH), detached HEAD, missing origin, stale commit, renamed/deleted files, symlinks, ignored files, staged/unstaged/untracked files, prohibited-path precedence and malformed capsule behavior.
-- Check that errors fail closed and that the tool does not mutate the worktree.
-- Run the available tests or obtain exact-head CI evidence. Do not claim a test ran if it did not.
-- Keep the PR draft and unmerged until the review is clean and owner review is available.
+**First: finish the independent review of PR #107.**
+- Review the exact current diff and all five changed files at the current head; re-fetch the live head before acting.
+- Focus on symlink/path traversal semantics, ignored-file policy, malformed capsule edge cases, branch/origin parsing and read-only behavior.
+- Confirm that the preflight does not mutate the worktree and that errors fail closed.
+- Exact-head CI passed at a1010252a64fe373771850957741f4adf8c05798; if the branch changes again, do not reuse that evidence.
+- Keep the PR draft and unmerged pending owner review. Do not merge or deploy.
 
 **Second: build the Evidence Ledger / Claim Verifier as the next small feature.**
 - Define a machine-readable evidence record with: evidence ID, claim/requirement ID, claim type, repository, exact commit SHA, branch/PR, workflow/run/check ID, command or test name, environment, timestamp, result, artifact/log reference, scope, limitations, freshness/expiry and verifier.
@@ -103,11 +111,11 @@ This is only CI evidence. It is not proof of browser, mobile, hosted authorizati
 - Start as a developer tool/report. Do not make it a mandatory CI gate until its behavior and integration are reviewed.
 
 **Third: improve continuity and change discipline.**
-- Create a compact root `AGENTS.md` only after checking for existing root/nested instruction files and reconciling them. It should point to source-of-truth documents rather than duplicate the entire project.
-- Add a PR template only after checking for an existing template. Require task capsule, risk, paths, acceptance criteria, evidence, environment, recovery and residual risk.
-- Design a context-pack generator only after mapping current handoff docs and deciding what is authoritative.
+- The latest repository tree at the PR head contained no root or nested AGENTS.md; confirm again before adding a concise root instruction map.
+- No root or .github PR template was found in the inspected main tree; confirm again before adding one.
+- Design a context-pack generator only after mapping authoritative handoff docs and deciding which fields are generated versus owner-authored.
 
-**Fourth: proceed through remaining EIRS capabilities** using the architecture's phases and the research register. Inventory existing controls before adding new ones. Prefer reuse and integration over duplicate tools.
+**Fourth: proceed through remaining EIRS capabilities** using the architecture's phases and research register. Inventory existing controls before adding new ones. Prefer reuse and integration over duplicate tools.
 
 ### 5. Non-negotiable safety boundaries
 
