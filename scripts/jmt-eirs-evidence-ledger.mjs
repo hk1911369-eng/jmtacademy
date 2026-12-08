@@ -1,0 +1,254 @@
+#!/usr/bin/env node
+import { readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const SHA_PATTERN = /^[a-f0-9]{40}$/i;
+const CLAIM_TYPES = new Set([
+  'build', 'unit-tests', 'source-contract', 'security', 'authorization', 'rls',
+  'browser', 'accessibility', 'mobile', 'production', 'recovery',
+  'domain-correctness', 'performance', 'data-integrity',
+]);
+const EVIDENCE_CLASSES = new Set([
+  'source-inspected', 'locally-tested', 'ci-tested', 'test-environment-tested',
+  'browser-tested', 'real-device-tested', 'production-observed',
+  'human-reviewed', 'inferred', 'unknown',
+]);
+const RESULTS = new Set(['passed', 'failed', 'skipped', 'flaky', 'unavailable', 'inconclusive']);
+const ENVIRONMENTS = new Set(['source', 'local', 'ci', 'test', 'browser', 'real-device', 'production', 'review']);
+const CLASS_ENVIRONMENT = {
+  'source-inspected': 'source',
+  'locally-tested': 'local',
+  'ci-tested': 'ci',
+  'test-environment-tested': 'test',
+  'browser-tested': 'browser',
+  'real-device-tested': 'real-device',
+  'production-observed': 'production',
+  'human-reviewed': 'review',
+  inferred: 'source',
+  unknown: 'source',
+};
+const REQUIRED_CLASSES = {
+  build: ['ci-tested'],
+  'unit-tests': ['ci-tested'],
+  'source-contract': ['source-inspected'],
+  security: ['test-environment-tested'],
+  authorization: ['test-environment-tested'],
+  rls: ['test-environment-tested'],
+  browser: ['browser-tested'],
+  accessibility: ['browser-tested', 'human-reviewed'],
+  mobile: ['real-device-tested'],
+  production: ['production-observed'],
+  recovery: ['test-environment-tested', 'human-reviewed'],
+  'domain-correctness': ['human-reviewed'],
+  performance: ['real-device-tested'],
+  'data-integrity': ['test-environment-tested'],
+};
+
+function nonEmptyString(value) {
+  return typeof value === 'string' && value.trim().length > 0;
+}
+
+function parseTimestamp(value) {
+  if (!nonEmptyString(value) || !/(Z|[+-]\d{2}:\d{2})$/i.test(value)) return null;
+  const timestamp = Date.parse(value);
+  return Number.isFinite(timestamp) ? timestamp : null;
+}
+
+export function validateEvidenceRecord(record) {
+  const errors = [];
+  if (!record || typeof record !== 'object' || Array.isArray(record)) {
+    return ['Evidence record must be a JSON object.'];
+  }
+  for (const field of [
+    'evidence_id', 'claim_id', 'claim_type', 'repository', 'commit_sha',
+    'branch', 'command', 'environment', 'evidence_class', 'observed_at',
+    'result', 'artifact_ref', 'scope', 'verifier', 'expires_at',
+  ]) {
+    if (!nonEmptyString(record[field])) errors.push(field + ' is required.');
+  }
+  if (!/^[A-Z0-9][A-Z0-9._-]{2,63}$/.test(record.evidence_id ?? '')) {
+    errors.push('evidence_id must be 3–64 uppercase letters, numbers, dot, underscore or hyphen.');
+  }
+  if (!/^[A-Z0-9][A-Z0-9._-]{2,63}$/.test(record.claim_id ?? '')) {
+    errors.push('claim_id must be 3–64 uppercase letters, numbers, dot, underscore or hyphen.');
+  }
+  if (!CLAIM_TYPES.has(record.claim_type)) errors.push('claim_type is unsupported.');
+  if (!/^[a-z0-9_.-]+\/[a-z0-9_.-]+$/i.test(record.repository ?? '')) errors.push('repository must be owner/repository.');
+  if (!SHA_PATTERN.test(record.commit_sha ?? '')) errors.push('commit_sha must be a 40-character Git SHA.');
+  if (!EVIDENCE_CLASSES.has(record.evidence_class)) errors.push('evidence_class is unsupported.');
+  if (!RESULTS.has(record.result)) errors.push('result is unsupported.');
+  if (!ENVIRONMENTS.has(record.environment)) errors.push('environment is unsupported.');
+  if (CLASS_ENVIRONMENT[record.evidence_class] && record.environment !== CLASS_ENVIRONMENT[record.evidence_class]) {
+    errors.push('environment does not match evidence_class.');
+  }
+  if (parseTimestamp(record.observed_at) === null) errors.push('observed_at must be a timestamp with an explicit timezone.');
+  if (parseTimestamp(record.expires_at) === null) errors.push('expires_at must be a timestamp with an explicit timezone.');
+  if (parseTimestamp(record.observed_at) !== null && parseTimestamp(record.expires_at) !== null &&
+      parseTimestamp(record.expires_at) <= parseTimestamp(record.observed_at)) {
+    errors.push('expires_at must be later than observed_at.');
+  }
+  if (!Array.isArray(record.limitations) || !record.limitations.every(nonEmptyString)) {
+    errors.push('limitations must be an array of non-empty strings (use [] when none are known).');
+  }
+  if (record.pull_request_number !== undefined &&
+      (!Number.isInteger(record.pull_request_number) || record.pull_request_number < 1)) {
+    errors.push('pull_request_number must be a positive integer when provided.');
+  }
+  if (record.evidence_class === 'ci-tested') {
+    if (!record.workflow || typeof record.workflow !== 'object' || Array.isArray(record.workflow)) {
+      errors.push('CI evidence requires workflow metadata.');
+    } else {
+      if (!nonEmptyString(record.workflow.name)) errors.push('workflow.name is required for CI evidence.');
+      if (!Number.isSafeInteger(record.workflow.run_id) || record.workflow.run_id < 1) {
+        errors.push('workflow.run_id must be a positive integer for CI evidence.');
+      }
+      if (!nonEmptyString(record.workflow.check_name)) errors.push('workflow.check_name is required for CI evidence.');
+    }
+  }
+  return errors;
+}
+
+export function validateLedger(ledger) {
+  if (!ledger || typeof ledger !== 'object' || Array.isArray(ledger)) {
+    return ['Ledger root must be a JSON object.'];
+  }
+  const errors = [];
+  if (ledger.version !== 1) errors.push('Ledger version must be 1.');
+  if (!Array.isArray(ledger.records)) return errors.concat('Ledger records must be an array.');
+  const seen = new Set();
+  for (let index = 0; index < ledger.records.length; index += 1) {
+    const record = ledger.records[index];
+    const recordErrors = validateEvidenceRecord(record);
+    for (const error of recordErrors) errors.push('records[' + index + ']: ' + error);
+    if (nonEmptyString(record?.evidence_id)) {
+      if (seen.has(record.evidence_id)) errors.push('Duplicate evidence_id: ' + record.evidence_id + '.');
+      seen.add(record.evidence_id);
+    }
+  }
+  return errors;
+}
+
+export function verifyClaim({
+  ledger,
+  claimId,
+  claimType,
+  repository,
+  commitSha,
+  branch,
+  now = new Date().toISOString(),
+}) {
+  const errors = validateLedger(ledger);
+  if (errors.length) return { ok: false, errors, evidence: [] };
+  if (!nonEmptyString(claimId)) return { ok: false, errors: ['claimId is required.'], evidence: [] };
+  if (!CLAIM_TYPES.has(claimType)) return { ok: false, errors: ['Unsupported claim type: ' + claimType + '.'], evidence: [] };
+  if (!/^[a-z0-9_.-]+\/[a-z0-9_.-]+$/i.test(repository ?? '')) return { ok: false, errors: ['Expected repository must be owner/repository.'], evidence: [] };
+  if (!SHA_PATTERN.test(commitSha ?? '')) return { ok: false, errors: ['Expected commitSha must be a 40-character Git SHA.'], evidence: [] };
+  const nowMs = parseTimestamp(now);
+  if (nowMs === null) return { ok: false, errors: ['now must be a timestamp with an explicit timezone.'], evidence: [] };
+
+  const related = ledger.records.filter((record) =>
+    record.claim_id === claimId && record.claim_type === claimType && record.repository.toLowerCase() === repository.toLowerCase()
+  );
+  if (related.length === 0) return { ok: false, errors: ['No evidence records exist for this claim and repository.'], evidence: [] };
+
+  let exact = related.filter((record) => record.commit_sha.toLowerCase() === commitSha.toLowerCase());
+  if (exact.length === 0) {
+    return { ok: false, errors: ['No evidence matches the required commit SHA; wrong-commit evidence cannot satisfy this claim.'], evidence: related };
+  }
+  if (branch) {
+    const branchMatches = exact.filter((record) => record.branch === branch);
+    if (branchMatches.length === 0) {
+      return { ok: false, errors: ['Evidence branch does not match the required branch.'], evidence: exact };
+    }
+    exact = branchMatches;
+  }
+
+  const required = REQUIRED_CLASSES[claimType];
+  for (const evidenceClass of required) {
+    const classRecords = exact
+      .filter((record) => record.evidence_class === evidenceClass)
+      .sort((a, b) => parseTimestamp(b.observed_at) - parseTimestamp(a.observed_at));
+    if (classRecords.length === 0) {
+      errors.push('Missing required evidence class: ' + evidenceClass + '.');
+      continue;
+    }
+    const latest = classRecords[0];
+    if (parseTimestamp(latest.observed_at) > nowMs) {
+      errors.push('Latest ' + evidenceClass + ' evidence is from the future.');
+      continue;
+    }
+    if (latest.result !== 'passed') {
+      errors.push('Latest ' + evidenceClass + ' evidence result is ' + latest.result + ', not passed.');
+      continue;
+    }
+    if (parseTimestamp(latest.expires_at) <= nowMs) {
+      errors.push('Latest ' + evidenceClass + ' evidence is stale/expired.');
+    }
+  }
+
+  return { ok: errors.length === 0, errors, evidence: exact };
+}
+
+async function readLedger(path) {
+  return JSON.parse(await readFile(resolve(path), 'utf8'));
+}
+
+async function main(argv) {
+  if (argv.includes('--help') || argv.includes('-h') || argv.length === 0) {
+    process.stdout.write('Usage:\n  npm run eirs:evidence:validate -- [--ledger path]\n  npm run eirs:evidence:verify -- --claim ID --type TYPE --repo owner/repository --commit SHA [--branch name] [--ledger path] [--now ISO]\n');
+    return 0;
+  }
+  const command = argv[0];
+  const options = {};
+  for (let index = 1; index < argv.length; index += 1) {
+    if (!argv[index].startsWith('--') || !argv[index + 1]) {
+      process.stderr.write('Unknown or incomplete argument: ' + argv[index] + '\n');
+      return 2;
+    }
+    options[argv[index].slice(2)] = argv[index + 1];
+    index += 1;
+  }
+  const ledgerPath = options.ledger ?? '.jmt/evidence-ledger.json';
+  let ledger;
+  try {
+    ledger = await readLedger(ledgerPath);
+  } catch (error) {
+    process.stderr.write('BLOCKED: cannot read evidence ledger: ' + error.message + '\n');
+    return 1;
+  }
+
+  if (command === 'validate') {
+    const errors = validateLedger(ledger);
+    if (errors.length) {
+      for (const error of errors) process.stderr.write('BLOCKED: ' + error + '\n');
+      return 1;
+    }
+    process.stdout.write('Evidence ledger valid: ' + ledger.records.length + ' record(s).\n');
+    return 0;
+  }
+  if (command === 'verify') {
+    const result = verifyClaim({
+      ledger,
+      claimId: options.claim,
+      claimType: options.type,
+      repository: options.repo,
+      commitSha: options.commit,
+      branch: options.branch,
+      now: options.now ?? new Date().toISOString(),
+    });
+    if (!result.ok) {
+      for (const error of result.errors) process.stderr.write('BLOCKED: ' + error + '\n');
+      return 1;
+    }
+    process.stdout.write('CLAIM SUPPORTED: ' + options.claim + ' (' + options.type + ') on ' + options.commit + '.\n');
+    return 0;
+  }
+  process.stderr.write('Unknown command: ' + command + '\n');
+  return 2;
+}
+
+const currentFile = fileURLToPath(import.meta.url);
+if (process.argv[1] && resolve(process.argv[1]) === currentFile) {
+  main(process.argv.slice(2)).then((code) => { process.exitCode = code; });
+}
