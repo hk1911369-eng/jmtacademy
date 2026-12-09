@@ -2925,3 +2925,31 @@ No Production change, deployment, merge, migration, secret change, payment activ
 
 ### Single next action
 - Obtain an already-authorised trusted clean-checkout runner, or explicit owner approval before provisioning external compute. On exact PR #108 head, reconcile the six-record capsule requirement and stale six-record PR-body text with the nine-record ledger/tests; run the full test, lint, typecheck, evidence-validation, CLI integration and live GitHub verifier scope against all nine records, then capture fresh exact-head workflow evidence. Next, use a separate clean checkout for exact PR #107 head to run tests, `npm run eirs:preflight`, real-Git regressions and exact five-path diff inspection. Continue recovering the actual JMT-EIRS V1 architecture reference from relevant history; do not substitute the unrelated offline-media architecture document. Keep both PRs draft/unmerged and preserve all deployment, Test/Production, secrets and payment restrictions.
+
+
+## 110. 9 December 2026 — continuation from Section 109; runner gate still unresolved
+
+### Resume files
+- Read this latest authoritative handoff on `docs/jmt-academy-project-north-star` before appending (blob `4f23e56c96f7d66af38b0c49bb37a60f43561903`).
+- Rechecked `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` on `main`, `docs/jmt-academy-project-north-star`, `feat/jmt-eirs-continuity-mvp` and `feat/jmt-eirs-evidence-ledger`. All four Contents API requests returned 404. The required resume prompt remains unavailable; no claim is made that it was read or followed.
+
+### Fresh live PR and exact-head check state
+- Refetched PR #107 and #108 from GitHub. Both remain open, draft=true, merged=false, based on `main` at `da34ecc404e25a0462570682e95838cbfa4446b7`.
+- #107 head remains `a1010252a64fe373771850957741f4adf8c05798`. Its Check Runs API response contains exactly three completed/success checks, all bound to that SHA: `147698033003`, `147698005470`, `147697997744`.
+- #108 head remains `62ab2d5d32d968b156417562583b53c4be3a440f`. Its Check Runs API response contains exactly three completed/success checks, all bound to that SHA: `147743671338`, `147743671117`, `147743670954`.
+- These are repository workflow checks; this refresh does not establish execution of the EIRS-specific CLI/preflight acceptance commands. The #108 six-versus-nine discrepancy remains as recorded in Section 109.
+
+### Architecture-reference search
+- Re-ran GitHub commit searches scoped to this repository for `EIRS architecture`, `JMT EIRS`, `JMT_ENGINEERING_INTELLIGENCE` and `reliability architecture`. No matching commits were returned. This search is not proof that the architecture document never existed; the reference remains unrecovered.
+
+### Trusted checkout gate
+- Retried `git ls-remote https://github.com/hk1911369-eng/jmtacademy.git HEAD` from the current container. It failed with exit 128: `Could not resolve host: github.com`.
+- No trusted clean checkout or already-authorised runner is available in this continuation. No tests, lint, typecheck, build, EIRS evidence validation, live nine-record verifier, CLI integration, #107 preflight or real-Git regression commands were run.
+- No external compute was provisioned. The user has not explicitly approved paid/external compute; do not infer approval from this continuation request. Do not synthesize a checkout from API-returned individual files.
+
+### Changes and safety
+- This handoff append is the only repository write in this continuation. No feature branch, capsule, evidence ledger, PR description/state, workflow, application code, database, migration, Auth, Storage, secrets, payments, Render configuration, deployment, Test/Production data or paid resource was changed.
+- PR #107 and #108 remain draft and unmerged.
+
+### Single next action
+- Obtain an already-authorised trusted clean-checkout runner, or explicit owner approval before provisioning external compute. Then reconcile #108's six-versus-nine capsule and PR-description wording on a clean checkout; run its full test/lint/typecheck/evidence-validation/CLI integration/live GitHub verification against all nine records; capture fresh exact-head workflow evidence. Next run #107's tests, `npm run eirs:preflight`, real-Git regressions and exact five-path diff inspection in a separate clean checkout. Continue recovering the actual JMT-EIRS V1 architecture reference without substituting the unrelated offline-media architecture. Keep both PRs draft/unmerged and preserve all deployment, Test/Production, secrets and payment restrictions.
