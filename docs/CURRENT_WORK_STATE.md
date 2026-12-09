@@ -2723,3 +2723,30 @@ No Production change, deployment, merge, migration, secret change, payment activ
 
 ### Single next action
 - Secure an already-authorised trusted clean-checkout runner, or obtain explicit owner approval before provisioning external compute. In a clean checkout of exact #108 head `62ab2d5d32d968b156417562583b53c4be3a440f`, first reconcile the capsule's six-record verification wording with the nine-record ledger/documentation/test state (record the correction in the allowed capsule and confirm the exact expected nine-record scope); then run tests, lint, typecheck, ledger validation, CLI integration tests and the live GitHub verifier. Any capsule correction creates a new head, so repeat all relevant checks on that new exact head. After #108 is complete, use a separate clean checkout of exact #107 head `a1010252a64fe373771850957741f4adf8c05798` and run tests, preflight, real-Git regressions and exact five-path diff inspection. Recover the exact JMT-EIRS V1 architecture document path required by #107's resume instruction. Keep both PRs draft/unmerged; do not merge, deploy, access/change Test or Production data, secrets or payments, or provision paid services without explicit approval.
+
+
+## 103. 9 December 2026 — JMT-EIRS continuation; live refresh and execution remains blocked
+
+### Resume and governing documents
+- Rechecked `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` on `main` and `docs/jmt-academy-project-north-star`; both return GitHub 404. This required prompt is still unavailable; do not claim it was read or followed.
+- Re-read this handoff, the North Star (blob `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`) and benchmark standard (blob `525c4df279e770b830a66aa46975790d16d0462e`). Section 4 remains the active next action: trusted-checkout PR #108 verification, then PR #107 preflight.
+- Read both active task capsules and the nine-record ledger. PR #108 capsule blob `970dc2a0ea90ce7f1268264fb96bca978b8fc16e` still requests GitHub CLI verification against six records; ledger blob `e412c63890b51b2ae85edd60e78871384815924c` contains nine. This discrepancy remains unresolved. The PR description also contains older six-record claims. Do not silently reconcile or claim nine-record CLI verification.
+- PR #107 capsule blob `a14605831bd08156d6f1cfdee747604fad4c4810` references a JMT-EIRS V1 architecture document. It was not located; prior candidate paths returned 404, and the repository search returned no result. The exact path remains to be recovered; do not invent it.
+
+### Fresh GitHub state
+- Repository `hk1911369-eng/jmtacademy` is public, default branch `main`; connected GitHub metadata confirms repository read/write permission.
+- PR #107 remains open, draft, unmerged, head `a1010252a64fe373771850957741f4adf8c05798`, base `da34ecc404e25a0462570682e95838cbfa4446b7`. Compare: 25 ahead / 0 behind. Fresh changed-file list is exactly the five capsule-allowed paths: `.jmt/task-capsule.json`, `docs/templates/JMT_TASK_CAPSULE_TEMPLATE.json`, `package.json`, `scripts/jmt-eirs-preflight.mjs`, `tests/jmt-eirs-preflight.test.mjs`.
+- PR #108 remains open, draft, unmerged, head `62ab2d5d32d968b156417562583b53c4be3a440f`, same main base. Compare: 62 ahead / 0 behind. Fresh changed-file list is exactly the eight capsule-allowed paths: `.jmt/evidence-ledger.json`, `.jmt/task-capsule.json`, `docs/JMT_EIRS_EVIDENCE_LEDGER_V1.md`, `docs/templates/JMT_EVIDENCE_RECORD_TEMPLATE.json`, `package.json`, `scripts/jmt-eirs-evidence-ledger.mjs`, `scripts/jmt-eirs-github-evidence.mjs`, `tests/jmt-eirs-evidence-ledger.test.mjs`.
+- Fresh exact-head workflow runs and jobs all completed successfully. #107: CI run `48128511200` / job `147697997744`; Quality `48128510994` / job `147698005470`; LMS Quality `48128510996` / job `147698033003`. #108: CI `48141385992` / job `147743671117`; Quality `48141385798` / job `147743671338`; LMS Quality `48141385752` / job `147743670954`. Job steps show generic tests, lint, typecheck and (for Quality/LMS Quality) production build/audit. They do not show execution of the EIRS-specific evidence CLI or preflight commands.
+- Fresh issue comments, submitted reviews and inline review threads are all empty for both PRs.
+
+### Execution gate
+- Re-attempted `git ls-remote https://github.com/hk1911369-eng/jmtacademy.git HEAD` from the available container; it again failed with `Could not resolve host: github.com`. Runtime has Node `v22.16.0`, npm `10.9.2`, Git `2.47.3`, but no usable repository checkout/network path.
+- Therefore none of the following was run in a trusted clean checkout: #108 `npm test`, lint, typecheck, evidence validation, CLI integration tests or `eirs:evidence:verify-github` against nine records; #107 `npm test`, `eirs:preflight`, real-Git integration tests or local exact-diff/preflight inspection.
+- Do not fabricate a checkout from API-fetched files, treat generic Actions runs as those commands, or provision paid/external compute without explicit owner approval.
+
+### Writes and safety
+- This Section 103 handoff append is the only repository write in this continuation. No feature code, capsule, ledger, PR metadata/state, workflow, database, migration, Auth, Storage, secrets, payments, Render settings, deployment, Test data or Production state changed. Both PRs remain draft/unmerged. No paid compute was provisioned.
+
+### Single next action
+- Obtain an already-authorised trusted clean-checkout runner or explicit owner approval before provisioning external compute. On a clean checkout of #108, first explicitly reconcile its capsule's six-record wording and stale PR description with the nine-record ledger/doc/test state; then run the full capsule verification on the resulting exact head, including the live GitHub API verifier. After that, use a separate clean checkout of #107 for tests, preflight, real-Git regressions and exact five-path inspection. Recover the exact JMT-EIRS V1 architecture document path. Keep both PRs draft/unmerged; no merge, deployment, Test/Production mutation, secrets/payment changes or paid resource provisioning without explicit approval.
