@@ -2575,3 +2575,33 @@ No Production change, deployment, merge, migration, secret change, payment activ
 - Use an authorised trusted development/CI runner with GitHub connectivity and a clean checkout of `feat/jmt-eirs-evidence-ledger`; run `npm test`, `npm run eirs:evidence:validate` and `npm run eirs:evidence:verify-github`; retain full output and verify all nine CI records.
 - Then use a separate clean checkout of `feat/jmt-eirs-continuity-mvp`; run `npm test` and `npm run eirs:preflight`; inspect its exact diff against the five-path capsule.
 - Keep PRs #107 and #108 draft/unmerged. Do not merge, deploy, touch Test/Production data, change secrets, activate payments or introduce paid services. After the two MVPs are independently verified, define the next EIRS integration/hardening slice from the code and evidence, distinguishing GitHub metadata verification from signed provenance and real-world QA.
+
+
+## 98. 9 December 2026 — JMT-EIRS continuation: live state and trusted-runner blocker
+
+### Resume protocol result
+- Attempted to read the exact requested `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` from the default branch and canonical handoff branch. Both returned GitHub 404. It is not present at either requested location; therefore this session cannot truthfully claim to have read or followed that file. The EIRS branch capsules remain the available task-specific instructions.
+- Read `docs/CURRENT_WORK_STATE.md` from both the default branch and the canonical handoff branch. Important distinction: default-branch `main` copy is stale (last updated 21 November 2026; its active task is Student Today), while the canonical handoff branch contains the later EIRS Sections 93–97 and the recorded EIRS next action. Do not use the stale main copy to redirect or restart the EIRS work.
+- Re-read the North Star and permanent benchmark standard from the canonical documentation branch. Their standing requirements remain: preserve the existing JMT product direction, benchmark before building, require measurable acceptance and independent verification, and never inflate evidence claims.
+
+### Current live GitHub state
+- Main: `da34ecc404e25a0462570682e95838cbfa4446b7`.
+- PR #107: open, draft, unmerged; base main at the SHA above; head `a1010252a64fe373771850957741f4adf8c05798` on `feat/jmt-eirs-continuity-mvp`; GitHub reports mergeable=true; 25 commits ahead / 0 behind. Its exact five changed paths are `.jmt/task-capsule.json`, `docs/templates/JMT_TASK_CAPSULE_TEMPLATE.json`, `package.json`, `scripts/jmt-eirs-preflight.mjs`, and `tests/jmt-eirs-preflight.test.mjs`; all match capsule `EIRS-CONTINUITY-001`.
+- PR #108: open, draft, unmerged; base main at the SHA above; head `62ab2d5d32d968b156417562583b53c4be3a440f` on `feat/jmt-eirs-evidence-ledger`; GitHub reports mergeable=true; 62 commits ahead / 0 behind. Its exact eight changed paths are `.jmt/evidence-ledger.json`, `.jmt/task-capsule.json`, `docs/JMT_EIRS_EVIDENCE_LEDGER_V1.md`, `docs/templates/JMT_EVIDENCE_RECORD_TEMPLATE.json`, `package.json`, `scripts/jmt-eirs-evidence-ledger.mjs`, `scripts/jmt-eirs-github-evidence.mjs`, and `tests/jmt-eirs-evidence-ledger.test.mjs`; all match capsule `EIRS-EVIDENCE-001`.
+- Re-read both capsules, the #108 V1 ledger document, the nine-record JSON ledger and both package script sets. #108's package scripts explicitly define `eirs:evidence:validate` and `eirs:evidence:verify-github`; #107 defines `eirs:preflight`.
+- Re-read exact-head Actions and each latest job. PR #107: CI `48128511200` / job `147697997744`, Quality `48128510994` / job `147698005470`, LMS Quality `48128510996` / job `147698033003`; all success. PR #108: CI `48141385992` / job `147743671117`, Quality `48141385798` / job `147743671338`, LMS Quality `48141385752` / job `147743670954`; all success. These are exact-head GitHub Actions records, not execution of the local EIRS CLI commands.
+- The evidence ledger still has nine CI records (3 for #107, 3 for #108 baseline and 3 for the #108 CLI-fix commit). The nine records are historical and time-limited; their stored expiry dates are 15 December 2026. Manual GitHub API readback is not equivalent to running the live `verify-github` CLI.
+
+### Attempt to execute the recorded next action
+- Checked for a trusted local checkout in the available runtime: no Git worktree was present in the inspected workspace locations.
+- Retried `git ls-remote https://github.com/hk1911369-eng/jmtacademy.git HEAD`; it failed with DNS resolution error `Could not resolve host: github.com`.
+- Therefore all of the following remain **NOT RUN in this session**: on a clean PR #108 checkout, `npm test`, `npm run eirs:evidence:validate`, `npm run eirs:evidence:verify-github); on a separate clean PR #107 checkout, `npm test`, `npm run eirs:preflight`; and full local exact-diff/preflight inspection. No local success is claimed. Do not manufacture a trusted checkout from isolated GitHub API file reads.
+- No supported connected command runner was available that could execute arbitrary repository commands in an authorised clean checkout. Existing GitHub Actions history can be read or rerun, but rerunning those existing workflows would not execute the missing live API verifier or the PR #107 preflight unless their workflow definitions explicitly did so; no such workflow modification or unrelated deployment was made.
+
+### Safety and changes
+- No code, task capsule, ledger record, feature branch, PR body/state, workflow, database, migration, Auth, Storage, secret, payment, Render resource, deployment or Production state was changed.
+- Both PRs remain draft and unmerged. No paid service or resource was provisioned.
+
+### Single next action — unchanged
+- Obtain an authorised trusted development/CI runner with GitHub connectivity and clean checkout access. On PR #108 branch `feat/jmt-eirs-evidence-ledger`, run `npm test`, `npm run eirs:evidence:validate`, and `npm run eirs:evidence:verify-github`; preserve full output and verify all nine ledger records. Then use a separate clean checkout of PR #107 branch `feat/jmt-eirs-continuity-mvp`; run `npm test` and `npm run eirs:preflight`, including the real-Git integration coverage; inspect exact diffs against both capsules.
+- Keep PRs #107 and #108 draft/unmerged. No merge, deploy, Test/Production data access or changes to secrets, payments or paid services. After independent verification, plan the next EIRS hardening slice with the distinction between GitHub metadata checks, signed provenance and real-world QA intact.
