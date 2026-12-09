@@ -2605,3 +2605,31 @@ No Production change, deployment, merge, migration, secret change, payment activ
 ### Single next action — unchanged
 - Obtain an authorised trusted development/CI runner with GitHub connectivity and clean checkout access. On PR #108 branch `feat/jmt-eirs-evidence-ledger`, run `npm test`, `npm run eirs:evidence:validate`, and `npm run eirs:evidence:verify-github`; preserve full output and verify all nine ledger records. Then use a separate clean checkout of PR #107 branch `feat/jmt-eirs-continuity-mvp`; run `npm test` and `npm run eirs:preflight`, including the real-Git integration coverage; inspect exact diffs against both capsules.
 - Keep PRs #107 and #108 draft/unmerged. No merge, deploy, Test/Production data access or changes to secrets, payments or paid services. After independent verification, plan the next EIRS hardening slice with the distinction between GitHub metadata checks, signed provenance and real-world QA intact.
+
+
+
+## 99. 9 December 2026 — JMT-EIRS continuation revalidation; trusted execution still blocked
+
+### Resume protocol
+- Re-attempted to read the exact requested `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` on both `main` and `docs/jmt-academy-project-north-star`. Both returned GitHub 404. This prompt remains unavailable; do not claim it was read or followed. Re-read the canonical North Star and benchmark standard from the documentation branch (blobs `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001` and `525c4df279e770b830a66aa46975790d16d0462e`).
+- Re-read the canonical `docs/CURRENT_WORK_STATE.md` (blob `6602cb9050b9bc72d398f5423f3114d5faab7b15`). The active EIRS next action remains the trusted-checkout execution of PR #108's evidence commands, followed by PR #107's continuity preflight. The `main` copy is still the stale 21 November Student Today handoff; it is not the active EIRS handoff.
+- Re-read both task capsules from their live feature branches. #108 (`EIRS-EVIDENCE-001`) requires `npm test`, `npm run eirs:evidence:validate`, and `npm run eirs:evidence:verify-github`; its capsule's verification text still mentions six records, while the live ledger contains nine. #107 (`EIRS-CONTINUITY-001`) requires `npm test`, `npm run eirs:preflight`, real-Git integration coverage and exact-diff inspection. Its capsule references a V1 architecture document that has not been located in the inspected feature tree.
+
+### Live GitHub evidence
+- Main remains `da34ecc404e25a0462570682e95838cbfa4446b7`.
+- PR #107 remains open, draft, unmerged; base main at that SHA; head `a1010252a64fe373771850957741f4adf8c05798`. GitHub reports mergeable=true. Compare reports 25 commits ahead / 0 behind and exactly five changed paths, all matching its capsule allowlist: `.jmt/task-capsule.json`, `docs/templates/JMT_TASK_CAPSULE_TEMPLATE.json`, `package.json`, `scripts/jmt-eirs-preflight.mjs`, `tests/jmt-eirs-preflight.test.mjs`.
+- PR #108 remains open, draft, unmerged; base main at that SHA; head `62ab2d5d32d968b156417562583b53c4be3a440f`. GitHub reports mergeable=true. Compare reports 62 commits ahead / 0 behind and exactly eight changed paths, all matching its capsule allowlist: `.jmt/evidence-ledger.json`, `.jmt/task-capsule.json`, `docs/JMT_EIRS_EVIDENCE_LEDGER_V1.md`, `docs/templates/JMT_EVIDENCE_RECORD_TEMPLATE.json`, `package.json`, `scripts/jmt-eirs-evidence-ledger.mjs`, `scripts/jmt-eirs-github-evidence.mjs`, `tests/jmt-eirs-evidence-ledger.test.mjs`.
+- Re-read exact-head Actions run records. #107 CI `48128511200`, Quality `48128510994`, LMS Quality `48128510996`; #108 Quality `48141385798`, CI `48141385992`, LMS Quality `48141385752`. All six are completed with success and bound to the recorded exact PR heads. This is GitHub Actions evidence only; it does not establish that the requested EIRS CLI commands were executed.
+- The live #108 ledger blob is `e412c63890b51b2ae85edd60e78871384815924c` and contains nine records. Their stored expiry timestamps are all 15 December 2026 UTC. Revalidate or renew evidence only through the documented verifier/workflow process; do not silently extend timestamps or treat expiring evidence as current indefinitely.
+
+### Trusted execution attempt and blocker
+- Re-tried `git ls-remote https://github.com/hk1911369-eng/jmtacademy.git HEAD` from the current runtime. It failed with `Could not resolve host: github.com`. No trusted local Git checkout is available.
+- Inspected available connected GitHub actions: they support repository reads and selected Actions reruns, but no authorised arbitrary command runner or workflow-dispatch path was available to execute the capsule's CLI commands in a clean checkout. Do not treat a rerun of the existing generic CI workflows as a substitute for `eirs:evidence:verify-github` or `eirs:preflight` unless those exact commands are demonstrably present in the workflow.
+- Therefore still **NOT RUN in a trusted clean checkout**: on #108, `npm test`, `npm run eirs:evidence:validate`, `npm run eirs:evidence:verify-github`; on #107, `npm test`, `npm run eirs:preflight`; plus full local diff/preflight inspection. No success is claimed.
+
+### Changes and safety
+- No code, task capsule, evidence record, PR state/body, workflow, database, migration, Auth, Storage, secret, payment, Render setting, deployment or Production resource was changed. No PR was merged; both remain draft/unmerged. This handoff update is the only repository write in this session.
+- No production or Test data was read or modified; no paid resource was provisioned.
+
+### Single next action — unchanged
+- Obtain an authorised trusted development/CI runner with GitHub connectivity and clean checkout access. On a clean checkout of `feat/jmt-eirs-evidence-ledger`, run `npm test`, `npm run eirs:evidence:validate`, and `npm run eirs:evidence:verify-github`; retain complete output and verify all nine records. Then on a separate clean checkout of `feat/jmt-eirs-continuity-mvp`, run `npm test` and `npm run eirs:preflight`, including real-Git integration coverage, and inspect the exact diff against the five-path capsule. Keep #107 and #108 draft/unmerged. Do not merge, deploy, touch Test/Production data, change secrets/payments or provision paid services.
