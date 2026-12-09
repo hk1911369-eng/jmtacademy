@@ -2953,3 +2953,35 @@ No Production change, deployment, merge, migration, secret change, payment activ
 
 ### Single next action
 - Obtain an already-authorised trusted clean-checkout runner, or explicit owner approval before provisioning external compute. Then reconcile #108's six-versus-nine capsule and PR-description wording on a clean checkout; run its full test/lint/typecheck/evidence-validation/CLI integration/live GitHub verification against all nine records; capture fresh exact-head workflow evidence. Next run #107's tests, `npm run eirs:preflight`, real-Git regressions and exact five-path diff inspection in a separate clean checkout. Continue recovering the actual JMT-EIRS V1 architecture reference without substituting the unrelated offline-media architecture. Keep both PRs draft/unmerged and preserve all deployment, Test/Production, secrets and payment restrictions.
+
+## 111. 9 December 2026 — scheduled continuation; EIRS exact-head state refreshed
+
+### Canonical recovery
+- Recovered the public canonical repository and confirmed default branch main; repository metadata reports public, unarchived, with default branch main.
+- Re-read the authoritative handoff on docs/jmt-academy-project-north-star (pre-append blob b9e6f786cb92cb81003fe2243fddb1985126208f). Re-read the North Star (blob d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001) and permanent benchmark standard (blob 525c4df279e770b830a66aa46975790d16d0462e).
+- Current handoff sections 106–110 establish that docs/JMT_EIRS_SESSION_RESUME_PROMPT.md returned 404 at all four previously inspected refs. Do not claim it was read. The documentation branch remains the authoritative handoff; main's handoff is stale.
+- Main base referenced by both active EIRS PRs is da34ecc404e25a0462570682e95838cbfa4446b7, commit 'docs: inventory all main migrations for assignment audit'. This is repository source state only; it does not prove deployment.
+
+### Fresh PR and check evidence
+- PR #107: open, draft, unmerged; head a1010252a64fe373771850957741f4adf8c05798, base da34ecc404e25a0462570682e95838cbfa4446b7, five changed files, 25 commits. Fresh PR-head workflow-run lookup returned exactly three completed/success runs: CI 48128511200, Quality 48128510994, LMS Quality 48128510996.
+- PR #108: open, draft, unmerged; head 62ab2d5d32d968b156417562583b53c4be3a440f, same base, eight changed files, 62 commits. Fresh PR-head workflow-run lookup returned exactly three completed/success runs: Quality 48141385798, CI 48141385992, LMS Quality 48141385752.
+- For PR #108, freshly fetched issue/PR comments returned zero; submitted reviews returned zero; inline review threads returned zero. Changed paths are exactly .jmt/evidence-ledger.json, .jmt/task-capsule.json, docs/JMT_EIRS_EVIDENCE_LEDGER_V1.md, docs/templates/JMT_EVIDENCE_RECORD_TEMPLATE.json, package.json, scripts/jmt-eirs-evidence-ledger.mjs, scripts/jmt-eirs-github-evidence.mjs, and tests/jmt-eirs-evidence-ledger.test.mjs.
+- The green runs above are generic repository CI/quality workflows. They do not prove execution of EIRS-specific validation, CLI integration, live GitHub evidence verification or PR #107 preflight. No new local test command was run.
+
+### Exact unresolved #108 defect
+- Re-fetched .jmt/task-capsule.json from the exact #108 head (blob 970dc2a0ea90ce7f1268264fb96bca978b8fc16e). Its verification requirement still says to run eirs:evidence:verify-github against six records.
+- Re-fetched .jmt/evidence-ledger.json from that same head (blob e412c63890b51b2ae85edd60e78871384815924c). It contains nine records.
+- The current PR body has a nine-record follow-up but retains the earlier six-record narrative. The capsule/ledger/PR-description mismatch remains real and unresolved. Do not change it until a trusted clean checkout is available and the complete acceptance scope can be executed on the resulting exact head.
+- The actual JMT-EIRS V1 architecture reference remains unrecovered as recorded in Sections 106–110. Do not substitute the unrelated offline-media architecture document.
+
+### Research / evidence-quality note
+- Fresh GitHub documentation search confirms that workflow run metadata, check runs and job logs are distinct evidence surfaces; inspect logs and exact commit association rather than treating a green summary alone as proof of a particular command. GitHub also documents workflow dependency lockfiles as a way to bind direct and transitive Actions to reviewed commits. Sources: https://docs.github.com/en/actions/how-tos/monitor-workflows/use-workflow-run-logs and https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles.
+- This supports retaining the current evidence boundary: exact-head generic CI success is useful but insufficient to claim the EIRS-specific CLI/preflight commands were executed.
+
+### Execution gate, changes and safety
+- No trusted clean local checkout or already-authorised runner was available through the connected GitHub integration. No repository clone was fabricated from API-fetched files. No paid/external compute was provisioned.
+- No tests, lint, typecheck, build, EIRS CLI, live nine-record verification, #107 preflight, or real-Git regression commands were run in this session.
+- No application source, capsule, evidence ledger, PR body/state, workflow, database, migrations, Auth, Storage, secrets, payment settings, Render configuration, deployment, Test/Production data or paid resource was changed. The previously approved Test migrations and ten indexes were not repeated. PR #107/#108 remain draft and unmerged.
+
+### Single next action
+- Obtain an already-authorised trusted clean-checkout runner (or explicit owner approval before provisioning external compute). On exact #108 head, reconcile the six-versus-nine capsule and PR-body mismatch, then run the complete tests/lint/typecheck/evidence-validation/CLI-integration/live-GitHub-verifier scope against all nine records and capture fresh exact-head checks. Only after that, use a separate clean checkout for exact #107 tests, npm run eirs:preflight, real-Git regressions and exact five-path diff inspection. Keep both PRs draft/unmerged and preserve all Production/Test, deployment, secrets and payment restrictions.
