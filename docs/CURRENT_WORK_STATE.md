@@ -2801,3 +2801,34 @@ No Production change, deployment, merge, migration, secret change, payment activ
 
 ### Single next action
 - Obtain an already-authorised trusted clean-checkout runner, or obtain explicit owner approval before provisioning external compute. On exact #108 head `62ab2d5d32d968b156417562583b53c4be3a440f`, reconcile the capsule's six-record requirement and stale six-record PR-description narrative with the nine-record ledger/documentation/tests, then run the full test/lint/typecheck/validation/CLI/live-GitHub-verifier scope on the resulting exact head and capture fresh exact-head workflow evidence. Next, use a separate clean checkout of exact #107 head `a1010252a64fe373771850957741f4adf8c05798` for tests, preflight, real-Git regressions and exact five-path diff inspection. Keep both PRs draft/unmerged. Do not merge, deploy, touch Test/Production data, secrets or payments, or provision paid services without explicit approval.
+
+
+## 106. 9 December 2026 — latest EIRS state; architecture-path search and execution gate rechecked
+
+### Resume and authoritative state
+- Rechecked `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` through GitHub Contents API on `main`, `docs/jmt-academy-project-north-star`, `feat/jmt-eirs-continuity-mvp` and `feat/jmt-eirs-evidence-ledger`. All returned 404. The requested prompt remains unavailable; no claim is made that it was read or followed.
+- Read this latest `docs/CURRENT_WORK_STATE.md` on `docs/jmt-academy-project-north-star` before appending (blob `00eac4712aa0fdc2c88d527ec13711c72e1b84b7`). Section 105 remains the active handoff. The North Star and benchmark references remain as recorded there.
+- The main-branch handoff remains stale; the documentation branch is authoritative for this EIRS continuation.
+
+### Fresh live PR/check evidence
+- PR #107 is still open, draft and unmerged at head `a1010252a64fe373771850957741f4adf8c05798`, base `da34ecc404e25a0462570682e95838cbfa4446b7`. GitHub's commit Check Runs API returned exactly three checks, all completed/success, each bound to the exact #107 head: `147698033003` (LMS quality), `147698005470` (Quality), `147697997744` (CI).
+- PR #108 is still open, draft and unmerged at head `62ab2d5d32d968b156417562583b53c4be3a440f`, same main base. GitHub's commit Check Runs API returned exactly three checks, all completed/success, each bound to the exact #108 head: `147743671338` (Quality), `147743671117` (CI), `147743670954` (LMS quality).
+- These check-run results are generic repository workflows. They do not show execution of the EIRS-specific `eirs:evidence:validate`, `eirs:evidence:verify-github`, or `eirs:preflight` commands. No new EIRS-specific execution evidence was found.
+- PR #108's description and capsule discrepancy remains: nine ledger/test records versus a six-record capsule requirement and an earlier six-record narrative in the PR body. No edit was made because trusted exact-head verification is unavailable.
+
+### Architecture-document search
+- Refreshed the repository branch list and inspected recursive Git trees for `audit/jmt-learning-systems-architecture` (head `7d3869f9dfaecadb7e28c53273fb18c9cfc5e9b3`), `audit/jmt-expanded-learning-platform-scope` (head `b3fefcc93725f9476089ce1b01c91b5a19972eb8`), `ci/validate-eirs-cli-fix-56a0b8c` (head `56a0b8cd982445b9d0f77cf6ec323a6ebd1cdc2b`) and the documentation branch head `b4737926aa8848ddd9fe23a345637e2399ee1f90`.
+- The only path matching EIRS/architecture/engineering/reliability in the first tree was `docs/JMT_OFFLINE_MEDIA_AI_ARCHITECTURE.md`; it is an offline-media/AI architecture document, not established as the referenced JMT-EIRS V1 architecture. The other inspected trees did not contain a matching architecture document. Do not substitute that unrelated document or invent the missing reference.
+- The exact JMT-EIRS V1 architecture document path remains unresolved and must be recovered from a relevant historical commit/branch or addressed by explicit owner-approved correction.
+
+### Execution gate
+- Retried `git ls-remote https://github.com/hk1911369-eng/jmtacademy.git HEAD` in the current container. It again failed: `Could not resolve host: github.com`.
+- No trusted clean checkout is available. No test, lint, typecheck, build, EIRS CLI, real-Git preflight or live nine-record CLI verification was run in this continuation.
+- Do not construct a synthetic checkout from API-fetched files, misrepresent generic GitHub checks as EIRS-specific verification, or provision paid/external compute without explicit owner approval.
+
+### Scope and safety
+- This continuation made no changes to feature code, task capsules, evidence ledger, PR bodies/states, workflows, database, migrations, Auth, Storage, secrets, payments, Render configuration, deployment, Test/Production data or paid resources.
+- PR #107 and #108 remain draft and unmerged.
+
+### Single next action
+- Secure an already-authorised trusted clean-checkout runner, or obtain explicit owner approval before provisioning external compute. Then reconcile PR #108's six-versus-nine capsule/PR-body mismatch on a clean checkout and execute its full test/lint/typecheck/evidence-validation/CLI/live-GitHub-verifier scope on the resulting exact head. Next, use a separate clean checkout for PR #107's test, preflight, real-Git and exact-diff scope. Recover the true JMT-EIRS V1 architecture document or make its missing reference an explicit owner-approved correction. Keep both PRs draft/unmerged and preserve all deployment/data/secrets/payment restrictions.
