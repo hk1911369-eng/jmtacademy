@@ -2633,3 +2633,32 @@ No Production change, deployment, merge, migration, secret change, payment activ
 
 ### Single next action — unchanged
 - Obtain an authorised trusted development/CI runner with GitHub connectivity and clean checkout access. On a clean checkout of `feat/jmt-eirs-evidence-ledger`, run `npm test`, `npm run eirs:evidence:validate`, and `npm run eirs:evidence:verify-github`; retain complete output and verify all nine records. Then on a separate clean checkout of `feat/jmt-eirs-continuity-mvp`, run `npm test` and `npm run eirs:preflight`, including real-Git integration coverage, and inspect the exact diff against the five-path capsule. Keep #107 and #108 draft/unmerged. Do not merge, deploy, touch Test/Production data, change secrets/payments or provision paid services.
+
+
+## 100. 9 December 2026 — JMT-EIRS continuation; clean-runner availability rechecked
+
+### Required resume files
+- Re-read the canonical handoff `docs/CURRENT_WORK_STATE.md` from `docs/jmt-academy-project-north-star` (pre-update blob `a59be46e8d4bd4dfbd249e26baa84d5bc6f17bab`). Its latest EIRS instruction remains to independently execute the evidence-ledger verification on PR #108 and then the continuity preflight on PR #107.
+- Re-attempted `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` on `main` and the canonical documentation branch: both return 404. GitHub code search for that exact filename returned zero results (search marked incomplete), and repository issue search for EIRS returned zero issues. Prior recovery also checked the two EIRS feature branches and the CLI-fix branch without finding it. The requested resume prompt is still unavailable; do not claim it was read or followed.
+- The `main` handoff remains the stale 21 November Student Today state. The canonical documentation branch remains the active EIRS handoff.
+
+### Live repository state rechecked
+- `main` remains `da34ecc404e25a0462570682e95838cbfa4446b7`.
+- PR #107 remains open, draft, unmerged; head `a1010252a64fe373771850957741f4adf8c05798`, base `main`; GitHub reports mergeable=true. Compare remains 25 commits ahead / 0 behind and exactly five changed paths, all matching capsule `EIRS-CONTINUITY-001`: `.jmt/task-capsule.json`, `docs/templates/JMT_TASK_CAPSULE_TEMPLATE.json`, `package.json`, `scripts/jmt-eirs-preflight.mjs`, `tests/jmt-eirs-preflight.test.mjs`.
+- PR #108 remains open, draft, unmerged; head `62ab2d5d32d968b156417562583b53c4be3a440f`, base `main`; GitHub reports mergeable=true. Compare remains 62 commits ahead / 0 behind and exactly eight changed paths, all matching capsule `EIRS-EVIDENCE-001`: `.jmt/evidence-ledger.json`, `.jmt/task-capsule.json`, `docs/JMT_EIRS_EVIDENCE_LEDGER_V1.md`, `docs/templates/JMT_EVIDENCE_RECORD_TEMPLATE.json`, `package.json`, `scripts/jmt-eirs-evidence-ledger.mjs`, `scripts/jmt-eirs-github-evidence.mjs`, `tests/jmt-eirs-evidence-ledger.test.mjs`.
+- Exact-head Actions remain successful: #107 CI `48128511200`, Quality `48128510994`, LMS Quality `48128510996`; #108 Quality `48141385798`, CI `48141385992`, LMS Quality `48141385752`. These do not prove the EIRS CLI commands ran.
+- Re-read both live task capsules and #108 package scripts. Important correction to the abbreviated next-action list in prior sections: the #108 capsule also requires `npm run lint` and `npm run typecheck`, in addition to `npm test`, `npm run eirs:evidence:validate`, CLI integration tests and `npm run eirs:evidence:verify-github`. Its verification text says six records, but the current ledger has nine. This mismatch must be resolved deliberately; do not silently rewrite the capsule or assume the verifier covers all nine.
+- The #107 capsule requires `npm test`, `npm run eirs:preflight`, real-Git integration proving allowed changes pass and prohibited untracked changes fail, regression coverage for lookalike GitHub hosts, glob semantics, tracked renames and main/master target rejection, plus exact diff inspection.
+- Current #108 ledger blob `e412c63890b51b2ae85edd60e78871384815924c` contains nine records; every stored expiry timestamp is 15 December 2026 UTC.
+
+### Runner availability investigation
+- Retried `git ls-remote https://github.com/hk1911369-eng/jmtacademy.git HEAD` from the current container; it still fails with `Could not resolve host: github.com`. No trusted local Git checkout is available.
+- Inspected connected execution capability. A Vercel sandbox command runner exists as a product capability, but the connected Vercel team `MBK` currently returns zero projects. Creating a project/sandbox would provision a new external compute resource with potential usage charges; the standing handoff prohibits paid resources and no explicit approval exists for that. Therefore no sandbox/project was created and no billable runner was provisioned. Existing connected tools do not expose an already-authorised clean repository runner for this task.
+- Consequently these remain **NOT RUN in a trusted clean checkout**: #108 `npm test`, `npm run lint`, `npm run typecheck`, `npm run eirs:evidence:validate`, CLI integration tests, `npm run eirs:evidence:verify-github`; and #107 `npm test`, `npm run eirs:preflight`, real-Git integration checks and clean local diff inspection. No success is claimed.
+
+### Safety and changes
+- No feature code, capsule, evidence record, PR state, workflow, database, migration, Auth, Storage, secret, payment, Render resource, deployment or Production state was changed. Both PRs remain draft/unmerged.
+- This Section 100 handoff append is the only repository write. No new paid resource was provisioned.
+
+### Single next action
+- Obtain explicit approval for a trusted runner/resource if one must be provisioned, or provide an already-authorised clean checkout runner. Then run the full #108 capsule verification on its exact head, including lint, typecheck, tests, ledger validation, CLI integration tests and live GitHub API verification against all nine records (after reconciling the capsule's six-record wording). Next, on a separate clean #107 checkout, run tests and preflight, confirm the real-Git regressions, and inspect the exact five-path diff. Keep both PRs draft/unmerged; do not deploy, merge, touch Test/Production data, secrets, payments or paid services.
