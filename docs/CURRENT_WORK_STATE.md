@@ -3072,3 +3072,32 @@ No Production change, deployment, merge, migration, secret change, payment activ
 
 ### Single next action
 - Obtain an already-authorised trusted clean-checkout runner, or explicit owner approval before provisioning external compute. On exact #108 head, reconcile the six-versus-nine capsule target and stale PR-description head/narrative together; run `npm test`, lint, typecheck, evidence validation, CLI integration tests and `npm run eirs:evidence:verify-github` against all nine records, then capture fresh exact-head workflow evidence. Only after that, use a separate clean checkout for #107's `npm test`, `npm run eirs:preflight`, real-Git regressions and exact five-path diff inspection. Keep both PRs draft/unmerged and preserve all Test/Production, deployment, secrets and payment restrictions.
+
+
+## 115. 9 December 2026 — scheduled JMT-EIRS continuation; exact-head state revalidated
+
+### Required source recovery
+- Re-fetched `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` from `main`, `docs/jmt-academy-project-north-star`, `feat/jmt-eirs-continuity-mvp` and `feat/jmt-eirs-evidence-ledger`. All four GitHub Contents API reads returned 404. The required resume prompt is unavailable; do not claim it was read.
+- Re-read `docs/CURRENT_WORK_STATE.md` on `docs/jmt-academy-project-north-star` (pre-append blob `2605503d1477756327075974fb84da46736d1a53`). Section 114 remains the latest recorded EIRS handoff and prescribes #108 evidence-ledger verification before #107 preflight.
+- Main's `docs/CURRENT_WORK_STATE.md` is still the stale Student Today handoff; do not use it to override the EIRS branch handoff.
+
+### Fresh live PR and exact-head evidence
+- PR #107: open, draft, unmerged, mergeable; head `a1010252a64fe373771850957741f4adf8c05798`, base `main` at `da34ecc404e25a0462570682e95838cbfa4446b7`; 25 commits, 5 changed files. The live changed-path list exactly matches the five paths in Section 114 and the capsule.
+- PR #108: open, draft, unmerged, mergeable; head `62ab2d5d32d968b156417562583b53c4be3a440f`, same main base; 62 commits, 8 changed files. The live changed-path list exactly matches the eight paths in Section 114 and the capsule.
+- Fresh workflow-run lookup by exact head returned three completed/success generic workflows for each PR. #107: CI `48128511200`, Quality checks `48128510994`, LMS quality checks `48128510996`. #108: Quality checks `48141385798`, CI `48141385992`, LMS quality checks `48141385752`. These workflow summaries do not establish that the EIRS-specific CLI or preflight commands were executed.
+- Fresh PR discussion reads returned zero issue comments, zero submitted reviews and zero inline review threads for both PRs. PR descriptions and metadata were re-read; #108 description still contains the obsolete exact-head SHA `4fab2ee2b72e60e6b247487e8259b086fc56eea4` and its original six-record narrative, with later nine-record updates appended.
+
+### #108 evidence-ledger acceptance mismatch confirmed again
+- Exact-head #108 capsule blob `970dc2a0ea90ce7f1268264fb96bca978b8fc16e` still directs `eirs:evidence:verify-github` to verify six CI records.
+- Exact-head ledger blob `e412c63890b51b2ae85edd60e78871384815924c` contains nine records: three for PR #107, three for the earlier PR #108 baseline, and three for the PR #108 CLI-fix commit. The PR body contains stale baseline text and a stale current-head claim despite the current head being `62ab2d5d32d968b156417562583b53c4be3a440f`.
+- The inconsistency remains an acceptance/documentation defect. Do not edit only the capsule or PR body. Reconcile the complete task spec and run the full acceptance suite on the resulting exact head in a trusted checkout.
+- #107 capsule still calls for `npm test`, `npm run eirs:preflight`, real-Git regression coverage and exact five-path diff inspection. Its referenced JMT-EIRS V1 architecture source remains unrecovered; do not substitute the unrelated offline-media architecture document.
+
+### Execution attempt and safety boundary
+- Retried `git ls-remote https://github.com/hk1911369-eng/jmtacademy.git HEAD` in the active container. It failed with exit 128: `Could not resolve host: github.com`. No trusted clean checkout or already-authorised networked runner is available in this session.
+- No EIRS-specific tests, lint, typecheck, build, evidence validation, live nine-record `verify-github` CLI, #107 preflight or real-Git regressions were run. Do not infer any of these from the generic successful GitHub workflows.
+- No external compute was provisioned; explicit owner approval for it has not been received. No synthetic checkout was assembled from API-fetched files.
+- No feature branch, capsule, evidence ledger, PR body/state, workflow, application code, database, migration, Auth, Storage, secret, payment, Render setting, deployment, Test/Production data or paid resource was changed. PR #107 and #108 remain draft/unmerged.
+
+### Single next action
+- Obtain an already-authorised trusted clean-checkout runner, or explicit owner approval before provisioning external compute. On exact #108 head, reconcile the six-versus-nine capsule target and stale PR-description head/narrative together; run tests, lint, typecheck, evidence validation, CLI integration tests and the live GitHub verifier against all nine records, capturing fresh exact-head workflow evidence. Only after that, use a separate clean checkout for #107's `npm test`, `npm run eirs:preflight`, real-Git regressions and exact five-path diff inspection. Keep both PRs draft/unmerged and preserve all Test/Production, deployment, secrets and payment restrictions.
