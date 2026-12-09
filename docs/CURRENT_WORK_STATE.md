@@ -3249,3 +3249,32 @@ No Production change, deployment, merge, migration, secret change, payment activ
 
 ### Next action
 - Obtain an already-authorised trusted clean checkout, or explicit owner approval before provisioning temporary external compute. In one coherent #108 change, update the capsule's verifier target to all nine records and rewrite the PR body to remove stale head/six-record claims, preserving the accurate limitations and latest nine-record evidence. Then run `npm test`, lint, typecheck, `npm run eirs:evidence:validate`, CLI integration tests and live `npm run eirs:evidence:verify-github` against all nine records; capture fresh workflow evidence for the resulting exact feature head. Only after #108 is validated, run #107's `npm run eirs:preflight`, real-Git integration checks and exact five-path diff inspection. Keep both PRs draft/unmerged and preserve all Production/Test, deployment, secrets, payment and infrastructure restrictions.
+
+
+## 122. 9 December 2026 — fresh continuation; #108 reconciliation still blocked on trusted execution
+
+### Mandatory reads and project anchor
+- Re-read `docs/CURRENT_WORK_STATE.md` from `docs/jmt-academy-project-north-star` (previous blob `ba2ecc9d86726bead8b30186e05ff4e757ca8d6b`). Re-requested `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` from `main`, `docs/jmt-academy-project-north-star`, `feat/jmt-eirs-continuity-mvp` and `feat/jmt-eirs-evidence-ledger`; all four GitHub Contents API reads returned HTTP 404. The mandatory resume prompt remains unavailable and was not read.
+- Re-read project North Star blob `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001` and mandatory benchmark standard blob `525c4df279e770b830a66aa46975790d16d0462e`. JMT's established educational platform and AI goals remain authoritative; EIRS is a reliability/governance layer, not a replacement project. Preserve free-first/no-purchase and benchmark-before-feature principles.
+
+### Live repository and PR state
+- Repository metadata confirms canonical public repo `hk1911369-eng/jmtacademy`, default branch `main`, connected GitHub permissions include admin/maintain/push.
+- PR #107: open, draft, unmerged, mergeable; branch `feat/jmt-eirs-continuity-mvp`; head `a1010252a64fe373771850957741f4adf8c05798`; base `da34ecc404e25a0462570682e95838cbfa4446b7`; 25 commits/five changed paths. Current changed paths still match the five capsule-allowed paths.
+- PR #108: open, draft, unmerged, mergeable; branch `feat/jmt-eirs-evidence-ledger`; head `62ab2d5d32d968b156417562583b53c4be3a440f`; same base; 62 commits/eight changed paths. Current changed paths still match the eight capsule-allowed paths.
+- Fresh reads of submitted reviews, issue comments and inline review threads returned zero for both PRs. Neither PR state nor either feature branch was changed.
+
+### #108 reconciliation remains incomplete
+- Capsule blob `970dc2a0ea90ce7f1268264fb96bca978b8fc16e` still directs the live GitHub verifier to validate six recorded CI evidence records.
+- Ledger blob `e412c63890b51b2ae85edd60e78871384815924c` parses as nine unique records: three for PR #107 head `a1010252...`, three for PR #108 baseline `cb81afa...`, and three for PR #108 CLI-fix commit `56a0b8c...`.
+- Evidence documentation blob `869058fb3fc7a65e92e1b9eb09a604771f78b475` describes the nine-record ledger.
+- PR #108 description remains 7,847 characters and still contains obsolete earlier head `4fab2ee2b72e60e6b247487e8259b086fc56eea4` and the old six-record account, followed by later correction paragraphs. The appended correction does not make the full description internally consistent. Do not mark the mismatch resolved.
+- Current `package.json` blob `fe4aa15b786cc54fb50bf94171eb6f3e8f4de263` defines `eirs:evidence:validate`, `eirs:evidence:verify` and `eirs:evidence:verify-github` scripts. Prior inspection of #108 workflow job logs found general tests (186/186), lint and typecheck passing on PR merge-ref runs, but no dedicated `eirs:evidence:validate` or live `eirs:evidence:verify-github` invocation. Prior log audit showed the merge-ref SHA `054fd178a5143aef598d3bbd50a3a98f7af9eff3`, not raw feature-head checkout.
+- #107 still requires `npm run eirs:preflight`; prior workflow logs showed 154/154 general tests passing on merge-ref `d74433605a04df2d0f98a3af2a537554717c8e0e`, but no dedicated preflight invocation.
+
+### Execution attempt and safety
+- Retried `git ls-remote https://github.com/hk1911369-eng/jmtacademy.git HEAD` in the active container. It failed with exit 128: `Could not resolve host: github.com`. No trusted clean checkout or already-authorised networked runner is available in this execution context.
+- Tool discovery found no GitHub Codespaces/workflow-dispatch/hosted-runner action that would provide an already-authorised clean checkout. External compute provisioning remains subject to explicit owner approval; none is recorded. No compute was provisioned.
+- No code, capsule, ledger, PR body, branch, workflow, merge, deployment, DB/migration, Auth/Storage, Test/Production data, secrets, payments, Render settings or paid resources were changed. No synthetic checkout was assembled from isolated API file fragments.
+
+### Next action
+- Obtain an already-authorised trusted clean checkout, or explicit owner approval before provisioning temporary external compute. Then make one coherent #108 update: change the capsule target from six to nine records and rewrite the PR description to remove stale head/six-record claims while preserving accurate scope, evidence limitations and the latest nine-record evidence. Run `npm test`, lint, typecheck, `npm run eirs:evidence:validate`, CLI integration tests and live `npm run eirs:evidence:verify-github` against all nine records from the trusted checkout; capture fresh evidence tied to the resulting exact feature head. Only after #108 is validated, run #107's `npm run eirs:preflight`, real-Git integration checks and exact five-path diff inspection. Keep both PRs draft/unmerged and preserve all Production/Test, deployment, secrets, payment and infrastructure restrictions.
