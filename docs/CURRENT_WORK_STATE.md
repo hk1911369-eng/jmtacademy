@@ -2568,10 +2568,10 @@ No Production change, deployment, merge, migration, secret change, payment activ
 
 ### Execution attempt and blocker
 - Retried `git ls-remote https://github.com/hk1911369-eng/jmtacademy.git HEAD` from the available Node/Git runtime. It failed with DNS resolution error: `Could not resolve host: github.com`.
-- Consequently, from this environment the following remain **NOT RUN**: PR #108 `npm test`, `npm run eirs:evidence:validate`, `npm run eirs:evidence:verify-github); PR #107 `npm test`, `npm run eirs:preflight); and full exact-diff inspection from clean local checkouts. Do not reconstruct a partial checkout from API-fetched files and mislabel it a trusted checkout.
+- Consequently, from this environment the following remain **NOT RUN**: PR #108 `npm test`, `npm run eirs:evidence:validate`, `npm run eirs:evidence:verify-github`; PR #107 `npm test`, `npm run eirs:preflight`; and full exact-diff inspection from clean local checkouts. Do not reconstruct a partial checkout from API-fetched files and mislabel it a trusted checkout.
 - No source code, EIRS branch, PR description, PR state, workflow, database, migration, Auth, Storage, secret, payment, Render setting, deployment or Production resource was changed. No PR was merged or deployed.
 
 ### Single next action — unchanged
-- Use an authorised trusted development/CI runner with GitHub connectivity and a clean checkout of `feat/jmt-eirs-evidence-ledger). Run `npm test`, `npm run eirs:evidence:validate` and `npm run eirs:evidence:verify-github`; retain full output and verify all nine CI records.
-- Then use a separate clean checkout of `feat/jmt-eirs-continuity-mvp); run `npm test` and `npm run eirs:preflight`; inspect its exact diff against the five-path capsule.
+- Use an authorised trusted development/CI runner with GitHub connectivity and a clean checkout of `feat/jmt-eirs-evidence-ledger`; run `npm test`, `npm run eirs:evidence:validate` and `npm run eirs:evidence:verify-github`; retain full output and verify all nine CI records.
+- Then use a separate clean checkout of `feat/jmt-eirs-continuity-mvp`; run `npm test` and `npm run eirs:preflight`; inspect its exact diff against the five-path capsule.
 - Keep PRs #107 and #108 draft/unmerged. Do not merge, deploy, touch Test/Production data, change secrets, activate payments or introduce paid services. After the two MVPs are independently verified, define the next EIRS integration/hardening slice from the code and evidence, distinguishing GitHub metadata verification from signed provenance and real-world QA.
