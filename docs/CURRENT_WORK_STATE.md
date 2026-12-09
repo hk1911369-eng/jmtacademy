@@ -3101,3 +3101,26 @@ No Production change, deployment, merge, migration, secret change, payment activ
 
 ### Single next action
 - Obtain an already-authorised trusted clean-checkout runner, or explicit owner approval before provisioning external compute. On exact #108 head, reconcile the six-versus-nine capsule target and stale PR-description head/narrative together; run tests, lint, typecheck, evidence validation, CLI integration tests and the live GitHub verifier against all nine records, capturing fresh exact-head workflow evidence. Only after that, use a separate clean checkout for #107's `npm test`, `npm run eirs:preflight`, real-Git regressions and exact five-path diff inspection. Keep both PRs draft/unmerged and preserve all Test/Production, deployment, secrets and payment restrictions.
+
+
+## 116. 9 December 2026 — repeated continuation; execution gate remains closed
+
+### Required files and handoff
+- Re-read `docs/CURRENT_WORK_STATE.md` on `docs/jmt-academy-project-north-star`; pre-append blob SHA: `b736e073c1e52b14c01eaa2ae3dbe4c1154b2621`. Section 115 is the latest durable EIRS handoff and still governs the next action.
+- Rechecked `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` through GitHub Contents API on `main`, `docs/jmt-academy-project-north-star`, `feat/jmt-eirs-continuity-mvp` and `feat/jmt-eirs-evidence-ledger`. All four returned HTTP 404. The required resume prompt cannot be read and must not be represented as read.
+
+### Live PR state refreshed
+- PR #107 metadata remains open, draft, unmerged and mergeable; base `main` at `da34ecc404e25a0462570682e95838cbfa4446b7`, head `a1010252a64fe373771850957741f4adf8c05798`, 25 commits, 5 changed files. Its live description still records generic CI successes, not a claim that the EIRS preflight was run.
+- PR #108 metadata remains open, draft, unmerged and mergeable; same main base, head `62ab2d5d32d968b156417562583b53c4be3a440f`, 62 commits, 8 changed files. Its description still contains stale head `4fab2ee2b72e60e6b247487e8259b086fc56eea4`, six-record baseline text and later nine-record updates.
+- Re-read #108 capsule: blob `970dc2a0ea90ce7f1268264fb96bca978b8fc16e`; its verification command still says six records. Re-read ledger: blob `e412c63890b51b2ae85edd60e78871384815924c`; it contains nine records (3 PR #107, 3 PR #108 baseline, 3 PR #108 CLI-fix commit).
+- Fresh exact-head workflow-run API lookups again return three completed/success workflows for #107 (48128511200, 48128510994, 48128510996) and #108 (48141385798, 48141385992, 48141385752). These are generic workflow results and do not prove EIRS-specific commands were run.
+- Fresh discussion reads from the preceding continuation found no issue comments, submitted reviews or inline review threads on either PR; no PR state changes are made in this continuation.
+
+### Execution gate
+- Retried `git ls-remote https://github.com/hk1911369-eng/jmtacademy.git HEAD` in the active container. It failed with exit 128: `Could not resolve host: github.com`.
+- No trusted clean checkout or existing authorised runner is available from the current execution context. No EIRS tests, lint, typecheck, build, evidence validation, live nine-record GitHub CLI verification, #107 preflight or real-Git tests were executed.
+- No explicit owner approval to provision external compute is present. Do not provision it, create a synthetic checkout from API-fetched files, or make speculative feature-branch changes.
+- No feature branch, capsule, ledger, PR description/state, application code, database, migration, Auth, Storage, secrets, payment, Render configuration, deployment, Test/Production data or paid resource was changed. Both PRs remain draft/unmerged.
+
+### Next action remains unchanged
+- Secure an already-authorised trusted clean-checkout runner, or obtain explicit owner approval before provisioning external compute. Then reconcile #108's six-versus-nine capsule requirement and stale PR-description narrative/head as one coherent change; run its complete acceptance suite and live verifier across all nine records on the resulting exact head. After #108 is validated, independently run #107's tests, `npm run eirs:preflight`, real-Git regressions and exact changed-path inspection. Keep both PRs draft/unmerged; no merge, deployment, Test/Production mutation, secrets or payment changes without explicit approval.
