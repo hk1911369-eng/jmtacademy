@@ -2772,3 +2772,32 @@ No Production change, deployment, merge, migration, secret change, payment activ
 
 ### Single next action
 - Obtain an already-authorised trusted clean-checkout runner or explicit owner approval before external compute provisioning. In a clean checkout of PR #108, reconcile the capsule's six-record statement to the nine-record ledger and tests, clean up the stale six-record PR-body narrative, then run `npm test`, lint, typecheck, evidence validation, CLI integration tests and the live GitHub verifier against all nine records; collect exact-head workflow evidence after the capsule edit. Then separately check out PR #107 and run `npm test`, `npm run eirs:preflight`, real-Git integration tests and exact diff inspection. Before claiming the #107 capsule resume instruction is fulfilled, locate the architecture document in branch/history or make its missing reference an explicit owner-approved correction. Keep both PRs draft/unmerged; no merge, deployment, Test/Production mutation, secrets/payment changes or paid provisioning without explicit approval.
+
+
+## 105. 9 December 2026 — EIRS resume, live state refreshed; trusted execution still blocked
+
+### Resume protocol and source-of-truth
+- Rechecked `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` on `main`, `docs/jmt-academy-project-north-star`, `feat/jmt-eirs-continuity-mvp` and `feat/jmt-eirs-evidence-ledger`; all four Contents API reads returned 404. The requested resume prompt is not present at those refs. This session does not claim to have read or followed it.
+- Read the canonical `docs/CURRENT_WORK_STATE.md` on `docs/jmt-academy-project-north-star` before this append (blob `428a6cc737f3ef1b75b26733be216de5e121cb4d`), plus the North Star (blob `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`) and Best-in-Class Benchmark Standard (blob `525c4df279e770b830a66aa46975790d16d0462e`). The recorded active task remains EIRS verification: #108 first, then #107.
+- The `main` copy of CURRENT_WORK_STATE is stale (21 November Student Today handoff); use the documentation branch copy for EIRS continuity.
+
+### Fresh repository / PR state
+- Canonical repository default branch `main` remains `da34ecc404e25a0462570682e95838cbfa4446b7`.
+- PR #107 remains open, draft and unmerged at `a1010252a64fe373771850957741f4adf8c05798`, based on main. The prior compare evidence remains 25 commits ahead / 0 behind with exactly five changed paths matching capsule `EIRS-CONTINUITY-001`. The PR body reports 154/154 tests and generic CI checks passing; those do not prove the EIRS-specific preflight/real-Git command was run on a trusted checkout.
+- PR #108 remains open, draft and unmerged at `62ab2d5d32d968b156417562583b53c4be3a440f`, based on main. The prior compare evidence remains 62 commits ahead / 0 behind with exactly eight changed paths matching capsule `EIRS-EVIDENCE-001`.
+- PR #108's current description confirms nine ledger records (three each for PR #107, PR #108 baseline and PR #108 CLI-fix commit) and records exact-head CI, Quality and LMS Quality success at run IDs `48141385992`, `48141385798`, `48141385752`. It still contains an earlier stale narrative saying six records were manually checked. The #108 capsule also still says verify against six records while the ledger and updated tests contain nine. Treat this as an unresolved capsule/PR-description consistency defect, not as nine-record CLI verification.
+- PR #107's current description confirms exact-head runs CI `48128511200`, Quality `48128510994`, LMS Quality `48128510996` completed successfully. These are generic repository workflows, not proof that `npm run eirs:preflight` and the real-Git integration checks were executed as capsule commands.
+- No PR was merged, marked ready, or deployed.
+
+### Execution gate re-tested
+- Re-attempted `git ls-remote https://github.com/hk1911369-eng/jmtacademy.git HEAD` from the current container. It failed with `Could not resolve host: github.com`. There is still no trusted local checkout or repository network path.
+- Do not assemble API-fetched files into a purported clean checkout. Do not treat generic CI success as proof of EIRS-specific CLI execution. Do not provision paid/external compute without explicit owner approval.
+- Therefore the #108 commands remain NOT RUN in a trusted clean checkout: `npm test`, lint, typecheck, evidence-ledger validation, CLI integration tests and live `eirs:evidence:verify-github` against all nine records after capsule reconciliation. The #107 commands remain NOT RUN in a trusted clean checkout: `npm test`, `eirs:preflight`, real-Git regressions and exact local diff/preflight inspection.
+- The nine GitHub evidence records and their historical workflow metadata are present in the repository, but only the live CLI can establish that the implemented verifier correctly validates all nine as a single operation. No such successful CLI run is claimed.
+
+### Scope and safety
+- No feature code, capsule, evidence record, PR body/state, workflow, database, migration, Auth, Storage, secret, payment, Render setting, deployment, Test data or Production state was changed in this continuation.
+- No paid resource was provisioned. Both EIRS PRs remain draft and unmerged.
+
+### Single next action
+- Obtain an already-authorised trusted clean-checkout runner, or obtain explicit owner approval before provisioning external compute. On exact #108 head `62ab2d5d32d968b156417562583b53c4be3a440f`, reconcile the capsule's six-record requirement and stale six-record PR-description narrative with the nine-record ledger/documentation/tests, then run the full test/lint/typecheck/validation/CLI/live-GitHub-verifier scope on the resulting exact head and capture fresh exact-head workflow evidence. Next, use a separate clean checkout of exact #107 head `a1010252a64fe373771850957741f4adf8c05798` for tests, preflight, real-Git regressions and exact five-path diff inspection. Keep both PRs draft/unmerged. Do not merge, deploy, touch Test/Production data, secrets or payments, or provision paid services without explicit approval.
