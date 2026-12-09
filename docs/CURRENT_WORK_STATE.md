@@ -2549,3 +2549,29 @@ No Production change, deployment, merge, migration, secret change, payment activ
 - No source code, branch, PR description, database, migration, Auth, Storage, secret, payment, Render setting, deployment or Production resource was changed in this revalidation. No PR was merged or deployed.
 - Re-ran GitHub compare against current main `da34ecc404e25a0462570682e95838cbfa4446b7`: PR #107 is 25 commits ahead / 0 behind and changes exactly its five capsule-allowed paths; PR #108 is 62 commits ahead / 0 behind and changes exactly its eight capsule-allowed paths. Both compare responses report the expected base and head SHAs. This is API diff inspection, not local execution of the preflight or tests.
 - **Single next action remains:** use an authorised trusted development/CI runner with GitHub connectivity and a clean checkout of `feat/jmt-eirs-evidence-ledger`; run `npm test`, `npm run eirs:evidence:validate`, and `npm run eirs:evidence:verify-github`. Then check out `feat/jmt-eirs-continuity-mvp` separately and run `npm test` plus `npm run eirs:preflight`; inspect both exact diffs against their capsules. Keep #107 and #108 draft/unmerged. Do not merge, deploy or touch Production.
+
+
+## 97. 9 December 2026 — JMT-EIRS live-state revalidation (resume prompt unavailable)
+
+### Requested resume instructions and governing records
+- Re-attempted the exact requested path `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` on `main`, this canonical handoff branch, `feat/jmt-eirs-evidence-ledger`, `feat/jmt-eirs-continuity-mvp` and `ci/validate-eirs-cli-fix-56a0b8c`. Every read returned GitHub 404. Do not claim the requested prompt was read or followed exactly. No matching repository issue was found in the preceding recovery.
+- Re-read this live handoff (blob `bfdc8e23c6a3986ac60e4f10c4025b10b330ee36`), the North Star (blob `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`) and the permanent benchmark standard (blob `525c4df279e770b830a66aa46975790d16d0462e`) from the canonical documentation branch.
+- Re-read both EIRS task capsules, the PR #108 V1 evidence-ledger document, its package scripts, ledger JSON and both EIRS command implementations; also re-read PR #107's preflight implementation. The active next action in Section 96 remains authoritative: execute the EIRS commands from a trusted checkout, then run the continuity preflight.
+
+### Live repository and PR revalidation
+- Canonical `main` remains `da34ecc404e25a0462570682e95838cbfa4446b7`.
+- PR #107 remains open, draft, unmerged, base `main` at `da34ecc404e25a0462570682e95838cbfa4446b7`, head `feat/jmt-eirs-continuity-mvp` at `a1010252a64fe373771850957741f4adf8c05798`; GitHub reports mergeable=true. Compare: 25 commits ahead, 0 behind; exactly five changed paths, all matching its capsule allowlist.
+- PR #108 remains open, draft, unmerged, base `main` at `da34ecc404e25a0462570682e95838cbfa4446b7`, head `feat/jmt-eirs-evidence-ledger` at `62ab2d5d32d968b156417562583b53c4be3a440f`; GitHub reports mergeable=true. Compare: 62 commits ahead, 0 behind; exactly eight changed paths, all matching its capsule allowlist.
+- Exact-head GitHub Actions were re-read for both PRs. PR #107: CI `48128511200`, Quality `48128510994`, LMS Quality `48128510996`; all completed successfully. PR #108: CI `48141385992`, Quality `48141385798`, LMS Quality `48141385752`; all completed successfully. Each run's latest job was also fetched and reported success. These are GitHub-hosted CI results, not local command execution.
+- PR #108's latest logs again show production build completion, 39/39 static pages and zero vulnerabilities in the production-only audit. The full dependency install separately reports 12 advisories (11 moderate, 1 critical), plus deprecated glob 7.2.3 and ESLint 8.57.1; do not call the full development dependency tree clean. The earlier exact-head evidence records 186/186 tests passing; no claim is made that the live GitHub API CLI was executed.
+- The nine-record evidence ledger remains unchanged. Its API metadata records have been manually checked in earlier sessions; this still does not prove successful execution of `npm run eirs:evidence:verify-github`.
+
+### Execution attempt and blocker
+- Retried `git ls-remote https://github.com/hk1911369-eng/jmtacademy.git HEAD` from the available Node/Git runtime. It failed with DNS resolution error: `Could not resolve host: github.com`.
+- Consequently, from this environment the following remain **NOT RUN**: PR #108 `npm test`, `npm run eirs:evidence:validate`, `npm run eirs:evidence:verify-github); PR #107 `npm test`, `npm run eirs:preflight); and full exact-diff inspection from clean local checkouts. Do not reconstruct a partial checkout from API-fetched files and mislabel it a trusted checkout.
+- No source code, EIRS branch, PR description, PR state, workflow, database, migration, Auth, Storage, secret, payment, Render setting, deployment or Production resource was changed. No PR was merged or deployed.
+
+### Single next action — unchanged
+- Use an authorised trusted development/CI runner with GitHub connectivity and a clean checkout of `feat/jmt-eirs-evidence-ledger). Run `npm test`, `npm run eirs:evidence:validate` and `npm run eirs:evidence:verify-github`; retain full output and verify all nine CI records.
+- Then use a separate clean checkout of `feat/jmt-eirs-continuity-mvp); run `npm test` and `npm run eirs:preflight`; inspect its exact diff against the five-path capsule.
+- Keep PRs #107 and #108 draft/unmerged. Do not merge, deploy, touch Test/Production data, change secrets, activate payments or introduce paid services. After the two MVPs are independently verified, define the next EIRS integration/hardening slice from the code and evidence, distinguishing GitHub metadata verification from signed provenance and real-world QA.
