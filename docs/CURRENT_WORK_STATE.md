@@ -2662,3 +2662,33 @@ No Production change, deployment, merge, migration, secret change, payment activ
 
 ### Single next action
 - Obtain explicit approval for a trusted runner/resource if one must be provisioned, or provide an already-authorised clean checkout runner. Then run the full #108 capsule verification on its exact head, including lint, typecheck, tests, ledger validation, CLI integration tests and live GitHub API verification against all nine records (after reconciling the capsule's six-record wording). Next, on a separate clean #107 checkout, run tests and preflight, confirm the real-Git regressions, and inspect the exact five-path diff. Keep both PRs draft/unmerged; do not deploy, merge, touch Test/Production data, secrets, payments or paid services.
+
+
+
+## 101. 9 December 2026 — JMT-EIRS continuation; fresh GitHub state and execution gate
+
+### Resume files and governing requirements
+- Re-attempted `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` on `main` and `docs/jmt-academy-project-north-star`; both returned 404. The requested file remains unavailable. This session does not claim to have read or followed it. The default-branch `docs/CURRENT_WORK_STATE.md` remains the stale 21 November Student Today handoff; this canonical documentation branch is the active EIRS handoff.
+- Re-read this canonical handoff (pre-update blob `6ba3f075991b8291be5f1de3d966b31acc692ccb`), the North Star (blob `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`) and the permanent benchmark standard (blob `525c4df279e770b830a66aa46975790d16d0462e`).
+- Re-read live PR #107 and #108 descriptions, both task capsules, #108 package scripts and evidence ledger. The recorded next action remains execution of the #108 evidence-ledger verification, followed by #107 continuity preflight. No unrelated feature work is authorised by this handoff.
+
+### Fresh live GitHub state
+- Main remains `da34ecc404e25a0462570682e95838cbfa4446b7`.
+- PR #107 remains open, draft and unmerged. Its issue snapshot identifies head `a1010252a64fe373771850957741f4adf8c05798`, base main; compare reports 25 commits ahead / 0 behind and exactly five changed paths, all matching capsule `EIRS-CONTINUITY-001`: `.jmt/task-capsule.json`, `docs/templates/JMT_TASK_CAPSULE_TEMPLATE.json`, `package.json`, `scripts/jmt-eirs-preflight.mjs`, `tests/jmt-eirs-preflight.test.mjs`.
+- PR #108 remains open, draft and unmerged. Its issue snapshot identifies head `62ab2d5d32d968b156417562583b53c4be3a440f`, base main; compare reports 62 commits ahead / 0 behind and exactly eight changed paths, all matching capsule `EIRS-EVIDENCE-001`: `.jmt/evidence-ledger.json`, `.jmt/task-capsule.json`, `docs/JMT_EIRS_EVIDENCE_LEDGER_V1.md`, `docs/templates/JMT_EVIDENCE_RECORD_TEMPLATE.json`, `package.json`, `scripts/jmt-eirs-evidence-ledger.mjs`, `scripts/jmt-eirs-github-evidence.mjs`, `tests/jmt-eirs-evidence-ledger.test.mjs`.
+- Exact-head workflow runs and their latest jobs were freshly fetched. #107: CI run `48128511200` / job `147697997744`, Quality run `48128510994` / job `147698005470`, LMS Quality run `48128510996` / job `147698033003`; all completed successfully. #108: CI run `48141385992` / job `147743671117`, Quality run `48141385798` / job `147743671338`, LMS Quality run `48141385752` / job `147743670954`; all completed successfully. These workflow results are not evidence that the capsule-specific CLI commands ran.
+- Fresh PR comments, submitted reviews and review-thread queries returned zero for both #107 and #108.
+- #108 capsule blob `970dc2a0ea90ce7f1268264fb96bca978b8fc16e` still says `npm test`, `npm run lint`, `npm run typecheck`, `npm run eirs:evidence:validate`, CLI integration tests, and `npm run eirs:evidence:verify-github) against six records. Its live ledger blob `e412c63890b51b2ae85edd60e78871384815924c` contains nine records. This six-versus-nine discrepancy remains an explicit reconciliation requirement; do not silently edit the capsule or assume the verifier covers all records. The package scripts expose all three EIRS evidence commands.
+- #107 capsule blob `a14605831bd08156d6f1cfdee747604fad4c4810` requires `npm test`, `npm run eirs:preflight`, real-Git integration checks for allowed/prohibited changes, and regression checks for lookalike GitHub hosts, glob semantics, tracked renames and rejection of main/master task targets.
+
+### Trusted execution attempt and blocker
+- The available container still has no trusted local checkout; the prior direct Git remote attempt failed DNS resolution for `github.com`. Do not construct a purported trusted checkout from isolated API-fetched files.
+- Rechecked the connected Vercel team `MBK` (`team_YYVbPYpqiqC8wFE8hMkEan1D`): `list_projects` returned zero projects. A new Vercel project/sandbox would provision external compute with potential usage charges. No such resource was created; the standing no-paid-resource rule remains in force absent explicit approval.
+- Therefore these remain **NOT RUN in a trusted clean checkout**: #108 `npm test`, `npm run lint`, `npm run typecheck`, `npm run eirs:evidence:validate`, CLI integration tests and `npm run eirs:evidence:verify-github); #107 `npm test`, `npm run eirs:preflight`, real-Git integration coverage and clean local diff inspection. No test or command success is claimed beyond the exact-head GitHub Actions evidence listed above.
+
+### Safety and changes
+- No application code, EIRS feature branch, capsule, evidence record, PR body/state, workflow, database, migration, Auth, Storage, secret, payment, Render setting, deployment or Production state was changed. No PR was merged or deployed. No paid resource was provisioned.
+- This handoff append is the only repository write in this session. The PRs remain draft and unmerged.
+
+### Single next action
+- Obtain an already-authorised trusted clean-checkout runner, or obtain explicit owner approval before provisioning any paid/external runner. Then run the full #108 capsule scope on exact head `62ab2d5d32d968b156417562583b53c4be3a440f`: tests, lint, typecheck, ledger validation, CLI integration tests and live GitHub API verification for all nine records after explicitly reconciling the capsule's six-record wording. Next, use a separate clean checkout of exact #107 head `a1010252a64fe373771850957741f4adf8c05798` and run tests, preflight, real-Git regressions and exact five-path diff inspection. Keep both PRs draft/unmerged. Do not merge, deploy, touch Test/Production data, secrets, payments or paid services.
