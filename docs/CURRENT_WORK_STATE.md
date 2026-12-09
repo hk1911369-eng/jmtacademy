@@ -3278,3 +3278,33 @@ No Production change, deployment, merge, migration, secret change, payment activ
 
 ### Next action
 - Obtain an already-authorised trusted clean checkout, or explicit owner approval before provisioning temporary external compute. Then make one coherent #108 update: change the capsule target from six to nine records and rewrite the PR description to remove stale head/six-record claims while preserving accurate scope, evidence limitations and the latest nine-record evidence. Run `npm test`, lint, typecheck, `npm run eirs:evidence:validate`, CLI integration tests and live `npm run eirs:evidence:verify-github` against all nine records from the trusted checkout; capture fresh evidence tied to the resulting exact feature head. Only after #108 is validated, run #107's `npm run eirs:preflight`, real-Git integration checks and exact five-path diff inspection. Keep both PRs draft/unmerged and preserve all Production/Test, deployment, secrets, payment and infrastructure restrictions.
+
+
+## 123. 10 December 2026 — fresh EIRS resume; execution gate and reconciliation unchanged
+
+### Mandatory source recovery
+- Re-read the current handoff from `docs/jmt-academy-project-north-star` (pre-update blob `bad269d70b6112e2021b1cb6e4bf1f2c5bcdcbff`), plus the North Star (blob `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`) and mandatory feature benchmark standard (blob `525c4df279e770b830a66aa46975790d16d0462e`).
+- Re-requested `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` from `main`, `docs/jmt-academy-project-north-star`, `feat/jmt-eirs-continuity-mvp` and `feat/jmt-eirs-evidence-ledger`; all four GitHub Contents API reads returned 404. It remains unavailable and was not read. Continue from this durable handoff; do not imply otherwise.
+- North Star still defines JMT as the existing educational platform with its separate AI Teacher and Exam Question Predictor goals. EIRS remains a reliability/governance layer. Preserve free-first/no-purchase and benchmark-before-feature rules.
+
+### Fresh live repository and PR state
+- Repository API confirms public canonical repository `hk1911369-eng/jmtacademy`, default branch `main`; connected permissions include admin/maintain/push.
+- PR #107 remains open, draft, unmerged and mergeable: branch `feat/jmt-eirs-continuity-mvp`, head `a1010252a64fe373771850957741f4adf8c05798`, base/main `da34ecc404e25a0462570682e95838cbfa4446b7`, 25 commits and five changed paths. Live changed paths remain exactly the five paths allowed by its capsule.
+- PR #108 remains open, draft, unmerged and mergeable: branch `feat/jmt-eirs-evidence-ledger`, head `62ab2d5d32d968b156417562583b53c4be3a440f`, same base, 62 commits and eight changed paths. Live changed paths remain exactly the eight paths allowed by its capsule.
+- Fresh submitted-review, issue-comment and inline-review-thread reads returned zero for both PRs. No PR state or feature branch was changed.
+
+### #108 acceptance mismatch — still unresolved
+- Current #108 capsule blob `970dc2a0ea90ce7f1268264fb96bca978b8fc16e` still specifies `npm run eirs:evidence:verify-github` against **six** recorded GitHub CI evidence records.
+- Current ledger blob `e412c63890b51b2ae85edd60e78871384815924c` parses as **nine** unique records: three for PR #107 head `a1010252...`, three for PR #108 baseline `cb81afa...`, and three for PR #108 CLI-fix commit `56a0b8c...`.
+- Evidence documentation blob `869058fb3fc7a65e92e1b9eb09a604771f78b475` describes the nine-record ledger. Package scripts blob `fe4aa15b786cc54fb50bf94171eb6f3e8f4de263` includes `eirs:evidence:validate`, `eirs:evidence:verify` and `eirs:evidence:verify-github`.
+- Live PR #108 body remains 7,847 characters and still includes obsolete head `4fab2ee2b72e60e6b247487e8259b086fc56eea4` and the earlier six-record narrative, followed by later correction paragraphs. The full body is internally inconsistent; do not mark the PR description reconciled.
+- Prior workflow-log audit remains the strongest available execution evidence: #108's general test suite (186/186), lint and typecheck passed on a PR merge-ref checkout, not the raw feature head; dedicated `eirs:evidence:validate` and live `eirs:evidence:verify-github` were not shown in those logs. #107's 154/154 general tests passed on a PR merge-ref checkout; `eirs:preflight` was not shown. Do not upgrade generic CI success into proof those dedicated commands ran.
+
+### Trusted execution attempt and safety
+- Re-tested `git ls-remote https://github.com/hk1911369-eng/jmtacademy.git HEAD` in the active container; it failed with exit 128 because DNS could not resolve `github.com`. GitHub API read access does not provide a trusted working checkout.
+- No already-authorised clean checkout or networked runner is available through the discovered tools. No explicit owner approval to provision temporary external compute is recorded; none was provisioned.
+- No local EIRS-specific test, lint, typecheck, build, evidence validation, live nine-record API verifier, #107 preflight or real-Git integration run was performed in this session. No synthetic checkout was assembled from isolated API fragments.
+- No feature branch, capsule, ledger, PR description/state, workflow, merge, deployment, application code, DB/migration, Auth/Storage, Test/Production data, secrets, payments, Render setting or paid resource was changed.
+
+### Exact next action
+- Obtain an already-authorised trusted clean checkout, or explicit owner approval before provisioning temporary external compute. On #108, make one coherent reconciliation: update the capsule target from six to nine and rewrite the PR description to remove all stale head/six-record claims while retaining the real evidence limitations and current nine-record account. From that trusted checkout, run `npm test`, lint, typecheck, `npm run eirs:evidence:validate`, CLI integration tests and live `npm run eirs:evidence:verify-github` against all nine records; capture fresh evidence tied to the resulting exact feature head. Only after #108 passes, run #107's `npm run eirs:preflight`, real-Git integration tests and exact five-path diff inspection. Keep both PRs draft/unmerged and all Production/Test, deployment, secrets, payment and infrastructure restrictions intact.
