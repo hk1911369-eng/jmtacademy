@@ -3205,3 +3205,25 @@ No Production change, deployment, merge, migration, secret change, payment activ
 
 ### Single next action
 - Use an already-authorised trusted clean-checkout runner, or obtain explicit owner approval before provisioning external compute. On exact #108 head, reconcile the six-versus-nine capsule target and stale PR-description head/narrative with the nine-record evidence documentation as one coherent change; run tests, lint, typecheck, evidence validation, CLI integration tests and the live GitHub verifier against all nine records, capturing fresh exact-head evidence. Only after #108 is validated, independently run #107's `npm test`, `npm run eirs:preflight`, real-Git regressions and exact five-path diff inspection. Keep both PRs draft/unmerged and preserve all Test/Production, deployment, secrets and payment restrictions.
+
+
+## 120. 9 December 2026 — workflow-log audit refines EIRS verification status
+
+### Mandatory source recheck
+- Re-read the current handoff from `docs/jmt-academy-project-north-star`. Re-requested `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` from `main`, `docs/jmt-academy-project-north-star`, `feat/jmt-eirs-continuity-mvp` and `feat/jmt-eirs-evidence-ledger`; all four returned GitHub Contents API 404. It remains unavailable and was not read.
+- Canonical repository metadata still identifies `hk1911369-eng/jmtacademy`, default branch `main`. PR #107 remains open/draft/unmerged/mergeable at head `a1010252a64fe373771850957741f4adf8c05798`, base `da34ecc404e25a0462570682e95838cbfa4446b7`, 25 commits/five files. PR #108 remains open/draft/unmerged/mergeable at head `62ab2d5d32d968b156417562583b53c4be3a440f`, same base, 62 commits/eight files. No comments, submitted reviews or inline review threads on either PR.
+
+### Newly inspected workflow logs — important precision
+- Retrieved job summaries and decoded logs for all six recorded successful runs. Their PR-event checkouts were **merge refs**, not the feature-branch head commits: #107 checked out merge commit `d74433605a04df2d0f98a3af2a537554717c8e0e`; #108 checked out merge commit `054fd178a5143aef598d3bbd50a3a98f7af9eff3`. Thus these are successful PR merge-candidate workflow runs associated with the stated PR heads, not executions against the raw head tree. Do not describe them as exact-head source checkouts.
+- #107 CI job `147697997744` explicitly ran `npm run typecheck`, `npm test` (154 tests passed, zero failed), and `npm run lint`. The other two #107 jobs also report successful guardrail tests/lint/typecheck/build/dependency-audit steps. These logs show the repository-wide `tests/*.test.mjs` suite ran, but they do not show `npm run eirs:preflight` being invoked.
+- #108 CI job `147743671117` explicitly ran `npm run typecheck`, `npm test` (186 tests passed, zero failed), and `npm run lint`. The successful quality/LMS-quality jobs also ran the regression suite; logs show the CLI dispatch regression test passed. The quality job generated 39/39 static pages and production-only audit found zero vulnerabilities. Full install output still reports 12 advisories (11 moderate, one critical); do not call the full dependency tree clean.
+- Searched all four decoded job logs for EIRS-specific command invocations. No `npm run eirs:preflight`, `npm run eirs:evidence:validate` or `npm run eirs:evidence:verify-github` invocation appears. Therefore the general test suite did execute EIRS regression tests (including #108's verify-github CLI dispatch mocked test), but neither #107's preflight command nor #108's ledger validation/live GitHub API verifier has been shown to run.
+- This refines, rather than erases, the distinction between successful CI tests and missing EIRS-specific acceptance commands. Generic CI green is not a substitute for the latter.
+
+### Unchanged blockers and safety
+- #108 capsule remains six-record target while its ledger/documentation contain nine records; PR #108 body still contains stale earlier-head/six-record narrative alongside later nine-record follow-ups. Reconcile capsule, body and docs together.
+- Re-tried `git ls-remote https://github.com/hk1911369-eng/jmtacademy.git HEAD`; exit 128, `Could not resolve host: github.com`. No trusted checkout/networked runner is available here.
+- No branch/capsule/ledger/PR mutation, merge, deployment, external compute provisioning, Test/Production mutation or paid resource use. No explicit owner approval to provision external compute was received.
+
+### Next action
+- Obtain an already-authorised trusted clean checkout, or explicit owner approval before provisioning temporary external compute. On #108, coherently reconcile six-versus-nine and stale PR-body claims; run `npm test`, lint, typecheck, `npm run eirs:evidence:validate`, CLI integration tests, and `npm run eirs:evidence:verify-github` against all nine records from the resulting trusted checkout, then capture fresh evidence for the resulting commit (not just the PR merge ref). After #108 is validated, run #107's `npm run eirs:preflight` and inspect the five-path diff. Keep both PRs draft/unmerged and retain all Production/Test, deployment, secrets, payment and infrastructure restrictions.
