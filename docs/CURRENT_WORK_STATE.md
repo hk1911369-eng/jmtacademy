@@ -2595,7 +2595,7 @@ No Production change, deployment, merge, migration, secret change, payment activ
 ### Attempt to execute the recorded next action
 - Checked for a trusted local checkout in the available runtime: no Git worktree was present in the inspected workspace locations.
 - Retried `git ls-remote https://github.com/hk1911369-eng/jmtacademy.git HEAD`; it failed with DNS resolution error `Could not resolve host: github.com`.
-- Therefore all of the following remain **NOT RUN in this session**: on a clean PR #108 checkout, `npm test`, `npm run eirs:evidence:validate`, `npm run eirs:evidence:verify-github); on a separate clean PR #107 checkout, `npm test`, `npm run eirs:preflight`; and full local exact-diff/preflight inspection. No local success is claimed. Do not manufacture a trusted checkout from isolated GitHub API file reads.
+- Therefore all of the following remain **NOT RUN in this session**: on a clean PR #108 checkout, `npm test`, `npm run eirs:evidence:validate`, `npm run eirs:evidence:verify-github`; on a separate clean PR #107 checkout, `npm test`, `npm run eirs:preflight`; and full local exact-diff/preflight inspection. No local success is claimed. Do not manufacture a trusted checkout from isolated GitHub API file reads.
 - No supported connected command runner was available that could execute arbitrary repository commands in an authorised clean checkout. Existing GitHub Actions history can be read or rerun, but rerunning those existing workflows would not execute the missing live API verifier or the PR #107 preflight unless their workflow definitions explicitly did so; no such workflow modification or unrelated deployment was made.
 
 ### Safety and changes
