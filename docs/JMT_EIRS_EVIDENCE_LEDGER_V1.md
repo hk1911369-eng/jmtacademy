@@ -1085,3 +1085,14 @@ EIRS remains developer tooling, not a security boundary, mandatory CI gate, cryp
 4. The missing resume prompt remains unresolved. Resolve it only through separately scoped reviewable documentation work or explicit owner approval.
 
 EIRS is developer tooling, not a security boundary, mandatory CI gate, cryptographic attestation or complete recovery guarantee.
+
+
+### Resume checkpoint — 10 December 2026, subsequent exact-head poll
+
+- Re-read the mandatory resume files: `main:docs/CURRENT_WORK_STATE.md` remains blob `6d64ccfc70e910b0daa806e148595bfb2237b185`; `main:docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` again returns GitHub Contents API 404 NOT_FOUND. No prompt content is inferred.
+- Re-read North Star and benchmark on `docs/jmt-academy-project-north-star`: blobs `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001` and `525c4df279e770b830a66aa46975790d16d0462e`.
+- Re-read both active task capsules. PR #107 capsule blob `a14605831bd08156d6f1cfdee747604fad4c4810`; PR #108 capsule blob `d0b1880bc0f60583f7bc8e48959f67c94c5cb5b8`. PR #107 changed paths remain exactly its five allowed paths; PR #108 changed paths remain exactly its eight allowed paths. Both PRs have zero returned comments.
+- PR #107 remains open/draft/unmerged at `a1010252a64fe373771850957741f4adf8c05798`; exact-head CI `48128511200`, Quality `48128510994`, and LMS Quality `48128510996` all completed successfully.
+- PR #108 remains open/draft/unmerged at `2bb69ad6ae60c1789a615d0f83080281afed1b02`. Exact-head CI `48610007850` completed successfully (TypeScript, regression tests and ESLint all succeeded). Exact-head LMS Quality `48610007962` completed successfully (ESLint, guardrail tests, TypeScript, production build and production dependency audit all succeeded). Exact-head Quality `48610009161`, job `149379637481`, remained in progress: install, guardrail tests, ESLint and TypeScript passed; production build was running; production dependency audit had not started. Do not call all checks green until Quality completes.
+- Re-tried trusted checkout using `git ls-remote https://github.com/hk1911369-eng/jmtacademy.git HEAD`; exit 128, DNS resolution failed for github.com. No local capsule commands or CLI integration tests were run/claimed.
+- **Next action:** poll Quality run `48610009161` for the exact #108 head. Then retry trusted full-history checkout when DNS works and run the full verification lists in both capsules. Keep both PRs open/draft/unmerged and preserve their capsule path boundaries. No product, database, Supabase, secrets, hosting, payment, Production or student-data changes.
