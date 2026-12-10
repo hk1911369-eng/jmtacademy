@@ -3349,3 +3349,29 @@ No Production change, deployment, merge, migration, secret change, payment activ
 - Deployment state was not freshly verified. The available Render connection still requires workspace selection; do not infer deployment state from repository refs.
 
 **Single next action:** obtain/use an already-authorised trusted network-enabled checkout of `feat/jmt-eirs-evidence-ledger` and run `npm test`, `npm run eirs:evidence:validate`, then `npm run eirs:evidence:verify-github` against the nine records. First concrete action: confirm the checkout's `git rev-parse HEAD` equals the live PR #108 head before running any command; if it differs, stop and refresh the PR head. Then separately run PR #107's `npm test` and `npm run eirs:preflight` from its own exact-head checkout. Keep both PRs draft/unmerged.
+
+
+
+## 125. 10 December 2026 — scheduled EIRS evidence-run step audit
+
+### Fresh recovery and reconciliation
+- Re-fetched the canonical repository metadata: public `hk1911369-eng/jmtacademy`, default branch `main`. Latest repository-scoped commit search still identifies main at `da34ecc404e25a0462570682e95838cbfa4446b7` (commit dated 8 December 2026). The documentation branch remains `docs/jmt-academy-project-north-star`.
+- Re-read all three governing documents. Current handoff pre-update blob: `f179373a902a1f07caf1d0a6c10f3f0dc77441cc`; North Star blob `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`; permanent benchmark blob `525c4df279e770b830a66aa46975790d16d0462e`.
+- The requested `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` remains unavailable in the previously queried refs (GitHub 404); do not claim it was read.
+- Branch search returned the first 100 branch names and a non-null continuation cursor. Branch inventory remains incomplete; do not claim all branches were enumerated.
+
+### Exact PR and workflow evidence
+- PR #108 remains open/draft/unmerged/mergeable at `62ab2d5d32d968b156417562583b53c4be3a440f`, base `da34ecc404e25a0462570682e95838cbfa4446b7`, 62 commits and 8 changed files. PR #107 remains open/draft/unmerged/mergeable at `a1010252a64fe373771850957741f4adf8c05798`, same base, 25 commits and 5 changed files.
+- PR #108 issue comments: 0; submitted reviews: 0; inline review threads: 0. PR #107 issue comments: 0.
+- Re-fetched PR #108 exact-head workflow runs: CI `48141385992`, Quality `48141385798`, LMS Quality `48141385752`; all completed successfully. Job-step readback confirms these are the general TypeScript/test/lint/build/audit workflows only. Their recorded steps do not invoke `npm run eirs:evidence:validate` or `npm run eirs:evidence:verify-github`. PR #107 exact-head runs `48128511200`, `48128510994`, `48128510996` are also successful; recorded steps do not invoke `npm run eirs:preflight`.
+- Current #108 capsule blob `970dc2a0ea90ce7f1268264fb96bca978b8fc16e` still specifies live GitHub verification against six records. Current ledger blob `e412c63890b51b2ae85edd60e78871384815924c` contains nine unique records (3 PR #107, 3 #108 baseline, 3 #108 CLI-fix). V1 docs blob `869058fb3fc7a65e92e1b9eb09a604771f78b475` describes nine records. The acceptance mismatch remains.
+- Current PR #108 description still contains stale “Current head” `4fab2ee2b72e60e6b247487e8259b086fc56eea4`, even though its later paragraphs mention `62ab2d5d...`; the body is internally inconsistent. No PR body or capsule was changed.
+- Main combined commit status returned no status records. This is not a failed check and does not prove main's check suite passed.
+
+### Execution and deployment boundary
+- No trusted local checkout was available; prior active-runtime Git access failed DNS resolution for `github.com`. No external compute was provisioned because explicit owner approval is not recorded.
+- No local tests, lint, typecheck, build, evidence validator, live nine-record API verifier, preflight or real-Git integration tests were run in this session. Existing green workflows are historical exact-head CI, not evidence that the dedicated EIRS commands executed.
+- Render deployment state was not freshly inspected; no deployment claim is made. No code, capsule, ledger, PR body/state, branch, workflow, DB, migration, Auth/Storage, Test/Production data, secrets, payments, Render settings, merge or deployment was changed.
+
+### Single next action
+- Obtain an already-authorised trusted clean checkout, or explicit owner approval before provisioning temporary external compute. First verify `git rev-parse HEAD` against live PR #108 head. Then reconcile the capsule's six-record target to nine and rewrite the PR description to remove stale current-head claims while preserving historical chronology and evidence limitations. Run the full tests/lint/typecheck, `npm run eirs:evidence:validate`, CLI integration tests and live `npm run eirs:evidence:verify-github` against all nine records. Only after #108 passes, execute #107's dedicated preflight and real-Git integration suite. Keep both PRs draft/unmerged.
