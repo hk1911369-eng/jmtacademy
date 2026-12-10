@@ -623,3 +623,32 @@ This does not mean the JMT Academy product itself is ready to launch. Product co
 - No application code, database, Auth/RLS/Storage, environment, payment, Render, Supabase or student-data resource was changed.
 - Keep PRs #107 and #108 open, draft and unmerged.
 - Next technical action remains obtaining an already-authorised trusted full-history checkout, then executing the exact verification commands above. Do not request or expose secrets, provision external compute, or fabricate local test evidence.
+
+
+## Session handoff — 11 December 2026, fresh repository recovery
+
+### Mandatory reads and authority
+- Checked `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` on canonical `main`: GitHub Contents API returned 404. The requested prompt is absent and was not read; no instructions have been inferred.
+- Read `docs/CURRENT_WORK_STATE.md` from `main` (blob `6d64ccfc70e910b0daa806e148595bfb2237b185`). It still names Student Today / Personal Academic Command Centre as the active repository-wide task. The owner explicitly requested this EIRS continuation; it remains a separately scoped developer-tooling workstream and does not replace or reprioritise Student Today.
+- Re-read Project North Star (blob `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`) and benchmark standard (blob `525c4df279e770b830a66aa46975790d16d0462e`) on `docs/jmt-academy-project-north-star`.
+- Re-read EIRS evidence capsule (blob `d0b1880bc0f60583f7bc8e48959f67c94c5cb5b8`) and continuity capsule (blob `a14605831bd08156d6f1cfdee747604fad4c4810`). Preserve each capsule's exact allowed/prohibited paths and acceptance criteria.
+
+### Fresh GitHub state (11 December session)
+- PR #108 remains open, draft and unmerged. Branch `feat/jmt-eirs-evidence-ledger`; exact head `f2a7d37cfe4ba020c64c38f96654b739beb841b5`; base `da34ecc404e25a0462570682e95838cbfa4446b7`. Changed files remain exactly the eight evidence-capsule-allowed paths.
+- Exact-head workflows for PR #108 head `f2a7d37cfe4ba020c64c38f96654b739beb841b5`: LMS Quality run `48603843275` completed/success; CI run `48603842787` and Quality run `48603843061` were in progress at inspection. This head is not fully green.
+- PR #107 remains open, draft and unmerged. Branch `feat/jmt-eirs-continuity-mvp`; exact head `a1010252a64fe373771850957741f4adf8c05798`; base `da34ecc404e25a0462570682e95838cbfa4446b7`. Changed files remain exactly its five capsule-allowed paths. Exact-head CI `48128511200`, Quality `48128510994`, LMS Quality `48128510996` all completed/success.
+- No merge, deployment or production action occurred.
+
+### Local execution attempt
+- Re-attempted `git ls-remote https://github.com/hk1911369-eng/jmtacademy.git HEAD` in the active container. It failed with exit code 128: `Could not resolve host: github.com`.
+- No trusted full-history checkout was obtained. Consequently no local npm test/lint/typecheck, evidence validation, GitHub evidence verifier, preflight or real-Git integration command was run. No result is claimed. GitHub Actions statuses above are distinct evidence and do not replace those commands.
+- No token was requested or exposed; no external compute was provisioned.
+
+### Next action and restrictions
+1. Obtain an already-authorised network-enabled full-history checkout; verify canonical origin, branch and exact HEAD.
+2. On PR #108's exact branch/head, execute `npm test`, `npm run lint`, `npm run typecheck`, `npm run eirs:evidence:validate`, CLI integration tests and `npm run eirs:evidence:verify-github` against all nine ledger records. Use an existing read-capable token only via `GITHUB_TOKEN` or `GH_TOKEN`; never expose it.
+3. On PR #107's exact branch/head, execute `npm test`, `npm run eirs:preflight` and real-Git integration tests.
+4. Preserve raw output, exact checkout SHA, branch and timestamp. Investigate failures; never edit evidence to manufacture a pass.
+5. Recheck exact-head workflows after they finish. Keep PRs #107 and #108 draft/unmerged pending review and owner direction. Resolve the missing resume-prompt requirement only through a separately scoped, reviewable task if still required.
+
+No application code, database, Auth/RLS/Storage, environment, payment, Render, Supabase, production or student-data resource was changed. EIRS remains developer tooling, not a security boundary, mandatory CI gate, cryptographic attestation or complete recovery guarantee.
