@@ -3459,3 +3459,7 @@ No application code, task capsule, evidence record, workflow, database, deployme
 5. Keep PRs #107/#108 draft and unmerged. No merge, deployment, Production/Test mutation, secrets, payments, database, Auth/RLS/Storage, Render settings or student-data operations. Do not describe EIRS as a security boundary, signed attestation, mandatory CI gate or complete recovery mechanism.
 
 No application code, capsule, ledger record, workflow, database, deployment, secret, payment, Render setting, Production resource or student data was changed in this recovery. Only this durable handoff was appended.
+
+
+### PR #64 post-commit head correction
+- Appending this recovery note advanced the documentation branch (PR #64 head) to `f2ebbd408764a6f0b77642119cfb99607036462e`. A fresh PR read confirms it remains open/draft/unmerged/non-mergeable, with base main SHA `141d49343d80452c0871cec77fbc02367346e847` and 19 changed files. No workflow runs were returned for this exact new head. The earlier `ed9f3ac180aa8d332f1c0bb15251dcb21307eb13` head in the preceding paragraph is historical, not current.
