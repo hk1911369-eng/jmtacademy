@@ -3463,3 +3463,7 @@ No application code, capsule, ledger record, workflow, database, deployment, sec
 
 ### PR #64 post-commit head correction
 - Appending this recovery note advanced the documentation branch (PR #64 head) to `f2ebbd408764a6f0b77642119cfb99607036462e`. A fresh PR read confirms it remains open/draft/unmerged/non-mergeable, with base main SHA `141d49343d80452c0871cec77fbc02367346e847` and 19 changed files. No workflow runs were returned for this exact new head. The earlier `ed9f3ac180aa8d332f1c0bb15251dcb21307eb13` head in the preceding paragraph is historical, not current.
+
+
+### PR #64 live-head handling
+- PR #64 is the carrier for this documentation branch, so every handoff update advances its head. Do not treat any SHA in older PR #64 paragraphs above as current after a subsequent handoff commit; fetch live PR #64 metadata for its current head. Its base remains behind main and it remains non-mergeable; no retarget or merge is part of EIRS continuation.
