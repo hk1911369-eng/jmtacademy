@@ -3427,3 +3427,7 @@ This entry supersedes the older PR #108 head/status values in Sections 2–4 abo
 5. Keep PRs #107 and #108 draft/unmerged. No merge, deployment, Production/Test mutation, secrets, payments, database, Auth/RLS/Storage, Render settings or student-data operations. Do not describe EIRS as a security boundary, signed attestation, mandatory CI gate or complete recovery mechanism.
 
 No application code, task capsule, evidence record, workflow, database, deployment, secret, payment, Render setting, Production resource or student data was changed in this continuation. Only this durable handoff and PR #108 description were updated.
+
+
+### Handoff-branch PR status after this update
+- The documentation handoff branch is also PR #64's head. Its refreshed head is `5e4f3e1f87770a6993a4fda28b1f536fa2590da6`; PR #64 remains open/draft/unmerged and non-mergeable because its base main SHA is still `141d49343d80452c0871cec77fbc02367346e847`, behind current main `da34ecc404e25a0462570682e95838cbfa4446b7`. Its 19 changed paths are documentation-only and include `docs/CURRENT_WORK_STATE.md`. No workflow runs were returned for this exact handoff head. Do not merge PR #64 or retarget its base as part of this EIRS continuation; reconcile its divergence separately with owner approval.
