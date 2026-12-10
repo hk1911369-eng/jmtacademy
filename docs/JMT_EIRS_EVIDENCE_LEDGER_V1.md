@@ -683,7 +683,7 @@ Keep PRs #107 and #108 open, draft and unmerged. No application code, database, 
 ## Session handoff — 10 December 2026, repository resume and verification refresh
 
 ### Required instruction recovery
-- Checked `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` on canonical `main`; GitHub Contents API returned 404. The requested file is absent and was not read. Its contents or instructions have not been inferred.
+- Checked `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` on canonical `main`, `feat/jmt-eirs-evidence-ledger`, `feat/jmt-eirs-continuity-mvp` and `docs/jmt-academy-project-north-star`; each GitHub Contents API lookup returned 404. The requested file is absent on all four checked refs and was not read. Its contents or instructions have not been inferred.
 - Read `docs/CURRENT_WORK_STATE.md` on `main`, blob `6d64ccfc70e910b0daa806e148595bfb2237b185`. It remains dated 21 November 2026 and identifies Student Today / Personal Academic Command Centre as the repository-wide active task. This owner-requested EIRS continuation remains a separate developer-tooling workstream and does not replace the product task.
 - Re-read North Star (blob `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`), benchmark standard (blob `525c4df279e770b830a66aa46975790d16d0462e`), EIRS evidence capsule (blob `d0b1880bc0f60583f7bc8e48959f67c94c5cb5b8`), continuity capsule (blob `a14605831bd08156d6f1cfdee747604fad4c4810`) and active evidence ledger (blob `e412c63890b51b2ae85edd60e78871384815924c`).
 - Evidence task `EIRS-EVIDENCE-001` still permits exactly eight paths; continuity task `EIRS-CONTINUITY-001` permits exactly five paths. PR changed-file lists remain exactly within those respective path sets.
