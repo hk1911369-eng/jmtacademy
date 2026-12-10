@@ -3467,3 +3467,32 @@ No application code, capsule, ledger record, workflow, database, deployment, sec
 
 ### PR #64 live-head handling
 - PR #64 is the carrier for this documentation branch, so every handoff update advances its head. Do not treat any SHA in older PR #64 paragraphs above as current after a subsequent handoff commit; fetch live PR #64 metadata for its current head. Its base remains behind main and it remains non-mergeable; no retarget or merge is part of EIRS continuation.
+
+
+
+## Session handoff — 10 December 2026, fresh JMT-EIRS recovery
+
+### Required files and governing sources
+- Re-queried `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` on the default ref, `main`, `docs/jmt-academy-project-north-star`, `feat/jmt-eirs-continuity-mvp` and `feat/jmt-eirs-evidence-ledger`. All five GitHub Contents API reads returned 404. The requested resume prompt remains unavailable and was not read; its contents were not inferred.
+- Re-read this `docs/CURRENT_WORK_STATE.md` on the handoff branch (pre-update blob `6fa7353cc64337a1ee3a608d488342eba6813b24`), `docs/JMT_ACADEMY_PROJECT_NORTH_STAR.md` (blob `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`) and `docs/JMT_BEST_IN_CLASS_FEATURE_BENCHMARK_STANDARD_2026-11-14.md` (blob `525c4df279e770b830a66aa46975790d16d0462e`). The active Section 4 action remains trusted-checkout verification of PR #108, followed by PR #107's continuity preflight.
+- Re-read PR #108's active task capsule `.jmt/task-capsule.json` (blob `970dc2a0ea90ce7f1268264fb96bca978b8fc16e`), PR #107's capsule (blob `a14605831bd08156d6f1cfdee747604fad4c4810`), PR #108's V1 ledger documentation (blob `20b94d2b2753666899b0fb6f9f140bea8a39d340`) and evidence ledger (blob `e412c63890b51b2ae85edd60e78871384815924c`). The V1 architecture file referenced by PR #107's capsule (`docs/JMT_EIRS_V1_ARCHITECTURE.md`) also returned 404 on its feature branch; do not claim it was read. The evidence-ledger V1 document exists on PR #108's branch.
+
+### Live PR and exact-head evidence
+- PR #108: open/draft/unmerged/mergeable; branch `feat/jmt-eirs-evidence-ledger`; head `d24af8ad2c2e9dd10e2deb5cedc4a4eb090518d0`; base main `da34ecc404e25a0462570682e95838cbfa4446b7`; 8 changed files. Exact-head GitHub Actions: CI `48547203468`, LMS Quality `48547203465`, Quality checks `48547203483`; all completed successfully.
+- PR #107: open/draft/unmerged/mergeable; branch `feat/jmt-eirs-continuity-mvp`; head `a1010252a64fe373771850957741f4adf8c05798`; same main base; 5 changed files. Exact-head GitHub Actions: CI `48128511200`, Quality checks `48128510994`, LMS Quality `48128510996`; all completed successfully.
+- Fresh PR timeline/review reads: zero issue comments, zero submitted reviews and zero inline review threads for each EIRS PR.
+- PR #64 carries this documentation branch and remains open/draft/unmerged/non-mergeable: head `2fc42057c0a589b20d17e7629e2a1b58830b4d30`, base main `141d49343d80452c0871cec77fbc02367346e847` (behind current main `da34ecc404e25a0462570682e95838cbfa4446b7`), 19 changed files. No workflow runs were returned for this exact head. Every update to this handoff advances PR #64's head; fetch live PR metadata after each subsequent update. Do not merge or retarget PR #64 as part of EIRS work.
+
+### Evidence-scope mismatch and execution blocker
+- The active PR #108 capsule still explicitly requires `npm run eirs:evidence:verify-github` against **six** recorded GitHub CI evidence records. The active ledger contains **nine** unique records: three PR #107, three PR #108 baseline, and three PR #108 CLI-fix commit `56a0b8cd982445b9d0f77cf6ec323a6ebd1cdc2b`. The V1 documentation describes nine. This is a genuine unresolved acceptance mismatch; do not silently edit records, capsule, tests or expected scope, and do not weaken fail-closed behavior.
+- Retried `git ls-remote https://github.com/hk1911369-eng/jmtacademy.git HEAD` from the active runtime. It failed with exit code 128: `Could not resolve host: github.com`. No trusted full-history checkout was obtained.
+- No local repository commands were executed: `npm test`, lint, typecheck, `npm run eirs:evidence:validate`, `npm run eirs:evidence:verify-github`, `npm run eirs:preflight` and real-Git integration tests remain unexecuted. Green generic GitHub Actions workflows are not substitutes for these dedicated CLI commands. No authorised network-enabled runner was identified; no external compute was provisioned; no token was requested or exposed.
+
+### Single next action
+1. Obtain an already-authorised trusted full-history checkout, or explicit owner approval before provisioning temporary external compute. Verify canonical origin, branch and exact live PR head before running anything.
+2. Reconcile the six-versus-nine verification scope through an explicit, reasoned, reviewable change within PR #108's capsule-allowed paths, preserving fail-closed behavior.
+3. On PR #108, run and preserve exact outputs for tests, lint, typecheck, evidence validation, CLI integration tests and live GitHub verification against the approved record scope.
+4. Only after #108 is validated, run PR #107 tests, `npm run eirs:preflight`, real-Git integration tests and exact five-path diff inspection from its own trusted checkout.
+5. Keep PRs #107 and #108 draft/unmerged. No merge, deployment, Production/Test mutation, secrets, payments, database, Auth/RLS/Storage, Render settings or student-data operations. Do not describe EIRS as a security boundary, signed attestation, mandatory CI gate or complete recovery mechanism.
+
+No application code, task capsule, evidence record, workflow, PR state, database, deployment, secret, payment, Render setting, Production resource or student data was changed in this recovery. Only this durable handoff is being updated.
