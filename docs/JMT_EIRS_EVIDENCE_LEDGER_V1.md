@@ -245,3 +245,14 @@ A network-enabled trusted full-history checkout is still required. Once availabl
 5. Record exact branch, HEAD SHA, timestamp and unedited outputs. Preserve failures; never edit the ledger to force a pass.
 
 No production, Render, Supabase, database, Auth/RLS/Storage, payment, environment/secret or student-data changes. Keep PRs #107 and #108 draft/unmerged. Do not add the absent resume prompt within PR #108's current capsule; its path is not allowed. No EIRS security-boundary, signed-attestation, complete-recovery or measured AI-error-reduction claim is supported.
+
+
+### Latest handoff-only head refresh — 10 December 2026, 12:09 UTC
+
+The clarification above was committed as `9dfa2e572f5455a1c07ed5ee466f02a295aed106`. PR #108 remains open/draft/unmerged. Exact-head workflows for this newest documentation-only commit were observed as follows; statuses are not final results:
+
+- Quality checks run `48542644156`: pending; no job returned at inspection.
+- LMS quality checks run `48542644176`: pending; job `149138528248` queued.
+- CI run `48542644166`: in progress; job `149138463097` in progress.
+
+The previous head `6660397d799ea4bb0fc7974fee2f632c29873dba` had all three workflows subsequently triggered and observed in progress at the last read; do not transfer those statuses to the current head. No local CLI command was executed. The clone attempt remains blocked by DNS resolution for github.com. The next meaningful action remains the dedicated commands listed above, from a full-history trusted checkout.
