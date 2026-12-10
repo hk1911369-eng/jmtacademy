@@ -706,3 +706,31 @@ Keep PRs #107 and #108 open, draft and unmerged. No application code, database, 
 4. Resolve the missing resume-prompt requirement only in a separately scoped, reviewable documentation task/capsule if still required.
 
 Keep PRs #107 and #108 open, draft and unmerged. Do not touch application code, database, Auth/RLS/Storage, environment, payments, Render, Supabase, Production or student data. EIRS remains developer tooling, not a security boundary, mandatory CI gate, cryptographic attestation or complete recovery guarantee.
+
+
+## Session handoff — 10 December 2026, latest exact-head refresh
+
+### Mandatory resume and project-state recovery
+- Checked `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` on canonical `main`; GitHub Contents API returned 404. It remains absent and was not read. No content or instructions have been inferred.
+- Read `docs/CURRENT_WORK_STATE.md` from `main`, blob `6d64ccfc70e910b0daa806e148595bfb2237b185`. It still identifies Student Today / Personal Academic Command Centre as the primary product task. EIRS remains a separate developer-tooling workstream.
+- Re-read North Star (blob `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`) and benchmark standard (blob `525c4df279e770b830a66aa46975790d16d0462e`). Re-read the evidence task capsule (blob `d0b1880bc0f60583f7bc8e48959f67c94c5cb5b8`), continuity capsule (blob `a14605831bd08156d6f1cfdee747604fad4c4810`) and ledger (blob `e412c63890b51b2ae85edd60e78871384815924c`).
+- Evidence capsule `EIRS-EVIDENCE-001` authorises exactly eight paths; continuity capsule `EIRS-CONTINUITY-001` authorises exactly five paths.
+
+### Live PR state and exact-head checks
+- PR #107 remains open/draft/unmerged on `feat/jmt-eirs-continuity-mvp`, exact head `a1010252a64fe373771850957741f4adf8c05798`, base `da34ecc404e25a0462570682e95838cbfa4446b7`. Its changed files are exactly the five capsule-allowed paths. Exact-head CI `48128511200`, Quality `48128510994` and LMS Quality `48128510996` are completed/success, with jobs and all reported steps completed/success.
+- PR #108 remains open/draft/unmerged on `feat/jmt-eirs-evidence-ledger`, exact head at inspection `821d0d78c5e7dfd173b9734cc1b8fbe753e642b9`, same base SHA. Its changed files are exactly the eight capsule-allowed paths.
+- For PR #108 exact head `821d0d78...`: CI run `48605352637` completed/success; its TypeScript, regression test and ESLint steps succeeded. Quality run `48605352656` remained in progress; guardrail tests had passed and ESLint was in progress. LMS Quality run `48605352923` remained in progress; ESLint, guardrail tests and TypeScript had passed and production build was in progress. Do not claim all workflows green until the remaining runs reach terminal success.
+- Fresh review and inline-thread queries returned no submitted reviews or review threads for either PR. Neither PR was merged or deployed.
+
+### Recorded next action and current blocker
+- Retried `git ls-remote https://github.com/hk1911369-eng/jmtacademy.git HEAD` from the active execution container. It failed with exit code 128: `Could not resolve host: github.com`.
+- No trusted full-history checkout is available. Therefore no local EIRS verification command is claimed as run. Pending PR #108 commands remain `npm test`, `npm run lint`, `npm run typecheck`, `npm run eirs:evidence:validate`, validate/verify CLI integration tests, and `npm run eirs:evidence:verify-github` against all nine records. Pending PR #107 commands remain `npm test`, `npm run eirs:preflight`, and real-Git integration tests.
+- GitHub Actions evidence is not a substitute for these local executions and does not by itself prove that the live GitHub API verifier was exercised.
+
+### Next action
+1. Refresh PR #108 exact-head workflows for `821d0d78...` until all are terminal; record each conclusion accurately.
+2. Obtain an already-authorised network-enabled full-history checkout; verify canonical origin, branch and exact SHA before running capsule verification commands.
+3. Preserve raw outputs, branch, SHA and timestamp. Investigate failures; never alter evidence to manufacture success.
+4. Resolve the missing resume-prompt document only through a separately scoped, reviewable documentation task/capsule if still required.
+
+Keep PRs #107 and #108 open, draft and unmerged. Do not touch application code, database, Auth/RLS/Storage, environment, payments, Render, Supabase, Production or student data. No token was requested or exposed; no external compute was provisioned. EIRS remains developer tooling, not a security boundary, mandatory CI gate, cryptographic attestation or complete recovery guarantee.
