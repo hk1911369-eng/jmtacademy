@@ -1018,3 +1018,41 @@ EIRS remains developer tooling, not a security boundary, mandatory CI gate, cryp
 - LMS Quality run `48609008607`, job `149376059461`, on exact PR #108 parent head `d9bc508f8c089922037af06162b57435176ec270` has now completed with conclusion `success`. All steps succeeded, including ESLint, guardrail tests, TypeScript, production build and production dependency audit.
 - Quality checks run `48609008624`, job `149375988883`, remained `in_progress` at this poll. Guardrail tests, ESLint and TypeScript succeeded; production build remained in progress; production dependency audit was pending. Do not mark the parent head fully green until Quality reaches terminal success.
 - This handoff-only change will create a new PR #108 head; exact-head workflow status must be refreshed for that new SHA. Local checkout remains blocked by DNS as recorded.
+
+
+### Session continuation — 10 December 2026, refreshed live state after handoff advancement
+
+#### Mandatory source reads
+- Re-read `main:docs/CURRENT_WORK_STATE.md`, blob `6d64ccfc70e910b0daa806e148595bfb2237b185`. The primary product task remains Student Today / Personal Academic Command Centre; its recorded next action is owner-controlled authenticated QA. This EIRS work remains a separate, explicitly requested developer-tooling stream and does not replace that product priority.
+- Re-read the North Star (blob `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`) and benchmark standard (blob `525c4df279e770b830a66aa46975790d16d0462e`) from `docs/jmt-academy-project-north-star`.
+- `main:docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` still returns GitHub Contents API 404 NOT_FOUND. The file was not available to read; its instructions are not inferred or claimed as followed.
+- Re-read both live task capsules. PR #107 capsule blob `a14605831bd08156d6f1cfdee747604fad4c4810` remains scoped to exactly five allowed paths. PR #108 capsule blob `d0b1880bc0f60583f7bc8e48959f67c94c5cb5b8` remains scoped to exactly eight allowed paths. Both PR changed-file lists match their respective capsule paths exactly.
+
+#### Current PR state and discussion
+- PR #107: open, draft, unmerged; head `a1010252a64fe373771850957741f4adf8c05798`; base `da34ecc404e25a0462570682e95838cbfa4446b7`. Exact-head CI `48128511200`, Quality `48128510994`, LMS Quality `48128510996`: all completed/success.
+- PR #108: open, draft, unmerged; current head `d576a6c1141a01c5091206818ead138165053167`; same base SHA. Both PR discussion/review timeline queries returned zero comments.
+- No PR was merged, closed, deployed or otherwise changed beyond the authorised handoff documentation commits.
+
+#### PR #108 workflow chronology
+- Previous handoff head `d9bc508f8c089922037af06162b57435176ec270`:
+  - CI `48609008664`: completed/success.
+  - LMS Quality `48609008607`: completed/success, including ESLint, guardrail tests, TypeScript, production build and production dependency audit.
+  - Quality checks `48609008624`: subsequently completed/cancelled. Guardrail tests, ESLint and TypeScript succeeded; production build was cancelled and production dependency audit skipped. This is not a successful Quality result.
+- Current exact PR #108 head `d576a6c1141a01c5091206818ead138165053167` has three fresh runs:
+  - CI `48609450048`, job `149377445655`: in progress; checkout and Node setup passed; dependency installation in progress; TypeScript, regression tests and ESLint pending.
+  - LMS Quality `48609450160`, job `149377479662`: in progress; install, ESLint, guardrail tests and TypeScript passed; production build in progress; production dependency audit pending.
+  - Quality checks `48609450022`, job `149377457534`: in progress; install, guardrail tests, ESLint and TypeScript passed; production build in progress; production dependency audit pending.
+- Do not describe the current PR #108 head as green until all three exact-head runs reach completed/success.
+
+#### Local execution attempt and remaining acceptance
+- Retried `git ls-remote https://github.com/hk1911369-eng/jmtacademy.git HEAD` in the active container. Exit code 128: `Could not resolve host: github.com`. No trusted full-history checkout was obtained.
+- Consequently, no local capsule commands are claimed as executed. Still outstanding: PR #107 `npm test`, `npm run eirs:preflight`, and real-Git integration tests; PR #108 `npm test`, `npm run lint`, `npm run typecheck`, `npm run eirs:evidence:validate`, validate/verify CLI integration tests, and `npm run eirs:evidence:verify-github` against all nine ledger CI records.
+- The earlier independent GitHub API cross-check of nine historical CI ledger entries remains a metadata cross-check only (9/9 matched, 0 mismatches); it is not a substitute for running the repository verifier CLI and does not authenticate non-CI evidence.
+
+#### Next action
+1. Poll exact-head runs `48609450048`, `48609450160` and `48609450022` for PR #108 head `d576a6c...` until terminal; inspect each job's steps and record failures honestly.
+2. Retry the authorised trusted full-history checkout only when DNS/network access works. Verify canonical origin, branch and exact commit before executing every capsule verification command on both task branches; preserve raw outputs.
+3. Keep PRs #107 and #108 open, draft and unmerged. Do not widen either capsule or touch app code, Supabase/database/migrations, Auth/RLS/Storage, environment/secrets, Render, payments, Production or student data.
+4. The missing resume-prompt file remains a blocker. Resolve only through a separately scoped, reviewable documentation correction or explicit owner-approved scope change; do not invent its content.
+
+EIRS remains developer tooling, not a security boundary, mandatory CI gate, cryptographic attestation or complete recovery guarantee.
