@@ -3529,3 +3529,8 @@ No application code, task capsule, evidence record, workflow, PR state, database
 - Keep PRs #107 and #108 draft/unmerged. No merge, deployment, Production/Test mutation, secrets, payments, database, Auth/RLS/Storage, Render settings or student-data operations. EIRS is not a security boundary, signed attestation, mandatory CI gate or complete recovery mechanism.
 
 No application code, verifier implementation, ledger records, database, deployment, secrets, payment, Render settings, Production resource or student data was changed. This continuation changed only the PR #108 task capsule wording and PR description, and appended this durable handoff.
+
+
+### PR #108 post-handoff workflow refresh
+- After the handoff read-back, refreshed the exact current PR #108 head `b00baf0216895da5f049430288eeb9ebd895b4cb`: CI run `48549557499` completed successfully; LMS quality run `48549557475` completed successfully; Quality checks run `48549557468` remained in progress at the last read. Do not call the new head fully green until Quality checks completes successfully.
+- A fresh PR #64 read after the handoff commit confirmed its head is `6652794532422f2f21c85c4ab74f5920c7124bfb`, still open/draft/unmerged/non-mergeable against base `141d49343d80452c0871cec77fbc02367346e847`; no workflow runs were returned for that exact head. This correction note itself will advance PR #64 again; refresh its live head on the next resume.
