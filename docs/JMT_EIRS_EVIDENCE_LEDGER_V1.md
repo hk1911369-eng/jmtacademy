@@ -1056,3 +1056,32 @@ EIRS remains developer tooling, not a security boundary, mandatory CI gate, cryp
 4. The missing resume-prompt file remains a blocker. Resolve only through a separately scoped, reviewable documentation correction or explicit owner-approved scope change; do not invent its content.
 
 EIRS remains developer tooling, not a security boundary, mandatory CI gate, cryptographic attestation or complete recovery guarantee.
+
+
+### Resume checkpoint — 10 December 2026, latest live head refresh
+
+#### Required reads and priority
+- `main:docs/CURRENT_WORK_STATE.md` re-read; blob `6d64ccfc70e910b0daa806e148595bfb2237b185`. The primary JMT product task remains Student Today / Personal Academic Command Centre, with owner-controlled authenticated QA as its next action. This explicitly requested EIRS continuation remains separate and does not change that priority.
+- `main:docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` again returned Contents API 404 NOT_FOUND. Its contents remain unavailable; no claim is made that its instructions were read or followed.
+- North Star and benchmark standard were re-read from the documentation branch; blobs remain `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001` and `525c4df279e770b830a66aa46975790d16d0462e`.
+- Live task capsules were re-read: PR #107 capsule blob `a14605831bd08156d6f1cfdee747604fad4c4810` (five allowed paths) and PR #108 capsule blob `d0b1880bc0f60583f7bc8e48959f67c94c5cb5b8` (eight allowed paths). Current PR changed-file lists still match their capsule path sets exactly.
+
+#### PRs and exact-head checks before this handoff write
+- PR #107 remains open/draft/unmerged at `a1010252a64fe373771850957741f4adf8c05798`; all three exact-head workflows succeeded: CI `48128511200`, Quality `48128510994`, LMS Quality `48128510996`.
+- PR #108 was open/draft/unmerged at `7282b0f9ce52420c8577124de2ac8fb51d6d4123`. Its exact-head runs were all still in progress when polled:
+  - CI `48609743045`, job `149378490455`: checkout and Node setup passed; dependency install in progress; TypeScript, regression tests and ESLint pending.
+  - Quality checks `48609743043`, job `149378491274`: install passed; guardrail tests in progress; ESLint, TypeScript, production build and production dependency audit pending.
+  - LMS Quality `48609742985`, job `149378491822`: install, ESLint, guardrail tests and TypeScript passed; production build in progress; production dependency audit pending.
+- The earlier Quality run `48609008624` on ancestor `d9bc508...` completed/cancelled (build cancelled; audit skipped), and must not be called green. The prior CI and LMS success on that ancestor remain historical evidence only.
+
+#### Trusted checkout retry
+- Re-attempted `git ls-remote https://github.com/hk1911369-eng/jmtacademy.git HEAD` in the active container; exit code 128, `Could not resolve host: github.com`. No trusted full-history checkout exists in this session.
+- No local test, lint, typecheck, preflight, ledger validation, CLI integration or GitHub evidence-verifier execution is claimed. The nine-record read-only API metadata cross-check remains separate and is not a substitute for running the repository CLI.
+
+#### Next action
+1. Poll the exact-head PR #108 runs above; if a handoff commit changes the head, immediately refresh checks on that new SHA before making any green-status claim.
+2. Retry trusted full-history checkout when DNS works, verify canonical origin/branch/SHA, then execute every command in both task capsules and preserve raw output.
+3. Keep #107 and #108 open/draft/unmerged; retain the exact five-/eight-path capsule boundaries. No app code, database/migrations, Supabase, Auth/RLS/Storage, secrets, Render, payments, Production or student data changes.
+4. The missing resume prompt remains unresolved. Resolve it only through separately scoped reviewable documentation work or explicit owner approval.
+
+EIRS is developer tooling, not a security boundary, mandatory CI gate, cryptographic attestation or complete recovery guarantee.
