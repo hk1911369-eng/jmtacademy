@@ -178,3 +178,34 @@ The original CLI work has **not** been executed in this session. GitHub workflow
 4. Record the exact checkout SHA, branch, timestamp and unedited command outputs. Preserve failures; do not modify evidence to force a pass.
 
 The available GitHub connection can read and update repository files and inspect GitHub Actions metadata, but it does not provide a trusted local Git checkout/terminal or execute these repository CLI commands. Therefore no local CLI result is claimed. Keep both PRs draft/unmerged. No production, Render, Supabase, database, Auth/RLS/Storage, payment, secret or student-data changes were made. Do not add the missing resume prompt under the current capsule; create it only under a separately scoped documentation task/capsule or an explicitly approved scope change.
+
+
+## Session handoff — 10 December 2026, continuation refresh (later read-back)
+
+### Mandatory resume reads and scope
+
+- `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` was fetched from canonical `main` and returned GitHub 404. It is still absent; no claim is made that its contents were read. The EIRS capsule's `resume_instruction` and this document are the available EIRS-specific instructions.
+- Re-read `docs/CURRENT_WORK_STATE.md` from `main`; it is still dated 21 November 2026 and identifies Student Today as the active repository-wide task. Also re-read the North Star (blob `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`) and benchmark standard from `docs/jmt-academy-project-north-star`. Keep that governance state distinct from the EIRS feature PR; do not silently change main's active task.
+- Re-read this evidence ledger (previous blob `99478b5ec6c730bda8a6e9daf7d27acb6f947f5f`) and PR #108's capsule (blob `970dc2a0ea90ce7f1268264fb96bca978b8fc16e`). Capsule task remains `EIRS-EVIDENCE-001`, branch `feat/jmt-eirs-evidence-ledger`, starting commit `da34ecc404e25a0462570682e95838cbfa4446b7`; allowed/prohibited paths are unchanged.
+
+### Refreshed PR and exact-head checks
+
+- PR #107 remains open/draft/unmerged, branch `feat/jmt-eirs-continuity-mvp`, head `a1010252a64fe373771850957741f4adf8c05798`, base `main`, five changed files. Exact-head CI `48128511200`, Quality `48128510994`, and LMS Quality `48128510996` remain completed/success; job step summaries also report success. These are CI workflow results, not a local invocation of `npm run eirs:preflight`.
+- PR #108 remains open/draft/unmerged, branch `feat/jmt-eirs-evidence-ledger`, latest head `3862426f7427a84ec5072db5877a5a184985bb7c`, base `main`, eight changed files (1,951 additions, one deletion). Changed filenames exactly match the eight capsule-allowed paths; no prohibited path appears in the PR changed-file list. No PR #108 reviews or comments were returned.
+- All three workflows for the current PR #108 head `3862426f7427a84ec5072db5877a5a184985bb7c` completed successfully:
+  - Quality checks run `48541724461`, job `149135447584` — guardrail tests, ESLint, TypeScript, production build and production dependency audit all successful.
+  - CI run `48541724579`, job `149135292079` — TypeScript, regression tests and ESLint all successful.
+  - LMS quality checks run `48541724391`, job `149135393990` — ESLint, guardrail tests, TypeScript, production build and production dependency audit all successful.
+- PR #109 remains closed/unmerged. Do not reopen it. No PR was merged or deployed.
+
+### Exact remaining CLI work — not executed here
+
+The capsule's resume instruction says to run `npm test`, `npm run eirs:evidence:validate`, and `npm run eirs:evidence:verify-github`, then inspect exact-head checks. The earlier recorded continuity task also requires `npm run eirs:preflight` on PR #107. The GitHub connection available in this session can inspect source and Actions metadata but does not provide a trusted local Git checkout/terminal. Therefore these commands have **not** been executed, and the green generic CI Regression tests step is not being represented as a substitute for the dedicated CLI runs.
+
+1. In a full-history checkout on `feat/jmt-eirs-evidence-ledger`, run `npm test`.
+2. On that branch, run `npm run eirs:evidence:validate`.
+3. On that branch, run `npm run eirs:evidence:verify-github`; use an existing read-capable token only via `GITHUB_TOKEN` or `GH_TOKEN` environment variables, never expose it.
+4. In a full-history checkout on `feat/jmt-eirs-continuity-mvp`, run `npm test` and `npm run eirs:preflight`.
+5. Preserve exact output, branch, HEAD SHA and timestamp; retain failures as-is. The preflight needs the starting commit in local history and checks repository origin, exact branch and changed-file scope.
+
+Do not add the absent resume prompt under PR #108's current capsule because it is outside the allowed paths. A separate documentation task/capsule or explicit scope approval is required. Keep both PRs draft/unmerged. No Production, Render, Supabase, database, Auth/RLS/Storage, payment, environment/secret or student-data operations were performed. Do not claim EIRS is a security boundary, mandatory CI gate, signed attestation, fully validated recovery mechanism or measured AI-error reduction.
