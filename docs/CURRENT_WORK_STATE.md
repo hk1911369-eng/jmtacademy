@@ -3400,3 +3400,30 @@ This entry supersedes the older PR #108 head/status values in Sections 2–4 abo
 - Both PRs have zero issue comments, submitted reviews and inline review threads at this read.
 - `git ls-remote https://github.com/hk1911369-eng/jmtacademy.git HEAD` failed with exit 128 due to DNS failure (`Could not resolve host: github.com`). No trusted full-history checkout or authorised network runner exists in this runtime. No local tests, lint, typecheck, evidence CLI, PR #107 preflight or real-Git integration tests were executed.
 - EIRS feature-branch handoff refreshed in this continuation; current state is recorded in `docs/JMT_EIRS_EVIDENCE_LEDGER_V1.md`. Next action: trusted checkout; reconcile six-versus-nine without weakening fail-closed behavior; run PR #108 dedicated verification against nine records; then PR #107 tests/preflight. Keep both PRs draft/unmerged and preserve all Production/Test, deployment, secret, payment, database, Auth/RLS/Storage and student-data restrictions.
+
+
+## Session handoff — 10 December 2026, refreshed live EIRS recovery
+
+### Required instruction and governing-source recovery
+- Re-fetched `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` from the default branch and previously used EIRS/handoff branches; all returned GitHub Contents API 404. The requested prompt remains absent and was not read. Its contents were not inferred.
+- Re-read `docs/CURRENT_WORK_STATE.md` on `docs/jmt-academy-project-north-star` (pre-update blob `2812ca29fb0d2fda87053620710b5cf5fc46e250`), plus the North Star (blob `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`) and permanent benchmark standard (blob `525c4df279e770b830a66aa46975790d16d0462e`). The active EIRS next action remains trusted-checkout CLI verification for PR #108, followed by PR #107 continuity preflight.
+- Re-read PR #108 capsule (blob `970dc2a0ea90ce7f1268264fb96bca978b8fc16e`), PR #107 capsule (blob `a14605831bd08156d6f1cfdee747604fad4c4810`) and evidence ledger (blob `e412c63890b51b2ae85edd60e78871384815924c`).
+
+### Live PR and exact-head verification
+- PR #108: open/draft/unmerged/mergeable; branch `feat/jmt-eirs-evidence-ledger`; head `d24af8ad2c2e9dd10e2deb5cedc4a4eb090518d0`; base main `da34ecc404e25a0462570682e95838cbfa4446b7`; 8 changed paths exactly matching its capsule. Exact-head workflows all completed successfully: CI `48547203468`, LMS Quality `48547203465`, Quality `48547203483`.
+- PR #107: open/draft/unmerged/mergeable; branch `feat/jmt-eirs-continuity-mvp`; head `a1010252a64fe373771850957741f4adf8c05798`; same main base; 5 changed paths exactly matching its capsule. Exact-head workflows all completed successfully: CI `48128511200`, Quality `48128510994`, LMS Quality `48128510996`.
+- Fresh PR reads returned zero issue comments, zero submitted reviews and zero inline review threads on both PRs. No merge or deployment action occurred.
+
+### Acceptance mismatch and trusted-checkout blocker
+- Ledger has nine unique records: three PR #107, three PR #108 baseline and three PR #108 CLI-fix. PR #108 capsule verification text still targets six records. This mismatch is unresolved; do not silently change capsule/tests/records or weaken fail-closed behavior.
+- Fresh `git ls-remote https://github.com/hk1911369-eng/jmtacademy.git HEAD` failed with exit code 128: `Could not resolve host: github.com`. No trusted full-history checkout was obtained.
+- No local repository command was executed: `npm test`, lint, typecheck, `eirs:evidence:validate`, `eirs:evidence:verify-github`, `eirs:preflight` and real-Git integration tests remain unexecuted. GitHub Actions success is not a substitute for these dedicated CLI checks. No authorised network-enabled runner was identified, no external compute provisioned, and no token requested or exposed.
+
+### Next action
+1. Obtain an already-authorised trusted full-history checkout, or obtain explicit owner approval before provisioning temporary external compute. Verify origin, branch and exact PR head before running commands.
+2. Reconcile the six-versus-nine verification scope through a reasoned, reviewable change within the capsule's allowed paths, preserving fail-closed behavior.
+3. On PR #108 run tests, lint, typecheck, evidence validation, CLI integration tests and live GitHub verification against all nine records; preserve exact outputs.
+4. Only after #108 passes, run PR #107 tests, `npm run eirs:preflight`, real-Git integration tests and exact five-path diff inspection from its own trusted checkout.
+5. Keep PRs #107 and #108 draft/unmerged. No merge, deployment, Production/Test mutation, secrets, payments, database, Auth/RLS/Storage, Render settings or student-data operations. Do not describe EIRS as a security boundary, signed attestation, mandatory CI gate or complete recovery mechanism.
+
+No application code, task capsule, evidence record, workflow, database, deployment, secret, payment, Render setting, Production resource or student data was changed in this continuation. Only this durable handoff and PR #108 description were updated.
