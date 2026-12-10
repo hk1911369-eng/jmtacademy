@@ -980,3 +980,34 @@ Keep PRs #107 and #108 open, draft and unmerged. No app code, database, migratio
 - At the latest poll, that job was `in_progress`: checkout completed; dependency installation in progress; lint, guardrail tests, TypeScript, production build and production dependency audit pending. No terminal conclusion is claimed.
 - Exact-SHA workflow lookup for `1ca06a4...` returned this LMS Quality run; no CI or Quality run was returned in that lookup.
 - This checkpoint update itself advances the documentation branch again. Refresh the new exact PR #108 head and any exact-SHA workflows before claiming its checks. The trusted checkout retry still fails DNS, so local CLI acceptance remains outstanding.
+
+
+
+### Session handoff — 10 December 2026, exact-head poll on documentation head d9bc508
+
+#### Mandatory resume reads
+- `main:docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` again returned GitHub Contents API 404 NOT_FOUND. It is unavailable; its contents have not been guessed or claimed as read.
+- `main:docs/CURRENT_WORK_STATE.md` was re-read (blob `6d64ccfc70e910b0daa806e148595bfb2237b185`). Its active platform task remains Student Today / Personal Academic Command Centre, with owner-controlled authenticated QA as the recorded next action. EIRS remains a separately and explicitly requested tooling continuation; no platform priority has been changed.
+
+#### Live PR and scope verification
+- PR #107 remains open/draft/unmerged/mergeable; head `a1010252a64fe373771850957741f4adf8c05798`, base `da34ecc404e25a0462570682e95838cbfa4446b7`. Its five changed paths exactly match its task capsule.
+- PR #108 remains open/draft/unmerged/mergeable; head `d9bc508f8c089922037af06162b57435176ec270`, base `da34ecc404e25a0462570682e95838cbfa4446b7`. Its eight changed paths exactly match its task capsule.
+- PR discussion/review timeline queries returned zero comments for both PRs. No merge, deployment or other external side effect was performed.
+
+#### Exact-head workflows for PR #108 at d9bc508
+- CI run `48609008664`, job `149375869932`: completed/success. Dependency install, TypeScript check, regression tests and ESLint all completed successfully.
+- Quality checks run `48609008624`, job `149375988883`: still in progress at latest poll. Dependency install, guardrail tests, ESLint and TypeScript passed; production build was in progress; production dependency audit pending.
+- LMS Quality run `48609008607`, job `149376059461`: still in progress at latest poll. Dependency install, ESLint, guardrail tests and TypeScript passed; production build was in progress; production dependency audit pending.
+- Do not describe PR #108's current head as fully green until both remaining runs reach completed/success. Previous code-head successes and the 9/9 historical ledger metadata cross-check remain valid only for the SHAs and records they explicitly cover.
+
+#### Local checkout and execution attempt
+- Re-tried `git ls-remote https://github.com/hk1911369-eng/jmtacademy.git HEAD` in the active container. Exit code 128, error: `Could not resolve host: github.com`. No trusted full-history checkout is available.
+- No local tests, lint, typecheck, preflight, ledger validator, integration test or repository GitHub evidence-verifier CLI is claimed as executed. The connected GitHub API's read-only 9/9 metadata cross-check is not a substitute for these capsule commands.
+
+#### Next action
+1. Poll PR #108 Quality run `48609008624` and LMS Quality run `48609008607` on exact head `d9bc508...` until terminal; inspect all job steps.
+2. Re-attempt the authorised trusted full-history checkout only when DNS/network access works; verify origin, branch and exact SHA before running the task-capsule commands on both PR branches.
+3. Preserve raw outputs and any failures. Keep both PRs draft/open/unmerged. Do not widen capsule scope or touch app code, database/migrations, Auth/RLS/Storage, secrets/environment, payments, Render, Supabase, Production or student data.
+4. The resume prompt's 404 remains a blocker to following it exactly; only resolve it via a separately scoped, reviewable documentation change or explicit scope approval.
+
+EIRS remains developer tooling, not a security boundary, mandatory CI gate, cryptographic attestation or complete recovery guarantee.
