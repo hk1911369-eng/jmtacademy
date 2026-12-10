@@ -116,3 +116,34 @@ Benchmark references:
 - GitHub Artifact Attestations: https://docs.github.com/en/actions/concepts/security/artifact-attestations
 - SLSA Build Provenance: https://slsa.dev/spec/v1.2/build-provenance
 - in-toto Attestation Statement: https://github.com/in-toto/attestation/tree/main/spec/v1
+
+
+## Session handoff — 10 December 2026 (Asia/Dhaka)
+
+This is the current EIRS-specific continuation checkpoint until a dedicated `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` is added. A repository-wide search of the canonical `main`, `feat/jmt-eirs-continuity-mvp`, `feat/jmt-eirs-evidence-ledger` and `docs/jmt-academy-project-north-star` refs did not find that requested file. Do not pretend it was read or reconstruct its missing instructions from memory. The canonical `docs/CURRENT_WORK_STATE.md` exists, but its live contents are dated 21 November 2026 and still identify Student Today as the active task; it does not yet hand off EIRS. Keep that main-branch handoff and EIRS feature work distinct.
+
+### Live repository state verified 10 December 2026
+
+- Canonical repository: `hk1911369-eng/jmtacademy`; default branch: `main`.
+- PR #107, `feat/jmt-eirs-continuity-mvp`, head `a1010252a64fe373771850957741f4adf8c05798`: open, draft, unmerged; five files changed. Exact-head CI run `48128511200`, Quality checks `48128510994`, and LMS quality checks `48128510996` all completed successfully on 8 December. PR description reports 154/154 tests and the associated lint/typecheck/build/audit results. This branch contains `npm run eirs:preflight` and `.jmt/task-capsule.json`.
+- PR #108, `feat/jmt-eirs-evidence-ledger`, head `62ab2d5d32d968b156417562583b53c4be3a440f`: open, draft, unmerged; eight files changed. Exact-head CI run `48141385992`, Quality checks `48141385798`, and LMS quality checks `48141385752` all completed successfully on 8 December. PR description reports 186/186 tests and the associated lint/typecheck/build/production-only-audit results. The full dependency install separately reported 12 advisories (11 moderate, 1 critical); do not describe the full development dependency tree as clean.
+- PR #108 contains nine CI evidence records: three for PR #107's head, three for PR #108's earlier baseline, and three for PR #108's CLI-fix commit `56a0b8cd982445b9d0f77cf6ec323a6ebd1cdc2b`. Their historical GitHub run/job/check identities were manually read back and matched as documented in the PR. That manual readback is not execution of the new CLI.
+- PR #109 is closed unmerged. Do not reopen it. Do not merge or deploy PR #107/#108 without explicit owner approval.
+
+### Recorded next action — not yet completed
+
+Run these commands from a trusted, full-history checkout with GitHub API connectivity, on the correct branch for each task:
+
+1. On `feat/jmt-eirs-evidence-ledger`: `npm run eirs:evidence:validate`.
+2. On the same branch: `npm run eirs:evidence:verify-github`. Use an existing read-capable `GITHUB_TOKEN` or `GH_TOKEN` only as an environment variable; never print, commit or paste the token. A pass authenticates GitHub workflow metadata only, not test-log contents or non-CI evidence.
+3. On `feat/jmt-eirs-continuity-mvp`: `npm test` and `npm run eirs:preflight`. The preflight requires the capsule's exact branch, repository origin, starting-commit ancestry and permitted changed-file scope. Use a full Git history; a shallow checkout may falsely fail the ancestry check.
+4. Record exact command output, checkout commit, branch and timestamp. If any command fails, preserve the failure and investigate; do not edit the ledger to force a pass or claim a run that did not occur.
+
+The current ChatGPT GitHub connection can read repository files, PRs and workflow metadata, but it does not provide a trusted local Git checkout/terminal in this session. Therefore none of the four commands above has been executed here. Existing green GitHub workflows do not substitute for this recorded live CLI execution.
+
+### Safety and scope
+
+- Keep both PRs draft and unmerged. No Production deployment, database migration, Supabase/Auth/RLS/Storage change, payment action, secret/environment change or student-data operation.
+- Do not add new files outside the active task capsule's allowed paths. The requested resume-prompt file is currently absent; its creation needs a separately scoped documentation task/capsule or an owner-approved scope update.
+- Do not claim EIRS is a security boundary, mandatory CI gate, signed attestation, validated recovery system or measured reduction in AI engineering errors. Those are future validation/hardening goals.
+- After the commands are genuinely executed, append exact evidence here, read this file back from GitHub, and make the next action explicit. Then create the dedicated EIRS resume prompt under an appropriately scoped documentation task, without overwriting the stale main handoff or changing the existing Student Today priority silently.
