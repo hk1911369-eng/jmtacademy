@@ -320,3 +320,39 @@ Obtain a network-enabled trusted full-history checkout. On `feat/jmt-eirs-eviden
 ### Next action
 
 Obtain an already-authorized trusted full-history checkout, or explicit owner approval before provisioning temporary external compute. First verify the checkout's branch and `git rev-parse HEAD` against live PR #108 head `04868a75ea05728d4b53b4492c6a296e060f9d69`. Then reconcile the capsule's six-record target to the ledger's nine records and rewrite the PR description to remove stale current-head claims while preserving the evidence limitations. Run `npm test`, lint, typecheck, `npm run eirs:evidence:validate`, CLI integration tests and live `npm run eirs:evidence:verify-github` against all nine records; preserve exact outputs and failures. Only after #108 is validated, run PR #107's `npm test`, `npm run eirs:preflight`, real-Git integration tests and exact five-path diff inspection. Keep PRs #107 and #108 draft/unmerged. Maintain all Production, Test, deployment, secrets, payments, Auth/RLS/Storage and infrastructure restrictions.
+
+
+## Session handoff — 10 December 2026, authoritative handoff recovery and exact-head refresh (2026-12-10T12:21:17.952Z UTC)
+
+### Required resume reads — refreshed from canonical repository
+
+- Tried `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` on `main`, `docs/jmt-academy-project-north-star` and `feat/jmt-eirs-evidence-ledger`. All three GitHub Contents API reads returned 404. The requested file is absent on these refs; its contents are not inferred.
+- Read the authoritative `docs/CURRENT_WORK_STATE.md` from `docs/jmt-academy-project-north-star` (blob `9e422a8df01e0bbf9951cf66e11e7a16b1372a58`). It is dated 9 December 2026. Section 4 explicitly sets the active next action to execute EIRS CLI verification from a trusted checkout, then PR #107's continuity preflight. Section 7 records the 9 December owner request as the active EIRS workstream temporarily superseding the offline-recording Storage E2E task. This corrects the older handoff note that described the 21 November main-branch handoff as the current authoritative work state; that was stale and on the wrong ref.
+- Re-read the North Star from `docs/jmt-academy-project-north-star` (blob `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`) and permanent benchmark standard (blob `525c4df279e770b830a66aa46975790d16d0462e`). EIRS remains an isolated owner-requested workstream; preserve the wider project priority and all safety boundaries.
+- Re-read this ledger (pre-update blob `e90d4399cbd5a94f51ee9ba3f99d3c39ce319371`), `.jmt/task-capsule.json` (blob `970dc2a0ea90ce7f1268264fb96bca978b8fc16e`) and `.jmt/evidence-ledger.json` (blob `e412c63890b51b2ae85edd60e78871384815924c`). Capsule remains task `EIRS-EVIDENCE-001`, branch `feat/jmt-eirs-evidence-ledger`, starting commit `da34ecc404e25a0462570682e95838cbfa4446b7`, same eight allowed paths and prohibited-path list. Evidence ledger still contains nine records; capsule verification text still says six. Do not silently resolve this mismatch by editing records or capsule.
+
+### Live PR state, changed-file scope and comments
+
+- PR #108 remains open, draft, unmerged and mergeable. Immediately before this handoff update, its exact head was `c6516be91e1f4257468ed7f47b100dc5195d1829`, branch `feat/jmt-eirs-evidence-ledger`, base `main` at `da34ecc404e25a0462570682e95838cbfa4446b7`, 71 commits.
+- PR #108 changed files remain exactly the eight capsule-allowed paths: `.jmt/evidence-ledger.json`, `.jmt/task-capsule.json`, `docs/JMT_EIRS_EVIDENCE_LEDGER_V1.md`, `docs/templates/JMT_EVIDENCE_RECORD_TEMPLATE.json`, `package.json`, `scripts/jmt-eirs-evidence-ledger.mjs`, `scripts/jmt-eirs-github-evidence.mjs`, `tests/jmt-eirs-evidence-ledger.test.mjs`. No prohibited path appears in the current PR changed-file list.
+- PR #108 exact-head workflows for `c6516be91e1f4257468ed7f47b100dc5195d1829` all completed successfully:
+  - LMS quality checks run `48544180746`, job `149143803443`: ESLint, guardrail tests, TypeScript, production build and production dependency audit all successful.
+  - CI run `48544180695`, job `149143802042`: TypeScript check, regression tests and ESLint all successful.
+  - Quality checks run `48544180756`, job `149143802929`: guardrail tests, ESLint, TypeScript, production build and production dependency audit all successful.
+- PR #107 remains open, draft, unmerged and mergeable; branch `feat/jmt-eirs-continuity-mvp`, exact head `a1010252a64fe373771850957741f4adf8c05798`, base `main` at `da34ecc404e25a0462570682e95838cbfa4446b7`, 25 commits. Its five changed files remain `.jmt/task-capsule.json`, `docs/templates/JMT_TASK_CAPSULE_TEMPLATE.json`, `package.json`, `scripts/jmt-eirs-preflight.mjs`, `tests/jmt-eirs-preflight.test.mjs`. Exact-head CI `48128511200`, Quality `48128510994`, LMS Quality `48128510996` remain completed/success.
+- Fresh PR #108 reads returned zero issue comments, submitted reviews and inline review threads. PR #107 returned zero issue comments and submitted reviews. PR #109 remains closed and unmerged; do not reopen it.
+
+### Trusted checkout and actual execution status
+
+- Retried `git ls-remote https://github.com/hk1911369-eng/jmtacademy.git HEAD` in the active runtime. It failed with exit code 128: `Could not resolve host: github.com`.
+- No trusted full-history checkout was obtained. No repository CLI command was executed in this session: `npm test`, `npm run eirs:evidence:validate`, `npm run eirs:evidence:verify-github`, `npm run eirs:preflight`, lint, typecheck and real-Git integration tests all remain unexecuted here. GitHub Actions workflow success is not a substitute for the dedicated commands.
+- No authorised network-enabled runner with a way to invoke the dedicated commands was established. Do not introduce a workflow file or change the capsule's allowed paths as an improvised bypass.
+- No code, evidence record, capsule, PR description/state, workflow configuration, deployment, database, Auth/RLS/Storage, payment, secret, Render or Production state was changed in this recovery except this documentation handoff commit. No Production/Test data operation or student-data access occurred.
+
+### Exact next action
+
+1. Obtain an already-authorised trusted full-history checkout, or obtain explicit owner approval before provisioning temporary external compute. Verify origin, branch and `git rev-parse HEAD` against the latest live PR #108 head before running anything.
+2. Reconcile the capsule's six-record verifier target against the nine records in `.jmt/evidence-ledger.json`; inspect PR #108's current body for stale claims. Do not alter acceptance scope or evidence without a reasoned, reviewable change inside the capsule.
+3. On `feat/jmt-eirs-evidence-ledger`, run `npm test`, lint, typecheck, `npm run eirs:evidence:validate`, CLI integration tests, and `npm run eirs:evidence:verify-github` against all nine records. Use a read-only token only via `GITHUB_TOKEN` or `GH_TOKEN`; never expose it. Preserve exact command outputs and failures.
+4. On `feat/jmt-eirs-continuity-mvp`, run `npm test`, `npm run eirs:preflight`, real-Git integration tests and inspect its exact five-path diff.
+5. Keep PRs #107 and #108 draft/unmerged. Do not merge, deploy, touch Production/Test data, secrets, payments, Auth/RLS/Storage or paid infrastructure. Do not claim EIRS is a security boundary, signed attestation, mandatory CI gate, complete recovery mechanism or measured reduction in AI engineering errors.
