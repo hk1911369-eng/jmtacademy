@@ -1096,3 +1096,25 @@ EIRS is developer tooling, not a security boundary, mandatory CI gate, cryptogra
 - PR #108 remains open/draft/unmerged at `2bb69ad6ae60c1789a615d0f83080281afed1b02`. Exact-head CI `48610007850` completed successfully (TypeScript, regression tests and ESLint all succeeded). Exact-head LMS Quality `48610007962` completed successfully (ESLint, guardrail tests, TypeScript, production build and production dependency audit all succeeded). Exact-head Quality `48610009161`, job `149379637481`, remained in progress: install, guardrail tests, ESLint and TypeScript passed; production build was running; production dependency audit had not started. Do not call all checks green until Quality completes.
 - Re-tried trusted checkout using `git ls-remote https://github.com/hk1911369-eng/jmtacademy.git HEAD`; exit 128, DNS resolution failed for github.com. No local capsule commands or CLI integration tests were run/claimed.
 - **Next action:** poll Quality run `48610009161` for the exact #108 head. Then retry trusted full-history checkout when DNS works and run the full verification lists in both capsules. Keep both PRs open/draft/unmerged and preserve their capsule path boundaries. No product, database, Supabase, secrets, hosting, payment, Production or student-data changes.
+
+
+### Resume checkpoint — 10 December 2026, latest repository recovery
+
+#### Mandatory documents and scope
+- Re-read `main:docs/CURRENT_WORK_STATE.md`, blob `6d64ccfc70e910b0daa806e148595bfb2237b185`. Its active JMT product task remains Student Today / Personal Academic Command Centre; the recorded next action is owner-controlled authenticated QA. This explicitly requested EIRS continuation remains separate and does not change product priority.
+- `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` returned Contents API 404 on `main`, `feat/jmt-eirs-continuity-mvp`, `feat/jmt-eirs-evidence-ledger`, and `docs/jmt-academy-project-north-star`. It could not be read from any of those refs; no instruction content is invented.
+- Re-read North Star and benchmark from `docs/jmt-academy-project-north-star`: blobs `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001` and `525c4df279e770b830a66aa46975790d16d0462e`.
+- Re-read both live task capsules. #107 capsule blob `a14605831bd08156d6f1cfdee747604fad4c4810`, #108 capsule blob `d0b1880bc0f60583f7bc8e48959f67c94c5cb5b8`. Their current PR changed-file lists still match exactly five and eight allowed paths respectively.
+
+#### Current PRs and exact-head evidence
+- PR #107 is open/draft/unmerged at `a1010252a64fe373771850957741f4adf8c05798`; exact-head CI `48128511200`, Quality `48128510994`, LMS Quality `48128510996` all completed successfully.
+- PR #108 is open/draft/unmerged at `c3a761b524f64e43ce8d1de9f9a4323f253c18a2`, base `da34ecc404e25a0462570682e95838cbfa4446b7`. Exact-head CI `48610450141` completed successfully.
+- PR #108 exact-head Quality `48610450202`, job `149381135871`: install, guardrail tests, ESLint and TypeScript passed; production build remained in progress; production dependency audit pending.
+- PR #108 exact-head LMS Quality `48610450160`, job `149381070849`: install, ESLint, guardrail tests and TypeScript passed; production build remained in progress; production dependency audit pending.
+- Thus only CI is fully green on the current #108 head. Do not infer success for the two running workflows from completed steps.
+
+#### Local execution and next action
+- Retried `git ls-remote https://github.com/hk1911369-eng/jmtacademy.git HEAD`; exit 128, `Could not resolve host: github.com`. No trusted full-history checkout was obtained. No local commands from either capsule are claimed as run.
+- Next: poll #108 Quality `48610450202` and LMS Quality `48610450160` to terminal status. Then retry trusted checkout when DNS works; verify canonical origin, branch and exact SHA before running all capsule verification commands and retaining raw outputs.
+- Keep #107/#108 open, draft and unmerged. Preserve exact capsule path boundaries. No application code, Supabase/database/migrations, Auth/RLS/Storage, secrets, Render, payments, Production or student data changes.
+- EIRS is developer tooling, not a security boundary, mandatory CI gate, cryptographic attestation or complete recovery guarantee.
