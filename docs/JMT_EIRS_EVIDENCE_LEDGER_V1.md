@@ -1143,3 +1143,9 @@ EIRS is developer tooling, not a security boundary, mandatory CI gate, cryptogra
 - Next action: retry an already-authorised trusted full-history checkout when DNS works; verify canonical origin, branch and exact SHA; run every command in each capsule on its own branch and preserve raw outputs. Do not substitute GitHub Actions or the earlier 9/9 API metadata cross-check for these local CLI commands.
 
 Keep PRs #107 and #108 open/draft/unmerged and preserve their exact five-/eight-path scopes. No app code, Supabase/database/migrations, Auth/RLS/Storage, environment/secrets, Render, payments, Production or student data changes. EIRS remains developer tooling, not a security boundary, mandatory CI gate, signed/cryptographic attestation or complete recovery guarantee.
+
+
+### Post-checkpoint head advancement — 11 December 2026
+- The checkpoint above was committed as `a74c44dbedf255c8a6e4a4bf1be8fd2bb14df86d`, which became PR #108's new head. Two exact-SHA workflow lookups for `a74c44dbedf255c8a6e4a4bf1be8fd2bb14df86d` returned no runs. Do not transfer the three successful workflows from parent `fc95d43b1622b9962ff55c304a312df3d789582f` to this handoff head.
+- PR #108 was re-read after the commit: still open/draft/unmerged, base `da34ecc404e25a0462570682e95838cbfa4446b7`; GitHub reports mergeable=true on the latest read. Its eight changed paths still exactly match the capsule.
+- Next session must poll workflows for the latest handoff head before making any exact-head CI claim. Trusted checkout remains blocked by DNS; local capsule commands remain outstanding.
