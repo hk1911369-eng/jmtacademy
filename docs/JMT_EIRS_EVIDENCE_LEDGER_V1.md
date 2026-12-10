@@ -940,3 +940,35 @@ Keep PRs #107 and #108 open, draft and unmerged. No application code, database, 
 - Follow-up poll confirms Quality checks run `48607607994`, job `149370990096`, on code/handoff parent head `a77f77b386efc66b968f2c1de461cd4bba829fcc` completed with conclusion `success`. All reported steps completed successfully, including guardrail tests, ESLint, TypeScript, production build and production dependency audit.
 - Together with CI run `48607608092` and LMS Quality run `48607608026`, all three workflows on PR #108 parent head `a77f77b386efc66b968f2c1de461cd4bba829fcc` are now completed/success.
 - This handoff-only commit advances PR #108 to a new documentation head. No workflow results are assumed for that new head unless GitHub returns exact-SHA runs. Local CLI verification remains blocked by the DNS failure recorded above.
+
+
+
+## Session handoff — 10 December 2026, latest exact-head CI and ledger API cross-check
+
+### Mandatory reads and current governance
+- Re-read canonical `main:docs/CURRENT_WORK_STATE.md`; blob SHA remains `6d64ccfc70e910b0daa806e148595bfb2237b185`. It still identifies Student Today / Personal Academic Command Centre as the primary JMT product task. This explicitly requested EIRS continuation remains a separate tooling stream and does not change product priority.
+- Re-fetched `main:docs/JMT_EIRS_SESSION_RESUME_PROMPT.md`; GitHub Contents API again returned 404 (NOT_FOUND). Its content remains unavailable and has not been reconstructed or claimed as read.
+- PR #108 task capsule blob `d0b1880bc0f60583f7bc8e48959f67c94c5cb5b8` and ledger blob `e412c63890b51b2ae85edd60e78871384815924c` were re-read. Capsule scope remains exactly eight paths; current PR #108 changed-file list is exactly those eight. PR #107 remains five allowed paths and its current changed-file list matches its capsule.
+
+### Current PR heads and exact-head workflow results
+- PR #107: open, draft, unmerged; branch `feat/jmt-eirs-continuity-mvp`; head `a1010252a64fe373771850957741f4adf8c05798`; base `da34ecc404e25a0462570682e95838cbfa4446b7`. Exact-head CI `48128511200`, Quality `48128510994`, LMS Quality `48128510996` are completed/success.
+- PR #108: open, draft, unmerged; branch `feat/jmt-eirs-evidence-ledger`; head `a680d5a112ac5e6050c6b159a21c541767494446`; same base SHA; exactly eight changed paths. The PR description body is stale and embeds an older head; live PR metadata is authoritative.
+- On exact current PR #108 head `a680d5a...`:
+  - CI run `48608169459`, job `149372810992`: completed/success; Node setup, dependency install, TypeScript, regression tests and ESLint completed successfully.
+  - Quality checks run `48608169577`, job `149372994676`: completed/success; guardrail tests, ESLint, TypeScript, production build and production dependency audit completed successfully.
+  - LMS Quality run `48608169594`, job `149372914554`: completed/success; ESLint, guardrail tests, TypeScript, production build and production dependency audit completed successfully.
+- These results supersede the previous checkpoint's in-progress state for the same exact head. They do not apply to a later handoff-only commit unless GitHub returns runs for that new SHA.
+
+### Independent read-only GitHub API cross-check of all nine ledger CI records
+- Parsed the live nine-record ledger and queried GitHub REST workflow-run records, each run's jobs collection, and commit check-run collections for the three recorded SHAs.
+- All nine evidence records matched their exact workflow run ID, commit SHA, branch, workflow name/ID, run attempt, recorded PR association, exact job/check-run ID, job name, successful terminal result, artifact/job URL and completion timestamp.
+- All nine commit check-run entries were found and matched exact SHA, check name, completed/success conclusion, expected canonical job URL, check-suite presence, GitHub Actions app, recorded PR association and exact completion timestamp. Summary: **9/9 matched, 0 mismatches**.
+- This is a direct read-only API metadata cross-check performed through the connected GitHub integration. It is **not** an execution of the repository's `npm run eirs:evidence:verify-github` CLI, does not inspect workflow log contents or prove test quality, and does not authenticate non-CI evidence. Do not mark the CLI acceptance criterion complete on this basis.
+- The ledger records remain bound to their historical commits (`a1010252...`, `cb81afa...`, `56a0b8c...`); they were not rewritten to claim evidence for the latest PR #108 head.
+
+### Trusted local checkout and outstanding CLI acceptance
+- Retried `git ls-remote https://github.com/hk1911369-eng/jmtacademy.git HEAD`; exit code 128: `Could not resolve host: github.com`. No trusted full-history checkout was obtained.
+- Therefore no local repository CLI execution is claimed: PR #108 `npm test`, `npm run lint`, `npm run typecheck`, `npm run eirs:evidence:validate`, validate/verify CLI integration tests and `npm run eirs:evidence:verify-github`; nor PR #107 `npm test`, `npm run eirs:preflight` and real-Git integration tests.
+- Next action remains: retry only an already-authorised trusted full-history checkout when network access is available; verify canonical origin, branch and exact SHA; execute all capsule commands on their respective branches and preserve raw outputs. Do not use the GitHub API metadata cross-check as a substitute for the CLI run.
+
+Keep PRs #107 and #108 open, draft and unmerged. No app code, database, migrations, Auth/RLS/Storage, environment/secrets, payments, Render, Supabase, Production or student data was touched. EIRS remains developer tooling, not a security boundary, mandatory CI gate, signed attestation or complete recovery guarantee.
