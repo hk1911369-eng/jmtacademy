@@ -432,3 +432,32 @@ No application code, capsule, ledger record, workflow, deployment, database, Aut
 5. Keep PRs #107 and #108 draft/unmerged. No merge, deployment, Production/Test data, secrets, payment, Auth/RLS/Storage or paid-infrastructure operations. Do not overstate EIRS as a security boundary, signed attestation, mandatory CI gate or complete recovery mechanism.
 
 No application code, task capsule, evidence record, workflow, deployment, database, Auth/RLS/Storage, payment, secret, Render setting, Production resource or student data was changed in this continuation.
+
+
+## Session handoff — 10 December 2026, live state refresh (18:32 Asia/Dhaka)
+
+### Instruction and source recovery
+- Re-fetched `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` from `main`, `docs/jmt-academy-project-north-star`, `feat/jmt-eirs-evidence-ledger` and `feat/jmt-eirs-continuity-mvp`; all four GitHub Contents API requests returned 404. The requested prompt remains absent; its contents are not inferred.
+- Re-read `docs/CURRENT_WORK_STATE.md` from `docs/jmt-academy-project-north-star` (blob `9e422a8df01e0bbf9951cf66e11e7a16b1372a58`), plus North Star and benchmark standard. The current-state Section 4 still directs PR #108 CLI verification followed by PR #107 continuity preflight.
+- Re-read PR #108 task capsule (blob `970dc2a0ea90ce7f1268264fb96bca978b8fc16e`) and ledger (blob `e412c63890b51b2ae85edd60e78871384815924c`). Capsule verification text still targets six CI records; ledger contains nine unique records: three PR #107, three PR #108 baseline and three PR #108 CLI-fix records. This mismatch is unresolved.
+
+### Live pull requests and exact-head workflows
+- PR #108 is open, draft, unmerged and mergeable. Current head before this handoff update: `30fa5fb2a3c44f4b995a37149a280de890eff523`; base main: `da34ecc404e25a0462570682e95838cbfa4446b7`. The live changed-file list is exactly the eight capsule-allowed paths; no prohibited path appears. Fresh issue comments, submitted reviews and inline review threads: zero.
+- On exact head `30fa5fb2a3c44f4b995a37149a280de890eff523`: CI run `48546383129` completed success; LMS Quality run `48546383127` completed success; Quality checks run `48546383216` remained in progress at readback. Do not call the exact head fully green until the third run completes successfully.
+- Previous exact head `e09817dca67793f14270f859ebab10d55fbbd86b` has all three workflows completed successfully: CI `48545879753`, Quality `48545879734`, LMS Quality `48545879679`.
+- PR #107 remains open, draft, unmerged and mergeable at `a1010252a64fe373771850957741f4adf8c05798`, base main `da34ecc404e25a0462570682e95838cbfa4446b7`. Its five changed paths exactly match its capsule. Exact-head CI `48128511200`, Quality `48128510994`, LMS Quality `48128510996` all completed success. Fresh issue comments, submitted reviews and inline review threads: zero.
+- PR #64 remains open/draft/unmerged and non-mergeable; its docs branch is the current-state handoff branch. No merge action taken.
+
+### Execution status and blocker
+- Retried `git ls-remote https://github.com/hk1911369-eng/jmtacademy.git HEAD`; exit code 128, DNS failure: `Could not resolve host: github.com`.
+- No trusted full-history checkout was obtained. No local command was executed: `npm test`, `npm run lint`, `npm run typecheck`, `npm run eirs:evidence:validate`, `npm run eirs:evidence:verify-github`, `npm run eirs:preflight`, or real-Git integration tests remain unexecuted. GitHub Actions runs are not substitutes for the dedicated CLI/API verifier or preflight.
+- No authorised network-enabled runner was established; no external compute provisioned; no token requested or exposed.
+
+### Next action and safety
+1. Obtain an already-authorised trusted full-history checkout; verify origin, branch and exact HEAD before running commands. If unavailable, remain blocked rather than fabricate execution.
+2. Reconcile six-versus-nine acceptance scope within the allowed paths, preserving fail-closed behavior and documenting why all nine records are in scope.
+3. On PR #108 run tests, lint, typecheck, evidence validation, CLI integration tests and live GitHub verification against all nine records; preserve exact outputs and failures.
+4. On PR #107 run tests, `eirs:preflight`, real-Git integration tests and exact five-path diff inspection.
+5. Keep #107 and #108 draft/unmerged. No merge, deployment, Production/Test mutation, secret, payment, database, Auth/RLS/Storage or student-data operation. Do not describe EIRS as a security boundary, mandatory CI gate, signed attestation or complete recovery mechanism.
+
+No application code, capsule, ledger record, workflow, deployment, database, Auth/RLS/Storage, payment, secret, Render setting, Production resource or student data was changed in this refresh.
