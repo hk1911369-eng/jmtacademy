@@ -256,3 +256,34 @@ The clarification above was committed as `9dfa2e572f5455a1c07ed5ee466f02a295aed1
 - CI run `48542644166`: in progress; job `149138463097` in progress.
 
 The previous head `6660397d799ea4bb0fc7974fee2f632c29873dba` had all three workflows subsequently triggered and observed in progress at the last read; do not transfer those statuses to the current head. No local CLI command was executed. The clone attempt remains blocked by DNS resolution for github.com. The next meaningful action remains the dedicated commands listed above, from a full-history trusted checkout.
+
+
+## Session handoff — 10 December 2026, latest repository recovery (12:11 UTC)
+
+### Mandatory reads and priority
+
+- Canonical `main`: `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` again returns GitHub 404. It remains unavailable; no reconstruction or claim of having read it.
+- Canonical `main`: `docs/CURRENT_WORK_STATE.md` was freshly read; blob `6d64ccfc70e910b0daa806e148595bfb2237b185`. It is still dated 21 November 2026, identifies Student Today / Personal Academic Command Centre as the active task, and Section 4 remains the authoritative single next action. This EIRS session did not edit that handoff or reprioritize the main project.
+- Re-read the North Star and benchmark standard on `docs/jmt-academy-project-north-star` (blobs `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001` and `525c4df279e770b830a66aa46975790d16d0462e`), this ledger, and PR #108's capsule (blob `970dc2a0ea90ce7f1268264fb96bca978b8fc16e`). Capsule remains `EIRS-EVIDENCE-001`, branch `feat/jmt-eirs-evidence-ledger`, starting commit `da34ecc404e25a0462570682e95838cbfa4446b7`, with the same eight allowed paths and prohibited paths.
+- Capsule next action remains: read this ledger, run `npm test`, `npm run eirs:evidence:validate`, `npm run eirs:evidence:verify-github`, then inspect exact-head checks. The continuity PR #107 separately still requires `npm test` and `npm run eirs:preflight`.
+
+### Fresh trusted-checkout attempt — blocked
+
+- Runtime versions observed: Git `2.47.3`, Node `v22.16.0`, npm `10.9.2`.
+- Retried `git clone --no-single-branch https://github.com/hk1911369-eng/jmtacademy.git /tmp/jmt-eirs-work/repo`. It failed with exit code 128: `fatal: unable to access 'https://github.com/hk1911369-eng/jmtacademy.git/': Could not resolve host: github.com`.
+- No trusted repository checkout exists in this runtime. None of the required repository CLI commands was executed. GitHub Actions' normal regression-test step is not a substitute for the dedicated ledger validator, live GitHub API verifier or full-history preflight.
+
+### Current PR and exact-head CI state
+
+- PR #108: open, draft, unmerged; branch `feat/jmt-eirs-evidence-ledger`; exact head `3ce3a579d63531bb4eb112581efa13038f3db18b`; base `main`; eight changed files. Fresh changed-file listing matches exactly the eight capsule-allowed paths; no prohibited path is listed.
+- On that exact head, as of 12:11 UTC:
+  - CI run `48542717509`, job `149138719604`: completed/success. The run's job conclusion is success; its job-step summary was not re-read in this refresh.
+  - Quality checks run `48542717507`, job `149138883893`: in progress.
+  - LMS quality checks run `48542717563`, job `149138764951`: in progress.
+- PR #107: open, draft, unmerged; branch `feat/jmt-eirs-continuity-mvp`; head `a1010252a64fe373771850957741f4adf8c05798`. Its prior exact-head CI/Quality/LMS workflow set remains completed/success; its dedicated local `npm run eirs:preflight` remains unexecuted.
+- PR #109 remains closed/unmerged. PR #108 comments/reviews fetch returned an empty list.
+- No PR was merged, no deployment was triggered, and no Production, Render, Supabase, database, Auth/RLS/Storage, payment, secret/environment or student-data operation was performed.
+
+### Next action (unchanged)
+
+Obtain a network-enabled trusted full-history checkout. On `feat/jmt-eirs-evidence-ledger`, execute and preserve exact outputs for `npm test`, `npm run eirs:evidence:validate`, and `npm run eirs:evidence:verify-github`. Use an existing read-capable GitHub token only through `GITHUB_TOKEN` or `GH_TOKEN`; never expose it. On `feat/jmt-eirs-continuity-mvp`, execute `npm test` and `npm run eirs:preflight` with the full history available. Record branch, HEAD SHA and timestamp; preserve failures without changing evidence to force a pass. Keep PRs #107 and #108 draft/unmerged. The absent resume prompt is outside PR #108's capsule scope and must not be added there without a separate approved scope.
