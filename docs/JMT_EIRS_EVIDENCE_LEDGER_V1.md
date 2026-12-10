@@ -147,3 +147,34 @@ The current ChatGPT GitHub connection can read repository files, PRs and workflo
 - Do not add new files outside the active task capsule's allowed paths. The requested resume-prompt file is currently absent; its creation needs a separately scoped documentation task/capsule or an owner-approved scope update.
 - Do not claim EIRS is a security boundary, mandatory CI gate, signed attestation, validated recovery system or measured reduction in AI engineering errors. Those are future validation/hardening goals.
 - After the commands are genuinely executed, append exact evidence here, read this file back from GitHub, and make the next action explicit. Then create the dedicated EIRS resume prompt under an appropriately scoped documentation task, without overwriting the stale main handoff or changing the existing Student Today priority silently.
+
+
+## Session handoff — 10 December 2026, live workflow refresh
+
+### Repository and instruction recovery
+
+- Re-read `docs/CURRENT_WORK_STATE.md` from `main` (blob `6d64ccfc70e910b0daa806e148595bfb2237b185`). It remains dated 21 November 2026 and names Student Today as the active task. Do not overwrite it or silently reprioritize the main-branch task as EIRS.
+- `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` remains absent (GitHub 404) on `main`, `feat/jmt-eirs-continuity-mvp`, `feat/jmt-eirs-evidence-ledger`, `ci/validate-eirs-cli-fix-56a0b8c` and `docs/jmt-academy-project-north-star`. Do not claim it was read. This evidence-ledger document remains the EIRS-specific handoff.
+- Re-read the PR #108 task capsule. Its allowed-path list still permits this handoff document; no other file was changed in this continuation.
+
+### Fresh exact-head repository and workflow evidence
+
+- PR #107 remains open, draft and unmerged; branch `feat/jmt-eirs-continuity-mvp`, exact head `a1010252a64fe373771850957741f4adf8c05798`, base `main`, five changed files. Exact-head workflows remain successful: CI run `48128511200` / job `147697997744`; Quality checks run `48128510994` / job `147698005470`; LMS quality checks run `48128510996` / job `147698033003`. All jobs and every reported step completed with conclusion `success`.
+- PR #108 remains open, draft and unmerged; branch `feat/jmt-eirs-evidence-ledger`, exact current head `b986148b53479eafd6a3189b69c8d322dc55d2a6`, base `main`, eight changed files (1,920 additions, one deletion). The handoff-only commit is now the current PR head.
+- All three workflows triggered by the exact PR #108 head `b986148b53479eafd6a3189b69c8d322dc55d2a6` have now completed successfully:
+  - LMS quality checks run `48540975486`, job `149132738899`.
+  - CI run `48540975489`, job `149132738871`.
+  - Quality checks run `48540975491`, job `149132737740`.
+  - The job and step summaries for all three report `completed/success`, including tests, ESLint, TypeScript, production build and production dependency audit where those steps are part of that workflow.
+- PR #109 remains closed and unmerged. Do not reopen it.
+
+### Recorded next action — still blocked on a trusted checkout
+
+The original CLI work has **not** been executed in this session. GitHub workflow success is not a substitute for the task capsule's recorded local CLI runs. The next action remains:
+
+1. On `feat/jmt-eirs-evidence-ledger`, run `npm run eirs:evidence:validate`.
+2. On the same branch, run `npm run eirs:evidence:verify-github`; use an existing read-only token only through `GITHUB_TOKEN` or `GH_TOKEN` environment variables, never expose it.
+3. On `feat/jmt-eirs-continuity-mvp`, run `npm test` and `npm run eirs:preflight` from a full-history checkout.
+4. Record the exact checkout SHA, branch, timestamp and unedited command outputs. Preserve failures; do not modify evidence to force a pass.
+
+The available GitHub connection can read and update repository files and inspect GitHub Actions metadata, but it does not provide a trusted local Git checkout/terminal or execute these repository CLI commands. Therefore no local CLI result is claimed. Keep both PRs draft/unmerged. No production, Render, Supabase, database, Auth/RLS/Storage, payment, secret or student-data changes were made. Do not add the missing resume prompt under the current capsule; create it only under a separately scoped documentation task/capsule or an explicitly approved scope change.
