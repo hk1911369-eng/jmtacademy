@@ -198,7 +198,6 @@ The available GitHub connection can read and update repository files and inspect
   - LMS quality checks run `48541724391`, job `149135393990` — ESLint, guardrail tests, TypeScript, production build and production dependency audit all successful.
 - PR #109 remains closed/unmerged. Do not reopen it. No PR was merged or deployed.
 ### Exact remaining CLI work — not executed here
-
 The capsule's resume instruction says to run `npm test`, `npm run eirs:evidence:validate`, and `npm run eirs:evidence:verify-github`, then inspect exact-head checks. The earlier recorded continuity task also requires `npm run eirs:preflight` on PR #107. The GitHub connection available in this session can inspect source and Actions metadata but does not provide a trusted local Git checkout/terminal. Therefore these commands have **not** been executed, and the green generic CI Regression tests step is not being represented as a substitute for the dedicated CLI runs.
 
 1. In a full-history checkout on `feat/jmt-eirs-evidence-ledger`, run `npm test`.
@@ -398,7 +397,6 @@ No application code, capsule, ledger record, workflow, deployment, database, Aut
 
 ## Session handoff — 10 December 2026, subsequent exact-head workflow completion
 ### Mandatory repository recovery
-
 - Re-fetched `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` from canonical `main` and `docs/jmt-academy-project-north-star`; both returned GitHub Contents API 404. The requested prompt remains absent and was not read.
 - Re-read the authoritative `docs/CURRENT_WORK_STATE.md` on `docs/jmt-academy-project-north-star`, blob `9e422a8df01e0bbf9951cf66e11e7a16b1372a58`. Its Section 4 next action is unchanged: execute PR #108's CLI verification from a trusted checkout, then PR #107's continuity preflight. Section 7 confirms the owner-requested EIRS workstream remains active.
 - Re-read North Star and permanent benchmark standard at blobs `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001` and `525c4df279e770b830a66aa46975790d16d0462e`.
@@ -560,3 +558,9 @@ Keep PRs #107 and #108 draft/unmerged. No merge, deployment, Production, Render,
 5. Only after the gates above, create a separately scoped documentation task/capsule for the absent resume prompt if still required.
 
 Keep PRs #107 and #108 draft/unmerged. No merge, deployment, Production/Render/Supabase, database, Auth/RLS/Storage, payment, secret/environment or student-data operation. EIRS remains developer tooling, not a security boundary, mandatory CI gate, signed attestation or fully validated recovery system.
+
+
+### Post-handoff commit read-back — 10 December 2026, 23:20 Asia/Dhaka
+- The preceding recovery note was committed as `109a994e49b02f4237a71f83c256c3faf3bff2ae`. A fresh PR read showed it had advanced PR #108's head to that commit; no exact-head workflow runs had yet been returned for it.
+- The PR #108 parent head `bebba87ea2bd45e3283b547c4d6d0473488431fd` had Quality `48601862510` and LMS Quality `48601862521` completed successfully; CI `48601862548` was still in progress. Do not attribute those results to a later documentation commit.
+- This additional handoff-only commit records the read-back and advances the PR branch again. On the next resume, fetch the PR's current head and exact-head workflow runs before interpreting CI. The local checkout/DNS blocker and unexecuted commands above remain unchanged.
