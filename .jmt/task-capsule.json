@@ -50,7 +50,7 @@
     "npm run typecheck",
     "npm run eirs:evidence:validate",
     "CLI integration tests for validate and verify commands.",
-    "npm run eirs:evidence:verify-github against the six recorded GitHub CI evidence records."
+    "npm run eirs:evidence:verify-github against all nine GitHub CI evidence records present in the active ledger."
   ],
   "recovery_plan": "Revert the isolated feature branch; it changes no application behavior, database schema, credentials or Production state.",
   "resume_instruction": "Read docs/JMT_EIRS_EVIDENCE_LEDGER_V1.md, run npm test, npm run eirs:evidence:validate and npm run eirs:evidence:verify-github, then inspect exact-head checks.",
