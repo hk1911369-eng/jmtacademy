@@ -347,7 +347,7 @@ Obtain an already-authorized trusted full-history checkout, or explicit owner ap
 - Retried `git ls-remote https://github.com/hk1911369-eng/jmtacademy.git HEAD` in the active runtime. It failed with exit code 128: `Could not resolve host: github.com`.
 - No trusted full-history checkout was obtained. No repository CLI command was executed in this session: `npm test`, `npm run eirs:evidence:validate`, `npm run eirs:evidence:verify-github`, `npm run eirs:preflight`, lint, typecheck and real-Git integration tests all remain unexecuted here. GitHub Actions workflow success is not a substitute for the dedicated commands.
 - No authorised network-enabled runner with a way to invoke the dedicated commands was established. Do not introduce a workflow file or change the capsule's allowed paths as an improvised bypass.
-- No code, evidence record, capsule, PR description/state, workflow configuration, deployment, database, Auth/RLS/Storage, payment, secret, Render or Production state was changed in this recovery except this documentation handoff commit. No Production/Test data operation or student-data access occurred.
+- No code, evidence record, capsule, workflow configuration, deployment, database, Auth/RLS/Storage, payment, secret, Render or Production state was changed in this recovery. After inspecting stale exact-head claims in PR #108's description, refreshed that description via GitHub PR metadata to show the current head, the previous exact-head workflow results, the unresolved six-versus-nine acceptance mismatch and the still-unexecuted CLI commands. PR #108 remains draft/unmerged. No Production/Test data operation or student-data access occurred.
 
 ### Exact next action
 
