@@ -3500,3 +3500,32 @@ No application code, task capsule, evidence record, workflow, PR state, database
 
 ### Handoff carrier head correction
 - The PR #64 head `2fc42057c0a589b20d17e7629e2a1b58830b4d30` recorded in the recovery entry above was the pre-write head. Immediately after that handoff write, live PR metadata reported head `d468ea8a6d455161cd0a3f4c3535da783e57f020`; this correction write itself advances the same branch again. Therefore neither SHA should be treated as the current PR #64 head after this commit. Fetch live PR #64 metadata on the next resume. PR #64 remains open/draft/unmerged/non-mergeable, base main remains `141d49343d80452c0871cec77fbc02367346e847`, and no retarget or merge is authorised.
+
+
+## JMT EIRS continuation — 10 December 2026, acceptance-scope reconciliation
+
+### Recovery and governing state
+- Freshly read this handoff from `docs/jmt-academy-project-north-star` (pre-update blob `a27d9742cba7a4dc3a63a507327df9cdfa145401`) and `main` (blob `6d64ccfc70e910b0daa806e148595bfb2237b185`). The main copy remains an older Student Today handoff; this documentation branch is the current EIRS handoff.
+- Re-queried `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` on `main`, `docs/jmt-academy-project-north-star`, `feat/jmt-eirs-continuity-mvp`, `feat/jmt-eirs-evidence-ledger` and `ci/validate-eirs-cli-fix-56a0b8c`. All five returned GitHub Contents API 404. The prompt remains unavailable and was not read.
+- Re-read North Star blob `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`, benchmark blob `525c4df279e770b830a66aa46975790d16d0462e`, PR #107 capsule blob `a14605831bd08156d6f1cfdee747604fad4c4810`, PR #108 capsule pre-change blob `970dc2a0ea90ce7f1268264fb96bca978b8fc16e`, ledger blob `e412c63890b51b2ae85edd60e78871384815924c` and V1 evidence-ledger docs blob `20b94d2b2753666899b0fb6f9f140bea8a39d340`.
+
+### Evidence-scope mismatch resolved in the capsule
+- Confirmed the active ledger contains nine unique CI records: three for PR #107, three for PR #108's earlier baseline, and three for PR #108's CLI-fix commit. No ledger records were removed or rewritten.
+- Inspected `scripts/jmt-eirs-github-evidence.mjs`: it selects every ledger record with `evidence_class === 'ci-tested'` and verifies that entire collection; it has no six-record cap or six-record filter (source blob `ee784363ff535e07edb746ba947fba300e47e58d`, relevant lines 83–86 and 283–290). The V1 documentation explicitly describes nine records. Therefore the capsule's "six recorded GitHub CI evidence records" was stale acceptance wording, not a supported implementation limit.
+- Made a narrowly scoped, reviewable correction to the already capsule-allowed `.jmt/task-capsule.json`: verification now says `npm run eirs:evidence:verify-github against all nine GitHub CI evidence records present in the active ledger.` No evidence data or verifier logic changed. New capsule blob `d0b1880bc0f60583f7bc8e48959f67c94c5cb5b8`; resulting PR #108 head `b00baf0216895da5f049430288eeb9ebd895b4cb`.
+- Updated PR #108's description to explain the reconciliation, current head, and that new exact-head checks were queued/in progress; removed the now-obsolete "reconcile six-versus-nine" next gate. PR #108 remains draft/unmerged.
+
+### Live PRs and exact-head checks
+- PR #108: open/draft/unmerged/mergeable; head `b00baf0216895da5f049430288eeb9ebd895b4cb`; base main `da34ecc404e25a0462570682e95838cbfa4446b7`; 8 changed paths, matching the capsule allowlist. Exact-head workflows at last read: CI `48549557499`, Quality checks `48549557468`, LMS quality `48549557475`; all were `in_progress`, not yet successful.
+- Immediately preceding PR #108 head `d24af8ad2c2e9dd10e2deb5cedc4a4eb090518d0` had all three workflows successful: CI `48547203468`, LMS quality `48547203465`, Quality checks `48547203483`. These successes do not transfer to the new head.
+- PR #107: open/draft/unmerged/mergeable; head `a1010252a64fe373771850957741f4adf8c05798`; same main base; 5 changed paths matching its capsule. Exact-head workflows remain successful: CI `48128511200`, Quality checks `48128510994`, LMS quality `48128510996`.
+- Fresh timeline/review reads for #107 and #108 returned zero issue comments, zero submitted reviews and zero inline review threads.
+- PR #64 carries this handoff branch: open/draft/unmerged/non-mergeable; pre-update head `71952cbe6ef16c8f242adc5b0f5ff6c2c5969a23`; base main `141d49343d80452c0871cec77fbc02367346e847`; 19 changed files. No workflow runs were returned for that pre-update head. Every handoff update advances PR #64's head; fetch live metadata after this write. Do not merge or retarget #64 as part of EIRS.
+
+### Remaining execution blocker and next action
+- Retried `git ls-remote https://github.com/hk1911369-eng/jmtacademy.git HEAD`; it failed with exit code 128: `Could not resolve host: github.com`. No trusted full-history checkout exists in this runtime.
+- No local repository CLI command was executed: `npm test`, lint, typecheck, `npm run eirs:evidence:validate`, `npm run eirs:evidence:verify-github`, `npm run eirs:preflight` and real-Git integration tests remain unexecuted. GitHub Actions are not a substitute for the dedicated commands.
+- Next: obtain an already-authorised trusted full-history checkout, or explicit owner approval before provisioning temporary external compute. Verify canonical origin, branch and exact head. On PR #108 run tests, lint, typecheck, evidence validation, CLI integration and live GitHub verification against all nine records, preserving exact output. Only after #108 passes, run PR #107 tests, `npm run eirs:preflight`, real-Git integration and exact five-path diff inspection.
+- Keep PRs #107 and #108 draft/unmerged. No merge, deployment, Production/Test mutation, secrets, payments, database, Auth/RLS/Storage, Render settings or student-data operations. EIRS is not a security boundary, signed attestation, mandatory CI gate or complete recovery mechanism.
+
+No application code, verifier implementation, ledger records, database, deployment, secrets, payment, Render settings, Production resource or student data was changed. This continuation changed only the PR #108 task capsule wording and PR description, and appended this durable handoff.
