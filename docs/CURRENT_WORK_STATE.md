@@ -3563,3 +3563,25 @@ No application code, verifier implementation, ledger records, database, deployme
 - Keep PRs #107/#108 draft and unmerged. No deployment, Production/Test mutation, secrets, payments, database, Auth/RLS/Storage, Render settings or student-data operations. EIRS is not a security boundary, signed attestation, mandatory CI gate or complete recovery mechanism.
 
 No application code, verifier implementation, ledger records, database, deployment, secret, payment, Render setting, Production resource or student data changed in this continuation. This handoff update records the live evidence and blocked next action only.
+
+
+## JMT EIRS resume refresh — 10 December 2026 (latest session)
+
+### Instruction and handoff recovery
+- Re-queried `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` on `main`, `docs/jmt-academy-project-north-star`, `feat/jmt-eirs-continuity-mvp`, `feat/jmt-eirs-evidence-ledger` and `ci/validate-eirs-cli-fix-56a0b8c`. All five returned 404. The requested resume prompt remains absent and was not read.
+- Re-read the active EIRS handoff from `docs/jmt-academy-project-north-star`, blob `a13bb47d16b918f7de231c334a5589b365493809`. The main-branch `docs/CURRENT_WORK_STATE.md` remains the older Student Today handoff; do not silently replace it or reprioritize the main branch.
+- Rechecked live PR #107, #108 and #64 metadata, and exact-head workflows for #107/#108.
+
+### Fresh exact-head status
+- PR #107 remains open, draft, unmerged and mergeable; head `a1010252a64fe373771850957741f4adf8c05798`, base `da34ecc404e25a0462570682e95838cbfa4446b7`, five changed files. Exact-head CI `48128511200`, Quality checks `48128510994`, LMS quality `48128510996`: all completed successfully.
+- PR #108 remains open, draft, unmerged and mergeable; head `b00baf0216895da5f049430288eeb9ebd895b4cb`, same base, eight changed files. Exact-head CI `48549557499`, Quality checks `48549557468`, LMS quality `48549557475`: all completed successfully.
+- Re-read PR #108's active evidence ledger (blob `e412c63890b51b2ae85edd60e78871384815924c`): nine records, nine unique IDs, all nine are `ci-tested`. Re-read verifier source (blob `ee784363ff535e07edb746ba947fba300e47e58d`); line 83 selects every `ci-tested` record. Re-read capsule (blob `d0b1880bc0f60583f7bc8e48959f67c94c5cb5b8`); it explicitly requires live GitHub verification against all nine records. PR #107 capsule (blob `a14605831bd08156d6f1cfdee747604fad4c4810`) still lists the separate `npm test`, `npm run eirs:preflight` and real-Git acceptance steps.
+- Fresh PR #107/#108 issue-comment, review and inline-thread counts remain zero each.
+- PR #64 remains open, draft, unmerged and non-mergeable; live head `b33b759a337a7e05bc161630be71e07b5a8cab01`, base `141d49343d80452c0871cec77fbc02367346e847`, 19 changed files. No pull-request workflow runs were returned for this exact head. This handoff write advances PR #64 again; refetch its head after the write.
+
+### Execution blocker — unchanged
+- Retried `git ls-remote https://github.com/hk1911369-eng/jmtacademy.git HEAD` from the active container. It failed with exit code 128: `Could not resolve host: github.com`. No trusted full-history checkout was obtained.
+- No local tests, lint, typecheck, evidence validator, GitHub API CLI verifier, preflight command or real-Git integration tests were executed. Do not represent the GitHub Actions checks as substitutes for these dedicated commands.
+- The recorded next action is unchanged: obtain an already-authorised trusted full-history checkout and verify origin/branch/exact head; validate PR #108 first (tests, lint, typecheck, evidence validation, CLI integration, GitHub verifier against all nine records); only then validate PR #107 (tests, preflight, real-Git integration and exact five-path diff). If network/checkout remains unavailable, do not bypass this gate or provision external compute without explicit owner approval.
+
+No source code, capsule, ledger record, workflow, PR state, database, deployment, secret, payment, Render setting, Production resource or student data was changed in this session. Only this handoff document is being refreshed. Keep PR #107/#108 draft and unmerged; no deployment or Production/Test mutation. EIRS remains a developer-tooling MVP, not a security boundary, signed attestation, mandatory CI gate or complete recovery system.
