@@ -590,3 +590,36 @@ Keep PRs #107 and #108 draft/unmerged. No merge, deployment, Production/Render/S
 4. Preserve exact raw outputs, branch, HEAD and timestamp; investigate failures rather than changing evidence to force a pass.
 
 Keep PRs #107 and #108 draft/unmerged. No merge, deployment, Production/Render/Supabase, database, Auth/RLS/Storage, payment, secrets/environment or student-data operation. EIRS remains developer tooling, not a security boundary, mandatory CI gate, signed attestation or complete recovery system.
+
+
+## Session handoff — 11 December 2026, readiness assessment
+
+### Owner's question: how much EIRS preparation is complete before resuming main JMT work?
+
+This is a qualitative readiness assessment, not a measured project-completion metric.
+
+- **Architecture and safety boundaries: substantially prepared.** The two task capsules define narrow path scopes, prohibited application/production paths, branch/history checks, evidence requirements and rollback expectations. EIRS is developer workflow tooling; it is not model self-modification, a security boundary, a mandatory CI gate, a cryptographic attestation or a guarantee against model error.
+- **Continuity/preflight implementation: implemented on draft PR #107.** Its capsule validator, template and tests are present. All three GitHub Actions workflows for exact head `a1010252a64fe373771850957741f4adf8c05798` are completed/success (CI `48128511200`, Quality `48128510994`, LMS Quality `48128510996`). Dedicated local `npm test`, `npm run eirs:preflight` and real-Git integration execution from a trusted full-history checkout have not been independently run in this environment.
+- **Evidence ledger and GitHub claim verification: implementation is present on draft PR #108.** The branch adds the ledger, capsule, template, validator, GitHub API verifier and tests within the eight allowed paths. PR #108 exact head is `a1da21fb7e6002f0372743e326cae09d951e4f1f`; CI run `48603147048` and LMS Quality run `48603146872` completed successfully, while Quality run `48603147139` was still in progress at this read. The PR remains open, draft and unmerged. The all-nine-record GitHub evidence verification and dedicated local CLI integration suite remain unexecuted.
+- **Session continuity/handoff: partially prepared.** This ledger is the available EIRS-specific handoff. The specifically requested `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` remains absent (GitHub Contents API 404 on main); do not invent its contents or add it under the current capsule's unlisted scope.
+- **Repository/network execution: blocked in the current container.** Previous full-history clone and `git ls-remote` attempts failed because DNS could not resolve github.com. No trusted checkout was obtained, so no local command results are claimed.
+
+### Honest readiness estimate
+
+For planning only, the current EIRS preparation is approximately **60–65% complete**. The foundational design and much of the implementation exist; the largest remaining gap is independent, reproducible end-to-end verification, not writing another broad architecture document. This percentage is a reasoned estimate, not a repository metric or proof of quality.
+
+Do not treat the EIRS gate as complete or use it to justify unrestricted main-project execution until:
+1. A trusted, network-enabled full-history checkout is available and its origin, branch and exact HEAD are verified.
+2. PR #108's `npm test`, `npm run lint`, `npm run typecheck`, `npm run eirs:evidence:validate`, CLI integration tests and `npm run eirs:evidence:verify-github` against all nine ledger records are run with raw outputs preserved.
+3. PR #107's `npm test`, `npm run eirs:preflight` and real-Git integration tests are run from its exact checkout.
+4. The missing resume prompt requirement is resolved in a separately scoped, reviewable task if still required; it must not be smuggled into the current capsule.
+5. Current exact-head workflows are refreshed after any new commit; PRs #107 and #108 remain draft/unmerged pending review and owner direction.
+
+### Work intentionally not part of EIRS readiness
+
+This does not mean the JMT Academy product itself is ready to launch. Product completion, Student Today authenticated QA, mobile/accessibility QA, security/RLS review, payments, offline academy entitlements, production verification and release approval are separate product workstreams. The repository's main-branch CURRENT_WORK_STATE still identifies Student Today / Personal Academic Command Centre as its active task. EIRS preparation must not silently replace that priority.
+
+### Safety and next action
+- No application code, database, Auth/RLS/Storage, environment, payment, Render, Supabase or student-data resource was changed.
+- Keep PRs #107 and #108 open, draft and unmerged.
+- Next technical action remains obtaining an already-authorised trusted full-history checkout, then executing the exact verification commands above. Do not request or expose secrets, provision external compute, or fabricate local test evidence.
