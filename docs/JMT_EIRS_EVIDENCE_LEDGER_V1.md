@@ -1181,3 +1181,9 @@ Keep both PRs open/draft/unmerged and preserve their five-/eight-path scopes. No
 - Next action: poll #108 runs `48611709728` and `48611709722` to terminal; retry trusted checkout when DNS works, verify origin/branch/exact SHA, then run every capsule verification command on its own branch and preserve raw outputs. Do not equate GitHub Actions with local CLI integration/evidence-verifier checks.
 
 Preserve both PRs as open/draft/unmerged and their exact five-/eight-path scopes. No app code, database/migrations, Supabase, Auth/RLS/Storage, secrets, Render, payments, Production or student-data changes. EIRS is developer tooling, not a security boundary, mandatory CI gate, cryptographic attestation or complete recovery guarantee.
+
+
+### Workflow completion and current PR metadata — 11 December 2026
+- On PR #108 implementation/handoff head `b2e671674f04ae1fed235f163d2fb35e76652201`, CI `48611709595` completed/success. Quality `48611709722` was still running production build on the last poll. LMS Quality `48611709728` subsequently completed with conclusion `cancelled`; its production build step was cancelled and dependency audit skipped. Do not count this as a successful LMS Quality run.
+- The next handoff commit `d4787022835c7ffd49860461a6d72378937cd0fb` is PR #108's current head. Exact-head workflow lookup shows LMS Quality `48612068443` queued and Quality `48612068862` pending; no CI run was returned at the time of lookup. These are the runs to poll. GitHub PR metadata re-read after its transient mergeability=false response reports PR #108 open/draft/unmerged and mergeable=true; no merge was attempted.
+- This addendum itself will advance PR #108's head. Poll workflows for the resulting head before making any CI claim. The eight changed paths still match the capsule. Trusted checkout remains DNS-blocked and no local CLI commands are claimed.
