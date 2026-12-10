@@ -3496,3 +3496,7 @@ No application code, capsule, ledger record, workflow, database, deployment, sec
 5. Keep PRs #107 and #108 draft/unmerged. No merge, deployment, Production/Test mutation, secrets, payments, database, Auth/RLS/Storage, Render settings or student-data operations. Do not describe EIRS as a security boundary, signed attestation, mandatory CI gate or complete recovery mechanism.
 
 No application code, task capsule, evidence record, workflow, PR state, database, deployment, secret, payment, Render setting, Production resource or student data was changed in this recovery. Only this durable handoff is being updated.
+
+
+### Handoff carrier head correction
+- The PR #64 head `2fc42057c0a589b20d17e7629e2a1b58830b4d30` recorded in the recovery entry above was the pre-write head. Immediately after that handoff write, live PR metadata reported head `d468ea8a6d455161cd0a3f4c3535da783e57f020`; this correction write itself advances the same branch again. Therefore neither SHA should be treated as the current PR #64 head after this commit. Fetch live PR #64 metadata on the next resume. PR #64 remains open/draft/unmerged/non-mergeable, base main remains `141d49343d80452c0871cec77fbc02367346e847`, and no retarget or merge is authorised.
