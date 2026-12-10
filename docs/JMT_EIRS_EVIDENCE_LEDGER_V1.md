@@ -1162,3 +1162,10 @@ Keep PRs #107 and #108 open/draft/unmerged and preserve their exact five-/eight-
 - Next action: poll the three exact-head runs until terminal, then retry trusted full-history checkout only when DNS works; verify origin, branch and exact SHA before executing every capsule command and preserving raw outputs. Do not treat GitHub Actions as a substitute for the local CLI integration and evidence-verifier commands.
 
 Keep both PRs open/draft/unmerged and preserve their five-/eight-path scopes. No application code, database/migrations, Supabase, Auth/RLS/Storage, secrets, Render, payments, Production or student data changes. EIRS remains developer tooling, not a security boundary, mandatory CI gate, signed attestation or complete recovery guarantee.
+
+
+### Post-handoff refresh — 11 December 2026
+- The preceding checkpoint commit `c0b417fe865f9a9dff904b0d7ee740c536e83fc7` became PR #108's head and triggered fresh exact-head workflows: LMS Quality `48611608455` (job `149385163411`), Quality `48611608342` (job not yet exposed on first poll), and CI `48611608296` (job `149385161543`). At latest poll LMS Quality was installing dependencies; CI was setting up Node; Quality had no job details returned. No conclusion is claimed.
+- On previous head `93925e1b82967561122145c1485316d95d48a8c7`, CI `48611295538` and LMS Quality `48611294940` completed/success; Quality `48611295437` remained in progress at production build. Those results do not apply to the new head.
+- PR #108 remained open/draft/unmerged at the time of the refresh. The new handoff commit will advance its head again; refresh exact-head workflows after that commit. The changed-file set remains the eight capsule-authorised paths.
+- The canonical checkout retry remains blocked by DNS (`Could not resolve host: github.com`); no local task-capsule commands are claimed.
