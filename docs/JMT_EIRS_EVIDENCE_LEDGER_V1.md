@@ -230,7 +230,7 @@ Do not add the absent resume prompt under PR #108's current capsule because it i
 - PR #108 remains open, draft and unmerged; branch `feat/jmt-eirs-evidence-ledger`; exact head at inspection `47813deb181d5852a2f4c4f651ffe0b0d5322e18`; base `main`; eight changed files, all exactly the capsule's allowed paths; no prohibited path appears in the changed-file list.
 - Exact-head CI run `48542188612`, job `149136868397`: completed successfully; TypeScript check, regression tests and ESLint steps all succeeded.
 - Exact-head LMS quality run `48542188622`, job `149136869947`: completed successfully; overall job conclusion success.
-- Exact-head Quality checks run `48542188583`, job `149136868941`: still `in_progress` at 12:08 UTC. Do not call the complete three-workflow set green until this run completes successfully.
+- Exact-head Quality checks run `48542188583`, job `149136868941`: was `in_progress` at 12:08 UTC, then refreshed at 12:09 UTC and confirmed `completed/success`. Its job/step details were not separately re-read after completion; the workflow/job conclusion is success.
 - PR #107 remains open/draft/unmerged on exact head `a1010252a64fe373771850957741f4adf8c05798`; its recorded exact-head CI, Quality and LMS Quality runs `48128511200`, `48128510994`, `48128510996` were previously verified successful. The dedicated `npm run eirs:preflight` remains unexecuted.
 - PR #109 remains closed/unmerged. No reviews/comments were returned for PR #108 in the current read.
 
