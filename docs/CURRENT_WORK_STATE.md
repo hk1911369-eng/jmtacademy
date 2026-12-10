@@ -3431,3 +3431,31 @@ No application code, task capsule, evidence record, workflow, database, deployme
 
 ### Handoff-branch PR status after this update
 - The documentation handoff branch is also PR #64's head. Its refreshed head is `5e4f3e1f87770a6993a4fda28b1f536fa2590da6`; PR #64 remains open/draft/unmerged and non-mergeable because its base main SHA is still `141d49343d80452c0871cec77fbc02367346e847`, behind current main `da34ecc404e25a0462570682e95838cbfa4446b7`. Its 19 changed paths are documentation-only and include `docs/CURRENT_WORK_STATE.md`. No workflow runs were returned for this exact handoff head. Do not merge PR #64 or retarget its base as part of this EIRS continuation; reconcile its divergence separately with owner approval.
+
+
+## Session handoff — 10 December 2026, fresh recovery (current check)
+
+### Instruction and source-of-truth status
+- Requested `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` was queried on the default ref, `main`, `docs/jmt-academy-project-north-star`, `feat/jmt-eirs-continuity-mvp`, and `feat/jmt-eirs-evidence-ledger`; all five lookups returned GitHub Contents API 404. The prompt remains missing; it was not read and its contents were not inferred.
+- Fresh default-branch `docs/CURRENT_WORK_STATE.md` read (blob `6d64ccfc70e910b0daa806e148595bfb2237b185`) ends with an older November Student Today task and does not reflect the current EIRS handoff. The EIRS-specific state is on `docs/jmt-academy-project-north-star` (pre-update blob `9554f4467b8a187c91d8ee524de880365ee53738`), which is PR #64's head branch. Treat that branch's explicit EIRS checkpoint as the active working handoff, not the stale default-branch copy.
+- Re-read the PR #107 and #108 task capsules and the nine-record ledger. Capsule blobs: #107 `a14605831bd08156d6f1cfdee747604fad4c4810`; #108 `970dc2a0ea90ce7f1268264fb96bca978b8fc16e`; ledger blob `e412c63890b51b2ae85edd60e78871384815924c`.
+
+### Live pull requests and exact-head checks
+- PR #108 remains open/draft/unmerged/mergeable at `d24af8ad2c2e9dd10e2deb5cedc4a4eb090518d0`, base main `da34ecc404e25a0462570682e95838cbfa4446b7`; its eight changed paths exactly match the capsule. Exact-head workflows remain successful: CI `48547203468`, LMS Quality `48547203465`, Quality checks `48547203483`.
+- PR #107 remains open/draft/unmerged/mergeable at `a1010252a64fe373771850957741f4adf8c05798`, same main base; its five changed paths exactly match the capsule. Exact-head workflows remain successful: CI `48128511200`, Quality `48128510994`, LMS Quality `48128510996`.
+- Fresh timeline/review reads: zero issue/review comments, zero submitted reviews and zero inline review threads for each EIRS PR.
+- PR #64 is the documentation handoff branch itself: open/draft/unmerged, non-mergeable; head `ed9f3ac180aa8d332f1c0bb15251dcb21307eb13`, base main SHA `141d49343d80452c0871cec77fbc02367346e847`, while current main is `da34ecc404e25a0462570682e95838cbfa4446b7`. It has 19 documentation paths; no workflow runs were returned for this exact head. Do not merge or retarget PR #64 in this EIRS task.
+
+### Unresolved acceptance scope and execution blocker
+- The PR #108 capsule still directs `eirs:evidence:verify-github` against six recorded GitHub CI evidence records, while the ledger contains nine unique records: three PR #107, three PR #108 baseline and three PR #108 CLI-fix. No interpretation or acceptance-scope change is authorized by the current evidence; keep this unresolved and fail-closed.
+- Retried `git ls-remote https://github.com/hk1911369-eng/jmtacademy.git HEAD` from the active runtime; exit code 128, `Could not resolve host: github.com`. No trusted full-history checkout was obtained.
+- No local command has been run: tests, lint, typecheck, evidence validation, GitHub evidence CLI verification, preflight and real-Git integration tests remain unexecuted. GitHub Actions success does not substitute for them. No authorised network-enabled runner was found, no external compute provisioned, and no token requested or exposed.
+
+### Next action and safety
+1. Obtain an already-authorised trusted full-history checkout (or owner approval before provisioning temporary external compute); verify origin, branch and exact head.
+2. Resolve six-versus-nine acceptance scope through an explicit, reviewable decision without weakening fail-closed behavior.
+3. Run PR #108 tests, lint, typecheck, ledger validation, CLI integration and live GitHub verification against the approved record scope; preserve exact output.
+4. Then run PR #107 tests, `npm run eirs:preflight`, real-Git integration tests and exact five-path diff inspection.
+5. Keep PRs #107/#108 draft and unmerged. No merge, deployment, Production/Test mutation, secrets, payments, database, Auth/RLS/Storage, Render settings or student-data operations. Do not describe EIRS as a security boundary, signed attestation, mandatory CI gate or complete recovery mechanism.
+
+No application code, capsule, ledger record, workflow, database, deployment, secret, payment, Render setting, Production resource or student data was changed in this recovery. Only this durable handoff was appended.
