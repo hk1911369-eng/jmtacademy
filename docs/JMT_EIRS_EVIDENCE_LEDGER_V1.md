@@ -1011,3 +1011,10 @@ Keep PRs #107 and #108 open, draft and unmerged. No app code, database, migratio
 4. The resume prompt's 404 remains a blocker to following it exactly; only resolve it via a separately scoped, reviewable documentation change or explicit scope approval.
 
 EIRS remains developer tooling, not a security boundary, mandatory CI gate, cryptographic attestation or complete recovery guarantee.
+
+
+
+### Terminal update after follow-up poll — 10 December 2026
+- LMS Quality run `48609008607`, job `149376059461`, on exact PR #108 parent head `d9bc508f8c089922037af06162b57435176ec270` has now completed with conclusion `success`. All steps succeeded, including ESLint, guardrail tests, TypeScript, production build and production dependency audit.
+- Quality checks run `48609008624`, job `149375988883`, remained `in_progress` at this poll. Guardrail tests, ESLint and TypeScript succeeded; production build remained in progress; production dependency audit was pending. Do not mark the parent head fully green until Quality reaches terminal success.
+- This handoff-only change will create a new PR #108 head; exact-head workflow status must be refreshed for that new SHA. Local checkout remains blocked by DNS as recorded.
