@@ -815,3 +815,26 @@ Keep PRs #107 and #108 open, draft and unmerged. Do not touch application code, 
 4. Resolve the missing resume prompt only through a separately scoped, reviewable documentation task/capsule.
 
 Keep PRs #107 and #108 open, draft and unmerged. EIRS remains developer tooling, not a security boundary, mandatory CI gate, cryptographic attestation or complete recovery guarantee.
+
+
+## Session handoff — 10 December 2026, subsequent live refresh
+
+### Required reads and governance
+- Re-read `docs/CURRENT_WORK_STATE.md` from canonical `main` (blob `6d64ccfc70e910b0daa806e148595bfb2237b185`). It remains dated 21 November 2026 and identifies Student Today / Personal Academic Command Centre as the primary product task. EIRS remains a separate developer-tooling workstream, continued here only because of the owner's explicit request.
+- `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` returned GitHub Contents API 404 on canonical `main`. It remains unavailable; its instructions were not read or reconstructed.
+- Re-read the North Star (blob `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`) and benchmark standard (blob `525c4df279e770b830a66aa46975790d16d0462e`) from `docs/jmt-academy-project-north-star`.
+- Re-read both task capsules and the active evidence ledger. PR #107 capsule still authorises exactly five paths; PR #108 capsule still authorises exactly eight paths. Live changed-file lists match those exact sets.
+
+### Current pull requests and exact-head workflow state
+- PR #107 remains open, draft and unmerged; branch `feat/jmt-eirs-continuity-mvp`; exact head `a1010252a64fe373771850957741f4adf8c05798`; base `da34ecc404e25a0462570682e95838cbfa4446b7`. Its five changed files exactly match the capsule. Exact-head CI `48128511200`, Quality checks `48128510994` and LMS quality checks `48128510996` all completed with conclusion `success`.
+- PR #108 remains open, draft and unmerged; branch `feat/jmt-eirs-evidence-ledger`; exact head `0d3b329e29d1ff2c3de45ba0808a31e2b1b7b24f`; same base SHA. Its eight changed files exactly match the capsule. Three workflows for this exact SHA are still `in_progress` at the latest job readback:
+  - Quality checks run `48606666892`, job `149367426716`: guardrail tests, ESLint and TypeScript completed successfully; production build in progress; production dependency audit pending.
+  - CI run `48606666919`, job `149367394305`: dependency installation in progress; TypeScript, regression tests and ESLint pending.
+  - LMS quality checks run `48606666872`, job `149367395334`: ESLint, guardrail tests and TypeScript completed successfully; production build in progress; production dependency audit pending.
+- Do not claim PR #108 checks green until all three runs reach terminal conclusions. Fresh review and inline-thread queries returned empty lists for both PRs. No merge or deployment occurred.
+
+### Local execution blocker and next action
+- Retried `git ls-remote https://github.com/hk1911369-eng/jmtacademy.git HEAD` from the active container; it failed with exit code 128: `Could not resolve host: github.com`. No trusted full-history checkout was obtained.
+- Consequently, no local test or CLI command is claimed as executed. PR #108 still requires `npm test`, `npm run lint`, `npm run typecheck`, `npm run eirs:evidence:validate`, validate/verify CLI integration tests and `npm run eirs:evidence:verify-github` against all nine ledger records. PR #107 still requires `npm test`, `npm run eirs:preflight` and its real-Git integration tests from full history.
+- Next: refresh the three PR #108 exact-head runs until terminal; then obtain an already-authorised network-enabled full-history checkout, verify canonical origin/branch/exact SHA, and run the task-capsule commands with raw outputs preserved. If checkout access remains unavailable, record the blocker and do not substitute GitHub API metadata for local execution.
+- Keep both PRs draft and unmerged. Do not change app code, database, Auth/RLS/Storage, environment, payments, Render, Supabase, Production or student data. EIRS remains developer tooling, not a security boundary, mandatory CI gate, cryptographic attestation or complete recovery guarantee.
