@@ -209,3 +209,39 @@ The capsule's resume instruction says to run `npm test`, `npm run eirs:evidence:
 5. Preserve exact output, branch, HEAD SHA and timestamp; retain failures as-is. The preflight needs the starting commit in local history and checks repository origin, exact branch and changed-file scope.
 
 Do not add the absent resume prompt under PR #108's current capsule because it is outside the allowed paths. A separate documentation task/capsule or explicit scope approval is required. Keep both PRs draft/unmerged. No Production, Render, Supabase, database, Auth/RLS/Storage, payment, environment/secret or student-data operations were performed. Do not claim EIRS is a security boundary, mandatory CI gate, signed attestation, fully validated recovery mechanism or measured AI-error reduction.
+
+
+## Session handoff — 10 December 2026, checkout and exact-head refresh (12:08 UTC)
+
+### Required instruction recovery
+
+- Fetched `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` from canonical `main`: GitHub 404, so the requested dedicated prompt is still absent. Do not claim it was read or invent its contents.
+- Fetched `docs/CURRENT_WORK_STATE.md` from `main` (blob `6d64ccfc70e910b0daa806e148595bfb2237b185`). It remains dated 21 November 2026 and still identifies Student Today as the repository-wide active task. Do not overwrite it or silently change that priority.
+- Re-read this EIRS evidence ledger, PR #108's task capsule (blob `970dc2a0ea90ce7f1268264fb96bca978b8fc16e`), and the North Star/benchmark documents from the documentation branch. Capsule remains `EIRS-EVIDENCE-001`; branch `feat/jmt-eirs-evidence-ledger`; starting commit `da34ecc404e25a0462570682e95838cbfa4446b7`; allowed/prohibited paths unchanged.
+
+### Attempt to execute the recorded next action
+
+- Checked the available local runtime: Git `2.47.3`, Node `v22.16.0`, npm `10.9.0`.
+- Attempted a full-history clone of `https://github.com/hk1911369-eng/jmtacademy.git` into `/tmp/jmt-eirs-work/repo`. It failed before checkout with `Could not resolve host: github.com`. No repository CLI command was run. Do not claim local test, ledger-validation, GitHub API-verifier or continuity-preflight results.
+- The GitHub Actions run on the exact PR #108 head below did execute its normal CI regression-test step successfully, but this is not a separate execution of `npm run eirs:evidence:validate` or `npm run eirs:evidence:verify-github`; the unit tests' mocked API fixtures do not replace the live API CLI invocation. No trusted full-history checkout was obtained.
+
+### Refreshed PR #108 exact-head evidence
+
+- PR #108 remains open, draft and unmerged; branch `feat/jmt-eirs-evidence-ledger`; exact head at inspection `47813deb181d5852a2f4c4f651ffe0b0d5322e18`; base `main`; eight changed files, all exactly the capsule's allowed paths; no prohibited path appears in the changed-file list.
+- Exact-head CI run `48542188612`, job `149136868397`: completed successfully; TypeScript check, regression tests and ESLint steps all succeeded.
+- Exact-head LMS quality run `48542188622`, job `149136869947`: completed successfully; overall job conclusion success.
+- Exact-head Quality checks run `48542188583`, job `149136868941`: still `in_progress` at 12:08 UTC. Do not call the complete three-workflow set green until this run completes successfully.
+- PR #107 remains open/draft/unmerged on exact head `a1010252a64fe373771850957741f4adf8c05798`; its recorded exact-head CI, Quality and LMS Quality runs `48128511200`, `48128510994`, `48128510996` were previously verified successful. The dedicated `npm run eirs:preflight` remains unexecuted.
+- PR #109 remains closed/unmerged. No reviews/comments were returned for PR #108 in the current read.
+
+### Exact next action — unchanged
+
+A network-enabled trusted full-history checkout is still required. Once available, run:
+
+1. On `feat/jmt-eirs-evidence-ledger`: `npm test`.
+2. On that branch: `npm run eirs:evidence:validate`.
+3. On that branch: `npm run eirs:evidence:verify-github`; pass an existing read-capable token only via `GITHUB_TOKEN` or `GH_TOKEN` environment variables and never expose it.
+4. On `feat/jmt-eirs-continuity-mvp`: `npm test` and `npm run eirs:preflight`, using full history so starting-commit ancestry is available.
+5. Record exact branch, HEAD SHA, timestamp and unedited outputs. Preserve failures; never edit the ledger to force a pass.
+
+No production, Render, Supabase, database, Auth/RLS/Storage, payment, environment/secret or student-data changes. Keep PRs #107 and #108 draft/unmerged. Do not add the absent resume prompt within PR #108's current capsule; its path is not allowed. No EIRS security-boundary, signed-attestation, complete-recovery or measured AI-error-reduction claim is supported.
