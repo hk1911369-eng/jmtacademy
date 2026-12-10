@@ -874,3 +874,30 @@ Keep PRs #107 and #108 open, draft and unmerged. EIRS remains developer tooling,
 - Therefore no local `npm test`, lint, typecheck, evidence validator, GitHub API CLI verifier or preflight command is claimed as executed. Preserve this distinction: GitHub Actions checks are not the recorded local CLI run.
 - Next: poll PR #108 runs `48606989980`, `48606989947`, and `48606989925` to terminal conclusions. Then, only with an already-authorised trusted full-history checkout and read-only GitHub token supplied via environment, run the exact capsule commands: PR #108 `npm run eirs:evidence:validate` and `npm run eirs:evidence:verify-github` against all nine CI records; PR #107 `npm test` and `npm run eirs:preflight`. Record raw output, branch, exact SHA and timestamp.
 - Keep PR #107/#108 draft and unmerged. Do not touch application code, database, Auth/RLS/Storage, environment/secrets, payments, Render, Supabase, Production or student data. EIRS remains developer tooling, not a security boundary, mandatory CI gate, signed attestation or complete recovery guarantee.
+
+
+## Session handoff — 10 December 2026, progress estimate and current-head verification
+
+### Current authoritative state
+- Mandatory `main:docs/CURRENT_WORK_STATE.md` was read (blob `6d64ccfc70e910b0daa806e148595bfb2237b185`). It identifies Student Today / Personal Academic Command Centre as the primary JMT product task. EIRS remains a separate developer-tooling workstream; this explicit owner request continues EIRS without changing the product priority.
+- `main:docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` returned 404. It remains unavailable; no claim is made that it was read.
+- North Star and benchmark standard were read from `docs/jmt-academy-project-north-star` (blobs `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001` and `525c4df279e770b830a66aa46975790d16d0462e`).
+- Both task capsules and the evidence ledger were read. PR #107 scope is exactly five paths; PR #108 scope exactly eight. Live changed-file lists match those capsule scopes.
+
+### Current pull requests
+- PR #107 is open, draft, unmerged; head `a1010252a64fe373771850957741f4adf8c05798`. Exact-head CI `48128511200`, Quality `48128510994`, and LMS Quality `48128510996` all completed successfully.
+- PR #108 is open, draft, unmerged; current live head `5989f83f787479016d65ddaadc1eb180dc79a458`. Exact-head runs: CI `48607285917`, LMS Quality `48607286129`, Quality `48607286059`; all were still in progress at the latest job poll. CI had dependency installation complete and TypeScript in progress. LMS Quality had ESLint, guardrail tests and TypeScript passed, production build in progress, audit pending. Quality had dependency installation in progress; later steps pending.
+- A stale PR description embeds an older head/status; use live PR metadata and exact-SHA workflow results, not the description text.
+- PR #107 and #108 review/comment queries were empty at the latest refresh.
+
+### Progress estimate — EIRS Phase 1 MVP only
+- PR #107 continuity preflight: implementation and three exact-head CI workflows are complete. Its capsule acceptance criteria are represented in code/tests; local capsule verification is still not independently rerun from a trusted checkout.
+- PR #108 evidence ledger and verifier: implementation is present across the capsule-approved eight files; exact-head GitHub workflows are still running. The required live API verifier against all nine ledger records and local validate/CLI integration commands remain unexecuted from a trusted checkout.
+- On a practical weighted milestone basis, EIRS Phase 1 is estimated at **about 70% complete overall**: core code is substantially implemented, PR #107 CI is green, and PR #108's code is under exact-head CI; remaining work is significant because independent local execution, live nine-record API verification, terminal CI results and final review/acceptance are not complete. This is a reasoned project estimate, not a measured metric or claim of release readiness.
+- This percentage does not describe the whole JMT Academy platform or the larger long-term EIRS vision. It describes only the current two-PR Phase 1 MVP.
+
+### Blocker and next action
+- Re-tried `git ls-remote https://github.com/hk1911369-eng/jmtacademy.git HEAD`; exit code 128: `Could not resolve host: github.com`. No trusted full-history checkout is available in this runtime.
+- No local `npm test`, lint, typecheck, preflight, evidence validator, CLI integration test or live GitHub API verifier is claimed as executed.
+- Next: poll PR #108 exact-head runs `48607285917`, `48607286129`, `48607286059` to terminal results. Then, using an already-authorised full-history checkout, verify origin/branch/SHA and execute each capsule's exact verification commands, including `npm run eirs:evidence:verify-github` against all nine records. Preserve raw outputs and exact SHA.
+- Keep PRs #107 and #108 draft/unmerged. Do not touch application code, database, Auth/RLS/Storage, environment/secrets, payments, Render, Supabase, Production or student data. EIRS is developer tooling, not a security boundary, mandatory CI gate, signed attestation or complete recovery guarantee.
