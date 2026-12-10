@@ -972,3 +972,11 @@ Keep PRs #107 and #108 open, draft and unmerged. No application code, database, 
 - Next action remains: retry only an already-authorised trusted full-history checkout when network access is available; verify canonical origin, branch and exact SHA; execute all capsule commands on their respective branches and preserve raw outputs. Do not use the GitHub API metadata cross-check as a substitute for the CLI run.
 
 Keep PRs #107 and #108 open, draft and unmerged. No app code, database, migrations, Auth/RLS/Storage, environment/secrets, payments, Render, Supabase, Production or student data was touched. EIRS remains developer tooling, not a security boundary, mandatory CI gate, signed attestation or complete recovery guarantee.
+
+
+
+### Follow-up poll on the immediately preceding handoff head — 10 December 2026
+- The prior handoff commit `1ca06a4ea1c36ced3b3b777208ff4e77b1b97f8b` became PR #108's head and triggered LMS Quality run `48608863034`, job `149375352351`.
+- At the latest poll, that job was `in_progress`: checkout completed; dependency installation in progress; lint, guardrail tests, TypeScript, production build and production dependency audit pending. No terminal conclusion is claimed.
+- Exact-SHA workflow lookup for `1ca06a4...` returned this LMS Quality run; no CI or Quality run was returned in that lookup.
+- This checkpoint update itself advances the documentation branch again. Refresh the new exact PR #108 head and any exact-SHA workflows before claiming its checks. The trusted checkout retry still fails DNS, so local CLI acceptance remains outstanding.
