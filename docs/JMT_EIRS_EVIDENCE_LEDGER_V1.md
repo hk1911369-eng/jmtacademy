@@ -755,3 +755,32 @@ Keep PRs #107 and #108 open, draft and unmerged. Do not touch application code, 
 - Next: refresh the exact-head workflows until terminal, then obtain an already-authorised network-enabled full-history checkout and verify origin/branch/SHA before running capsule commands. Preserve raw output, exact SHA, branch and timestamp. If checkout access remains unavailable, record the blocker and do not substitute API source reads or CI for local execution.
 
 Keep PRs #107 and #108 open, draft and unmerged. Do not touch application code, database, Auth/RLS/Storage, environment, payments, Render, Supabase, Production or student data. No token was requested or exposed; no external compute was provisioned. EIRS is developer tooling, not a security boundary, mandatory CI gate, cryptographic attestation or complete recovery guarantee.
+
+
+## Session handoff — 10 December 2026, latest resume and exact-head verification
+
+### Required reads and instruction availability
+- Read canonical `docs/CURRENT_WORK_STATE.md` from `main`, blob `6d64ccfc70e910b0daa806e148595bfb2237b185`. Its active product task remains Student Today / Personal Academic Command Centre. EIRS is a separate developer-tooling workstream; this session continues EIRS because of the owner's explicit request, without replacing the primary product priority.
+- `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` returned GitHub Contents API 404 on `main`, `feat/jmt-eirs-evidence-ledger` and `feat/jmt-eirs-continuity-mvp`. The required prompt cannot be read or followed verbatim; no instructions have been fabricated. Do not create it within either existing task capsule because neither capsule authorises that path.
+- Re-read North Star (blob `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`), benchmark standard (blob `525c4df279e770b830a66aa46975790d16d0462e`), evidence capsule (blob `d0b1880bc0f60583f7bc8e48959f67c94c5cb5b8`), continuity capsule (blob `a14605831bd08156d6f1cfdee747604fad4c4810`) and evidence ledger (blob `e412c63890b51b2ae85edd60e78871384815924c`).
+- Capsule scopes remain unchanged: PR #107 exactly five allowed paths; PR #108 exactly eight allowed paths.
+
+### Live pull requests and changed-file scope
+- PR #107 is open, draft, unmerged; branch `feat/jmt-eirs-continuity-mvp`; head `a1010252a64fe373771850957741f4adf8c05798`; base `da34ecc404e25a0462570682e95838cbfa4446b7`. Its five changed paths exactly match its capsule. Fresh exact-head refresh: CI `48128511200`, Quality `48128510994`, LMS Quality `48128510996` all completed/success.
+- PR #108 is open, draft, unmerged; branch `feat/jmt-eirs-evidence-ledger`; head `4027c76256862faf98e4a9be36fad7e17985c0b3`; same base SHA. Its eight changed paths exactly match its capsule.
+- On PR #108 exact head `4027c762...`: CI run `48606016477` completed/success; TypeScript check, regression tests and ESLint completed/success. Quality run `48606016330` remained in progress at last poll; guardrail tests and ESLint succeeded, TypeScript was in progress. LMS Quality run `48606016213` remained in progress; ESLint, guardrail tests and TypeScript succeeded, production build was in progress. Do not claim the latter two workflows passed until their terminal conclusions are refreshed.
+- Fresh review and inline-thread queries returned empty arrays for both PRs. No merge or deployment occurred.
+
+### Execution environment and remaining verification
+- Retried canonical `git ls-remote https://github.com/hk1911369-eng/jmtacademy.git HEAD` in the active container; exit code 128, `Could not resolve host: github.com`. No trusted full-history checkout was obtained. No external sandbox/compute was provisioned.
+- Local PR #108 verification remains unexecuted: `npm test`, `npm run lint`, `npm run typecheck`, `npm run eirs:evidence:validate`, validate/verify CLI integration tests, and `npm run eirs:evidence:verify-github` against all nine active ledger records.
+- Local PR #107 verification remains unexecuted: `npm test`, `npm run eirs:preflight`, and real-Git integration tests.
+- Exact-head GitHub Actions CI success is useful independent evidence but is not a substitute for the recorded local execution or proof that the GitHub API evidence verifier has been run.
+
+### Next action
+1. Refresh PR #108 workflows for exact head `4027c76256862faf98e4a9be36fad7e17985c0b3` until Quality and LMS Quality reach terminal states; record the exact conclusions.
+2. Obtain an already-authorised network-enabled full-history checkout (do not provision paid or new external compute); verify canonical origin, branch and exact SHA.
+3. Run both task capsules' exact verification commands, including all nine ledger-record GitHub API checks. Preserve raw outputs, SHA, branch and timestamp; investigate failures rather than altering evidence.
+4. Resolve the missing resume prompt only via a separately scoped, reviewable documentation task/capsule.
+
+Keep PRs #107 and #108 open, draft and unmerged. Do not touch application code, database, Auth/RLS/Storage, environment, payments, Render, Supabase, Production or student data. No token was requested or exposed. EIRS remains developer tooling, not a security boundary, mandatory CI gate, cryptographic attestation or complete recovery guarantee.
