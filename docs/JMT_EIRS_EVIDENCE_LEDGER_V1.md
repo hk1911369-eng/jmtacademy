@@ -901,3 +901,35 @@ Keep PRs #107 and #108 open, draft and unmerged. EIRS remains developer tooling,
 - No local `npm test`, lint, typecheck, preflight, evidence validator, CLI integration test or live GitHub API verifier is claimed as executed.
 - Next: poll PR #108 exact-head runs `48607285917`, `48607286129`, `48607286059` to terminal results. Then, using an already-authorised full-history checkout, verify origin/branch/SHA and execute each capsule's exact verification commands, including `npm run eirs:evidence:verify-github` against all nine records. Preserve raw outputs and exact SHA.
 - Keep PRs #107 and #108 draft/unmerged. Do not touch application code, database, Auth/RLS/Storage, environment/secrets, payments, Render, Supabase, Production or student data. EIRS is developer tooling, not a security boundary, mandatory CI gate, signed attestation or complete recovery guarantee.
+
+
+
+## Session handoff — 10 December 2026, live continuation refresh
+
+### Mandatory instruction and governance reads
+- Re-read `main:docs/CURRENT_WORK_STATE.md` (blob `6d64ccfc70e910b0daa806e148595bfb2237b185`). It remains dated 21 November 2026 and identifies Student Today / Personal Academic Command Centre as the primary product task. This EIRS work continues as a separate tooling stream because the owner explicitly requested it; no product priority was changed.
+- Re-fetched `main:docs/JMT_EIRS_SESSION_RESUME_PROMPT.md`; GitHub Contents API returned 404. The requested prompt remains unavailable and was not read or reconstructed.
+- Re-read the North Star and benchmark standard on `docs/jmt-academy-project-north-star` (blobs `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001` and `525c4df279e770b830a66aa46975790d16d0462e`).
+- Re-read the current PR #108 task capsule (blob `d0b1880bc0f60583f7bc8e48959f67c94c5cb5b8`), active evidence ledger (blob `e412c63890b51b2ae85edd60e78871384815924c`), package scripts and verifier source. Capsule still permits exactly eight paths; PR #108's live changed-file list matches all eight. PR #107's live changed-file list matches its five-path capsule.
+
+### Fresh live pull-request and workflow evidence
+- PR #107 remains open, draft, unmerged; branch `feat/jmt-eirs-continuity-mvp`; exact head `a1010252a64fe373771850957741f4adf8c05798`; base `da34ecc404e25a0462570682e95838cbfa4446b7`. Exact-head CI run `48128511200`, Quality checks `48128510994`, and LMS quality checks `48128510996` are all completed/success.
+- PR #108 remains open, draft, unmerged; branch `feat/jmt-eirs-evidence-ledger`; exact head `a77f77b386efc66b968f2c1de461cd4bba829fcc`; same base SHA; eight changed files. Exact-head workflows:
+  - CI run `48607608092`, job `149370785370`: completed/success; dependency install, TypeScript, regression tests and ESLint all completed successfully.
+  - LMS quality checks run `48607608026`, job `149370785993`: completed/success; ESLint, guardrail tests, TypeScript, production build and production dependency audit all completed successfully.
+  - Quality checks run `48607607994`, job `149370990096`: still in progress at the latest poll. Dependency install, guardrail tests, ESLint and TypeScript completed successfully; production build is in progress and production dependency audit is pending. Do not claim all three PR #108 workflows green until this run reaches a terminal successful conclusion.
+- Fresh PR discussion/review timeline queries returned empty arrays for #107 and #108. No merge or deployment action occurred.
+- The active ledger contains nine CI evidence records. Their recorded expiry timestamps are 15 December 2026; the records bind the earlier exact commits and do not claim to represent PR #108's current head. The current-head workflows above are separate new evidence and have not been inserted into the ledger.
+
+### Trusted checkout and execution status
+- Retried `git ls-remote https://github.com/hk1911369-eng/jmtacademy.git HEAD` from the active container. It failed with exit code 128: `Could not resolve host: github.com`. No trusted full-history checkout was obtained.
+- Consequently, no local repository command is claimed as executed: PR #108 `npm test`, `npm run lint`, `npm run typecheck`, `npm run eirs:evidence:validate`, CLI integration tests, or `npm run eirs:evidence:verify-github` against all nine records; nor PR #107 `npm test`, `npm run eirs:preflight` and real-Git integration tests.
+- GitHub Actions workflow results are useful CI evidence but do not substitute for those task-capsule local CLI executions. The GitHub API verifier itself has not been executed from a trusted checkout.
+
+### Next action
+1. Poll PR #108 Quality run `48607607994` until it reaches a terminal conclusion; inspect its job steps and record the exact result.
+2. Retry only an already-authorised trusted full-history checkout when network access is available. Verify canonical origin, branch and exact HEAD before running commands.
+3. Execute the exact commands in the task capsules, including the nine-record live GitHub API verifier, preserving raw output, checkout SHA, branch and timestamp. Preserve any failure; do not alter evidence to force a pass.
+4. Resolve the missing resume prompt only through a separately scoped, reviewable documentation task/capsule or an explicitly approved scope change.
+
+Keep PRs #107 and #108 open, draft and unmerged. No application code, database, migrations, Auth/RLS/Storage, environment/secrets, payments, Render, Supabase, Production or student data was touched. EIRS remains developer tooling, not a security boundary, mandatory CI gate, cryptographic attestation or complete recovery guarantee.
