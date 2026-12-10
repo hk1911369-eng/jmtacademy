@@ -197,8 +197,7 @@ The available GitHub connection can read and update repository files and inspect
   - CI run `48541724579`, job `149135292079` — TypeScript, regression tests and ESLint all successful.
   - LMS quality checks run `48541724391`, job `149135393990` — ESLint, guardrail tests, TypeScript, production build and production dependency audit all successful.
 - PR #109 remains closed/unmerged. Do not reopen it. No PR was merged or deployed.
-### Exact remaining CLI work — not executed here
-The capsule's resume instruction says to run `npm test`, `npm run eirs:evidence:validate`, and `npm run eirs:evidence:verify-github`, then inspect exact-head checks. The earlier recorded continuity task also requires `npm run eirs:preflight` on PR #107. The GitHub connection available in this session can inspect source and Actions metadata but does not provide a trusted local Git checkout/terminal. Therefore these commands have **not** been executed, and the green generic CI Regression tests step is not being represented as a substitute for the dedicated CLI runs.
+### Exact remaining CLI work — not executed hereThe capsule's resume instruction says to run `npm test`, `npm run eirs:evidence:validate`, and `npm run eirs:evidence:verify-github`, then inspect exact-head checks. The earlier recorded continuity task also requires `npm run eirs:preflight` on PR #107. The GitHub connection available in this session can inspect source and Actions metadata but does not provide a trusted local Git checkout/terminal. Therefore these commands have **not** been executed, and the green generic CI Regression tests step is not being represented as a substitute for the dedicated CLI runs.
 
 1. In a full-history checkout on `feat/jmt-eirs-evidence-ledger`, run `npm test`.
 2. On that branch, run `npm run eirs:evidence:validate`.
@@ -397,8 +396,7 @@ No application code, capsule, ledger record, workflow, deployment, database, Aut
 
 ## Session handoff — 10 December 2026, subsequent exact-head workflow completion
 ### Mandatory repository recovery
-- Re-fetched `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` from canonical `main` and `docs/jmt-academy-project-north-star`; both returned GitHub Contents API 404. The requested prompt remains absent and was not read.
-- Re-read the authoritative `docs/CURRENT_WORK_STATE.md` on `docs/jmt-academy-project-north-star`, blob `9e422a8df01e0bbf9951cf66e11e7a16b1372a58`. Its Section 4 next action is unchanged: execute PR #108's CLI verification from a trusted checkout, then PR #107's continuity preflight. Section 7 confirms the owner-requested EIRS workstream remains active.
+- Re-fetched `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` from canonical `main` and `docs/jmt-academy-project-north-star`; both returned GitHub Contents API 404. The requested prompt remains absent and was not read.- Re-read the authoritative `docs/CURRENT_WORK_STATE.md` on `docs/jmt-academy-project-north-star`, blob `9e422a8df01e0bbf9951cf66e11e7a16b1372a58`. Its Section 4 next action is unchanged: execute PR #108's CLI verification from a trusted checkout, then PR #107's continuity preflight. Section 7 confirms the owner-requested EIRS workstream remains active.
 - Re-read North Star and permanent benchmark standard at blobs `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001` and `525c4df279e770b830a66aa46975790d16d0462e`.
 - Re-read PR #108 capsule (blob `970dc2a0ea90ce7f1268264fb96bca978b8fc16e`), PR #107 capsule (blob `a14605831bd08156d6f1cfdee747604fad4c4810`) and evidence ledger (blob `e412c63890b51b2ae85edd60e78871384815924c`). Capsule scopes remain unchanged.
 
@@ -564,3 +562,31 @@ Keep PRs #107 and #108 draft/unmerged. No merge, deployment, Production/Render/S
 - The preceding recovery note was committed as `109a994e49b02f4237a71f83c256c3faf3bff2ae`. A fresh PR read showed it had advanced PR #108's head to that commit; no exact-head workflow runs had yet been returned for it.
 - The PR #108 parent head `bebba87ea2bd45e3283b547c4d6d0473488431fd` had Quality `48601862510` and LMS Quality `48601862521` completed successfully; CI `48601862548` was still in progress. Do not attribute those results to a later documentation commit.
 - This additional handoff-only commit records the read-back and advances the PR branch again. On the next resume, fetch the PR's current head and exact-head workflow runs before interpreting CI. The local checkout/DNS blocker and unexecuted commands above remain unchanged.
+
+
+## Session handoff — 10 December 2026, 23:25 Asia/Dhaka (fresh resume)
+
+### Mandatory resume reads
+- `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` was freshly checked on `main` and `feat/jmt-eirs-evidence-ledger`; both returned GitHub Contents API 404. The requested prompt is absent; its instructions are not inferred.
+- `docs/CURRENT_WORK_STATE.md` was read from `main` (blob `6d64ccfc70e910b0daa806e148595bfb2237b185`). It remains dated 21 November 2026 and identifies Student Today / Personal Academic Command Centre as the repository-wide active task. Keep this separate from EIRS; do not overwrite or silently reprioritise it.
+- Re-read `docs/JMT_ACADEMY_PROJECT_NORTH_STAR.md` (blob `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`) and `docs/JMT_BEST_IN_CLASS_FEATURE_BENCHMARK_STANDARD_2026-11-14.md` (blob `525c4df279e770b830a66aa46975790d16d0462e`) from `docs/jmt-academy-project-north-star`.
+- Re-read `.jmt/task-capsule.json` (blob `d0b1880bc0f60583f7bc8e48959f67c94c5cb5b8`). EIRS task `EIRS-EVIDENCE-001` is limited to its eight allowed paths; all prohibited application, database, environment and middleware paths remain out of scope. Its acceptance requires live GitHub verification of all nine CI records.
+
+### Fresh PR and exact-head state
+- PR #108: open, draft, unmerged; branch `feat/jmt-eirs-evidence-ledger`; exact head at the start of this session `e4b73deb557c5a35bca4cc86a0f8086075b29eb2`. Its changed paths are exactly the eight capsule-allowed paths. No submitted reviews or inline review threads were returned.
+- Exact-head workflows for PR #108 commit `e4b73deb557c5a35bca4cc86a0f8086075b29eb2`: CI run `48602709951` was in progress; Quality run `48602709961` was pending; LMS Quality run `48602710035` was pending. This head is not yet green. Do not transfer checks from parent commits.
+- PR #107: open, draft, unmerged; exact head `a1010252a64fe373771850957741f4adf8c05798`; its five changed paths match its capsule. Exact-head CI `48128511200`, Quality `48128510994` and LMS Quality `48128510996` all completed successfully. No submitted reviews or inline review threads were returned.
+- PR #109 remains closed/unmerged. No merge, deployment or production action was taken.
+
+### Local checkout attempt and execution status
+- Retried a full-history-capable clone: `git clone --filter=blob:none --no-checkout https://github.com/hk1911369-eng/jmtacademy.git /tmp/jmtacademy-eirs`. It failed with exit code 128: `Could not resolve host: github.com`.
+- No trusted full-history checkout was obtained. No local EIRS command was run. PR #108's `npm test`, lint, typecheck, evidence validator, CLI integration tests and nine-record GitHub API verifier remain unexecuted in this environment. PR #107's `npm test`, `npm run eirs:preflight` and real-Git integration tests also remain unexecuted here.
+- GitHub Actions are separate evidence; the pending/in-progress state above is not a pass. No token was requested or exposed and no external compute was provisioned.
+
+### Exact next action
+1. Obtain an already-authorised, network-enabled, full-history checkout; verify canonical origin, branch and exact HEAD.
+2. On `feat/jmt-eirs-evidence-ledger`, run `npm test`, `npm run lint`, `npm run typecheck`, `npm run eirs:evidence:validate`, CLI integration tests and `npm run eirs:evidence:verify-github` against all nine CI records. Use only an existing read-capable token through `GITHUB_TOKEN` or `GH_TOKEN`; never expose it.
+3. On `feat/jmt-eirs-continuity-mvp`, run `npm test`, `npm run eirs:preflight` and real-Git integration tests from full history.
+4. Preserve exact raw outputs, branch, HEAD and timestamp; investigate failures rather than changing evidence to force a pass.
+
+Keep PRs #107 and #108 draft/unmerged. No merge, deployment, Production/Render/Supabase, database, Auth/RLS/Storage, payment, secrets/environment or student-data operation. EIRS remains developer tooling, not a security boundary, mandatory CI gate, signed attestation or complete recovery system.
