@@ -1118,3 +1118,28 @@ EIRS is developer tooling, not a security boundary, mandatory CI gate, cryptogra
 - Next: poll #108 Quality `48610450202` and LMS Quality `48610450160` to terminal status. Then retry trusted checkout when DNS works; verify canonical origin, branch and exact SHA before running all capsule verification commands and retaining raw outputs.
 - Keep #107/#108 open, draft and unmerged. Preserve exact capsule path boundaries. No application code, Supabase/database/migrations, Auth/RLS/Storage, secrets, Render, payments, Production or student data changes.
 - EIRS is developer tooling, not a security boundary, mandatory CI gate, cryptographic attestation or complete recovery guarantee.
+
+
+### Resume checkpoint — 11 December 2026, exact-head workflow completion
+
+#### Required repository reads and blockers
+- Re-read `main:docs/CURRENT_WORK_STATE.md` (blob `6d64ccfc70e910b0daa806e148595bfb2237b185`). Its primary product task remains Student Today / Personal Academic Command Centre, with owner-controlled authenticated QA as its recorded next action. This requested EIRS continuation remains a separate developer-tooling stream and does not change product priority.
+- `main:docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` again returned GitHub Contents API 404 NOT_FOUND. It remains unavailable; no contents or instructions are inferred.
+- Re-read North Star and benchmark from `docs/jmt-academy-project-north-star` (blobs `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001` and `525c4df279e770b830a66aa46975790d16d0462e`). Re-read PR #107 capsule blob `a14605831bd08156d6f1cfdee747604fad4c4810` and PR #108 capsule blob `d0b1880bc0f60583f7bc8e48959f67c94c5cb5b8`.
+
+#### Live PR state and path-scope verification
+- PR #107 remains open/draft/unmerged at `a1010252a64fe373771850957741f4adf8c05798`, base `da34ecc404e25a0462570682e95838cbfa4446b7`. Its changed paths exactly match its five-path capsule: `.jmt/task-capsule.json`, `docs/templates/JMT_TASK_CAPSULE_TEMPLATE.json`, `package.json`, `scripts/jmt-eirs-preflight.mjs`, `tests/jmt-eirs-preflight.test.mjs`.
+- PR #108 remains open/draft/unmerged at `fc95d43b1622b9962ff55c304a312df3d789582f`, base `da34ecc404e25a0462570682e95838cbfa4446b7`. Its changed paths exactly match its eight-path capsule: `.jmt/evidence-ledger.json`, `.jmt/task-capsule.json`, `docs/JMT_EIRS_EVIDENCE_LEDGER_V1.md`, `docs/templates/JMT_EVIDENCE_RECORD_TEMPLATE.json`, `package.json`, `scripts/jmt-eirs-evidence-ledger.mjs`, `scripts/jmt-eirs-github-evidence.mjs`, `tests/jmt-eirs-evidence-ledger.test.mjs`.
+- PR discussion timeline queries returned zero comments for both PRs. No merge, release, deployment or production action was performed.
+
+#### Exact-head GitHub Actions evidence
+- PR #107 exact head `a1010252a64fe373771850957741f4adf8c05798`: CI `48128511200`, Quality `48128510994`, LMS Quality `48128510996` all completed/success.
+- PR #108 exact head `fc95d43b1622b9962ff55c304a312df3d789582f`: CI `48610796839`, Quality `48610796818`, LMS Quality `48610796855` all completed/success. Job step inspection confirms all listed steps succeeded: dependency install, guardrail/regression tests, ESLint, TypeScript, production build and production dependency audit where included.
+- On prior implementation head `c3a761b524f64e43ce8d1de9f9a4323f253c18a2`, LMS Quality `48610450160` succeeded, CI `48610450141` succeeded, but Quality `48610450202` completed/cancelled. These prior-head results are not transferred to the current handoff head.
+
+#### Trusted checkout and remaining verification
+- Retried `git ls-remote https://github.com/hk1911369-eng/jmtacademy.git HEAD` in the active container; exit code 128, `Could not resolve host: github.com`. No trusted full-history checkout was obtained.
+- No local repository CLI/test execution is claimed. Still outstanding: PR #107 `npm test`, `npm run eirs:preflight` and real-Git integration tests; PR #108 `npm test`, `npm run lint`, `npm run typecheck`, `npm run eirs:evidence:validate`, validate/verify CLI integration tests and `npm run eirs:evidence:verify-github` against all nine active ledger CI records.
+- Next action: retry an already-authorised trusted full-history checkout when DNS works; verify canonical origin, branch and exact SHA; run every command in each capsule on its own branch and preserve raw outputs. Do not substitute GitHub Actions or the earlier 9/9 API metadata cross-check for these local CLI commands.
+
+Keep PRs #107 and #108 open/draft/unmerged and preserve their exact five-/eight-path scopes. No app code, Supabase/database/migrations, Auth/RLS/Storage, environment/secrets, Render, payments, Production or student data changes. EIRS remains developer tooling, not a security boundary, mandatory CI gate, signed/cryptographic attestation or complete recovery guarantee.
