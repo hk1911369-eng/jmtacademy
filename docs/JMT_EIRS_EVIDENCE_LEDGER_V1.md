@@ -160,8 +160,8 @@ The current ChatGPT GitHub connection can read repository files, PRs and workflo
 ### Fresh exact-head repository and workflow evidence
 
 - PR #107 remains open, draft and unmerged; branch `feat/jmt-eirs-continuity-mvp`, exact head `a1010252a64fe373771850957741f4adf8c05798`, base `main`, five changed files. Exact-head workflows remain successful: CI run `48128511200` / job `147697997744`; Quality checks run `48128510994` / job `147698005470`; LMS quality checks run `48128510996` / job `147698033003`. All jobs and every reported step completed with conclusion `success`.
-- PR #108 remains open, draft and unmerged; branch `feat/jmt-eirs-evidence-ledger`, exact current head `b986148b53479eafd6a3189b69c8d322dc55d2a6`, base `main`, eight changed files (1,920 additions, one deletion). The handoff-only commit is now the current PR head.
-- All three workflows triggered by the exact PR #108 head `b986148b53479eafd6a3189b69c8d322dc55d2a6` have now completed successfully:
+- PR #108 remains open, draft and unmerged; branch `feat/jmt-eirs-evidence-ledger`, base `main`, eight changed files. The workflow refresh below verifies preceding head `b986148b53479eafd6a3189b69c8d322dc55d2a6`. This handoff refresh was committed as `f09938da117a94dc344aa606392ef3adcb284b3b`, which advanced the PR head; check runs for the new documentation-only head were not returned at read-back.
+- All three workflows triggered by the exact PR #108 preceding head `b986148b53479eafd6a3189b69c8d322dc55d2a6` have now completed successfully:
   - LMS quality checks run `48540975486`, job `149132738899`.
   - CI run `48540975489`, job `149132738871`.
   - Quality checks run `48540975491`, job `149132737740`.
