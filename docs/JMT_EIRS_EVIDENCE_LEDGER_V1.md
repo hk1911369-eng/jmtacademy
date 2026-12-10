@@ -838,3 +838,15 @@ Keep PRs #107 and #108 open, draft and unmerged. EIRS remains developer tooling,
 - Consequently, no local test or CLI command is claimed as executed. PR #108 still requires `npm test`, `npm run lint`, `npm run typecheck`, `npm run eirs:evidence:validate`, validate/verify CLI integration tests and `npm run eirs:evidence:verify-github` against all nine ledger records. PR #107 still requires `npm test`, `npm run eirs:preflight` and its real-Git integration tests from full history.
 - Next: refresh the three PR #108 exact-head runs until terminal; then obtain an already-authorised network-enabled full-history checkout, verify canonical origin/branch/exact SHA, and run the task-capsule commands with raw outputs preserved. If checkout access remains unavailable, record the blocker and do not substitute GitHub API metadata for local execution.
 - Keep both PRs draft and unmerged. Do not change app code, database, Auth/RLS/Storage, environment, payments, Render, Supabase, Production or student data. EIRS remains developer tooling, not a security boundary, mandatory CI gate, cryptographic attestation or complete recovery guarantee.
+
+
+## Session handoff — 10 December 2026, PR #108 workflow poll
+
+- PR #108 code head `0d3b329e29d1ff2c3de45ba0808a31e2b1b7b24f` workflow refresh:
+  - CI run `48606666919` completed successfully; job `149367394305` and TypeScript, regression tests and ESLint steps all completed successfully.
+  - Quality checks run `48606666892` remains in progress; job `149367426716` has completed dependency installation, guardrail tests, ESLint and TypeScript successfully; production build is still in progress and production dependency audit is pending.
+  - LMS quality checks run `48606666872` remains in progress at job cleanup; ESLint, guardrail tests, TypeScript, production build and production dependency audit all completed successfully; post-checkout cleanup was still running at poll time. No terminal workflow conclusion is claimed yet.
+- The workflow refresh for the new documentation-only handoff commit below returned no runs. Do not transfer the parent code-head results to the new docs-only head.
+- A new `git ls-remote` attempt failed with exit code 128 because this runtime could not resolve `github.com`. No trusted full-history checkout or local CLI execution is available.
+- PR #107 remains open/draft/unmerged with all three exact-head workflows successful. PR #108 remains open/draft/unmerged and its changed files still match its eight-path capsule. The requested resume prompt remains unavailable (404); `CURRENT_WORK_STATE.md` still identifies Student Today as the primary product task.
+- Next: poll PR #108 code-head runs `48606666892` and `48606666872` to terminal status; then obtain an already-authorised full-history checkout and execute the exact capsule commands. Keep both PRs draft/unmerged and do not touch production or application/data resources.
