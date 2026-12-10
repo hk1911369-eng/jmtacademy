@@ -850,3 +850,27 @@ Keep PRs #107 and #108 open, draft and unmerged. EIRS remains developer tooling,
 - A new `git ls-remote` attempt failed with exit code 128 because this runtime could not resolve `github.com`. No trusted full-history checkout or local CLI execution is available.
 - PR #107 remains open/draft/unmerged with all three exact-head workflows successful. PR #108 remains open/draft/unmerged and its changed files still match its eight-path capsule. The requested resume prompt remains unavailable (404); `CURRENT_WORK_STATE.md` still identifies Student Today as the primary product task.
 - Next: poll PR #108 code-head runs `48606666892` and `48606666872` to terminal status; then obtain an already-authorised full-history checkout and execute the exact capsule commands. Keep both PRs draft/unmerged and do not touch production or application/data resources.
+
+
+## Session handoff — 10 December 2026, exact-head refresh
+
+### Mandatory documents
+- Read canonical `main:docs/CURRENT_WORK_STATE.md` (blob `6d64ccfc70e910b0daa806e148595bfb2237b185`). It still identifies Student Today / Personal Academic Command Centre as the active primary product task; EIRS remains separate developer tooling. This explicit owner request authorises continuing the EIRS workstream without changing the primary product priority.
+- `main:docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` returned GitHub Contents API 404. It is unavailable; do not claim to have read or reconstruct it.
+- Re-read North Star (blob `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`) and benchmark standard (blob `525c4df279e770b830a66aa46975790d16d0462e`).
+- Re-read both task capsules and the evidence ledger. PR #107 has exactly five allowed paths and PR #108 exactly eight; current changed-file lists match both capsules. Both PR comment/review timeline queries returned empty arrays.
+
+### Live PRs
+- PR #107: open, draft, unmerged; branch `feat/jmt-eirs-continuity-mvp`; head `a1010252a64fe373771850957741f4adf8c05798`; base `da34ecc404e25a0462570682e95838cbfa4446b7`. Exact-head CI `48128511200`, Quality `48128510994`, LMS Quality `48128510996` all completed successfully.
+- PR #108: open, draft, unmerged; branch `feat/jmt-eirs-evidence-ledger`; live head `ae2db84755990119074e0c9f517eb6861c843cd7`; same base SHA. Note: the PR description contains an older embedded status naming `b00baf0216895da5f049430288eeb9ebd895b4cb`; live PR metadata reports `ae2db847...`, and exact-SHA workflow lookup confirms runs on `ae2db847...`. Do not use the embedded older description as current-head metadata.
+- PR #108 exact-head runs at the latest poll are all in progress:
+  - Quality checks `48606989980`, job `149368608842`: guardrail tests and ESLint passed; TypeScript in progress; build and production audit pending.
+  - CI `48606989947`, job `149368568412`: dependency installation in progress; TypeScript, regression tests and ESLint pending.
+  - LMS Quality `48606989925`, job `149368643209`: ESLint, guardrail tests and TypeScript passed; production build in progress; production dependency audit pending.
+- Older PR #108 runs for `b00baf...` were successful (CI `48549557499`, Quality `48549557468`, LMS Quality `48549557475`), but those results do not replace the in-progress checks on the current head.
+
+### Execution blocker and next action
+- Retried `git ls-remote https://github.com/hk1911369-eng/jmtacademy.git HEAD`; exit code 128, DNS failure: `Could not resolve host: github.com`. No trusted full-history checkout was obtained.
+- Therefore no local `npm test`, lint, typecheck, evidence validator, GitHub API CLI verifier or preflight command is claimed as executed. Preserve this distinction: GitHub Actions checks are not the recorded local CLI run.
+- Next: poll PR #108 runs `48606989980`, `48606989947`, and `48606989925` to terminal conclusions. Then, only with an already-authorised trusted full-history checkout and read-only GitHub token supplied via environment, run the exact capsule commands: PR #108 `npm run eirs:evidence:validate` and `npm run eirs:evidence:verify-github` against all nine CI records; PR #107 `npm test` and `npm run eirs:preflight`. Record raw output, branch, exact SHA and timestamp.
+- Keep PR #107/#108 draft and unmerged. Do not touch application code, database, Auth/RLS/Storage, environment/secrets, payments, Render, Supabase, Production or student data. EIRS remains developer tooling, not a security boundary, mandatory CI gate, signed attestation or complete recovery guarantee.
