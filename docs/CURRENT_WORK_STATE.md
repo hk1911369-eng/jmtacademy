@@ -3616,3 +3616,31 @@ No source code, capsule, ledger record, workflow, PR state, database, deployment
 - **Next single task:** obtain an already-authorised trusted full-history checkout. First action: verify canonical `origin`, branch `feat/jmt-eirs-evidence-ledger`, and exact `HEAD=6793f77cb8be3e200acdc5bf046b8a2c7148dd08`; then run PR #108's tests, lint, typecheck, ledger validation, CLI integration and live GitHub API verifier against all nine records. Only after that, validate PR #107 in its own exact-head checkout. If checkout/network remains unavailable, do not bypass the gate or provision compute without explicit owner approval.
 
 No source code, evidence records, verifier, task capsule, PR state, database, migrations, Auth/RLS/Storage, payment settings, secrets, Render configuration, deployment or student data changed in this session. PRs #107/#108 and PR #73 remain draft/unmerged. Production and Test Supabase remain separate; the old Supabase project remains untouched.
+
+
+## JMT continuation checkpoint — 11 December 2026, 17:07 UTC
+
+### Fresh canonical recovery
+- Re-fetched all three governing documents from `docs/jmt-academy-project-north-star`. Pre-update blobs: CURRENT_WORK_STATE `36556d184272acab69bd4c8e652e442cc17cf949`, North Star `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`, permanent benchmark `525c4df279e770b830a66aa46975790d16d0462e`.
+- Repository search confirms the documentation branch and the EIRS feature branches exist. Branch search returned the first 100 names; a continuation request returned no additional rows, so treat the branch inventory as not independently exhaustive. Main baseline remains `da34ecc404e25a0462570682e95838cbfa4446b7` per the latest recorded handoff/base metadata.
+- The requested `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` remains unavailable (previous exact-path GitHub reads returned 404); do not claim it was recovered.
+
+### EIRS live-state reconciliation
+- PR #108 is open, draft, unmerged and mergeable; live head `6793f77cb8be3e200acdc5bf046b8a2c7148dd08`, base `da34ecc404e25a0462570682e95838cbfa4446b7`, eight changed files. Live exact-head workflows: CI `48614446079`, LMS Quality `48614446092`, Quality `48614446084`; all completed successfully. PR #108 issue comments, submitted reviews and inline review threads: zero each.
+- PR #107 is open, draft, unmerged and mergeable; live head `a1010252a64fe373771850957741f4adf8c05798`, same base, five changed files. Exact-head workflows CI `48128511200`, Quality `48128510994`, LMS Quality `48128510996`; all completed successfully. PR #107 comments, submitted reviews and inline review threads: zero each.
+- PR #108 capsule blob `d0b1880bc0f60583f7bc8e48959f67c94c5cb5b8` now explicitly requires `npm run eirs:evidence:verify-github` against all nine GitHub CI records. Ledger blob `e412c63890b51b2ae85edd60e78871384815924c` parses to nine records, nine unique evidence IDs, all nine `ci-tested`. The previous six-versus-nine acceptance mismatch is therefore fixed in the current capsule; no capsule or ledger change was needed this session.
+- PR #108 description is still stale/inconsistent: an earlier section calls `b00baf0216895da5f049430288eeb9ebd895b4cb` the current head and includes older queued-workflow prose, while live PR metadata identifies `6793f77cb8be3e200acdc5bf046b8a2c7148dd08`. The description should be refreshed after the trusted execution gate, not by guessing test results.
+- PR #108 changed paths are exactly: `.jmt/evidence-ledger.json`, `.jmt/task-capsule.json`, `docs/JMT_EIRS_EVIDENCE_LEDGER_V1.md`, `docs/templates/JMT_EVIDENCE_RECORD_TEMPLATE.json`, `package.json`, `scripts/jmt-eirs-evidence-ledger.mjs`, `scripts/jmt-eirs-github-evidence.mjs`, `tests/jmt-eirs-evidence-ledger.test.mjs`. PR #107 remains limited to its capsule/template/package/preflight script/test paths.
+- PR #64 remains open, draft, unmerged and non-mergeable; it is the documentation handoff carrier, not an application release. PR #73 remains open/draft/unmerged; approved Test migrations `20261126072557` and `20261126073045`, synthetic fixtures and ten FK indexes remain completed and must not be repeated.
+
+### Verification and limitations
+- Existing GitHub Actions exact-head results above are confirmed. They do not prove the dedicated local CLI commands ran. No local tests, lint, typecheck, ledger validation, CLI integration, live `verify-github`, #107 preflight or real-Git integration command was executed in this session.
+- No trusted full-history checkout was obtained. No available connected tool in this session provides an owner-authorised repository shell with verified canonical origin and exact branch/head; do not substitute an unrelated cloud sandbox or synthesize a checkout from partial API fragments.
+- The active PR #108 task capsule requires the nine-record GitHub verifier. PR #107 capsule still requires `npm test`, `npm run eirs:preflight` and real-Git integration tests. PR #108's package scripts include `eirs:evidence:validate`, `eirs:evidence:verify` and `eirs:evidence:verify-github`.
+- No Render deployment refresh was performed in this session; the deployment snapshot in the prior checkpoint remains historical, not a fresh 11 December observation.
+- No code, task capsule, evidence record, PR body, database, migration, Auth/RLS/Storage, payment, secret, Render setting, deployment or student data changed. No PR was merged or marked ready.
+
+### Exact next action
+- **Obtain an already-authorised trusted full-history checkout.** First command in that environment: verify `git remote get-url origin`, `git status --short`, `git branch --show-current`, and `git rev-parse HEAD`; require canonical origin, branch `feat/jmt-eirs-evidence-ledger`, and exact HEAD `6793f77cb8be3e200acdc5bf046b8a2c7148dd08`. Then run PR #108's `npm test`, `npm run lint`, `npm run typecheck`, `npm run eirs:evidence:validate`, CLI integration tests and `npm run eirs:evidence:verify-github` against all nine records, preserving raw outputs. Only after #108 passes, validate PR #107 in its own exact-head checkout. If no authorised checkout exists, stop at this gate; do not provision external compute without explicit owner approval.
+
+PRs #107/#108 remain draft and unmerged. Production/Test boundaries and all owner safety rules remain unchanged.
