@@ -3585,3 +3585,34 @@ No application code, verifier implementation, ledger records, database, deployme
 - The recorded next action is unchanged: obtain an already-authorised trusted full-history checkout and verify origin/branch/exact head; validate PR #108 first (tests, lint, typecheck, evidence validation, CLI integration, GitHub verifier against all nine records); only then validate PR #107 (tests, preflight, real-Git integration and exact five-path diff). If network/checkout remains unavailable, do not bypass this gate or provision external compute without explicit owner approval.
 
 No source code, capsule, ledger record, workflow, PR state, database, deployment, secret, payment, Render setting, Production resource or student data was changed in this session. Only this handoff document is being refreshed. Keep PR #107/#108 draft and unmerged; no deployment or Production/Test mutation. EIRS remains a developer-tooling MVP, not a security boundary, signed attestation, mandatory CI gate or complete recovery system.
+
+
+## JMT continuation checkpoint — 11 December 2026, 16:19 UTC
+
+### Fresh repository recovery
+- Repository metadata: public `hk1911369-eng/jmtacademy`, default branch `main`. The existing documentation branch is `docs/jmt-academy-project-north-star`; the three governing documents were fetched from this branch in this session. Pre-update blob IDs: CURRENT_WORK_STATE `a3cbab0ea7e1c9a1d1e9ef50ab5745d4d7070a55`, North Star `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`, benchmark `525c4df279e770b830a66aa46975790d16d0462e`.
+- `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` still returns 404 on the EIRS evidence branch. It remains unavailable; do not infer or claim to have read it.
+- The documentation branch currently carries continuity through PR #64. Live PR #64 remains open/draft/unmerged and non-mergeable, with head `4d7b2869a9f349b7192b87f2b88a079afa4cc4c1` and base `141d49343d80452c0871cec77fbc02367346e847`. This is a docs carrier, not the app main branch.
+
+### Fresh exact-head PR state
+- PR #108 is open, draft, unmerged and mergeable; branch `feat/jmt-eirs-evidence-ledger`, exact current head `6793f77cb8be3e200acdc5bf046b8a2c7148dd08`, base `da34ecc404e25a0462570682e95838cbfa4446b7`, eight changed files, 117 commits. The live PR body still contains stale older-head prose; the current branch SHA above is authoritative.
+- Exact current-head workflows now exist and all completed successfully: CI `48614446079`, LMS Quality `48614446092`, Quality `48614446084`. All associated jobs and listed steps completed successfully, including regression tests, ESLint, TypeScript, production build and production dependency audit. This is GitHub-hosted CI evidence, not trusted local CLI execution or proof of the live GitHub API verifier against all nine records.
+- PR #108 current issue comments: zero; submitted reviews: zero; inline review threads: zero.
+- PR #107 remains open/draft/unmerged/mergeable, head `a1010252a64fe373771850957741f4adf8c05798`, base `da34ecc404e25a0462570682e95838cbfa4446b7`, five changed files. Exact-head CI `48128511200`, Quality `48128510994`, LMS Quality `48128510996` remain successful.
+- PR #73 remains open/draft/unmerged (offline recording), head `ed7eda05e944c274511e79205fc446faa8153470`, base `0547adbe718271d0f0b15349d6617662e0e49413`. Its hosted Storage lifecycle blocker remains unresolved; do not repeat migrations `20261126072557` or `20261126073045`, fixtures or ten FK indexes.
+- PR #81 remains open/draft/unmerged (Learning Experience OS research), head `0ad17e900f356df45608ebf3c631060029edfbd1`, base `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`.
+- PR #105 remains open/draft/unmerged (assignment deadline audit contract), head `59b412178efce4c03e217df95cc4c98f6538ad23`, base `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`.
+- No PRs were merged or marked ready in this session.
+
+### Deployment state — freshly read from Render
+- QA `jmtacademy-qa-20261116`: live deploy `88daa1381712b0b0e4fc228e17aed9979c0fe5b5`; branch `feat/student-academic-calendar`; auto-deploy off.
+- Primary Production `jmtacademy-web`: live deploy `da34ecc404e25a0462570682e95838cbfa4446b7`; branch `main`; auto-deploy on commit.
+- Legacy Production `jmtacademy`: live deploy `da34ecc404e25a0462570682e95838cbfa4446b7`; branch `main`; auto-deploy when checks pass.
+- Render state was read-only. No deployment or configuration changed. These deployments do not include PR #108.
+
+### Execution blocker and exact next action
+- The EIRS evidence ledger contains nine CI records and the verifier source selects all `ci-tested` records. The current PR #108 exact-head CI is now green, but no trusted local full-history checkout or direct CLI run was obtained in this session.
+- No local `npm test`, lint, typecheck, `npm run eirs:evidence:validate`, CLI integration, `npm run eirs:evidence:verify-github`, `npm run eirs:preflight` or real-Git integration command was executed here.
+- **Next single task:** obtain an already-authorised trusted full-history checkout. First action: verify canonical `origin`, branch `feat/jmt-eirs-evidence-ledger`, and exact `HEAD=6793f77cb8be3e200acdc5bf046b8a2c7148dd08`; then run PR #108's tests, lint, typecheck, ledger validation, CLI integration and live GitHub API verifier against all nine records. Only after that, validate PR #107 in its own exact-head checkout. If checkout/network remains unavailable, do not bypass the gate or provision compute without explicit owner approval.
+
+No source code, evidence records, verifier, task capsule, PR state, database, migrations, Auth/RLS/Storage, payment settings, secrets, Render configuration, deployment or student data changed in this session. PRs #107/#108 and PR #73 remain draft/unmerged. Production and Test Supabase remain separate; the old Supabase project remains untouched.
