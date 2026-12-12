@@ -3668,3 +3668,26 @@ PRs #107/#108 remain draft and unmerged. Production/Test boundaries and all owne
 - **Obtain an already-authorised trusted full-history checkout of PR #108.** First verify canonical origin, clean worktree, branch `feat/jmt-eirs-evidence-ledger` and exact HEAD `6793f77cb8be3e200acdc5bf046b8a2c7148dd08`. Then run and preserve exact outputs for tests, lint, typecheck, ledger validation, CLI integration and `npm run eirs:evidence:verify-github` against all nine records. Only after that, validate PR #107 in its own exact-head checkout. If no authorised checkout exists, stop at this gate; do not substitute the standalone CLI-fix branch or provision external compute without owner approval.
 
 PRs #107/#108 and #73 remain draft/unmerged. Production and Test Supabase boundaries remain unchanged.
+
+
+
+## JMT continuation checkpoint — 12 December 2026, 17:16 Asia/Dhaka
+
+### Fresh live-state verification
+- Recovered the canonical repository (public, default branch `main`) and fetched the governing documents from `docs/jmt-academy-project-north-star`: Current Work State blob `8631ae38001d5987a9498921502e831f59e0c43e`; North Star blob `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`; permanent benchmark blob `525c4df279e770b830a66aa46975790d16d0462e`.
+- Main remains `da34ecc404e25a0462570682e95838cbfa4446b7`. The open-PR inventory shows documentation carrier PR #64 at head `506f9123ee7ab46d56b3a8801792be8134d37aec`, base `141d49343d80452c0871cec77fbc02367346e847`, open/draft/unmerged and non-mergeable. The handoff file was fetched directly from the named documentation branch; do not confuse its blob SHA with a branch commit SHA.
+- Branch search returned 100 branch names and a continuation cursor, so inventory remains incomplete. Relevant named branches include `docs/jmt-academy-project-north-star`, `feat/jmt-eirs-evidence-ledger`, `feat/jmt-eirs-continuity-mvp`, and the Student Today / Learning Experience OS branches.
+- PR #108 remains open/draft/unmerged/mergeable; head `6793f77cb8be3e200acdc5bf046b8a2c7148dd08`, base main `da34ecc404e25a0462570682e95838cbfa4446b7`. Its exact-head CI `48614446079`, LMS Quality `48614446092`, and Quality `48614446084` are all completed/success. PR #107 remains open/draft/unmerged/mergeable; head `a1010252a64fe373771850957741f4adf8c05798`; exact-head CI `48128511200`, Quality `48128510994`, LMS Quality `48128510996` all completed/success.
+- PR #107 and #108 each have zero submitted reviews and zero inline review threads at this read. Current open PR list includes #108, #107, #106, #105, #104, #102, #100, #99, #97, #96, #84, #83, #81, #78, #73, #68, #67, #66, #65 and #64; no PR was merged. The repository's open-PR search returned additional older drafts beyond this active list.
+- PR #108's capsule/ledger correction to nine required evidence records is already present in the live handoff. No evidence supports claiming the dedicated local CLI/API verifier has run. Existing successful GitHub Actions runs are not equivalent to that invocation.
+
+### Execution, deployment and safety
+- No trusted full-history checkout or owner-authorised repository shell is available through the connected tools. No local `npm test`, lint, typecheck, evidence validation, `eirs:evidence:verify-github`, #107 preflight or real-Git integration command was run.
+- No Render deployment refresh, Supabase Test/Production refresh, hosted Storage/Auth test or browser sign-in validation was performed. Prior snapshots remain historical.
+- No application source, capsule, evidence ledger, PR body, database, migration, Auth/RLS/Storage, payment, secret, Render setting, deployment or student data changed. Only this handoff is updated. No PR merge or Production operation occurred.
+- Offline recording migrations `20261126072557` and `20261126073045`, synthetic fixtures and ten FK indexes remain completed; none were repeated.
+
+### Exact next action
+- **Obtain an already-authorised trusted full-history checkout of PR #108.** First verify canonical origin, clean worktree, branch `feat/jmt-eirs-evidence-ledger` and exact HEAD `6793f77cb8be3e200acdc5bf046b8a2c7148dd08`. Then run and preserve outputs for `npm test`, lint, typecheck, evidence validation, CLI integration and `npm run eirs:evidence:verify-github` against all nine records. Only after #108 passes, validate PR #107 in its own exact-head checkout. If no authorised checkout exists, stop at this gate; do not substitute partial API fragments or provision external compute without owner approval.
+
+PRs #107, #108 and #73 remain draft/unmerged. Production and Test boundaries remain unchanged.
