@@ -3644,3 +3644,27 @@ No source code, evidence records, verifier, task capsule, PR state, database, mi
 - **Obtain an already-authorised trusted full-history checkout.** First command in that environment: verify `git remote get-url origin`, `git status --short`, `git branch --show-current`, and `git rev-parse HEAD`; require canonical origin, branch `feat/jmt-eirs-evidence-ledger`, and exact HEAD `6793f77cb8be3e200acdc5bf046b8a2c7148dd08`. Then run PR #108's `npm test`, `npm run lint`, `npm run typecheck`, `npm run eirs:evidence:validate`, CLI integration tests and `npm run eirs:evidence:verify-github` against all nine records, preserving raw outputs. Only after #108 passes, validate PR #107 in its own exact-head checkout. If no authorised checkout exists, stop at this gate; do not provision external compute without explicit owner approval.
 
 PRs #107/#108 remain draft and unmerged. Production/Test boundaries and all owner safety rules remain unchanged.
+
+
+
+## JMT continuation checkpoint — 12 December 2026, 16:42 UTC
+
+### Fresh recovery and discrepancy reconciliation
+- Recovered the canonical repository and fetched the three governing documents from `docs/jmt-academy-project-north-star`. Current Work State blob before this update: `aaded4982c983cda20ed29a04cdfd34f5b329278`; North Star blob: `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`; benchmark blob: `525c4df279e770b830a66aa46975790d16d0462e`.
+- Live branch refs: `main=da34ecc404e25a0462570682e95838cbfa4446b7`; documentation branch tip `2fcf8747d24f06e4e0587a58535739d9409cdbb2`; EIRS #108 branch `6793f77cb8be3e200acdc5bf046b8a2c7148dd08`; EIRS #107 branch `a1010252a64fe373771850957741f4adf8c05798`; LEO first-pass branch `8abc8193c726b34518134f4e8cc71847c30a3c38`.
+- The handoff's 11 December checkpoint remains accurate for PR #108 current head and its three exact-head runs. The live PR description contains stale older-head claims (including queued-run wording); live PR metadata and run records are authoritative.
+- Current open PR inventory confirms #108, #107, #106, #105, #104, #102, #100, #99, #97, #96, #84, #83, #81, #78, #73, #68, #67, #66, #65, #64 and older drafts remain open; no merge was performed. PR #108 is open/draft/unmerged, head `6793f77cb8be3e200acdc5bf046b8a2c7148dd08`, base `da34ecc404e25a0462570682e95838cbfa4446b7`, eight changed files. Its current exact-head runs: CI `48614446079`, LMS Quality `48614446092`, Quality `48614446084`, all completed successfully. PR #108 discussion comments: zero.
+- A newer standalone branch `ci/validate-eirs-cli-fix-56a0b8c` exists at `56a0b8cd982445b9d0f77cf6ec323a6ebd1cdc2b`, adding one CLI-dispatch regression test to `tests/jmt-eirs-evidence-ledger.test.mjs`. Six workflow runs are recorded for this commit (two runs each for CI, Quality and LMS Quality), all completed successfully. This branch is not in the current open-PR inventory, is not PR #108's head, and therefore does not satisfy PR #108's trusted exact-head checkout/CLI execution gate. Do not assume this isolated test ran the full nine-record live verifier.
+- PR #107 remains open/draft/unmerged at `a1010252a64fe373771850957741f4adf8c05798`; its three recorded exact-head checks remain successful. PR #73 remains open/draft/unmerged; do not repeat its approved Test migrations, fixtures or ten indexes.
+
+### Current blockers and limits
+- No owner-authorised trusted full-history shell/checkout is exposed by the connected tools in this session. The dedicated local test/lint/typecheck/ledger validation/live GitHub verifier and PR #107 preflight were not run here.
+- The repository's main SHA and PR #108 exact-head SHA were verified through GitHub metadata. The documentation branch tip is `2fcf8747d24f06e4e0587a58535739d9409cdbb2`; the Current Work State file itself is fetched by blob SHA `aaded4982c983cda20ed29a04cdfd34f5b329278`. Keep the file blob and branch tip distinct when reporting.
+- Render, Supabase hosted Storage and Auth sessions were not re-read in this session. Prior deployment and Storage snapshots remain historical, not a fresh 12 December verification.
+- No source, evidence ledger, capsule, verifier, PR body, database, migration, Auth/RLS/Storage, payments, secrets, deployment, Render setting or student data changed. Only this handoff is being updated.
+- GitHub's own documentation distinguishes workflow runs, jobs and individual steps; green workflow metadata is not a substitute for executing the dedicated verifier locally. References: https://docs.github.com/en/rest/actions/workflow-runs and https://docs.github.com/en/actions/how-tos/monitor-workflows/use-workflow-run-logs.
+
+### Exact next action
+- **Obtain an already-authorised trusted full-history checkout of PR #108.** First verify canonical origin, clean worktree, branch `feat/jmt-eirs-evidence-ledger` and exact HEAD `6793f77cb8be3e200acdc5bf046b8a2c7148dd08`. Then run and preserve exact outputs for tests, lint, typecheck, ledger validation, CLI integration and `npm run eirs:evidence:verify-github` against all nine records. Only after that, validate PR #107 in its own exact-head checkout. If no authorised checkout exists, stop at this gate; do not substitute the standalone CLI-fix branch or provision external compute without owner approval.
+
+PRs #107/#108 and #73 remain draft/unmerged. Production and Test Supabase boundaries remain unchanged.
