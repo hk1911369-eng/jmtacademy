@@ -3724,3 +3724,13 @@ PRs #107, #108 and #73 remain draft/unmerged. Production and Test boundaries rem
 - After the EIRS gate, return to the primary JMT Learning Experience OS: reconcile the Student Today implementation/spec/reliability PRs and the first-pass branch against North Star acceptance criteria. Do not let developer tooling displace the student-facing product priority.
 
 PRs #107/#108/#73 and the Learning Experience OS PRs remain unmerged. Production/Test boundaries and all owner approval requirements remain unchanged.
+
+
+
+### 13 December deployment addendum — read-only Render verification
+- Recovered the Render workspace through both linked account selectors; both resolved to the same workspace `tea-dbn7i7lbedkc73fshc40`.
+- Read the three current service configurations and latest deployment pages:
+  - QA `jmtacademy-qa-20261116` (`srv-dbt15jt6e07s73b50l50`): branch `feat/student-academic-calendar`, auto-deploy off, free plan; latest live deploy `88daa1381712b0b0e4fc228e17aed9979c0fe5b5` from 23 November. It is not a preview of the EIRS PR.
+  - Primary Production `jmtacademy-web` (`srv-dbs2jbm7bikc73ee5c10`): branch `main`, auto-deploy on commit, free plan; latest live deploy `da34ecc404e25a0462570682e95838cbfa4446b7`, deployment `dep-dcbsonlg1s2s73eb6jcg`, finished 8 December 2026.
+  - Legacy Production `jmtacademy` / slug `sanjay-kumar-chemistry-lms` (`srv-dbn8v2hsrm7s738nntrg`): branch `main`, auto-deploy after checks pass, free plan; latest live deploy `da34ecc404e25a0462570682e95838cbfa4446b7`, deployment `dep-dcbspioae00c73bbqd5g`, finished 8 December 2026.
+- Read-only inspection only; no deployment, environment variable, service configuration or resource was changed. These deployed SHAs match current main; neither includes PR #108.
