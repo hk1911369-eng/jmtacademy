@@ -3691,3 +3691,36 @@ PRs #107/#108 and #73 remain draft/unmerged. Production and Test Supabase bounda
 - **Obtain an already-authorised trusted full-history checkout of PR #108.** First verify canonical origin, clean worktree, branch `feat/jmt-eirs-evidence-ledger` and exact HEAD `6793f77cb8be3e200acdc5bf046b8a2c7148dd08`. Then run and preserve outputs for `npm test`, lint, typecheck, evidence validation, CLI integration and `npm run eirs:evidence:verify-github` against all nine records. Only after #108 passes, validate PR #107 in its own exact-head checkout. If no authorised checkout exists, stop at this gate; do not substitute partial API fragments or provision external compute without owner approval.
 
 PRs #107, #108 and #73 remain draft/unmerged. Production and Test boundaries remain unchanged.
+
+
+
+## JMT continuation checkpoint — 13 December 2026, 16:41 Asia/Dhaka
+
+### Fresh recovery and current repository evidence
+- Fetched all three governing documents from `docs/jmt-academy-project-north-star`. Before this update, CURRENT_WORK_STATE blob was `025fee253df0c58009eb399f0028ffdce63e33c6`; North Star blob `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`; benchmark blob `525c4df279e770b830a66aa46975790d16d0462e`.
+- The handoff's latest recorded checkpoint was 12 December. Live main remains `da34ecc404e25a0462570682e95838cbfa4446b7`. The documentation file is a blob reference; do not conflate it with the documentation branch commit SHA.
+- Branch search returned 100 names with a continuation cursor. It confirms the documentation branch, `feat/jmt-eirs-evidence-ledger`, `feat/jmt-eirs-continuity-mvp`, `feat/jmt-learning-experience-os-first-pass`, Student Today branches and `ci/validate-eirs-cli-fix-56a0b8c`; the branch inventory is not exhaustive.
+- Open PR search shows PR #108 (EIRS evidence ledger), #107 (continuity preflight), #81 (Learning Experience OS research), #73 (offline recording), plus multiple Student Today reliability/spec/feature PRs (#84, #105, #106, #104, #102, #100, #99, #97, #96, etc.). No PR was merged in this session.
+- PR #108 fetched live: open, draft, unmerged, mergeable; branch `feat/jmt-eirs-evidence-ledger`, head `6793f77cb8be3e200acdc5bf046b8a2c7148dd08`, base main `da34ecc404e25a0462570682e95838cbfa4446b7`, 117 commits, eight changed files. Current PR discussion comments, submitted reviews and inline review threads: zero each. PR #107 remains open/draft/unmerged; its comments, reviews and threads: zero each.
+- PR #108 exact-head workflows freshly queried: CI `48614446079`, LMS Quality `48614446092`, Quality `48614446084`; all completed successfully on head `6793f77cb8be3e200acdc5bf046b8a2c7148dd08`. These are fresh GitHub-hosted workflow records, not local command execution.
+
+### Nine-record ledger: fresh partial live API cross-check
+- Re-fetched `.jmt/evidence-ledger.json` from `feat/jmt-eirs-evidence-ledger`, blob `e412c63890b51b2ae85edd60e78871384815924c`. Parsed count: nine total records, all nine classed `ci-tested`.
+- Queried GitHub's commit workflow-run listing for every distinct ledger SHA and the workflow-job listing for each of the nine recorded run IDs.
+- All nine referenced workflow runs were found and completed successfully. All nine recorded job IDs were found in the corresponding run, with matching job names, completed status and successful conclusion. The recorded workflow IDs also matched the fetched run metadata.
+- The nine records refer to three commit groups: PR #107 head `a1010252a64fe373771850957741f4adf8c05798` (3 records); PR #108 earlier branch commit `cb81afa008d2491af763c317f318ced5c5da8b70` (3 records); and CLI-fix commit `56a0b8cd982445b9d0f77cf6ec323a6ebd1cdc2b` (3 records). The latter is not the current PR #108 head; the current PR #108 head has its own three successful workflows listed above.
+- This is a **partial connector-level metadata cross-check**, not execution of `npm run eirs:evidence:verify-github`. The available workflow-run/job response did not expose enough raw fields to independently confirm every verifier condition: check-run API object identity/URL/app/check-suite, PR association, exact run-attempt/branch/head fields, completion timestamp equality and all pagination behavior. Do not claim nine of nine full verifier records passed.
+- The source implementation was inspected. It deliberately allows a later PR head while requiring each historical workflow run and check-run to match its recorded exact SHA and PR/branch association. Its test suite contains a nine-record fixture test, but that fixture test is not live API verification.
+- PR #108 body still contains stale older-head/queued-run statements (including a 10 December section). Do not rewrite the body or claim current checks from stale prose; refresh only after the trusted execution gate and evidence are complete.
+
+### Tests, deployment and safety
+- No trusted full-history local checkout or owner-authorised repository shell is available in this run. No local `npm test`, lint, typecheck, `eirs:evidence:validate`, CLI integration or live `eirs:evidence:verify-github` command was executed. PR #107 `eirs:evidence:preflight` was not run.
+- Render, Supabase Auth/Storage, Test project upload limit and hosted Storage lifecycle were not freshly inspected. Previous deployment/Storage snapshots remain historical. No Production or Test database operation occurred.
+- No application source, task capsule, evidence ledger, PR description, migration, fixture, Auth/RLS/Storage object, payment configuration, secret, Render setting, deployment or student data changed. Only this handoff is being updated.
+- Existing offline recording migrations `20261126072557` and `20261126073045`, synthetic fixtures and ten FK indexes remain completed and were not repeated. PR #73 remains draft/unmerged.
+
+### Exact next action
+- **Obtain an already-authorised trusted full-history checkout of PR #108.** First verify canonical origin, clean worktree, branch `feat/jmt-eirs-evidence-ledger` and exact HEAD `6793f77cb8be3e200acdc5bf046b8a2c7148dd08`. Then run and preserve exact outputs for `npm test`, lint, typecheck, `npm run eirs:evidence:validate`, CLI integration and `npm run eirs:evidence:verify-github` against all nine records. Only after #108 passes, validate PR #107 in its own exact-head checkout. If no authorised checkout is available, stop at this gate; do not substitute connector metadata fragments for the full verifier, or provision external compute without explicit owner approval.
+- After the EIRS gate, return to the primary JMT Learning Experience OS: reconcile the Student Today implementation/spec/reliability PRs and the first-pass branch against North Star acceptance criteria. Do not let developer tooling displace the student-facing product priority.
+
+PRs #107/#108/#73 and the Learning Experience OS PRs remain unmerged. Production/Test boundaries and all owner approval requirements remain unchanged.
