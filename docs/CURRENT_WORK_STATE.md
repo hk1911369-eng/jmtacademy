@@ -3734,3 +3734,28 @@ PRs #107/#108/#73 and the Learning Experience OS PRs remain unmerged. Production
   - Primary Production `jmtacademy-web` (`srv-dbs2jbm7bikc73ee5c10`): branch `main`, auto-deploy on commit, free plan; latest live deploy `da34ecc404e25a0462570682e95838cbfa4446b7`, deployment `dep-dcbsonlg1s2s73eb6jcg`, finished 8 December 2026.
   - Legacy Production `jmtacademy` / slug `sanjay-kumar-chemistry-lms` (`srv-dbn8v2hsrm7s738nntrg`): branch `main`, auto-deploy after checks pass, free plan; latest live deploy `da34ecc404e25a0462570682e95838cbfa4446b7`, deployment `dep-dcbspioae00c73bbqd5g`, finished 8 December 2026.
 - Read-only inspection only; no deployment, environment variable, service configuration or resource was changed. These deployed SHAs match current main; neither includes PR #108.
+
+
+## JMT continuation checkpoint — 13 December 2026, 17:08 Asia/Dhaka
+
+### Fresh live-state recovery
+- Re-fetched the canonical handoff from `docs/jmt-academy-project-north-star`; pre-update blob `865514986a1740928edd18a8e1bd5f163006f8e5`. Re-fetched North Star blob `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001` and permanent benchmark blob `525c4df279e770b830a66aa46975790d16d0462e`. Repository is public, default branch `main`; repository metadata confirms canonical owner/name and repository identity.
+- The handoff's latest pre-run checkpoint is 13 December 16:41 Asia/Dhaka. It records the read-only Render inspection from 16:41: QA service branch `feat/student-academic-calendar`, latest live deploy `88daa1381712b0b0e4fc228e17aed9979c0fe5b5`; both Production services live on main `da34ecc404e25a0462570682e95838cbfa4446b7`. These are handoff-recorded observations from earlier today, not a new Render query in this run.
+- Branch search independently returned the canonical docs branch, EIRS evidence-ledger branch and the known product branches, but the branch endpoint returned a continuation cursor. Full branch inventory is not claimed.
+
+### EIRS PR #108 live verification
+- PR #108 remains open/draft/unmerged/mergeable; branch `feat/jmt-eirs-evidence-ledger`, exact current head `6793f77cb8be3e200acdc5bf046b8a2c7148dd08`, base main `da34ecc404e25a0462570682e95838cbfa4446b7`, 117 commits and eight changed files. Exact changed paths: `.jmt/evidence-ledger.json`, `.jmt/task-capsule.json`, `docs/JMT_EIRS_EVIDENCE_LEDGER_V1.md`, `docs/templates/JMT_EVIDENCE_RECORD_TEMPLATE.json`, `package.json`, `scripts/jmt-eirs-evidence-ledger.mjs`, `scripts/jmt-eirs-github-evidence.mjs`, `tests/jmt-eirs-evidence-ledger.test.mjs`.
+- Fresh exact-head workflow query for `6793f77cb8be3e200acdc5bf046b8a2c7148dd08`: CI `48614446079`, LMS Quality `48614446092`, Quality `48614446084`; all completed successfully. PR discussion comments: 0; submitted reviews: 0; inline review threads: 0.
+- Re-fetched active ledger blob `e412c63890b51b2ae85edd60e78871384815924c`: nine records. Re-fetched capsule blob `d0b1880bc0f60583f7bc8e48959f67c94c5cb5b8`: its verification list explicitly requires all nine records through `npm run eirs:evidence:verify-github`. The nine-record requirement is aligned; no capsule/ledger edit is needed.
+- The prior checkpoint's nine-record connector metadata cross-check remains partial only. No local dedicated CLI verifier was executed in this run. Existing successful workflows do not establish that command's end-to-end behavior.
+- PR #107 remains open/draft/unmerged/mergeable at `a1010252a64fe373771850957741f4adf8c05798` per the latest canonical handoff; its dedicated `npm run eirs:preflight` remains unexecuted. PR #73 remains open/draft/unmerged; its already-approved Test migrations, fixtures and ten indexes were not repeated.
+
+### Tests, execution and safety
+- GitHub-hosted exact-head workflows were read; no new workflow was triggered. No trusted full-history checkout or owner-authorised repository shell is available through the connected GitHub actions in this run. No `npm test`, lint, typecheck, evidence validation, live nine-record CLI verification, #107 preflight or real-Git integration test was run.
+- Render deployment metadata was not re-queried in this run; the 16:41 handoff addendum is the latest same-day recorded read-only evidence. Supabase Test/Production, hosted Auth and Storage were not refreshed or operated.
+- No application source, task capsule, evidence ledger, PR description, database, migration, fixture, Auth/RLS/Storage object, payment configuration, secret, Render setting, deployment or student data changed. No PR was merged or marked ready. No external compute was provisioned. Production and Test remain strictly separated.
+
+### Exact next action
+- **Obtain an already-authorised trusted full-history checkout of PR #108.** First verify canonical origin, clean worktree, branch `feat/jmt-eirs-evidence-ledger` and exact HEAD `6793f77cb8be3e200acdc5bf046b8a2c7148dd08`. Then run and preserve exact outputs for `npm test`, lint, typecheck, `npm run eirs:evidence:validate`, CLI integration tests and `npm run eirs:evidence:verify-github` against all nine records. Only after #108 passes, validate PR #107 in its own exact-head checkout. Do not provision external compute without explicit owner approval.
+
+PRs #107/#108/#73 remain draft and unmerged. After this EIRS reliability gate, return to the primary JMT Learning Experience OS priorities; do not treat developer tooling as completion of the student-facing product.
