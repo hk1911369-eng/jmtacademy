@@ -3759,3 +3759,30 @@ PRs #107/#108/#73 and the Learning Experience OS PRs remain unmerged. Production
 - **Obtain an already-authorised trusted full-history checkout of PR #108.** First verify canonical origin, clean worktree, branch `feat/jmt-eirs-evidence-ledger` and exact HEAD `6793f77cb8be3e200acdc5bf046b8a2c7148dd08`. Then run and preserve exact outputs for `npm test`, lint, typecheck, `npm run eirs:evidence:validate`, CLI integration tests and `npm run eirs:evidence:verify-github` against all nine records. Only after #108 passes, validate PR #107 in its own exact-head checkout. Do not provision external compute without explicit owner approval.
 
 PRs #107/#108/#73 remain draft and unmerged. After this EIRS reliability gate, return to the primary JMT Learning Experience OS priorities; do not treat developer tooling as completion of the student-facing product.
+
+
+
+## JMT continuation checkpoint — 14 December 2026, 16:54 Asia/Dhaka
+
+### Fresh recovery
+- Re-fetched the three governing documents from `docs/jmt-academy-project-north-star`. Pre-update Current Work State blob: `5b16fc5d00a8ee5f1a53007e216205e00e0fa212`; North Star blob remains `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`; benchmark blob remains `525c4df279e770b830a66aa46975790d16d0462e`.
+- GitHub recent-commit search still reports `main=da34ecc404e25a0462570682e95838cbfa4446b7` (8 December 2026). Branch search returned 100 names and a continuation cursor; querying the second page returned no additional branches. Relevant EIRS, docs, Learning Experience OS and Student Today branches remain present.
+- The handoff's prior exact next action remains unchanged: obtain an already-authorised trusted full-history checkout of PR #108 and execute the capsule's exact validation commands. No authorised shell or checkout was exposed in this run.
+
+### EIRS source and workflow inspection
+- Re-fetched PR #108 branch files: `package.json` blob `fe4aa15b786cc54fb50bf94171eb6f3e8f4de263`; verifier `scripts/jmt-eirs-evidence-ledger.mjs` blob `3b3bffbb6a11d0be70a078c20717e7dfe2df172d`; GitHub API verifier `scripts/jmt-eirs-github-evidence.mjs` blob `ee784363ff535e07edb746ba947fba300e47e58d`; task capsule `.jmt/task-capsule.json` blob `d0b1880bc0f60583f7bc8e48959f67c94c5cb5b8`; ledger `.jmt/evidence-ledger.json` blob `e412c63890b51b2ae85edd60e78871384815924c`.
+- Capsule still requires `npm test`, lint, typecheck, `npm run eirs:evidence:validate`, CLI integration coverage and `npm run eirs:evidence:verify-github` against all nine CI records. No capsule or ledger change is warranted from source inspection alone.
+- Inspected the verifier's live API checks: it validates canonical repository, exact run/head SHA/branch/workflow/attempt, pull-request association, job ID/name/URL/attempt/conclusion/timestamp, check-run ID/URL/name/SHA/conclusion/check-suite/GitHub Actions app/PR association/timestamp, and paginates run jobs/check-runs with URL-origin/path guards and loop/page caps. This is source inspection, not proof that the code executes correctly.
+- Freshly fetched the three recorded PR #108 exact-head workflow runs for commit `6793f77cb8be3e200acdc5bf046b8a2c7148dd08`: CI `48614446079`, LMS Quality `48614446092`, Quality `48614446084`. All three runs are completed/success. Their jobs and individual steps were fetched: TypeScript, regression tests, ESLint, guardrail tests, production build and production dependency audit steps all completed successfully where defined. These are GitHub-hosted workflow results, not local execution of the EIRS CLI verifier.
+- PR #108 submitted reviews and inline review threads were freshly queried: zero each. PR #107 submitted reviews and inline review threads: zero each. The available issue/PR search endpoint returned an empty result set for this repository query, so no fresh exhaustive PR inventory or PR discussion-comment count is claimed in this checkpoint. Existing PR state in the prior handoff remains the latest available metadata, not reasserted as a fresh full PR read.
+
+### Execution, deployment and safety
+- No trusted full-history checkout, owner-authorised repository shell or local command execution was available. No `npm test`, lint, typecheck, evidence validator, CLI integration test, live nine-record CLI verifier, or PR #107 preflight was run.
+- No fresh Render deployment or Supabase Auth/Storage/Production/Test inspection was performed. 13 December Render observations remain the latest recorded deployment evidence, not a 14 December refresh.
+- No code, ledger, capsule, PR body, database, migration, fixture, Auth/RLS/Storage object, payment setting, secret, Render setting, deployment or student data changed. No PR was merged, marked ready or deployed. No external compute was provisioned.
+- Offline recording migrations `20261126072557` and `20261126073045`, synthetic fixtures and ten FK indexes remain completed and were not repeated. PR #73 remains draft pending real hosted Storage evidence.
+
+### Exact next action
+- **Obtain an already-authorised trusted full-history checkout of PR #108.** First verify canonical origin, clean worktree, branch `feat/jmt-eirs-evidence-ledger`, and exact HEAD `6793f77cb8be3e200acdc5bf046b8a2c7148dd08`. Then run and preserve exact outputs for `npm test`, `npm run lint`, `npm run typecheck`, `npm run eirs:evidence:validate`, CLI integration tests and `npm run eirs:evidence:verify-github` against all nine records. Only after #108 passes, validate PR #107 in its own exact-head checkout. Do not provision external compute without explicit owner approval.
+
+Keep PRs #107/#108/#73 and the Learning Experience OS PRs draft/unmerged. After this bounded EIRS reliability gate, return to the primary student-facing Learning Experience OS work; EIRS is developer tooling, not product completion.
