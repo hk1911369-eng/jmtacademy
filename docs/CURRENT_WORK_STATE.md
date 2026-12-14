@@ -3786,3 +3786,39 @@ PRs #107/#108/#73 remain draft and unmerged. After this EIRS reliability gate, r
 - **Obtain an already-authorised trusted full-history checkout of PR #108.** First verify canonical origin, clean worktree, branch `feat/jmt-eirs-evidence-ledger`, and exact HEAD `6793f77cb8be3e200acdc5bf046b8a2c7148dd08`. Then run and preserve exact outputs for `npm test`, `npm run lint`, `npm run typecheck`, `npm run eirs:evidence:validate`, CLI integration tests and `npm run eirs:evidence:verify-github` against all nine records. Only after #108 passes, validate PR #107 in its own exact-head checkout. Do not provision external compute without explicit owner approval.
 
 Keep PRs #107/#108/#73 and the Learning Experience OS PRs draft/unmerged. After this bounded EIRS reliability gate, return to the primary student-facing Learning Experience OS work; EIRS is developer tooling, not product completion.
+
+
+## JMT continuation checkpoint — 14 December 2026, 17:39 Asia/Dhaka
+
+### Fresh live recovery
+- Re-fetched all three governing documents from `docs/jmt-academy-project-north-star`. Pre-update handoff blob: `608d6dac905bd1970bc5b2eee339b38f1b05ea47`; North Star blob: `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`; benchmark blob: `525c4df279e770b830a66aa46975790d16d0462e`.
+- Current Work State's top-level Last updated label remains 9 December, but the body contains a 14 December 16:54 checkpoint. This new checkpoint supersedes the earlier snapshot.
+- Branch search returned 100 branches plus cursor; second-page query returned no additional branches. The visible inventory includes main, canonical docs branch, both EIRS branches, offline recording, Learning Experience OS, Student Today and supporting QA/security branches. No claim about deleted/archived branches beyond the endpoint response.
+- `main` remains `da34ecc404e25a0462570682e95838cbfa4446b7` per the latest handoff; this run did not fetch a new main commit object.
+
+### PR #108 live state — EIRS evidence ledger
+- Fresh PR read: open, draft, unmerged, mergeable; branch `feat/jmt-eirs-evidence-ledger`; exact head `6793f77cb8be3e200acdc5bf046b8a2c7148dd08`; base main `da34ecc404e25a0462570682e95838cbfa4446b7`; 117 commits, 8 changed files.
+- Fresh exact changed paths: `.jmt/evidence-ledger.json`, `.jmt/task-capsule.json`, `docs/JMT_EIRS_EVIDENCE_LEDGER_V1.md`, `docs/templates/JMT_EVIDENCE_RECORD_TEMPLATE.json`, `package.json`, `scripts/jmt-eirs-evidence-ledger.mjs`, `scripts/jmt-eirs-github-evidence.mjs`, `tests/jmt-eirs-evidence-ledger.test.mjs`.
+- Fresh exact-head workflow query: CI `48614446079`, LMS Quality `48614446092`, Quality `48614446084`; all completed successfully.
+- Submitted reviews: 0; inline review threads: 0; PR discussion comments returned as empty by the PR fetch.
+- PR description is stale: it still labels 10 December and names `b00baf0216895da5f049430288eeb9ebd895b4cb` as the current head, even though live PR metadata identifies `6793f77cb8be3e200acdc5bf046b8a2c7148dd08`. Do not transfer historical queued/success claims from older heads. Refresh the description only after fresh validation evidence exists; no PR body edit was made.
+- The latest handoff reports nine unique CI ledger records and a nine-record capsule. That state is supported by the previously read exact ledger/capsule blobs; this run did not re-edit them.
+
+### PR #107 live state — continuity preflight
+- Fresh PR read: open, draft, unmerged, mergeable; branch `feat/jmt-eirs-continuity-mvp`; head `a1010252a64fe373771850957741f4adf8c05798`; base main `da34ecc404e25a0462570682e95838cbfa4446b7`; 25 commits, 5 changed files.
+- Exact changed paths: `.jmt/task-capsule.json`, `docs/templates/JMT_TASK_CAPSULE_TEMPLATE.json`, `package.json`, `scripts/jmt-eirs-preflight.mjs`, `tests/jmt-eirs-preflight.test.mjs`.
+- Exact-head workflows: CI `48128511200`, Quality `48128510994`, LMS Quality `48128510996`; all completed successfully.
+- Submitted reviews: 0; inline review threads: 0; PR discussion comments returned as empty by the PR fetch.
+- The capsule's `npm run eirs:preflight` and dedicated local integration run remain unexecuted in a trusted full-history checkout.
+
+### Verification and limitations
+- GitHub-hosted exact-head workflow runs for #107 and #108 were freshly re-read and all six are successful. These are CI results, not proof that the separate live nine-record API CLI verifier or #107 local preflight command was executed.
+- No local `npm test`, lint, typecheck, evidence-ledger validator, live `eirs:evidence:verify-github`, `eirs:preflight`, or local real-Git integration suite was run; no trusted repository shell/full-history checkout was available.
+- No Render workspace was selected because the connector's workspace selection requires owner confirmation. Therefore no fresh Render deployment metadata is claimed. No fresh Supabase/Auth/Storage state was read.
+- No source code, capsule, evidence ledger, PR description, database, migration, fixture, Auth/RLS/Storage object, payment configuration, secret, Render setting, deployment or student data changed. No PR was merged or marked ready; no external compute was provisioned.
+- Offline-recording migrations `20261126072557` and `20261126073045`, synthetic fixtures and ten FK indexes were not repeated. PR #73 remains draft pending hosted Storage evidence. Production and Test boundaries remain untouched.
+
+### Exact next action
+- **Obtain an already-authorised trusted full-history checkout of PR #108.** First verify canonical origin, clean worktree, branch `feat/jmt-eirs-evidence-ledger` and exact HEAD `6793f77cb8be3e200acdc5bf046b8a2c7148dd08`. Then run `npm test`, `npm run lint`, `npm run typecheck`, `npm run eirs:evidence:validate`, CLI integration tests and `npm run eirs:evidence:verify-github` against all nine records, preserving exact outputs. Only after #108 passes should PR #107 be checked out separately for `npm test` and `npm run eirs:preflight`. Do not provision external compute without explicit owner approval.
+
+Keep PRs #107/#108/#73 and the Learning Experience OS work draft/unmerged. After the EIRS reliability gate, return to the primary student-facing Learning Experience OS; developer tooling is not product completion.
