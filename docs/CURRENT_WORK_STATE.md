@@ -3822,3 +3822,37 @@ Keep PRs #107/#108/#73 and the Learning Experience OS PRs draft/unmerged. After 
 - **Obtain an already-authorised trusted full-history checkout of PR #108.** First verify canonical origin, clean worktree, branch `feat/jmt-eirs-evidence-ledger` and exact HEAD `6793f77cb8be3e200acdc5bf046b8a2c7148dd08`. Then run `npm test`, `npm run lint`, `npm run typecheck`, `npm run eirs:evidence:validate`, CLI integration tests and `npm run eirs:evidence:verify-github` against all nine records, preserving exact outputs. Only after #108 passes should PR #107 be checked out separately for `npm test` and `npm run eirs:preflight`. Do not provision external compute without explicit owner approval.
 
 Keep PRs #107/#108/#73 and the Learning Experience OS work draft/unmerged. After the EIRS reliability gate, return to the primary student-facing Learning Experience OS; developer tooling is not product completion.
+
+
+## JMT continuation checkpoint — 15 December 2026, 16:21 Asia/Dhaka
+
+### Fresh repository recovery
+- Re-fetched all three governing documents from `docs/jmt-academy-project-north-star`. Pre-update handoff blob: `735a0f85485fe6d0603da7318b884efe2c44aa88`; North Star blob: `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`; benchmark blob: `525c4df279e770b830a66aa46975790d16d0462e`.
+- Confirmed default `main` at `da34ecc404e25a0462570682e95838cbfa4446b7`, commit dated 2026-12-08T09:22:36Z; no newer main commit appeared in the recent-commit response.
+- Documentation branch head at recovery: `00dea04dc89d3ee07acbc37768c849de8fea0de1`.
+- Branch endpoint returned 100 branch names. Relevant visible branches include canonical docs, EIRS, Student Today, Learning Experience OS, and Storage/offline branches. This is the returned page, not a claim that all repository branches were exhaustively inspected.
+
+### Current pull-request state
+- Open-PR inventory returned 31 PRs. Key active PRs: #108 EIRS evidence ledger, #107 EIRS preflight, #73 offline recording entitlements, #81 Learning Experience OS benchmark research, #65 Learning Experience OS identity/copy, #66 Student Today next action, #67 resume/playback, #68 calendar, #84 resume fail-closed, #97 dashboard fail-closed, #99 resource-preview recovery, #100 deterministic next-action tie breaking, #102 Student Today product spec, #104 assignment deadline RLS tests, #105 assignment deadline audit contract. These returned entries are open/draft.
+- PR #108 remains open/draft/unmerged, 8 changed files, 117 commits, mergeable; exact head remains `6793f77cb8be3e200acdc5bf046b8a2c7148dd08`. PR fetch returned an empty discussion-comment list. PR #107 remains open/draft/unmerged, 5 changed files; its PR fetch also returned an empty discussion-comment list. This is not a substitute for separately counting submitted reviews or inline threads.
+- PR #108 exact-head workflow runs were freshly fetched: CI `48614446079`, LMS Quality `48614446092`, Quality `48614446084`; all completed with conclusion success. This does not execute the dedicated evidence verifier.
+
+### EIRS source and ledger inspection
+- Fetched `package.json` blob `fe4aa15b786cc54fb50bf94171eb6f3e8f4de263`; scripts define `test`, `lint`, `typecheck`, `eirs:evidence:validate`, `eirs:evidence:verify`, and `eirs:evidence:verify-github`. The PR #108 package file does not declare `eirs:preflight`; PR #107 has its own script branch.
+- Fetched ledger blob `e412c63890b51b2ae85edd60e78871384815924c`; it contains nine records.
+- Fetched capsule blob `d0b1880bc0f60583f7bc8e48959f67c94c5cb5b8`; it requires tests, lint, typecheck, ledger validation, CLI integration tests, and GitHub verification against all nine records. Scope is limited to eight named EIRS files; prohibited paths include application, Supabase and environment files.
+- Static source/metadata inspection only. No local checkout or shell was available, so no npm tests, lint, typecheck, validator, CLI integration, live API verifier or PR #107 preflight ran. No claim of end-to-end EIRS validation.
+
+### Product benchmark finding
+- Reviewed independent research on learning analytics dashboards. A 2020 systematic review found many dashboards weakly grounded in self-regulated learning theory and often lacking actionable learning strategies; a 2024 review describes a shift from analytics display toward learning support; a 2026 systematic review of 71 articles/68 dashboards reports that planning, reflection and prescriptive feedback remain less common than descriptive monitoring. Sources: https://eric.ed.gov/?id=EJ1279917 ; https://link.springer.com/article/10.1007/s10639-023-12401-4 ; https://scholar.ui.ac.id/en/publications/supporting-self-regulated-learning-through-learner-and-teacher-fa/ .
+- Implication for Student Today: avoid another descriptive KPI dashboard. Each next action should show its evidence/provenance, explain why it is next, allow accept/reschedule/dismiss, and measure task success and time-to-first-useful-action. Do not imply that a dashboard alone improves achievement; evaluate with a consented pilot and learning-outcome-aligned measures.
+
+### Execution, deployment and safety
+- No fresh Render deployment read or Supabase Auth/Storage/Production/Test inspection occurred in this session. Prior deployment snapshots remain historical.
+- No code, PR body, ledger, capsule, database, migration, fixture, Auth/RLS/Storage object, payment configuration, Render setting, deployment, secret or student data changed. No PR was merged or marked ready. No external compute provisioned.
+- Offline-recording migrations `20261126072557` and `20261126073045`, synthetic fixtures and ten FK indexes remain completed; none was repeated. PR #73 remains draft pending authenticated hosted Storage lifecycle evidence.
+
+### Exact next action
+- **Obtain an already-authorised trusted full-history checkout of PR #108.** First verify canonical origin, clean worktree, branch `feat/jmt-eirs-evidence-ledger`, and exact HEAD `6793f77cb8be3e200acdc5bf046b8a2c7148dd08`. Then run and preserve exact outputs for `npm test`, `npm run lint`, `npm run typecheck`, `npm run eirs:evidence:validate`, CLI integration tests and `npm run eirs:evidence:verify-github` against all nine records. Only after #108 passes, validate PR #107 in its own exact-head checkout. Do not provision external compute without explicit owner approval.
+
+After this bounded developer-tooling gate, return to the primary Student Today/Learning Experience OS work. Keep #107, #108, #73 and the Learning Experience OS PRs draft/unmerged; preserve Production/Test boundaries.
