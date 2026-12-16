@@ -3917,3 +3917,32 @@ Keep PRs #107/#108/#73 and Learning Experience OS PRs draft/unmerged. After this
 ### Exact next action
 - Obtain an already-authorised trusted full-history checkout of PR #108. Verify canonical origin, clean worktree, branch feat/jmt-eirs-evidence-ledger and exact HEAD 6793f77cb8be3e200acdc5bf046b8a2c7148dd08. Run and preserve actual outputs for npm test, npm run lint, npm run typecheck, npm run eirs:evidence:validate, CLI integration tests and npm run eirs:evidence:verify-github against all nine records. Only if #108 passes, separately check out PR #107 and run npm test plus npm run eirs:preflight.
 - Keep PRs #107/#108/#73 and Learning Experience OS PRs draft/unmerged. After this bounded EIRS gate, return to the primary Student Today / Learning Experience OS journey. Preserve all Production/Test, offline-entitlement, HSC intake and payment boundaries above.
+
+
+## JMT continuation checkpoint — 16 December 2026, 17:40 Asia/Dhaka
+
+### Fresh governing-document and repository recovery
+- Re-fetched `docs/CURRENT_WORK_STATE.md` from `docs/jmt-academy-project-north-star`: pre-update blob `c657949b606458c0169a55950f8e7fccfd437324`. It contains the 15 December 17:15 checkpoint and its recorded EIRS next action.
+- Re-fetched North Star blob `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001` and permanent benchmark blob `525c4df279e770b830a66aa46975790d16d0462e`; both are unchanged.
+- Confirmed current `main` through GitHub's commit endpoint: `da34ecc404e25a0462570682e95838cbfa4446b7`, dated 8 December 2026. No newer main SHA was observed.
+- Exact-name branch search found the canonical documentation branch and EIRS evidence branch. This was targeted branch lookup, not a complete repository branch inventory.
+- GitHub's open PR collection was read, but this checkpoint relies on direct PR reads for active PRs rather than claiming exhaustive analysis of every open PR.
+
+### Active PRs and exact-head evidence
+- PR #108: open, draft, unmerged, mergeable; branch `feat/jmt-eirs-evidence-ledger`; live head `6793f77cb8be3e200acdc5bf046b8a2c7148dd08`; base `da34ecc404e25a0462570682e95838cbfa4446b7`; 117 commits, 8 changed files. Its exact paths remain the eight EIRS capsule/ledger/docs/package/script/test files. Issue/PR discussion comments returned empty; no submitted reviews or inline threads were returned in the combined PR comments read.
+- PR #108 exact-head workflows: CI `48614446079`, LMS Quality `48614446092`, Quality `48614446084`; all completed with conclusion `success`. These are GitHub-hosted CI results, not local execution of the dedicated EIRS CLI.
+- **PR #108 description is stale:** its body still labels `b00baf0216895da5f049430288eeb9ebd895b4cb` as the current head and retains a 10 December verification narrative. Live PR metadata reports `6793f77cb8be3e200acdc5bf046b8a2c7148dd08`. Do not rewrite the body to claim new verification until the dedicated CLI has actually run.
+- PR #107: open, draft, unmerged, mergeable; branch `feat/jmt-eirs-continuity-mvp`; head `a1010252a64fe373771850957741f4adf8c05798`; base main `da34ecc404e25a0462570682e95838cbfa4446b7`; 25 commits, 5 changed files. Its exact-head CI `48128511200`, Quality `48128510994`, LMS Quality `48128510996` are completed successfully. Combined PR comments read returned no discussion comments/reviews/inline threads.
+- PR #73 (offline recording) and PR #81 (Learning Experience OS benchmark) were directly fetched and remain open/draft/unmerged. No feature changes were made to either.
+- The nine-record ledger was re-fetched from the PR #108 branch: blob `e412c63890b51b2ae85edd60e78871384815924c`, nine records. Its record schema includes evidence ID, claim, exact commit, branch, PR, workflow/command, environment and environment ID, evidence class, timestamp, result, artifact, scope, limitations, expiry and verifier. The capsule blob remains `d0b1880bc0f60583f7bc8e48959f67c94c5cb5b8`; it requires test, lint, typecheck, evidence validation, CLI integration and live GitHub verification against all nine records. The package scripts expose the dedicated validator and GitHub verifier.
+- PR #107's capsule and source remain as previously inspected. Its required `npm run eirs:preflight` is still not demonstrated as executed in a trusted full-history checkout.
+
+### Execution and deployment boundary
+- No trusted full-history checkout or authorised repository shell was available in this run. Therefore no local `npm test`, lint, typecheck, evidence validator, CLI integration, live nine-record GitHub CLI verifier, or PR #107 preflight was run. Existing exact-head GitHub Actions successes must not be represented as those commands.
+- No fresh Render deployment metadata or Supabase Auth/Storage/Production/Test state was inspected. Previous deployment snapshots remain historical. Render workspace selection was not attempted.
+- No source, ledger, capsule, PR description, database, migration, fixture, Auth/RLS/Storage object, payment configuration, secret, Render setting, deployment or student data changed. No PR was merged, marked ready or deployed. No external compute was provisioned.
+- Previously approved offline-recording migrations `20261126072557` and `20261126073045`, synthetic fixtures and ten FK indexes remain completed and were not repeated. PR #73 remains draft pending authenticated hosted Storage evidence. Production and Test remain separate.
+
+### Exact next action
+- **Obtain an already-authorised trusted full-history checkout of PR #108.** Verify canonical origin, clean worktree, branch `feat/jmt-eirs-evidence-ledger` and exact HEAD `6793f77cb8be3e200acdc5bf046b8a2c7148dd08`. Then run and preserve exact outputs for `npm test`, `npm run lint`, `npm run typecheck`, `npm run eirs:evidence:validate`, CLI integration tests and `npm run eirs:evidence:verify-github` against all nine records. Only after #108 passes should PR #107 be checked out separately for `npm test` and `npm run eirs:preflight`. Do not provision external compute without explicit owner approval.
+- After this bounded EIRS reliability gate, return to the Learning Experience OS matched-task Student Today work. Keep PRs #107, #108, #73 and the Learning Experience OS PRs draft/unmerged.
