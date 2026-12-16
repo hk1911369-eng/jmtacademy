@@ -3887,3 +3887,33 @@ After this bounded developer-tooling gate, return to the primary Student Today/L
 - **Obtain an already-authorised trusted full-history checkout of PR #108.** First verify canonical origin, clean worktree, branch `feat/jmt-eirs-evidence-ledger` and exact HEAD `6793f77cb8be3e200acdc5bf046b8a2c7148dd08`. Then run and preserve exact outputs for `npm test`, `npm run lint`, `npm run typecheck`, `npm run eirs:evidence:validate`, CLI integration tests and `npm run eirs:evidence:verify-github` against all nine records. Only after #108 passes should PR #107 be checked out separately for `npm test` and `npm run eirs:preflight`.
 
 Keep PRs #107/#108/#73 and Learning Experience OS PRs draft/unmerged. After this bounded EIRS verification gate, return to the primary student-facing Learning Experience OS; do not treat developer tooling as product completion.
+
+
+## 10. Automation continuation — 16 December 2026
+
+### Governing state recovered
+- Re-fetched this handoff, docs/JMT_ACADEMY_PROJECT_NORTH_STAR.md and docs/JMT_BEST_IN_CLASS_FEATURE_BENCHMARK_STANDARD_2026-11-14.md from docs/jmt-academy-project-north-star.
+- Handoff blob before this checkpoint: 671b4b459a6dbad4f4ef411d890dc15bf5c1697d. North Star blob: d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001 (75,528 characters). Benchmark blob: 525c4df279e770b830a66aa46975790d16d0462e (50,774 characters).
+- Repository metadata confirms public canonical repository hk1911369-eng/jmtacademy, default branch main; branch search returned 100 names and a continuation cursor, so inventory is not exhaustive.
+
+### Live EIRS PR state
+- PR #108 is open, draft, unmerged and mergeable; branch feat/jmt-eirs-evidence-ledger, exact head 6793f77cb8be3e200acdc5bf046b8a2c7148dd08, base main da34ecc404e25a0462570682e95838cbfa4446b7, 117 commits, 8 changed files, last updated 10 December 2026. Changed files: .jmt/evidence-ledger.json, .jmt/task-capsule.json, docs/JMT_EIRS_EVIDENCE_LEDGER_V1.md, docs/templates/JMT_EVIDENCE_RECORD_TEMPLATE.json, package.json, scripts/jmt-eirs-evidence-ledger.mjs, scripts/jmt-eirs-github-evidence.mjs, tests/jmt-eirs-evidence-ledger.test.mjs.
+- PR #108 has zero discussion comments and zero submitted reviews in the fresh read. Exact-head pull_request event query for SHA 6793f77 returned CI run 48614446079, LMS Quality 48614446092, Quality 48614446084; all completed successfully. Each run has one completed successful job and every reported step completed successfully. This is hosted GitHub Actions evidence, not local CLI verification.
+- The nine ledger entries fetched from the feature branch correspond to three records each for commits a1010252..., cb81afa0..., and 56a0b8cd.... The capsule requires live GitHub API verification for all nine.
+- PR #108 description is stale: it still says its current head is b00baf..., not live 6793f77.... Do not edit it until the dedicated CLI verification is run and the description can report truthful results.
+- PR #107 is open, draft, unmerged and mergeable; branch feat/jmt-eirs-continuity-mvp, 5 changed files, 25 commits, base main da34ecc.... Its capsule requires npm test and npm run eirs:preflight; neither was executed here.
+- Branch search surfaced 100 names and cursor MTAw; examples include the EIRS, Student Today, LEO and offline-recording branches. Open-PR search returned 31 entries. Relevant product work remains split across PR #66–#68, #78, #81, #84 and later Student Today follow-ups. PR #73 remains the offline-recording workstream.
+- PR #108 package scripts define test, lint, typecheck, evidence validate, verify and verify-github. The capsule explicitly requires tests, lint, typecheck, ledger validation, CLI integration and live API verification. None of those local commands was run in this session.
+
+### Execution limitation
+- Attempted git ls-remote against the canonical GitHub repository from the available container. It failed with Could not resolve host: github.com. No trusted checkout, shell connected to GitHub or token was available. No token was requested or exposed.
+- No source code, ledger, capsule, PR body, database, migration, Test/Production resource, Auth/RLS/Storage object, secret, payment setting, Render setting, deployment or student data changed. No PR was merged or marked ready. No external compute was provisioned.
+
+### Learning Experience OS evidence update
+- Fresh independent research located Paulsen & Lindsay's 2024 systematic review of student-facing learning analytics dashboards (Springer, DOI 10.1007/s10639-023-12401-4), which argues for learner-focused feedback, reflection and actionable next steps rather than activity display alone: https://link.springer.com/article/10.1007/s10639-023-12401-4
+- A 2026 systematic review of 38 student-facing learning analytics systems reports dashboards and descriptive/count-based indicators dominate; nudges, recommendations and prescriptive feedback are comparatively uncommon. DOI 10.1007/s10758-026-10047-y: https://link.springer.com/article/10.1007/s10758-026-10047-y
+- Design implication: Student Today should connect each recommended action to understandable evidence, allow student planning/reflection, and measure whether the action is completed and learning improves. Do not treat dashboards or algorithmic predictions as evidence of learning gain. This is research input, not implemented functionality or owner-approved design.
+
+### Exact next action
+- Obtain an already-authorised trusted full-history checkout of PR #108. Verify canonical origin, clean worktree, branch feat/jmt-eirs-evidence-ledger and exact HEAD 6793f77cb8be3e200acdc5bf046b8a2c7148dd08. Run and preserve actual outputs for npm test, npm run lint, npm run typecheck, npm run eirs:evidence:validate, CLI integration tests and npm run eirs:evidence:verify-github against all nine records. Only if #108 passes, separately check out PR #107 and run npm test plus npm run eirs:preflight.
+- Keep PRs #107/#108/#73 and Learning Experience OS PRs draft/unmerged. After this bounded EIRS gate, return to the primary Student Today / Learning Experience OS journey. Preserve all Production/Test, offline-entitlement, HSC intake and payment boundaries above.
