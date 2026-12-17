@@ -3946,3 +3946,30 @@ Keep PRs #107/#108/#73 and Learning Experience OS PRs draft/unmerged. After this
 ### Exact next action
 - **Obtain an already-authorised trusted full-history checkout of PR #108.** Verify canonical origin, clean worktree, branch `feat/jmt-eirs-evidence-ledger` and exact HEAD `6793f77cb8be3e200acdc5bf046b8a2c7148dd08`. Then run and preserve exact outputs for `npm test`, `npm run lint`, `npm run typecheck`, `npm run eirs:evidence:validate`, CLI integration tests and `npm run eirs:evidence:verify-github` against all nine records. Only after #108 passes should PR #107 be checked out separately for `npm test` and `npm run eirs:preflight`. Do not provision external compute without explicit owner approval.
 - After this bounded EIRS reliability gate, return to the Learning Experience OS matched-task Student Today work. Keep PRs #107, #108, #73 and the Learning Experience OS PRs draft/unmerged.
+
+
+## Automation continuation checkpoint — 17 December 2026, 16:07 Asia/Dhaka
+
+### Governing documents and repository state
+- Re-fetched this handoff (pre-update blob `5620ba0d1a77ffd12a88627fa7417f13674d0f0c`), `docs/JMT_ACADEMY_PROJECT_NORTH_STAR.md` (blob `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`) and `docs/JMT_BEST_IN_CLASS_FEATURE_BENCHMARK_STANDARD_2026-11-14.md` (blob `525c4df279e770b830a66aa46975790d16d0462e`) from `docs/jmt-academy-project-north-star`.
+- GitHub repository metadata confirms canonical public repository `hk1911369-eng/jmtacademy`, default branch `main`, with admin/maintain/push permissions for the connected identity.
+- Recent commit search still reports `main` at `da34ecc404e25a0462570682e95838cbfa4446b7` (8 Dec 2026). It also shows documentation commit `e6c7fb6c...` (28 Nov) as the latest earlier product-research commit. No newer main commit was returned.
+- Branch search page 1 returned 33 names and cursor `MzM`; page 2 returned 67 names and cursor `MTAw`. Thus at least 100 branch names were enumerated across pages, with further pagination still available. Relevant branches include EIRS #107/#108, docs, LEO first pass, Student Today next-action/resume/progress, offline library, and recording entitlements.
+
+### Live PR and workflow verification
+- PR #108 fetched directly: open, draft, unmerged; head `6793f77cb8be3e200acdc5bf046b8a2c7148dd08`; base `da34ecc404e25a0462570682e95838cbfa4446b7`; 117 commits, 8 changed files; last updated 10 Dec. Diff paths remain the EIRS evidence ledger/capsule, architecture/template docs, package scripts, verifier scripts and tests. Fresh discussion comments: 0; submitted reviews: 0; inline review threads: 0.
+- PR #108 exact-head pull_request workflows: CI `48614446079`, LMS Quality `48614446092`, Quality `48614446084`; all completed successfully. Combined commit status returned no legacy status records. This is hosted CI evidence only.
+- PR #107 fetched directly: open, draft, unmerged; head `a1010252a64fe373771850957741f4adf8c05798`; base main `da34ecc...`; 25 commits, 5 changed files. Its exact-head CI `48128511200`, Quality `48128510994`, LMS Quality `48128510996`; all completed successfully.
+- PR #81 benchmark audit remains open/draft/unmerged (5 commits, 1 changed file). PR #73 offline recording remains open/draft/unmerged (19 commits, 14 changed files). No new comments/reviews on #108 were found. The #81 research document itself explicitly labels its work as benchmark research, not an owner-approved final specification or implementation evidence.
+- #108 ledger/capsule claims remain time-bounded; the evidence records carry 15 Dec expiries in at least the first inspected record. Do not treat their old CI observations as indefinitely fresh. The dedicated CLI is expected to detect expiry/staleness and verify live GitHub evidence.
+
+### Product and execution boundary
+- The repository now contains dedicated Student Today branches for next-action, resume and progress. The immediate LEO risk is fragmented overlapping work; future product work should reconcile those existing branches/PRs before starting a duplicate dashboard or recommendation path.
+- No trusted full-history checkout or repository shell was available. Container network access to GitHub was previously observed to fail DNS resolution. Therefore no local npm test/lint/typecheck, evidence-ledger validator, CLI integration, live nine-record verifier, or #107 preflight was executed in this session. Hosted CI successes are not substitutes for those commands.
+- No fresh Render deployment metadata or Supabase Auth/Storage integration state was inspected. No Test or Production resource was modified. The previously approved migrations `20261126072557` and `20261126073045`, synthetic fixtures and ten FK indexes were not repeated.
+- No source code, PR body, database, migration, fixture, Storage object, payment configuration, secret, deployment or student data changed. No PR was merged, marked ready or deployed. Production remains untouched.
+
+### Exact next action and blocker
+- **Obtain an already-authorised trusted full-history checkout of PR #108.** First verify canonical origin, clean worktree, branch `feat/jmt-eirs-evidence-ledger`, and exact HEAD `6793f77cb8be3e200acdc5bf046b8a2c7148dd08`. Run and preserve actual outputs for `npm test`, `npm run lint`, `npm run typecheck`, `npm run eirs:evidence:validate`, the CLI integration tests and `npm run eirs:evidence:verify-github` against all nine records. Only after #108 passes, separately check out PR #107 and run `npm test` plus `npm run eirs:preflight`.
+- This run cannot perform that action because the available connected GitHub tools expose API reads/writes but no full-history shell checkout, and the container cannot resolve GitHub. Do not request, invent or expose credentials; do not provision external compute without explicit approval.
+- Keep #107, #108, #73 and LEO PRs draft/unmerged. After the bounded EIRS verification gate, return to the primary Learning Experience OS and reconcile Student Today next-action/resume/progress branches into one coherent student journey.
