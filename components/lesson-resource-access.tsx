@@ -12,15 +12,27 @@ export function LessonResourceAccess({ resource }: { resource: {
   const [error, setError] = useState('');
 
   async function open(mode: 'preview' | 'download') {
-    setBusy(true); setError('');
-    const result = await getLessonResourceUrl(resource.id, mode);
-    setBusy(false);
-    if (!result.url) { setError('This file is not available to your account.'); return; }
-    if (mode === 'download') { window.location.assign(result.url); return; }
-    setPreviewUrl(result.url);
+    setBusy(true);
+    setError('');
+    try {
+      const result = await getLessonResourceUrl(resource.id, mode);
+      if (!result.url) {
+        setError('This file is not available to your account.');
+        return;
+      }
+      if (mode === 'download') {
+        window.location.assign(result.url);
+        return;
+      }
+      setPreviewUrl(result.url);
+    } catch {
+      setError('This file could not be opened right now. Check your connection and try again.');
+    } finally {
+      setBusy(false);
+    }
   }
 
-  return <div className="resource-access">
+  return <div className="resource-access" aria-busy={busy}>
     <div className="resource-links">
       <button type="button" className="quiet-button" disabled={busy} onClick={() => open('preview')}>
         {busy ? 'Preparing secure link…' : previewUrl ? 'Refresh preview link' : 'Open / preview'}
