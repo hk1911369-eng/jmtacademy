@@ -447,7 +447,8 @@ No application code, task capsule, evidence record, workflow, deployment, databa
 - No trusted full-history checkout was obtained. No local command was executed: `npm test`, `npm run lint`, `npm run typecheck`, `npm run eirs:evidence:validate`, `npm run eirs:evidence:verify-github`, `npm run eirs:preflight`, or real-Git integration tests remain unexecuted. GitHub Actions runs are not substitutes for the dedicated CLI/API verifier or preflight.
 - No authorised network-enabled runner was established; no external compute provisioned; no token requested or exposed.
 
-### Next action and safety1. Obtain an already-authorised trusted full-history checkout; verify origin, branch and exact HEAD before running commands. If unavailable, remain blocked rather than fabricate execution.
+### Next action and safety
+1. Obtain an already-authorised trusted full-history checkout; verify origin, branch and exact HEAD before running commands. If unavailable, remain blocked rather than fabricate execution.
 2. Reconcile six-versus-nine acceptance scope within the allowed paths, preserving fail-closed behavior and documenting why all nine records are in scope.
 3. On PR #108 run tests, lint, typecheck, evidence validation, CLI integration tests and live GitHub verification against all nine records; preserve exact outputs and failures.
 4. On PR #107 run tests, `eirs:preflight`, real-Git integration tests and exact five-path diff inspection.
@@ -897,7 +898,8 @@ Keep PRs #107 and #108 open, draft and unmerged. EIRS remains developer tooling,
 
 ### Blocker and next action
 - Re-tried `git ls-remote https://github.com/hk1911369-eng/jmtacademy.git HEAD`; exit code 128: `Could not resolve host: github.com`. No trusted full-history checkout is available in this runtime.
-- No local `npm test`, lint, typecheck, preflight, evidence validator, CLI integration test or live GitHub API verifier is claimed as executed.- Next: poll PR #108 exact-head runs `48607285917`, `48607286129`, `48607286059` to terminal results. Then, using an already-authorised full-history checkout, verify origin/branch/SHA and execute each capsule's exact verification commands, including `npm run eirs:evidence:verify-github` against all nine records. Preserve raw outputs and exact SHA.
+- No local `npm test`, lint, typecheck, preflight, evidence validator, CLI integration test or live GitHub API verifier is claimed as executed.
+- Next: poll PR #108 exact-head runs `48607285917`, `48607286129`, `48607286059` to terminal results. Then, using an already-authorised full-history checkout, verify origin/branch/SHA and execute each capsule's exact verification commands, including `npm run eirs:evidence:verify-github` against all nine records. Preserve raw outputs and exact SHA.
 - Keep PRs #107 and #108 draft/unmerged. Do not touch application code, database, Auth/RLS/Storage, environment/secrets, payments, Render, Supabase, Production or student data. EIRS is developer tooling, not a security boundary, mandatory CI gate, signed attestation or complete recovery guarantee.
 
 
