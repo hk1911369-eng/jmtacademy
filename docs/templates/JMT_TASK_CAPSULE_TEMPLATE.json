@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "task_id": "EIRS-REPLACE-ME",
+  "created_at": "2026-12-08T00:00:00.000Z",
+  "objective": "State the outcome in one sentence.",
+  "repository": {
+    "branch": "feat/replace-with-task-branch",
+    "starting_commit": "0000000000000000000000000000000000000000",
+    "full_name": "hk1911369-eng/jmtacademy"
+  },
+  "scope": {
+    "allowed_paths": [
+      "path/to/allowed-file",
+      "path/to/allowed-area/**"
+    ],
+    "prohibited_paths": [
+      "supabase/**",
+      ".env*",
+      "render.yaml"
+    ]
+  },
+  "risk_level": "low",
+  "dependencies": [],
+  "acceptance_criteria": [
+    "Describe an observable result that can be tested."
+  ],
+  "verification": [
+    "List exact commands or environment-specific checks."
+  ],
+  "recovery_plan": "Describe how to revert or safely contain this task.",
+  "resume_instruction": "Tell the next session exactly what to read and do first.",
+  "owner_decisions": []
+}
