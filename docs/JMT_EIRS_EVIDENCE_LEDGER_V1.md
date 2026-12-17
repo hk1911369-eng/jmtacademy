@@ -447,8 +447,7 @@ No application code, task capsule, evidence record, workflow, deployment, databa
 - No trusted full-history checkout was obtained. No local command was executed: `npm test`, `npm run lint`, `npm run typecheck`, `npm run eirs:evidence:validate`, `npm run eirs:evidence:verify-github`, `npm run eirs:preflight`, or real-Git integration tests remain unexecuted. GitHub Actions runs are not substitutes for the dedicated CLI/API verifier or preflight.
 - No authorised network-enabled runner was established; no external compute provisioned; no token requested or exposed.
 
-### Next action and safety
-1. Obtain an already-authorised trusted full-history checkout; verify origin, branch and exact HEAD before running commands. If unavailable, remain blocked rather than fabricate execution.
+### Next action and safety1. Obtain an already-authorised trusted full-history checkout; verify origin, branch and exact HEAD before running commands. If unavailable, remain blocked rather than fabricate execution.
 2. Reconcile six-versus-nine acceptance scope within the allowed paths, preserving fail-closed behavior and documenting why all nine records are in scope.
 3. On PR #108 run tests, lint, typecheck, evidence validation, CLI integration tests and live GitHub verification against all nine records; preserve exact outputs and failures.
 4. On PR #107 run tests, `eirs:preflight`, real-Git integration tests and exact five-path diff inspection.
@@ -897,8 +896,7 @@ Keep PRs #107 and #108 open, draft and unmerged. EIRS remains developer tooling,
 - This percentage does not describe the whole JMT Academy platform or the larger long-term EIRS vision. It describes only the current two-PR Phase 1 MVP.
 
 ### Blocker and next action
-- Re-tried `git ls-remote https://github.com/hk1911369-eng/jmtacademy.git HEAD`; exit code 128: `Could not resolve host: github.com`. No trusted full-history checkout is available in this runtime.
-- No local `npm test`, lint, typecheck, preflight, evidence validator, CLI integration test or live GitHub API verifier is claimed as executed.
+- Re-tried `git ls-remote https://github.com/hk1911369-eng/jmtacademy.git HEAD`; exit code 128: `Could not resolve host: github.com`. No trusted full-history checkout is available in this runtime.- No local `npm test`, lint, typecheck, preflight, evidence validator, CLI integration test or live GitHub API verifier is claimed as executed.
 - Next: poll PR #108 exact-head runs `48607285917`, `48607286129`, `48607286059` to terminal results. Then, using an already-authorised full-history checkout, verify origin/branch/SHA and execute each capsule's exact verification commands, including `npm run eirs:evidence:verify-github` against all nine records. Preserve raw outputs and exact SHA.
 - Keep PRs #107 and #108 draft/unmerged. Do not touch application code, database, Auth/RLS/Storage, environment/secrets, payments, Render, Supabase, Production or student data. EIRS is developer tooling, not a security boundary, mandatory CI gate, signed attestation or complete recovery guarantee.
 
@@ -1253,3 +1251,26 @@ Keep PRs #107 and #108 open/draft/unmerged and within their exact five-/eight-pa
 - Trusted checkout retry `git ls-remote https://github.com/hk1911369-eng/jmtacademy.git HEAD` failed exit 128: `Could not resolve host: github.com`. No trusted full-history checkout was obtained; no local tests or CLI commands were run.
 - Next action remains obtaining an already-authorised trusted full-history checkout, verifying origin/branch/exact SHA, then running the capsule commands (#108 first, #107 second). Do not bypass the DNS blocker, provision external compute, broaden scope or transfer workflow evidence between SHAs.
 - Keep PR #107/#108 open, draft and unmerged; retain exact five-/eight-path capsule scopes. No application code, database/migrations, Auth/RLS/Storage, secrets, Render, payments, Production or student data changed. EIRS remains developer tooling, not a security boundary, mandatory CI gate, signed attestation or complete recovery guarantee.
+## Session handoff — 18 December 2026 (Asia/Dhaka)
+
+### Live state recovered
+
+- Canonical repository is public hk1911369-eng/jmtacademy; default branch is main. The required docs/JMT_EIRS_SESSION_RESUME_PROMPT.md still returns GitHub Contents API 404 on main; searching the documented North Star branch and both EIRS feature branches also found no such branch/file. It has not been read and its instructions have not been inferred.
+- Read main:docs/CURRENT_WORK_STATE.md (blob 6d64ccfc70e910bdaa806e148595bfb2237b185). It is dated 21 November 2026 and records Student Today as the main product task. Read docs/JMT_ACADEMY_PROJECT_NORTH_STAR.md and docs/JMT_BEST_IN_CLASS_FEATURE_BENCHMARK_STANDARD_2026-11-14.md from docs/jmt-academy-project-north-star (blobs d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001 and 525c4df279e770b830a66aa46975790d16d0462e). EIRS remains a separate developer-tooling stream; this handoff does not overwrite the main product priority.
+- PR #107 remains open/draft/unmerged on feat/jmt-eirs-continuity-mvp, exact head a1010252a64fe373771850957741f4adf8c05798, with its five-path capsule unchanged. Its exact-head CI run 48128511200, Quality run 48128510994, and LMS Quality run 48128510996 all report completed/success; each associated job and all listed steps also report success.
+- PR #108 remains open/draft/unmerged on feat/jmt-eirs-evidence-ledger, exact head 6793f77cb8be3e200acdc5bf046b8a2c7148dd08, with its eight-path capsule unchanged. Exact-head CI 48614446079 / job 149395323937, LMS Quality 48614446092 / job 149395324539, and Quality 48614446084 / job 149395330001 all report completed/success. Step inspection confirms dependency installation, tests/guardrails, ESLint, TypeScript, production build and production dependency audit passed in the workflows that include those steps.
+- The PR #108 capsule requires nine CI evidence records. A fresh read of .jmt/evidence-ledger.json confirms all nine records are still present, but their recorded expiry dates are 15 December 2026. As of this checkpoint (18 December), they are expired. Do not extend expiry dates or edit records to force acceptance. The verifier is designed to fail closed on expired evidence; a live API check of historical run metadata would not make expired records fresh.
+- A trusted full-history checkout was attempted again with git ls-remote https://github.com/hk1911369-eng/jmtacademy.git HEAD; it failed with exit 128, Could not resolve host: github.com. No trusted checkout, local CLI, test or preflight command was executed. GitHub Actions evidence above is not a substitute for those local commands.
+
+### Work completed in this continuation
+
+- Re-read both task capsules and the EIRS evidence-ledger handoff. PR #107 capsule still specifies npm test, npm run eirs:preflight and real-Git integration coverage. PR #108 capsule still specifies npm test, npm run lint, npm run typecheck, npm run eirs:evidence:validate, CLI integration tests and npm run eirs:evidence:verify-github against all nine records.
+- Refreshed exact-head GitHub Actions status for both PRs and inspected each associated job's step summaries. No source code, task capsule, evidence record, application, database, Supabase, Auth/RLS/Storage, Render, payment, secret, production setting or student data was changed.
+- The requested resume-prompt file remains absent. Creating it is outside the active #108 capsule's allowed paths; do not add it under this task or broaden the capsule silently.
+
+### Next action
+
+1. Restore access to an already-authorised trusted full-history checkout. Verify canonical origin, branch and exact SHA before executing anything.
+2. On feat/jmt-eirs-evidence-ledger, run the #108 capsule commands exactly. Expect the existing nine records' expiry to be reported; preserve that failure. Do not refresh timestamps or expiry manually. Decide on a separately scoped evidence-ledger update only after understanding the validator's exact output and the test's nine-record fixture assumptions.
+3. On feat/jmt-eirs-continuity-mvp, run npm test, npm run eirs:preflight and the real-Git integration tests from a full-history checkout. Preserve raw output and exact checkout metadata.
+4. Keep PRs #107 and #108 draft/open/unmerged. Do not deploy or change Production, Supabase, database/migrations, Auth/RLS/Storage, payments, secrets or student data. EIRS is developer tooling, not a security boundary, mandatory CI gate, signed attestation or complete recovery guarantee.
