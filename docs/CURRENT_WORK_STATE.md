@@ -4207,3 +4207,30 @@ Obtain an already-authorised trusted full-history checkout of PR #108 at exact S
 2. Only after #108 is independently verified, checkout PR #107 at exact SHA a1010252a64fe373771850957741f4adf8c05798; run npm test, eirs:preflight and real-Git integration tests. Do not silently rebase or retarget either feature branch.
 3. Keep PRs #107, #108 and #64 open/draft/unmerged. Preserve all Production/Test, secrets, payments, database, Auth/RLS/Storage and student-data boundaries.
 4. After the bounded EIRS gate, return to the student-facing Learning Experience OS / Student Today priority.
+
+
+## 102. JMT EIRS continuation checkpoint — 18 December 2026 (fresh recovery and execution gate)
+
+### Mandatory reads and live repository state
+- Re-read the requested `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` on `main`, `docs/jmt-academy-project-north-star`, `feat/jmt-eirs-evidence-ledger` and `feat/jmt-eirs-continuity-mvp`. All four GitHub Contents API reads returned 404. The file remains unavailable; its instructions were not inferred or represented as read.
+- Re-read this canonical handoff from `docs/jmt-academy-project-north-star` (pre-update blob `956e1e0de92a4086abf9ddae86883305c082606a`), the Project North Star (blob `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`) and mandatory benchmark standard (blob `525c4df279e770b830a66aa46975790d16d0462e`). The latest EIRS continuation checkpoint is Section 101; its exact next action remains the trusted PR #108 verification gate, then PR #107 preflight.
+- Repository metadata confirms public `hk1911369-eng/jmtacademy`, default branch `main`. PR #108 is open/draft/unmerged, mergeable true, branch `feat/jmt-eirs-evidence-ledger`, exact HEAD `d6022d696d1f5ffe7894d22c0a351e3f015f0fdd`; compare against main reports 122 ahead / 1 behind, merge base `da34ecc404e25a0462570682e95838cbfa4446b7`, and exactly eight changed paths matching its capsule. PR #107 is open/draft/unmerged, mergeable true, branch `feat/jmt-eirs-continuity-mvp`, exact HEAD `a1010252a64fe373771850957741f4adf8c05798`; compare against main reports 25 ahead / 1 behind, same merge base, and exactly five changed paths matching its capsule.
+- Fresh exact-head workflow metadata: PR #108 CI `50142980075`, Quality `50142980092`, LMS Quality `50142980000`; PR #107 CI `48128511200`, Quality `48128510994`, LMS Quality `48128510996`. All six are completed with conclusion `success`. This is hosted workflow metadata, not a local execution result.
+- PR #107 and #108 issue-comment timelines returned zero comments. PR #64 remains open/draft/unmerged, mergeable false, head `360832cde79a3548a03713763750534b3cb89524`, base `141d49343d80452c0871cec77fbc02367346e847`. Do not merge, rebase or retarget any of these PRs.
+
+### Capsule, evidence and source readback
+- PR #108 capsule `.jmt/task-capsule.json` blob `d0b1880bc0f60583f7bc8e48959f67c94c5cb5b8` identifies task `EIRS-EVIDENCE-001`, eight allowed paths, and requires `npm test`, lint, typecheck, `eirs:evidence:validate`, CLI integration tests, and live `eirs:evidence:verify-github` against all nine stored CI records.
+- PR #108 ledger `.jmt/evidence-ledger.json` blob `e412c63890b51b2ae85edd60e78871384815924c` contains nine historical CI records; all nine expired on 15 December 2026. Their commit groups are PR #107 HEAD `a1010252...`, PR #108 baseline `cb81afa...`, and PR #108 CLI-fix commit `56a0b8cd...`. Do not rewrite expiry timestamps, add fabricated attestations or treat current-head workflow runs as renewals.
+- Re-read PR #108 validator source blob `3b3bffbb6a11d0be70a078c20717e7dfe2df172d`, GitHub verifier source blob `ee784363ff535e07edb746ba947fba300e47e58d`, and package scripts blob `fe4aa15b786cc54fb50bf94171eb6f3e8f4de263`. The validator checks evidence freshness; the API verifier independently checks run/job/check-run metadata. Mocked API tests do not constitute a live API CLI run or cryptographic provenance.
+- PR #107 capsule blob `a14605831bd08156d6f1cfdee747604fad4c4810` requires `npm test`, `npm run eirs:preflight` and real-Git integration tests. Its preflight source blob `52a5fcd2c636a26b897c171c9b081c29b9ca0cec` inspects canonical origin, expected branch, HEAD, starting-commit ancestry and changed-file scope.
+
+### Trusted checkout attempt and boundary
+- Retried `git ls-remote https://github.com/hk1911369-eng/jmtacademy.git HEAD` in this runtime; it failed with exit 128: `Could not resolve host: github.com`. Checked `/mnt/data` for an existing mounted `.git` checkout; none was present. The available GitHub connector supports file/API/workflow readback but has not supplied a trusted full-history shell checkout.
+- Therefore no local `npm test`, lint, typecheck, `eirs:evidence:validate`, live `eirs:evidence:verify-github`, `eirs:preflight` or real-Git integration test was executed. Do not claim these passed. No external compute was provisioned.
+- No application code, task capsule, evidence record, database, migration, Supabase, Auth/RLS/Storage, Render, payment, secret, Production/Test resource or student data was changed. No PR was merged, marked ready, rebased, retargeted or deployed.
+
+### Exact next action — unchanged
+1. Obtain an already-authorised trusted full-history checkout of PR #108 at exact HEAD `d6022d696d1f5ffe7894d22c0a351e3f015f0fdd`; verify canonical origin, clean worktree, branch and SHA. Run `npm test`, `npm run lint`, `npm run typecheck`, `npm run eirs:evidence:validate`, CLI integration tests and `npm run eirs:evidence:verify-github` against all nine records. Preserve raw output and the expected expired-evidence failure; do not alter expiry timestamps.
+2. Only after #108 is independently verified, check out PR #107 at exact HEAD `a1010252a64fe373771850957741f4adf8c05798`; run `npm test`, `npm run eirs:preflight` and real-Git integration tests. Record the one-commit main divergence; do not silently rebase or retarget.
+3. Keep PRs #107, #108 and #64 open/draft/unmerged. Preserve Production/Test, secrets, payments, database, Auth/RLS/Storage and student-data boundaries.
+4. After the bounded EIRS gate, return to the student-facing Learning Experience OS / Student Today priority.
