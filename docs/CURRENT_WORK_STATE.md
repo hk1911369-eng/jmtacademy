@@ -4375,3 +4375,10 @@ Obtain an already-authorised trusted full-history checkout of PR #108 at exact S
 2. Only after #108 is independently verified, check out PR #107 at exact HEAD `a1010252a64fe373771850957741f4adf8c05798`; run `npm test`, `npm run eirs:preflight` and real-Git integration tests. Record the one-commit main divergence; do not silently rebase or retarget.
 3. Keep PRs #107, #108 and #64 open/draft/unmerged. Preserve Production/Test, secrets, payments, database, Auth/RLS/Storage and student-data boundaries.
 4. After the bounded EIRS gate, return to the student-facing Learning Experience OS / Student Today priority under the North Star and benchmark standard.
+
+
+## 107. Handoff write read-back — 18 December 2026
+
+- Section 106 was saved and read back from the canonical handoff branch. The handoff-only commit is `385363fd3244f2c376ba64fb09dc71711928787f`; the saved file blob is `a4b497812be03041e37500c4eff225a9b277d52f`.
+- Post-write GitHub readback confirms PR #64 remains open/draft/unmerged and unmergeable. Its new exact head is `385363fd3244f2c376ba64fb09dc71711928787f`; it now compares 343 commits ahead / 4 behind `main`, with merge base `141d49343d80452c0871cec77fbc02367346e847`. The 19-file documentation-only scope is unchanged.
+- No additional source, application, infrastructure, database, deployment or student-data changes were made by this handoff update. The next executable step remains obtaining an already-authorised trusted full-history checkout for exact PR #108 head `d6022d696d1f5ffe7894d22c0a351e3f015f0fdd`; current DNS failure still blocks that work here.
