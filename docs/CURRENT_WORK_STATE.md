@@ -4305,3 +4305,36 @@ Obtain an already-authorised trusted full-history checkout of PR #108 at exact S
 2. Only after #108 is independently verified, check out PR #107 at exact HEAD `a1010252a64fe373771850957741f4adf8c05798`; run `npm test`, `npm run eirs:preflight` and real-Git integration tests. Record the one-commit main divergence; do not silently rebase or retarget.
 3. Keep PRs #107, #108 and #64 open/draft/unmerged. Preserve Production/Test, secrets, payments, database, Auth/RLS/Storage and student-data boundaries.
 4. After the bounded EIRS gate, return to the student-facing Learning Experience OS / Student Today priority.
+
+
+## 105. JMT EIRS continuation checkpoint — 18 December 2026 (fresh re-recovery; gate still blocked)
+
+### Mandatory recovery reads
+- Re-read this canonical handoff on `docs/jmt-academy-project-north-star`; pre-update blob `4754bc35bae68bbd699771141acbb055f1359dc0`.
+- Rechecked `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` on `main`, `docs/jmt-academy-project-north-star`, `feat/jmt-eirs-evidence-ledger` and `feat/jmt-eirs-continuity-mvp`. All four GitHub Contents API calls returned 404. This prompt remains unavailable and has not been read; do not invent its contents.
+- Re-read Project North Star blob `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001` and permanent benchmark standard blob `525c4df279e770b830a66aa46975790d16d0462e`. Preserve the established multi-subject Learning Experience OS and the benchmark-before-build rule; EIRS is a bounded developer-tooling gate, not a replacement product direction.
+
+### Fresh live GitHub state
+- Repository metadata: public `hk1911369-eng/jmtacademy`, default branch `main`; connected GitHub integration reports admin/push permission.
+- PR #108: open/draft/unmerged, mergeable true; head `d6022d696d1f5ffe7894d22c0a351e3f015f0fdd`; base `main`; eight changed files. Current main is `b44d26ebaaeff7dbafb3ddae8926d4640662dd19`; compare is diverged, 122 ahead / 1 behind, merge base `da34ecc404e25a0462570682e95838cbfa4446b7`. The exact eight-file list remains the capsule allowlist: evidence ledger, task capsule, ledger documentation, evidence template, package.json, two EIRS scripts and ledger tests.
+- PR #107: open/draft/unmerged, mergeable true; head `a1010252a64fe373771850957741f4adf8c05798`; base `main`; five changed files. Compare to the same main tip is diverged, 25 ahead / 1 behind, same merge base. The exact five-file list remains the capsule allowlist: task capsule, capsule template, package.json, preflight script and preflight tests.
+- PR #64: open/draft/unmerged, mergeable false; handoff branch head before this update `c73a1c94810f6fbf6b6904f448644fb7997dc7ad`; base remains `141d49343d80452c0871cec77fbc02367346e847`. Do not merge, rebase or retarget it.
+
+### Exact-head hosted workflow reinspection — PR #108
+- Fresh exact-head workflow metadata again returned three completed/success runs: CI `50142980075`, Quality `50142980092`, LMS Quality `50142980000`.
+- Re-fetched all three job records and decoded all three job logs. CI job `154619981841` reports 186 tests, 186 pass, 0 fail; TypeScript, regression tests and ESLint steps succeeded. Quality job `154619982670` reports 186/186 pass, 0 fail; guardrail tests, ESLint, TypeScript, Next.js production build and production dependency audit succeeded; build log says compiled successfully and production-only audit found 0 vulnerabilities. LMS Quality job `154619982523` independently reports 186/186 pass, 0 fail; lint, guardrail tests, TypeScript, production build and production-only audit succeeded; build compiled successfully and production-only audit found 0 vulnerabilities.
+- Full dependency installation logs for CI and Quality still report 12 vulnerabilities (11 moderate, 1 critical). This is distinct from the production-only audit result of zero. The logs also show deprecated glob@7.2.3 and a Node.js 20 action-runtime deprecation warning. Do not describe the entire dependency tree as vulnerability-free.
+- The hosted workflows do not execute the dedicated live `npm run eirs:evidence:validate` and `npm run eirs:evidence:verify-github` commands. Their success is not proof of local trusted-checkout execution or live verification of the stored ledger records.
+- Fresh #107 exact-head workflow metadata remains three completed/success runs: CI `48128511200`, Quality `48128510994`, LMS Quality `48128510996`. This session refreshed metadata only; did not rerun #107 workflows.
+
+### Evidence and execution boundary
+- Re-read `.jmt/evidence-ledger.json` on PR #108 head, blob `e412c63890b51b2ae85edd60e78871384815924c`; parsed nine records. All nine expiry timestamps are 15 December 2026 and expired at this checkpoint. Do not rewrite expiry history or treat later workflow runs as automatic renewals.
+- Retried `git ls-remote https://github.com/hk1911369-eng/jmtacademy.git HEAD` in this runtime; exit 128, `Could not resolve host: github.com`. No trusted full-history checkout is available here.
+- Therefore this session did not run local `npm test`, lint, typecheck, `eirs:evidence:validate`, live `eirs:evidence:verify-github`, CLI integration tests, `eirs:preflight` or real-Git integration tests. Do not claim any of these passed. GitHub API inspection and hosted Actions logs are not substitutes.
+- No application code, capsule, ledger record, database, migration, Supabase, Auth/RLS/Storage, Render, payment, secret, Production/Test setting or student data was changed. No PR was merged, marked ready, rebased, retargeted or deployed. No paid/external compute was provisioned.
+
+### Exact next action — unchanged
+1. Obtain an already-authorised trusted full-history checkout of PR #108 at exact HEAD `d6022d696d1f5ffe7894d22c0a351e3f015f0fdd`; verify canonical origin, clean worktree, branch and SHA. Run `npm test`, `npm run lint`, `npm run typecheck`, `npm run eirs:evidence:validate`, CLI integration tests and `npm run eirs:evidence:verify-github` against all nine records. Preserve raw output and expected expired-evidence failure; do not change expiry history.
+2. Only after #108 is independently verified, check out PR #107 at exact HEAD `a1010252a64fe373771850957741f4adf8c05798`; run `npm test`, `npm run eirs:preflight` and real-Git integration tests. Record the one-commit main divergence; do not silently rebase or retarget.
+3. Keep PRs #107, #108 and #64 open/draft/unmerged. Preserve Production/Test, secrets, payments, database, Auth/RLS/Storage and student-data boundaries.
+4. After the bounded EIRS gate, return to student-facing Learning Experience OS / Student Today work under the North Star and benchmark standard.
