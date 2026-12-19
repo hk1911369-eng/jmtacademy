@@ -66,16 +66,27 @@ The dependency order is #66 → #67 → #68. All three branches have been reconc
 - GitHub Actions is the source of the reported automated test/build results. No local test run is claimed. The Remote Desktop Commander device list returned no connected devices; no authenticated browser session or real-device/screen-reader test was available in this continuation.
 - The EIRS ledger contains five active exact-head records for PR #66. PR #67 and #68 CI results are documented here and in their PR descriptions but are intentionally not ledger-active: the live verifier requires PR associations to use a main base, while their restored dependency bases are #66 and #67. The exact check-run associations show those final stacked bases; do not falsify them.
 
-## 4. Single next action — authenticated Student Today QA
+## 4. Single next action — deploy to verified QA, then owner-authenticated testing
 
-The stack is now reconciled and its exact-head CI gates are green. Continue with safe owner-controlled QA, not another stack rebuild:
+The stack is reconciled and CI is green. Read-only environment discovery found an existing free Render QA service and an isolated Supabase test project, but the service's database target is not yet verified.
 
-1. Discover current preview deployments and connected browser/session capabilities. Do not reuse historical deployment URLs or assume a preview is current.
-2. Identify a non-Production environment whose deployed commit is the tested PR #68 head or an approved integration of the stack. Verify the deployment SHA, environment and database target before sign-in.
-3. The owner must enter credentials directly in the supported browser environment. Never request credentials, tokens or student secrets in chat.
-4. Validate the Student Today next action and its explanation; lesson resume across pause/seek/refresh/device where safely testable; entitlement denial for inactive/unpaid/unpublished/archived access; calendar sources, date/time in Asia/Dhaka, filters, undated work, conflicts, keyboard and screen-reader behavior.
-5. Use test accounts and rollback-only fixtures. Do not alter Production student data, payments, entitlements, secrets, environment variables or deployment settings.
-6. Record exact deployment commit, environment, browser/device, test accounts/roles (non-identifying labels only), steps, observed results, failures and limitations. Keep all PRs draft until human review and QA gates are complete.
+### Verified QA infrastructure
+
+- Render service: `jmtacademy-qa-20261116`, service ID `srv-dbt15jt6e07s73b50l50`, URL https://jmtacademy-qa-20261116.onrender.com.
+- It is a Render **free-plan** web service, repository-linked to this JMT Academy repo and branch `feat/student-academic-calendar`; automatic deploy is off and PR previews are off. No deployment was triggered.
+- Its latest live deployment is stale: commit `88daa1381712b0b0e4fc228e17aed9979c0fe5b5` from 23 November 2026, not the current tested PR #68 head `d206728638876d5e5b3526397c1e5c8a945bd223`.
+- Render exposes the environment-variable names `APP_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and `NEXT_PUBLIC_SUPABASE_URL`, but its safe read-only tool does not expose their values. Do not attempt to retrieve secrets or bypass that boundary.
+- Separate Supabase project `JMT Test`: ref `cullxqklmbdiosibgois`, status `ACTIVE_HEALTHY`, URL https://cullxqklmbdiosibgois.supabase.co, region `ap-south-1`. It has no development branches. Its migration history includes both PR #67 playback-checkpoint migrations (`20261114185830` and `20261114190505`). All public tables returned by the read-only listing have RLS enabled and zero rows. This establishes that the project is an empty test database, but does **not** establish that the Render QA service is configured to use it.
+- Vercel reports no project linked to this repository or commit and no preview deployment. The connected Browser tool cannot access tabs because this session lacks its originating browser context. Remote Desktop Commander has no connected devices. A Vercel sandbox desktop was not created because that service is billed and no new cost is authorized.
+
+### Next action
+
+1. Before deploying, the owner must confirm in Render Dashboard that `NEXT_PUBLIC_SUPABASE_URL` on `jmtacademy-qa-20261116` is exactly `https://cullxqklmbdiosibgois.supabase.co` (the JMT Test project), not the other Supabase project. If it is different, stop and investigate; do not deploy against an unknown database.
+2. After that confirmation, deploy the already-tested PR #68 branch head to this existing free QA service. Do not change service configuration, environment variables, database schema or Production.
+3. Verify the resulting Render deployment's exact commit SHA and live status before opening it.
+4. The owner must enter test credentials directly in the browser. For me to inspect and interact with the authenticated page, ChatGPT must be opened in a browser with the connected Browser extension so the originating browser context is available. Never request credentials, tokens or student secrets in chat.
+5. Validate next-action explanations, lesson resume across pause/seek/refresh, entitlement denial for inactive/unpaid/unpublished/archived access, calendar sources and Asia/Dhaka dates, filters, undated work, overlaps, keyboard navigation and screen-reader behavior.
+6. Use only test accounts and rollback-only fixtures. Record exact deployment commit, environment, non-identifying test roles, steps, results and limitations. Keep product PRs draft until human review and QA gates are complete.
 
 ## 5. Safety and evidence boundaries
 
