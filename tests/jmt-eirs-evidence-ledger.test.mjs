@@ -827,6 +827,30 @@ test('archived-only history cannot satisfy a current claim', () => {
   assert.equal(result.archivedEvidence.length, 1);
 });
 
+test('a failed active result blocks a claim even when archived passed history remains', () => {
+  const archivedPassed = validEvidence({
+    evidence_id: 'EVD-ARCHIVED-PASS',
+    record_status: 'archived',
+    archived_at: '2026-12-16T18:00:00.000Z',
+    archived_reason: 'Expired; retained for audit.',
+    observed_at: '2026-12-08T18:00:00.000Z',
+    expires_at: '2026-12-15T18:00:00.000Z',
+  });
+  const activeFailed = validEvidence({
+    evidence_id: 'EVD-ACTIVE-FAIL',
+    result: 'failed',
+    observed_at: '2026-12-19T10:00:00.000Z',
+    expires_at: '2026-12-26T10:00:00.000Z',
+  });
+  const result = verify({
+    ledger: validLedger([archivedPassed, activeFailed]),
+    now: '2026-12-19T12:00:00.000Z',
+  });
+  assert.equal(result.ok, false);
+  assert.ok(result.errors.some((error) => error.includes('result is failed')));
+  assert.equal(result.archivedEvidence.length, 1);
+});
+
 test('expired active evidence still fails even when archived history is retained', () => {
   const archived = validEvidence({
     evidence_id: 'EVD-ARCHIVED',
