@@ -56,7 +56,7 @@ export function LearningOSDashboard({ goals, revisionTasks, mastery, mistakes, r
       title: exam.title,
       scheduledAt: exam.starts_at,
       detail: `${courseNames.get(exam.course_id) ?? 'Course'} · ${exam.kind}`,
-      href: '/academic',
+      href: exam.kind === 'Quiz' ? `/academic?attempt=${exam.id}` : `/academic?written=${exam.id}`,
     })),
     ...upcomingAssignments.map(assignment => ({
       kind: 'assignment' as const,
