@@ -11,8 +11,8 @@
 
 ## Verified repository position
 
-- Live PR #116 handoff head is `471b1ce565b75ca6578b97f61f4f46cd4cb4feb0`; latest application-code head is `3a63caed833cc9538a39a8540499793e99dbc7e4`; base is `main`.
-- The branch remains isolated from `main`, 67 commits ahead and 0 behind. Merge base remains `22955a5e1e21336780f7b6ef0472a490e853eec9`.
+- Immediately before this handoff-record refresh, PR #116 was at `471b1ce565b75ca6578b97f61f4f46cd4cb4feb0`; latest application-code head is `3a63caed833cc9538a39a8540499793e99dbc7e4`; base is `main`.
+- At that comparison, the branch was isolated from `main`, 67 commits ahead and 0 behind. This documentation refresh adds one further handoff commit. Merge base remains `22955a5e1e21336780f7b6ef0472a490e853eec9`.
 - The task capsule branch and starting commit match the active PR. The latest compare lists only the capsule, application, component, design specification, handoff and test paths; no prohibited path appears.
 - Direction C — Modern Global Institution — remains the owner's selected direction. The Figma file has three concept pages; only the A homepage screenshot was visually inspected due to the Figma Starter MCP limit. Do not claim full concept visual QA.
 - The owner does not have a PC. Repository edits and hosted CI use GitHub tools/Actions; local browser/device QA remains blocked, not required for source changes.
