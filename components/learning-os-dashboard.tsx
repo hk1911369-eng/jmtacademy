@@ -35,10 +35,64 @@ export function LearningOSDashboard({ goals, revisionTasks, mastery, mistakes, r
     ? Math.round(mastery.reduce((sum, item) => sum + Number(item.mastery_score), 0) / mastery.length * 100)
     : null;
 
+  const now = Date.now();
+  const overdueRevision = revisionTasks
+    .filter(task => new Date(task.scheduled_for).getTime() <= now)
+    .sort((a, b) => b.priority - a.priority || new Date(a.scheduled_for).getTime() - new Date(b.scheduled_for).getTime())[0];
+  const nextActionCandidates = [
+    ...revisionTasks.map(task => ({
+      kind: 'revision' as const,
+      title: task.title,
+      scheduledAt: task.scheduled_for,
+      detail: `${courseNames.get(task.course_id) ?? 'Course'} · Priority ${task.priority}/5`,
+      taskId: task.id,
+    })),
+    ...upcomingExams.map(exam => ({
+      kind: 'exam' as const,
+      title: exam.title,
+      scheduledAt: exam.starts_at,
+      detail: `${courseNames.get(exam.course_id) ?? 'Course'} · ${exam.kind}`,
+      href: '/academic',
+    })),
+    ...upcomingAssignments.map(assignment => ({
+      kind: 'assignment' as const,
+      title: assignment.title,
+      scheduledAt: assignment.due_at,
+      detail: `${courseNames.get(assignment.course_id) ?? 'Course'} · Assignment deadline`,
+      href: '/academic#assignments',
+    })),
+  ].sort((a, b) => new Date(a.scheduledAt).getTime() - new Date(b.scheduledAt).getTime());
+  const nextAction = overdueRevision
+    ? {
+        kind: 'revision' as const,
+        title: overdueRevision.title,
+        detail: `${courseNames.get(overdueRevision.course_id) ?? 'Course'} · Priority ${overdueRevision.priority}/5 · Scheduled review is due`,
+        taskId: overdueRevision.id,
+      }
+    : nextActionCandidates[0] ?? (recommendations[0] ? {
+        kind: 'recommendation' as const,
+        title: recommendations[0].lessonTitle,
+        detail: `Revisit ${recommendations[0].conceptTitle} · ${courseNames.get(recommendations[0].courseId) ?? 'Your course'}`,
+        href: `/learn/${recommendations[0].courseId}#lesson-${recommendations[0].lessonId}`,
+      } : null);
+
   return <section id="learning-os" className="portal-card learning-os-panel">
     <span className="auth-kicker">YOUR LEARNING OS</span>
     <h2>Today dashboard</h2>
     <p className="learning-os-muted">A subject-independent view of your study goals, revision queue and topic mastery. Insights improve as you complete lessons and assessments.</p>
+    <section className="learning-next-step" aria-labelledby="learning-next-step-title">
+      <span className="auth-kicker">PRIORITY</span>
+      <h3 id="learning-next-step-title">Your next step</h3>
+      {nextAction ? <>
+        <p><b>{nextAction.title}</b></p>
+        <p className="learning-os-muted">{nextAction.detail}</p>
+        {nextAction.kind === 'revision' ? <form action={completeRevisionTask}>
+          <input type="hidden" name="task_id" value={nextAction.taskId}/>
+          <button type="submit">Complete this revision</button>
+        </form> : nextAction.kind === 'recommendation' ? <Link href={nextAction.href}>Study this lesson →</Link> : <Link href={nextAction.href}>Open {nextAction.kind === 'exam' ? 'academic centre' : 'assignments'} →</Link>}
+      </> : <p className="learning-os-muted">No scheduled learning action is available yet. Your next step will appear when a revision, assessment, assignment or evidence-backed lesson recommendation is available.</p>}
+    </section>
+
     <div className="learning-os-stats">
       <div className="learning-os-stat"><strong>{goals.length}</strong><span>Current goals</span></div>
       <div className="learning-os-stat"><strong>{dueCount}</strong><span>Revision due</span></div>
@@ -86,7 +140,7 @@ export function LearningOSDashboard({ goals, revisionTasks, mastery, mistakes, r
           })}</ul>}
       </div>
       <div>
-        <h3>Revision queue</h3>
+        <h3 id="revision-queue">Revision queue</h3>
         {revisionTasks.length === 0 ? <p className="learning-os-muted">Your revision schedule will appear here when learning evidence is available.</p> :
           <ul className="learning-os-list">{revisionTasks.map(task => <li key={task.id}>
             <b>{task.title}</b>
