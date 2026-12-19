@@ -4,7 +4,7 @@
 **Canonical repository:** https://github.com/hk1911369-eng/jmtacademy  
 **Active redesign branch:** `design/jmt-premium-institution-redesign`  
 **Latest application-code head:** `b5eadeea8fffe90dfb47e81ba5a5d14b85e46583`  
-**Latest handoff update:** student dashboard direct assessment deep links; this record refresh follows  
+**Latest handoff update:** course-scoped lesson progress refinement; this record refresh follows  
 **Starting main SHA:** `22955a5e1e21336780f7b6ef0472a490e853eec9`  
 **Task:** `JMT-PREMIUM-REDESIGN-001`  
 **Pull request:** https://github.com/hk1911369-eng/jmtacademy/pull/116 (open, draft, unmerged)
@@ -30,7 +30,7 @@
 - Public navigation no longer points to `/academic`, which is an authenticated student/staff academic hub rather than a public approach page. Both desktop and mobile links now lead to `/about#approach`; that section explains the existing lessons → practice → feedback → progress experience without claiming unsupported capabilities.
 - The student dashboard course catalogue now has a dedicated academic-path heading, course count, explicit per-course access state (enrolled, payment review, accepted, application status or open for application), and responsive course cards. Existing Supabase course/enrolment/application/payment queries and form actions are preserved.
 - The lesson-learning route now scopes completed-lesson counts to the current course's published lesson IDs. The previous implementation used all completed lesson IDs returned for the learner, which could overstate progress on an individual course. The progress display is now a single accessible progress bar with course-scoped completion and study-file context instead of four competing statistic tiles.
-- Regression tests cover the course access section's semantic/responsive structure and course-scoped lesson progress. These latest tests are awaiting exact-head CI.
+- Regression tests cover the course access section's semantic/responsive structure and course-scoped lesson progress. The latest lesson-progress test is awaiting exact-head CI.
 - `components/learning-os-dashboard.tsx` now derives a single next action from pending revision tasks, upcoming exams, upcoming assignments and evidence-backed lesson recommendations. Overdue revision work is prioritised, with higher-priority tasks first; otherwise the earliest scheduled item is surfaced. Existing server actions and links are reused; no synthetic learning data or new backend capability is introduced.
 - `app/design-system.css` adds a responsive, accessible visual priority panel for the student dashboard.
 - Public page queries, course catalogue/detail behavior, course media, role guards, auth, and existing action handlers have not intentionally been changed.
