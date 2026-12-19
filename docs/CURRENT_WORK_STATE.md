@@ -2,7 +2,7 @@
 
 > Replaceable operational checkpoint. Durable product requirements remain in the North Star and permanent benchmark standard. Refresh GitHub, Supabase and deployment evidence before every resume.
 
-**Last updated:** 19 December 2026 (Asia/Dhaka; EIRS exact-head refresh, zero-cost runner investigation and execution blocker recorded)
+**Last updated:** 19 December 2026 (Asia/Dhaka; EIRS test logs and all nine live GitHub evidence identities independently verified)
 **Canonical repository:** https://github.com/hk1911369-eng/jmtacademy  
 **Handoff branch:** `docs/jmt-academy-project-north-star`
 
