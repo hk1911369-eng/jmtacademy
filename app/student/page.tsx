@@ -196,7 +196,7 @@ export default async function StudentDashboard({ searchParams }: { searchParams:
   }
 
   return <PortalLayout role="student" active="overview" title="Student dashboard" returnTo="/student">
-    <section className="portal-content">
+    <section className="portal-content student-dashboard-content">
       <span className="auth-kicker">STUDENT PORTAL</span><h1>Welcome, {profile?.full_name || user.email}</h1>
       <p className="muted">Your courses, enrollment and payment status in one place.</p>
       <p><b>Permanent Student ID:</b> <code>{profile?.student_code ?? 'Being assigned'}</code> · Keep this ID safe. If forgotten, the office can find your profile using your or your guardian’s mobile number.</p>
