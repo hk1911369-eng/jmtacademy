@@ -1,0 +1,124 @@
+name: JMT EIRS Zero-Cost Verification
+
+on:
+  push:
+    branches:
+      - ci/jmt-eirs-zero-cost-verification-20261219
+
+permissions:
+  contents: read
+  actions: read
+  checks: read
+  pull-requests: read
+
+jobs:
+  verify:
+    name: Verify exact EIRS task heads
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out PR 108 exact branch
+        uses: actions/checkout@v4
+        with:
+          repository: hk1911369-eng/jmtacademy
+          ref: feat/jmt-eirs-evidence-ledger
+          fetch-depth: 0
+          path: eirs108
+
+      - name: Assert PR 108 repository, branch, history and exact head
+        working-directory: eirs108
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "8f191b1a01216e95080415d497c83e95674467d5"
+          test "$(git branch --show-current)" = "feat/jmt-eirs-evidence-ledger"
+          origin="$(git remote get-url origin)"
+          origin="\${origin%.git}"
+          test "$origin" = "https://github.com/hk1911369-eng/jmtacademy"
+          test -z "$(git status --porcelain)"
+          git merge-base --is-ancestor da34ecc404e25a0462570682e95838cbfa4446b7 HEAD
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install PR 108 dependencies
+        working-directory: eirs108
+        run: npm ci --no-audit --no-fund
+
+      - name: PR 108 full regression and CLI integration tests
+        working-directory: eirs108
+        run: npm test
+
+      - name: PR 108 lint
+        working-directory: eirs108
+        run: npm run lint
+
+      - name: PR 108 typecheck
+        working-directory: eirs108
+        run: npm run typecheck
+
+      - name: PR 108 evidence ledger validation
+        working-directory: eirs108
+        run: npm run eirs:evidence:validate
+
+      - name: PR 108 live GitHub evidence verifier — expect expiry-only rejection
+        working-directory: eirs108
+        env:
+          GH_TOKEN: \${{ github.token }}
+        shell: bash
+        run: |
+          set +e
+          npm run eirs:evidence:verify-github > "$RUNNER_TEMP/eirs-github-verifier.log" 2>&1
+          status=$?
+          set -e
+          cat "$RUNNER_TEMP/eirs-github-verifier.log"
+          expired_count="$(grep -c 'Evidence record is expired' "$RUNNER_TEMP/eirs-github-verifier.log" || true)"
+          blocked_count="$(grep -c '^BLOCKED:' "$RUNNER_TEMP/eirs-github-verifier.log" || true)"
+          if [ "$status" -ne 1 ] || [ "$expired_count" -ne 9 ] || [ "$blocked_count" -ne 9 ]; then
+            echo "Unexpected live verifier result: exit=$status expired=$expired_count blocked=$blocked_count" >&2
+            exit 1
+          fi
+          echo "PASS: live GitHub metadata matched all nine historical records; all nine were rejected only because their recorded freshness windows expired."
+
+      - name: Check out PR 107 exact branch
+        uses: actions/checkout@v4
+        with:
+          repository: hk1911369-eng/jmtacademy
+          ref: feat/jmt-eirs-continuity-mvp
+          fetch-depth: 0
+          path: eirs107
+
+      - name: Assert PR 107 repository, branch, history and exact head
+        working-directory: eirs107
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "a1010252a64fe373771850957741f4adf8c05798"
+          test "$(git branch --show-current)" = "feat/jmt-eirs-continuity-mvp"
+          origin="$(git remote get-url origin)"
+          origin="\${origin%.git}"
+          test "$origin" = "https://github.com/hk1911369-eng/jmtacademy"
+          test -z "$(git status --porcelain)"
+          git merge-base --is-ancestor da34ecc404e25a0462570682e95838cbfa4446b7 HEAD
+
+      - name: Install PR 107 dependencies
+        working-directory: eirs107
+        run: npm ci --no-audit --no-fund
+
+      - name: PR 107 full regression and real-Git integration tests
+        working-directory: eirs107
+        run: npm test
+
+      - name: PR 107 lint
+        working-directory: eirs107
+        run: npm run lint
+
+      - name: PR 107 typecheck
+        working-directory: eirs107
+        run: npm run typecheck
+
+      - name: PR 107 dedicated continuity preflight
+        working-directory: eirs107
+        run: npm run eirs:preflight
