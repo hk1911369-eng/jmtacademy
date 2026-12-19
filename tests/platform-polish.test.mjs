@@ -101,3 +101,14 @@ test('student dashboard opens the selected assessment rather than only the acade
   assert.ok(dashboard.includes("`/academic?attempt=${exam.id}`"));
   assert.ok(dashboard.includes("`/academic?written=${exam.id}`"));
 });
+
+test('student course catalogue groups real course access states into a responsive learning section', async () => {
+  const page = await read('app/student/page.tsx');
+  const styles = await read('app/design-system.css');
+  assert.ok(page.includes('student-course-section'));
+  assert.ok(page.includes('student-course-heading'));
+  assert.ok(page.includes('student-course-card'));
+  assert.ok(page.includes('aria-label="Available courses and enrolment status"'));
+  assert.ok(styles.includes('.student-course-section .portal-grid'));
+  assert.ok(styles.includes('.student-course-card'));
+});
