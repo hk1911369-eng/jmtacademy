@@ -120,3 +120,20 @@ test('course learning progress counts only this course published lessons', async
   assert.ok(page.includes('aria-valuenow={courseProgress}'));
   assert.ok(page.includes('course-learning-progress'));
 });
+
+
+test('exam preparation separates the plan builder from accessible revision history', async () => {
+  const page = await read('app/student/exam-war-room/page.tsx');
+  const styles = await read('app/design-system.css');
+  assert.ok(page.includes('aria-labelledby="exam-plan-builder-title"'));
+  assert.ok(page.includes('aria-labelledby="exam-plan-history-title"'));
+  assert.ok(page.includes('className="exam-plan-summary"'));
+  assert.ok(page.includes('aria-label="Scheduled revision tasks"'));
+  assert.ok(page.includes('data-status={task.status}'));
+  assert.ok(page.includes('target.status===\'active\''));
+  assert.ok(page.includes('profile?.role!==\'student\''));
+  assert.ok(page.includes('active paid course'));
+  assert.ok(styles.includes('.exam-plan-builder'));
+  assert.ok(styles.includes('.exam-plan-task-list'));
+  assert.ok(styles.includes('@media (max-width:560px)'));
+});
