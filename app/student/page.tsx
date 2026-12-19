@@ -225,8 +225,13 @@ export default async function StudentDashboard({ searchParams }: { searchParams:
       </form>
       <h2 id="announcements">Announcements</h2>{(notices??[]).length===0?<p className="muted">No announcements.</p>:<div className="portal-grid">{notices!.map(n=><article className="portal-card" key={n.id}><h3>{n.title}</h3><p>{n.body}</p></article>)}</div>}
       <h2 id="feedback">Teacher feedback</h2>{(studentNotes??[]).length===0?<p className="muted">No teacher feedback has been shared with you.</p>:<div className="portal-grid">{studentNotes!.map(note=><article className="portal-card" key={note.id}><b>{note.category.replace('_',' ').toUpperCase()} · {note.severity.toUpperCase()}</b><p>{note.details}</p><p className="muted">Status: {note.follow_up_status} · {new Date(note.created_at).toLocaleDateString('en-GB',{timeZone:'Asia/Dhaka'})}</p></article>)}</div>}
-      <h2 id="courses">Available courses</h2>
-      <div className="portal-grid">{(courses ?? []).map(c => {
+      <section className="student-course-section" aria-label="Available courses and enrolment status">
+        <div className="student-course-heading">
+          <div><span className="auth-kicker">YOUR ACADEMIC PATH</span><h2 id="courses">Available courses</h2>
+            <p className="muted">Review your course access, learning format and the next step for each subject.</p></div>
+          <span className="student-course-count">{(courses ?? []).length} courses</span>
+        </div>
+        <div className="portal-grid">{(courses ?? []).map(c => {
         const enrollment = enrollmentByCourse.get(c.id);
         const isActive = enrollment?.status === 'active';
         const initialPending = pending.has(`${c.id}:initial:${period}`);
@@ -246,6 +251,7 @@ export default async function StudentDashboard({ searchParams }: { searchParams:
           {!isActive && !initialPending && <><p>{application ? <span className={application.status==='accepted'?'status-approved':'status-pending'}>Application: {application.status.replace('_',' ')}</span> : <span className="muted">Application not submitted yet.</span>}</p>{application?.admin_note&&<p className="muted">Academy note: {application.admin_note}</p>}{application?.status==='accepted'&&<>{modePrice(application.delivery_mode)!==null&&modePrice(application.delivery_mode)!==undefined&&Number(modePrice(application.delivery_mode))+Number(c.admission_fee_bdt??0)>0?<details className="payment-details" open><summary>Complete admission payment · ৳{(Number(modePrice(application.delivery_mode))+Number(c.admission_fee_bdt??0)).toLocaleString('en-BD')}</summary><div className="payment-instructions"><b>Monthly course fee: ৳{Number(modePrice(application.delivery_mode)).toLocaleString('en-BD')}</b><br/><b>One-time admission fee: ৳{Number(c.admission_fee_bdt??0).toLocaleString('en-BD')}</b>{(['bkash','nagad','rocket'] as const).map(provider=>{const item=receiving.get(provider);return <p key={provider}><b>{provider.toUpperCase()}:</b> {item?.is_enabled?item.receiving_number:'Currently unavailable'}</p>;})}<p className="small-note">Your lessons will activate after the academy verifies your payment.</p></div><PaymentForm courseId={c.id} kind="initial" amount={Number(modePrice(application.delivery_mode))+Number(c.admission_fee_bdt??0)} deliveryMode={application.delivery_mode}/></details>:<p className="muted">Please contact JMT Academy to confirm the admission fee before paying.</p>}</>}{application?.status!=='accepted'&&<p><Link className="btn" href={'/courses/'+c.slug}>{application?'View application details':'View course & apply →'}</Link></p>}</>}
         </article>;
       })}</div>
+      </section>
       <h2 id="attendance">My attendance</h2>
       <div className="portal-stats"><article><b>{attendanceSummary.present}</b><span>Present</span></article><article><b>{attendanceSummary.absent}</b><span>Absent</span></article><article><b>{attendanceSummary.late}</b><span>Late</span></article><article><b>{attendanceSummary.excused}</b><span>Excused</span></article></div>
       {attendanceRows.length===0?<p className="muted">Your attendance records will appear here after a teacher or staff member marks a class.</p>:<div className="table-scroll"><table><thead><tr><th>Date</th><th>Course</th><th>Status</th><th>Note</th></tr></thead><tbody>{attendanceRows.slice(0,40).map(row=><tr key={row.id}><td>{row.attendance_date}</td><td>{courses?.find(course=>course.id===row.course_id)?.title??'Course'}</td><td><span className={row.status==='present'?'status-approved':row.status==='absent'?'status-pending':'muted'}>{row.status.toUpperCase()}</span></td><td>{row.note||'—'}</td></tr>)}</tbody></table></div>}
