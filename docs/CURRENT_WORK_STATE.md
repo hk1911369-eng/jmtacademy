@@ -5122,3 +5122,16 @@ Obtain an already-authorised trusted full-history checkout of PR #108 at exact S
 4. Refresh exact-head workflows after all verified changes. Keep PRs #107 and #108 draft/unmerged unless the owner separately approves a review/merge action. No Production/Test mutation, secrets, payments, database, Auth/RLS/Storage, deployment or paid compute without the required explicit approval.
 5. EIRS is bounded developer tooling, not a security boundary, mandatory CI gate, signed attestation or complete recovery mechanism. After the bounded EIRS gates, return to the repository's Student Today / Learning Experience OS priority.
 
+
+
+## 2026-12-19 JMT-EIRS checkpoint 8 — final exact-head workflow refresh
+
+- Re-polled all three GitHub Actions workflows for PR #108 exact head `8f191b1a01216e95080415d497c83e95674467d5`. All are now completed/success, with job-step readback:
+  - CI run `50493330252`, job `155800622028`: TypeScript, regression tests and ESLint passed.
+  - LMS Quality run `50493330243`, job `155800631432`: ESLint, guardrail tests, TypeScript, production build and production dependency audit passed.
+  - Quality checks run `50493330438`, job `155800656471`: guardrail tests, ESLint, TypeScript, production build and production dependency audit passed.
+- This resolves the earlier in-progress status recorded in checkpoint 7. PR #108 hosted checks are green on the exact current head. It does not resolve the separate dedicated CLI execution and expired-ledger gates.
+- Re-read PR #108 metadata after workflow completion: still open, draft, unmerged, mergeable; exact head remains `8f191b1a01216e95080415d497c83e95674467d5`. PR #107 remains open/draft/unmerged at `a1010252a64fe373771850957741f4adf8c05798`; its three exact-head workflows remain successful.
+- Durable handoff checkpoint 7 was read back from GitHub (blob `2c7a02078da3aad62c686e981435462e550ace03`). This follow-up records only the final workflow status; no source, capsule, ledger, app, infrastructure or Production/Test resource changed.
+- **Next action remains:** obtain an already-authorised trusted full-history checkout at PR #108 exact head or explicit approval before provisioning external compute; execute the capsule's CLI commands and preserve expiry failures; resolve historical-versus-current evidence policy with tests; then execute PR #107's dedicated preflight and real-Git tests. No merge/deploy or restricted operation.
+
