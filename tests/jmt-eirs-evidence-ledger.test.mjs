@@ -769,3 +769,129 @@ test('CLI dispatches verify-github and fails closed when the ledger has no CI ev
     await rm(directory, { recursive: true, force: true });
   }
 });
+
+
+test('archived evidence requires an explicit timestamp and audit reason', () => {
+  const archived = validEvidence({
+    record_status: 'archived',
+    archived_at: '2026-12-16T18:00:00.000Z',
+    archived_reason: 'Original freshness window expired; retained for audit.',
+  });
+  assert.deepEqual(validateEvidenceRecord(archived), []);
+  assert.ok(validateEvidenceRecord(validEvidence({ record_status: 'archived' }))
+    .some((error) => error.includes('archived_at')));
+  assert.ok(validateEvidenceRecord(validEvidence({
+    record_status: 'archived',
+    archived_at: '2026-12-16T18:00:00.000Z',
+  })).some((error) => error.includes('archived_reason')));
+  assert.ok(validateEvidenceRecord(validEvidence({
+    archived_at: '2026-12-16T18:00:00.000Z',
+    archived_reason: 'Unexpected archive metadata.',
+  })).some((error) => error.includes('only valid')));
+});
+
+test('archived evidence remains visible but cannot supersede active claim evidence', () => {
+  const archived = validEvidence({
+    evidence_id: 'EVD-ARCHIVED',
+    record_status: 'archived',
+    archived_at: '2026-12-16T18:00:00.000Z',
+    archived_reason: 'Expired; retained as historical audit evidence.',
+    result: 'passed',
+  });
+  const active = validEvidence({
+    evidence_id: 'EVD-ACTIVE',
+    observed_at: '2026-12-19T10:00:00.000Z',
+    expires_at: '2026-12-26T10:00:00.000Z',
+  });
+  const result = verify({
+    ledger: validLedger([archived, active]),
+    now: '2026-12-19T12:00:00.000Z',
+  });
+  assert.equal(result.ok, true, result.errors.join('; '));
+  assert.deepEqual(result.evidence.map((record) => record.evidence_id), ['EVD-ACTIVE']);
+  assert.deepEqual(result.archivedEvidence.map((record) => record.evidence_id), ['EVD-ARCHIVED']);
+});
+
+test('archived-only history cannot satisfy a current claim', () => {
+  const archived = validEvidence({
+    record_status: 'archived',
+    archived_at: '2026-12-16T18:00:00.000Z',
+    archived_reason: 'Expired; retained as historical audit evidence.',
+  });
+  const result = verify({
+    ledger: validLedger([archived]),
+    now: '2026-12-19T12:00:00.000Z',
+  });
+  assert.equal(result.ok, false);
+  assert.ok(result.errors.some((error) => error.includes('archived history is audit-only')));
+  assert.equal(result.archivedEvidence.length, 1);
+});
+
+test('expired active evidence still fails even when archived history is retained', () => {
+  const archived = validEvidence({
+    evidence_id: 'EVD-ARCHIVED',
+    record_status: 'archived',
+    archived_at: '2026-12-16T18:00:00.000Z',
+    archived_reason: 'Prior record expired; retained for audit.',
+  });
+  const activeExpired = validEvidence({
+    evidence_id: 'EVD-ACTIVE-EXPIRED',
+    observed_at: '2026-12-08T18:00:00.000Z',
+    expires_at: '2026-12-15T18:00:00.000Z',
+  });
+  const result = verify({
+    ledger: validLedger([archived, activeExpired]),
+    now: '2026-12-19T12:00:00.000Z',
+  });
+  assert.equal(result.ok, false);
+  assert.ok(result.errors.some((error) => error.includes('stale/expired')));
+});
+
+test('GitHub API verifier reports archived records for audit but verifies only active records', async () => {
+  const archived = validEvidence({
+    evidence_id: 'EVD-ARCHIVED',
+    record_status: 'archived',
+    archived_at: '2026-12-16T18:00:00.000Z',
+    archived_reason: 'Expired; retained as historical audit evidence.',
+  });
+  const active = validEvidence({
+    evidence_id: 'EVD-ACTIVE',
+    observed_at: '2026-12-18T18:00:00.000Z',
+    expires_at: '2026-12-25T18:00:00.000Z',
+  });
+  const fixture = githubApiFixture(active);
+  const { fetchImpl } = githubFetchFor(active, fixture);
+  const result = await verifyGitHubEvidence({
+    ledger: validLedger([archived, active]), validateLedger, fetchImpl,
+    apiBaseUrl: 'https://api.github.test',
+    now: '2026-12-19T12:00:00.000Z',
+  });
+  assert.equal(result.ok, true, result.errors.join('; '));
+  assert.equal(result.verifiedCiCount, 1);
+  assert.equal(result.totalCiCount, 1);
+  assert.equal(result.archivedCiCount, 1);
+  assert.equal(result.records.length, 2);
+  assert.equal(result.records[0].status, 'archived');
+  assert.equal(result.records[0].ok, null);
+  assert.equal(result.records[0].verified, false);
+  assert.equal(result.records[1].status, 'active');
+  assert.equal(result.records[1].ok, true);
+});
+
+test('GitHub API verifier fails closed when all CI records are archived', async () => {
+  const archived = validEvidence({
+    record_status: 'archived',
+    archived_at: '2026-12-16T18:00:00.000Z',
+    archived_reason: 'Expired; retained as historical audit evidence.',
+  });
+  const result = await verifyGitHubEvidence({
+    ledger: validLedger([archived]), validateLedger,
+    fetchImpl: async () => { throw new Error('archived records must not be fetched'); },
+    apiBaseUrl: 'https://api.github.test',
+    now: '2026-12-19T12:00:00.000Z',
+  });
+  assert.equal(result.ok, false);
+  assert.ok(result.errors.some((error) => error.includes('No CI evidence records exist')));
+  assert.equal(result.archivedCiCount, 1);
+  assert.equal(result.records[0].status, 'archived');
+});
