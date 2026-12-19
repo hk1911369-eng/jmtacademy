@@ -15,6 +15,7 @@
       "docs/CURRENT_WORK_STATE.md",
       "docs/JMT_ACADEMY_MASTER_EXECUTION_PROMPT.md",
       "docs/JMT_EIRS_SESSION_RESUME_PROMPT.md",
+      "docs/archive/JMT_ACADEMY_HANDOFF_2026-11-21.md",
       "scripts/jmt-eirs-github-evidence.mjs",
       "tests/jmt-eirs-evidence-ledger.test.mjs"
     ],
