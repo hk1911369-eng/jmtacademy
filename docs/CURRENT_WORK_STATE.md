@@ -34,13 +34,13 @@
 
 ## Latest exact-head verification
 
-For application-code head `a85687e719c59fde8d4d50292212fa24f7aa0da0`, GitHub Actions:
-- CI run `50540852882`: in progress at dependency installation at last inspection; TypeScript, regression tests and ESLint not yet run.
-- LMS quality run `50540852890`: EIRS preflight, evidence-ledger validation, live GitHub evidence verification, ESLint, guardrail tests and TypeScript passed; production build was in progress; dependency audit pending.
-- Quality run `50540852910`: in progress at dependency installation at last inspection.
-- The new assessment deep-link regression test and implementation are on this head; the exact-head regression suite has not yet run.
-- Prior application head `067b0f37fb235007fb4756f307a7886154e21dcb` passed CI (TypeScript, all regression tests, ESLint) and LMS quality (EIRS checks, guardrails, TypeScript, production build and production dependency audit). The separate Quality workflow also passed its production build and dependency audit on that prior head.
-- No browser visual QA is represented by these checks. Do not infer exact-head build/test completion from the prior head.
+Implementation head `a85687e719c59fde8d4d50292212fa24f7aa0da0`:
+- CI run `50540852882`: **passed**. Dependency install, TypeScript, all regression tests (including selected-assessment deep links), and ESLint all completed successfully.
+- LMS quality run `50540852890`: EIRS preflight, evidence-ledger validation, live GitHub evidence verification, ESLint, guardrail tests and TypeScript all passed; the production build was cancelled when a newer handoff commit superseded it. This is not a build failure or a build pass for this head.
+- Quality run `50540852910`: cancelled after dependency installation; no additional results.
+- Prior application head `067b0f37fb235007fb4756f307a7886154e21dcb` passed CI and the complete LMS quality workflow, including production build and production dependency audit. That is prior-head evidence only.
+- Handoff commit `0ca6ecaaf726970ef8732fc016277208464bddbf` is now the PR head. Its fresh CI run `50540940474` was in progress at dependency installation; LMS `50540940328` and Quality `50540940398` were queued at last inspection.
+- No browser visual QA is represented by these checks. Keep exact-head build status distinct from prior-head build evidence.
 
 ## Route-by-route status
 
@@ -71,4 +71,4 @@ The route inventory contains 31 page routes. The table intentionally does not eq
 
 ## Next single action
 
-Poll runs `50540852882`, `50540852890` and `50540852910` for implementation head `a85687e719c59fde8d4d50292212fa24f7aa0da0`; verify the new assessment deep-link regression test, TypeScript, lint, production build and audit before continuing route-specific student learning-journey refinement. Keep functional and visual verification statuses distinct.
+Poll current PR-head runs `50540940474`, `50540940328` and `50540940398`; confirm CI, EIRS evidence checks, production build and dependency audit for the handoff head, then continue route-specific student learning-journey refinement. Keep functional and visual verification statuses distinct.
