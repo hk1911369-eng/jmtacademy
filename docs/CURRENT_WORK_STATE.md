@@ -4,7 +4,7 @@
 **Canonical repository:** https://github.com/hk1911369-eng/jmtacademy  
 **Active redesign branch:** `design/jmt-premium-institution-redesign`  
 **Last verified application-code head before handoff bookkeeping:** `d827b928525239749b4a251a2f4dee19c5eada76`  
-**Handoff refresh commit:** `25bf2cad207d808c2caebe070afe9c4597392315`  
+**Latest verified handoff commit before this refresh:** `02d1ee833ceaf0783a71727924cbc32eff9b7e48`  
 **Starting main SHA:** `22955a5e1e21336780f7b6ef0472a490e853eec9`  
 **Task:** `JMT-PREMIUM-REDESIGN-001`  
 **Pull request:** https://github.com/hk1911369-eng/jmtacademy/pull/116 (open, draft, unmerged)
@@ -12,7 +12,7 @@
 ## Verified repository position
 
 - Live PR #116 head is `d827b928525239749b4a251a2f4dee19c5eada76`; base is `main`.
-- Live compare: 27 commits ahead, 0 behind; merge base remains `22955a5e1e21336780f7b6ef0472a490e853eec9`.
+- Live compare: 29 commits ahead, 0 behind; merge base remains `22955a5e1e21336780f7b6ef0472a490e853eec9`.
 - The task capsule branch and starting commit match the active PR. The latest compare lists only the capsule, application, component, design specification, handoff and test paths; no prohibited path appears.
 - Direction C — Modern Global Institution — remains the owner's selected direction. The Figma file has three concept pages; only the A homepage screenshot was visually inspected due to the Figma Starter MCP limit. Do not claim full concept visual QA.
 - The owner does not have a PC. Repository edits and hosted CI use GitHub tools/Actions; local browser/device QA remains blocked, not required for source changes.
