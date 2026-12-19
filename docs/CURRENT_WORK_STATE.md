@@ -4877,3 +4877,33 @@ Obtain an already-authorised trusted full-history checkout of PR #108 at exact S
 2. Only after #108 independent verification, checkout PR #107 at exact SHA a1010252a64fe373771850957741f4adf8c05798; verify origin, branch, clean state and exact SHA. Run npm test, npm run eirs:preflight and all capsule-required real-Git integration tests. Record one-commit main divergence; do not silently rebase or retarget.
 3. Keep #107, #108 and #64 open/draft/unmerged. Preserve Production/Test, secrets, payments, database, Auth/RLS/Storage and student-data boundaries.
 4. After bounded EIRS verification, return to Student Today / Learning Experience OS. Reconcile stale main handoff only through separately scoped/reviewed documentation change.
+
+---
+
+## 2026-12-19 JMT-EIRS continuation checkpoint (Asia/Dhaka)
+
+**Canonical source recovery**
+- Read the live `docs/CURRENT_WORK_STATE.md` on `docs/jmt-academy-project-north-star` (pre-update blob SHA `d200c53510f430c40765e03dc41fa9becee82db0`; branch head before this checkpoint `945e57de9ad58d18b9e29a6c7058dd20c5481462`). Its active task remains JMT-EIRS Phase 1: verify PR #108's evidence-ledger CLI from a trusted full-history checkout, then run PR #107's continuity preflight.
+- Attempted to read the explicitly requested `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md`. GitHub returned 404; repository code search returned no match. The path is absent from `main`, the handoff branch, and the two EIRS feature branches checked. Do not claim the prompt was read or invent its contents. Used the live handoff and actual PR #108 task capsule as the available instructions.
+- Read the EIRS task capsule `.jmt/task-capsule.json` on `feat/jmt-eirs-evidence-ledger` (blob `d0b1880bc0f60583f7bc8e48959f67c94c5cb5b8`), evidence ledger (blob `e412c63890b51b2ae85edd60e78871384815924c`), V1 evidence-ledger specification (blob `1f27b67282c65da49514a2dce9ebb3aedbaccc6a`), and GitHub verifier source (blob `ee784363ff535e07edb746ba947fba300e47e58d`).
+
+**Live GitHub state refreshed 19 December 2026**
+- Repository default branch is `main`; current main ref resolves to `b44d26ebaaeff7dbafb3ddae8926d4640662dd19`.
+- PR #108 remains open, draft, unmerged; branch `feat/jmt-eirs-evidence-ledger`, head `d6022d696d1f5ffe7894d22c0a351e3f015f0fdd`, base ref `main` (PR API currently reports base SHA `da34ecc404e25a0462570682e95838cbfa4446b7`). Its exact-head CI run `50142980075`, Quality run `50142980092`, and LMS Quality run `50142980000` are all completed/successful. Job-step readback confirms typecheck/tests/lint for CI, and guardrail tests/ESLint/TypeScript/production build/production dependency audit for Quality and LMS Quality. These workflows do not execute the dedicated live `eirs:evidence:validate` or `eirs:evidence:verify-github` CLI commands.
+- PR #107 remains open, draft, unmerged; branch `feat/jmt-eirs-continuity-mvp`, head `a1010252a64fe373771850957741f4adf8c05798`, base ref `main` (PR API reports base SHA `da34ecc404e25a0462570682e95838cbfa4446b7`). Its three recorded exact-head workflows remain the evidence in the prior handoff; no new execution of `npm run eirs:preflight` or real-Git integration test was performed in this continuation.
+- PR #64, the canonical handoff branch, remains open/draft/unmerged; current head before this checkpoint was `945e57de9ad58d18b9e29a6c7058dd20c5481462`; its base is still the old main SHA `141d49343d80452c0871cec77fbc02367346e847`. This checkpoint advances that documentation branch only. Do not merge it or the EIRS PRs.
+- The evidence ledger still contains nine CI records. Their `expires_at` values are all 15 December 2026; as of 19 December they are expired. Do not edit timestamps or extend expiry. The successful 17 December PR #108 workflows on head `d6022d6...` are not yet represented by fresh ledger records. The verifier is intentionally fail-closed and validates the ledger before making GitHub API calls, so the current ledger is expected to block live verification before the API phase.
+- The verifier's documented limits remain: GitHub API metadata checks do not inspect test-log content, establish cryptographic build provenance, or authenticate non-CI evidence.
+
+**Execution outcome and blocker**
+- The current container has no trusted repository checkout and cannot resolve `github.com` (the earlier `git ls-remote` attempt returned DNS resolution failure). The container root also has no existing JMT `.git` worktree. Desktop Commander reports no connected devices. GitHub connector reads are available, but they do not provide the full-history local Git checkout required by the task capsule.
+- Therefore `npm test`, `npm run lint`, `npm run typecheck`, `npm run eirs:evidence:validate`, `npm run eirs:evidence:verify-github`, `npm run eirs:preflight`, and the real-Git integration tests were **not run** in this continuation. Do not infer CLI success from GitHub Actions unit tests or API metadata.
+- No source code, task capsule, evidence ledger, database, migration, Storage/Auth/RLS, Render, payment, secret, Production setting or student data was changed. No PR was merged, rebased, retargeted, marked ready or deployed. Only this documentation checkpoint is being added to the canonical handoff branch.
+
+**Single next action (unchanged)**
+1. Obtain an already-authorised trusted full-history checkout of `feat/jmt-eirs-evidence-ledger` at exact HEAD `d6022d696d1f5ffe7894d22c0a351e3f015f0fdd`; verify origin, branch, SHA and clean worktree before running anything.
+2. Run the task capsule's listed checks, including `npm test`, lint, typecheck, `npm run eirs:evidence:validate`, CLI integration tests and `npm run eirs:evidence:verify-github`. Preserve raw output. Expect the nine expired records to fail closed; do not refresh or rewrite their timestamps. Supply any read token only through `GITHUB_TOKEN` or `GH_TOKEN`, never in chat or source.
+3. Separately check out PR #107 at exact HEAD `a1010252a64fe373771850957741f4adf8c05798`; run `npm test`, `npm run eirs:preflight` and real-Git integration tests, then inspect the exact five-file diff. Record the current main divergence; do not rebase/retarget without an explicit decision.
+4. Only after both independent verifications, define the next EIRS integration/hardening slice from actual code and evidence.
+
+**Safety:** keep PRs #107 and #108 draft/unmerged. Do not merge, deploy, change Production/Test data, alter secrets, activate payments or provision paid/external compute without the required explicit owner approval.
