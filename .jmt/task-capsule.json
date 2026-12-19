@@ -1,20 +1,26 @@
 {
   "version": 1,
-  "task_id": "EIRS-CONTINUITY-001",
-  "created_at": "2026-12-08T18:00:00.000Z",
-  "objective": "Add a task capsule validator that detects incomplete instructions, unsafe paths, wrong branches and stale repository ancestry.",
+  "task_id": "EIRS-PHASE1-INTEGRATION-001",
+  "created_at": "2026-12-09T00:00:00.000Z",
+  "objective": "Integrate the JMT EIRS continuity preflight, versioned evidence ledger and fail-closed claim verifier, including independent GitHub API checks for recorded CI evidence.",
   "repository": {
-    "branch": "feat/jmt-eirs-continuity-mvp",
-    "starting_commit": "da34ecc404e25a0462570682e95838cbfa4446b7",
-    "full_name": "hk1911369-eng/jmtacademy"
+    "full_name": "hk1911369-eng/jmtacademy",
+    "branch": "feat/jmt-eirs-evidence-ledger",
+    "starting_commit": "da34ecc404e25a0462570682e95838cbfa4446b7"
   },
   "scope": {
     "allowed_paths": [
-      "scripts/jmt-eirs-preflight.mjs",
-      "tests/jmt-eirs-preflight.test.mjs",
-      "docs/templates/JMT_TASK_CAPSULE_TEMPLATE.json",
+      ".jmt/evidence-ledger.json",
       ".jmt/task-capsule.json",
-      "package.json"
+      "docs/JMT_EIRS_EVIDENCE_LEDGER_V1.md",
+      "docs/templates/JMT_EVIDENCE_RECORD_TEMPLATE.json",
+      "package.json",
+      "scripts/jmt-eirs-evidence-ledger.mjs",
+      "scripts/jmt-eirs-github-evidence.mjs",
+      "tests/jmt-eirs-evidence-ledger.test.mjs",
+      "docs/templates/JMT_TASK_CAPSULE_TEMPLATE.json",
+      "scripts/jmt-eirs-preflight.mjs",
+      "tests/jmt-eirs-preflight.test.mjs"
     ],
     "prohibited_paths": [
       "supabase/**",
@@ -22,29 +28,39 @@
       "render.yaml",
       "app/**",
       "lib/**",
-      "components/**"
+      "components/**",
+      "middleware.ts"
     ]
   },
   "risk_level": "low",
   "dependencies": [],
   "acceptance_criteria": [
-    "Incomplete or malformed task capsules are rejected.",
-    "Wrong-branch, detached-HEAD and rewritten-history states are blocked.",
-    "The validator uses only Node built-ins and has automated tests.",
-    "Changed, staged, unstaged and untracked files outside the allowed scope are blocked.",
-    "Only exact github.com HTTPS and SSH origins are accepted; lookalike hosts are rejected.",
-    "Renames report both the removed and added paths so prohibited source paths cannot be hidden.",
-    "Double-star directory globs match both direct children and nested descendants.",
-    "Task capsules targeting main or master are rejected; implementation must use a feature or governance branch."
+    "Evidence records bind claims to repository, exact commit SHA, branch, environment, result, timestamp, artifact, scope, limitations, expiry and verifier.",
+    "Wrong-SHA, stale, future-dated, missing-artifact, missing-environment and malformed evidence cannot satisfy a claim.",
+    "Failed, skipped, flaky, unavailable and inconclusive evidence remain visible and do not satisfy a claim.",
+    "Claim types enforce appropriate evidence classes; build evidence cannot satisfy RLS, accessibility, mobile or Production-observation claims.",
+    "Evidence expiry is bounded by class-specific maximum freshness windows.",
+    "Conflicting latest results at the same timestamp fail closed.",
+    "The tool does not claim to authenticate manual evidence or act as a cryptographic attestation.",
+    "CI evidence includes the exact GitHub workflow run ID and check-run ID, not just a check name.",
+    "Each record names a specific environment_id in addition to the environment class.",
+    "CI records include workflow ID, run attempt and PR identity, and the API verifier checks the exact run, job and check-run against GitHub.",
+    "The API verifier fails closed on missing, stale, mismatched, failed or unavailable GitHub evidence and does not authenticate non-CI evidence.",
+    "Expired or superseded evidence is explicitly archived with an actual archived_at timestamp and archived_reason; original observed_at and expires_at are preserved, and archived records remain visible but cannot satisfy current claims or count as active CI verification.",
+    "The continuity preflight rejects incomplete capsules, wrong branches, stale ancestry and changed paths outside the explicit allowlist.",
+    "The continuity preflight accepts only canonical github.com HTTPS and SSH origins, rejects lookalike hosts, handles rename paths and double-star globs, and has real-Git-worktree integration coverage."
   ],
   "verification": [
     "npm test",
-    "npm run eirs:preflight",
-    "The real-Git integration test verifies allowed changes pass and prohibited untracked changes fail.",
-    "Regression tests cover lookalike GitHub hosts, double-star glob semantics and tracked renames out of prohibited paths.",
-    "Regression test rejects main and master as task target branches."
+    "npm run lint",
+    "npm run typecheck",
+    "npm run eirs:evidence:validate",
+    "CLI integration tests for validate and verify commands.",
+    "npm run eirs:evidence:verify-github against all active CI evidence records; archived history must remain visible and excluded from active verification.",
+    "npm run eirs:evidence:verify for current PR #107 and PR #108 unit-test/build claims at their recorded exact commits.",
+    "npm run eirs:preflight"
   ],
-  "recovery_plan": "Revert the isolated feature branch. This task does not change application behavior, database schema, credentials or Production.",
-  "resume_instruction": "Read this capsule and the JMT-EIRS V1 architecture, run npm test and npm run eirs:preflight, then inspect the exact diff before proposing the next slice.",
+  "recovery_plan": "Revert the isolated feature branch; it changes no application behavior, database schema, credentials or Production state.",
+  "resume_instruction": "Read docs/JMT_EIRS_EVIDENCE_LEDGER_V1.md, run npm test, npm run eirs:evidence:validate, npm run eirs:evidence:verify-github and the current exact-commit claim verification commands, then inspect exact-head checks.",
   "owner_decisions": []
 }
