@@ -56,10 +56,10 @@
   "dependencies": [
     "QA deployment https://jmtacademy-qa-20261116.onrender.com is live at PR #68 SHA d206728638876d5e5b3526397c1e5c8a945bd223.",
     "Render QA is bound to JMT Test project cullxqklmbdiosibgois.",
-    "Dedicated synthetic student browser session is authenticated.",
     "Read-only inspection confirmed active enrollment, admission_fee_paid=true, paid_through=2026-11-30, zero published lessons/chapters, and payment_due redirect.",
     "Relevant table constraints and student RLS read policies were inspected; no schema or policy change is required.",
-    "A first privileged SQL fixture attempt was rejected by public.enforce_teacher_curriculum_draft_integrity() because the SQL connector has no authenticated admin/teacher JWT context; the statement failed atomically, no fixture rows were inserted, and paid_through remained 2026-11-30."
+    "A first privileged SQL fixture attempt was rejected by public.enforce_teacher_curriculum_draft_integrity() because the SQL connector has no authenticated admin/teacher JWT context; the statement failed atomically, no fixture rows were inserted, and paid_through remained 2026-11-30.",
+    "The isolated admin browser profile has no confirmed saved sign-in for the QA host. An owner-controlled sign-in setup page has been issued in chat; wait for the owner to sign in and save before any authenticated admin UI work."
   ],
   "acceptance_criteria": [
     "Only the exact JMT Test project and identified synthetic course/enrollment/student are touched.",
@@ -83,7 +83,7 @@
     "After the rejected insert, read back the synthetic enrollment and confirmed paid_through remains 2026-11-30; the CTE transaction created no chapter, lesson, assignment, quiz, exam or revision rows."
   ],
   "recovery_plan": "If project identity, row identity, constraints or RLS expectations differ, stop before writing. If a write or browser action fails, clean only task-created rows, restore paid_through to 2026-11-30, and verify cleanup. Never broaden scope or touch Production.",
-  "resume_instruction": "Before any further fixture writes, establish an owner-controlled authenticated synthetic admin session in the QA app. The DB trigger public.enforce_teacher_curriculum_draft_integrity() rejects privileged published chapter/lesson inserts when the SQL connector has no authenticated role context; do not bypass the trigger, set fake JWT claims, disable triggers, or use a service-role shortcut. Use the admin UI to publish a synthetic chapter and lesson, then create/publish dated and undated assignment, quiz and written-exam fixtures plus a revision task using supported UI flows. If the admin account cannot be authenticated, stop at this blocker and preserve the existing student session. Only after authorized app-side fixture setup, temporarily set the single synthetic enrollment paid_through to 2026-12-31 via a permitted Test-only admin workflow, run playback/calendar QA, then remove only task-created rows and restore paid_through to 2026-11-30. Never create live_classes for this offline enrollment; its student RLS policy excludes live-class reads. No Production or financial actions.",
+  "resume_instruction": "The owner must first complete the sign-in setup page issued in chat for the isolated QA host and save the authenticated synthetic admin session. Then use only supported admin UI flows to create the permitted uniquely tagged fixtures. If sign-in, role authorization or UI support is unavailable, stop and preserve the blocker. Never bypass public.enforce_teacher_curriculum_draft_integrity(), forge JWT claims, disable triggers or use a service-role shortcut. After authorized fixtures are read back, temporarily update only the synthetic enrollment paid_through through a permitted Test-only admin workflow, run playback/calendar QA, remove only task-created rows, restore paid_through to 2026-11-30 and verify cleanup.",
   "owner_decisions": [
     "Owner authorized autonomous synthetic-account QA on isolated JMT Test; no production or financial actions are authorized."
   ]
