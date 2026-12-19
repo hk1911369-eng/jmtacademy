@@ -134,3 +134,28 @@ This handoff refresh is being delivered on a separate documentation branch based
 ### Next single action
 
 Obtain authoritative read-only evidence of the QA service's `NEXT_PUBLIC_SUPABASE_URL` value from the authenticated Render configuration or another reliable deployed-build source. Only if it exactly matches `https://cullxqklmbdiosibgois.supabase.co` may the existing free QA service deploy the tested #68 SHA `d206728638876d5e5b3526397c1e5c8a945bd223`. Then verify the resulting deployment SHA and proceed to owner-authenticated browser QA. Do not substitute a guess, deploy to an unknown database, use metered automation, or modify Production.
+
+## 10. Latest repository, CI and QA revalidation — 20 December 2026
+
+- Live default branch is still `main` at `22955a5e1e21336780f7b6ef0472a490e853eec9`. The repository default branch is `main`; no main-branch changes were made.
+- Live PR refresh:
+  - #66 remains open/draft/mergeable/unmerged; head `3bc7ef51de14862e181bbe99b2322303de811406`, base `main` at `22955a5e1e21336780f7b6ef0472a490e853eec9`.
+  - #67 remains open/draft/mergeable/unmerged; head `09b211aa66bd536fbf0f2d83634451c83653813f`, base `feat/student-today-next-action` at #66 head.
+  - #68 remains open/draft/mergeable/unmerged; head `d206728638876d5e5b3526397c1e5c8a945bd223`, base `feat/student-resume-progress` at #67 head.
+  - #114 remains open/draft/mergeable/unmerged; head `1ee1158f210b2d6b6a1b10a653e8a771d2b2cc50`, base `main`. Compare against main: 13 ahead, 0 behind. Its changed paths are exactly the four capsule-allowed documentation/evidence files.
+- Fresh exact-head workflow reads for #66/#67/#68 confirmed the previously recorded CI, Quality and LMS Quality runs all completed successfully on their exact PR heads: #66 runs `50519464810`, `50519464785`, `50519464789`; #67 runs `50519998388`, `50519998398`, `50519998414`; #68 runs `50520273716`, `50520273718`, `50520273770`. The stack remains 17/0, 54/0 and 39/0 commits ahead/behind its intended bases, respectively.
+- PR #114 exact-head runs on `1ee1158f210b2d6b6a1b10a653e8a771d2b2cc50` have now been independently refreshed and inspected:
+  - CI `50525899911`, job `155901361647`: success; 209 tests, 209 passed, 0 failed; TypeScript and ESLint succeeded.
+  - Quality checks `50525899936`, job `155901441296`: success; 209/209 tests, ESLint, TypeScript, 39/39 static pages, production build and `npm audit --omit=dev --audit-level=high` with 0 production vulnerabilities.
+  - LMS quality checks `50525899918`, job `155901407009`: success; EIRS preflight passed on the exact live branch/head, evidence-ledger validation and live GitHub evidence verification passed, guardrail tests 209/209, production build 39/39 pages, and production-only audit 0 vulnerabilities.
+  - Install logs still report advisories in the full development dependency tree; the zero-vulnerability statement applies only to the production-only audit.
+- The evidence ledger was parsed from the live #114 branch: 44 records total, 20 active and 24 archived. Five active PR #114 records remain bound to `f2e595b632980f4693f912df990b5a7e97123cd1`; the five superseded `be0010c72d97038a158727e8064ae61e7cfef302` records remain archived with their original observation/expiry timestamps. No ledger timestamps were rewritten.
+- PR #66/#67/#68/#114 have no submitted reviews, issue comments or inline review threads in the refreshed reads. No PR was merged.
+- Render QA service re-read: `jmtacademy-qa-20261116`, service `srv-dbt15jt6e07s73b50l50`, Free plan, branch `feat/student-academic-calendar`, auto-deploy off, PR previews off. Latest deployment remains Live at stale commit `88daa1381712b0b0e4fc228e17aed9979c0fe5b5`, deploy `dep-dc26hemk1f9s73c9k18g`, created 23 November 2026. The latest available application logs show Next.js 15.5.29 starting and reaching Ready in approximately six seconds on 19 December; this is not a deployment of #68.
+- Render's safe environment-variable connector again returned names only: `APP_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SUPABASE_URL`. It deliberately does not expose values. The Render-to-Supabase project binding therefore remains unverified.
+- Supabase project `JMT Test` (`cullxqklmbdiosibgois`) independently reports `ACTIVE_HEALTHY`, region `ap-south-1`, API URL `https://cullxqklmbdiosibgois.supabase.co`. This still does not prove that Render uses this URL. The security advisor currently reports one anon-executable SECURITY DEFINER function, 23 authenticated-executable SECURITY DEFINER functions, and leaked-password protection disabled; these are warnings requiring function-by-function authorization review, not proof of exploitability. No database change was made.
+- No deployment, environment-variable change, migration, database write, Production change, merge or paid action was performed in this refresh.
+
+### Next single action
+
+Obtain authoritative read-only evidence of the existing Render QA service's `NEXT_PUBLIC_SUPABASE_URL` value through an available authenticated dashboard/configuration view or a reliable deployed-build source. Proceed with a QA deploy of #68 only if the value exactly equals `https://cullxqklmbdiosibgois.supabase.co`. The currently available Render connector intentionally exposes environment-variable names only, and the connected Browser session is unavailable in this chat; do not infer the value, deploy to an unknown database, use metered browser automation, or modify Production.
