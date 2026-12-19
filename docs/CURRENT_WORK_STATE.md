@@ -3,16 +3,16 @@
 **Last refreshed:** 20 December 2026 (Asia/Dhaka; student dashboard next-action implementation submitted for exact-head CI)  
 **Canonical repository:** https://github.com/hk1911369-eng/jmtacademy  
 **Active redesign branch:** `design/jmt-premium-institution-redesign`  
-**Latest application-code head:** `c51c7e92ebf5fea84f2363db08c19db1ae17ddca`  
-**Latest handoff update:** refreshed after dashboard TypeScript correction; fetch back after write  
+**Latest application-code head:** `a85687e719c59fde8d4d50292212fa24f7aa0da0`  
+**Latest handoff update:** student dashboard direct assessment deep links; this record refresh follows  
 **Starting main SHA:** `22955a5e1e21336780f7b6ef0472a490e853eec9`  
 **Task:** `JMT-PREMIUM-REDESIGN-001`  
 **Pull request:** https://github.com/hk1911369-eng/jmtacademy/pull/116 (open, draft, unmerged)
 
 ## Verified repository position
 
-- Live PR #116 head at last handoff edit is `c51c7e92ebf5fea84f2363db08c19db1ae17ddca`; base is `main`.
-- Last confirmed compare: 36 commits ahead, 0 behind; merge base remains `22955a5e1e21336780f7b6ef0472a490e853eec9`. Recheck after handoff bookkeeping.
+- Live PR #116 implementation head is `a85687e719c59fde8d4d50292212fa24f7aa0da0`; base is `main`.
+- The branch remains isolated from `main`; refresh the exact ahead/behind comparison after handoff bookkeeping. Merge base remains `22955a5e1e21336780f7b6ef0472a490e853eec9`.
 - The task capsule branch and starting commit match the active PR. The latest compare lists only the capsule, application, component, design specification, handoff and test paths; no prohibited path appears.
 - Direction C — Modern Global Institution — remains the owner's selected direction. The Figma file has three concept pages; only the A homepage screenshot was visually inspected due to the Figma Starter MCP limit. Do not claim full concept visual QA.
 - The owner does not have a PC. Repository edits and hosted CI use GitHub tools/Actions; local browser/device QA remains blocked, not required for source changes.
@@ -34,12 +34,13 @@
 
 ## Latest exact-head verification
 
-For implementation head `c51c7e92ebf5fea84f2363db08c19db1ae17ddca`, GitHub Actions PR workflows now show:
-- CI run `50540562511`: in progress at dependency installation at last inspection; TypeScript, regression tests and ESLint have not run yet.
-- LMS quality run `50540562595` and Quality run `50540562465`: cancelled after a newer commit superseded the workflow. These are not passes or failures of the implementation.
-- The TypeScript narrowing issue was corrected on the current head by explicitly declaring the `NextAction` discriminated union. This correction has not yet been verified by an exact-head TypeScript run.
-- Earlier head `f2f6b362cabf6862034cd5ef602f97c2a6073432`: TypeScript passed; regression suite ran 211 tests with 210 passing and one expected failure in the new next-action test because the dashboard lacked `Your next step`.
-- Do not mark current-head tests, build or evidence checks as passed until current-head runs complete. No browser visual QA is represented by these checks.
+For application-code head `a85687e719c59fde8d4d50292212fa24f7aa0da0`, GitHub Actions:
+- CI run `50540852882`: in progress at dependency installation at last inspection; TypeScript, regression tests and ESLint not yet run.
+- LMS quality run `50540852890`: EIRS preflight, evidence-ledger validation, live GitHub evidence verification, ESLint, guardrail tests and TypeScript passed; production build was in progress; dependency audit pending.
+- Quality run `50540852910`: in progress at dependency installation at last inspection.
+- The new assessment deep-link regression test and implementation are on this head; the exact-head regression suite has not yet run.
+- Prior application head `067b0f37fb235007fb4756f307a7886154e21dcb` passed CI (TypeScript, all regression tests, ESLint) and LMS quality (EIRS checks, guardrails, TypeScript, production build and production dependency audit). The separate Quality workflow also passed its production build and dependency audit on that prior head.
+- No browser visual QA is represented by these checks. Do not infer exact-head build/test completion from the prior head.
 
 ## Route-by-route status
 
@@ -53,7 +54,7 @@ Legend: **Implemented** = scoped visual source changes exist; **Functional test*
 | `/academic`, `/apply` | Not yet redesigned route-by-route; existing workflows preserved by source scope | Not run | Blocked |
 | `/labs` | Shared workspace styling only | Not run | Blocked |
 | `/login`, `/register`, `/forgot-password`, `/reset-password`, `/account-disabled`, `/account-pending` | Shared auth styling foundation implemented; route-specific refinement incomplete | Not run | Blocked |
-| `/student` | Shared workspace foundation plus evidence-backed next-action priority panel implemented | Current-head CI pending; dashboard behavior implemented, not yet verified | Blocked |
+| `/student` | Shared workspace foundation plus evidence-backed next-action priority panel implemented | Next-action panel and assessment links implemented; assessment deep-link test pending exact-head CI | Blocked |
 | `/student/exam-war-room`, `/student/receipt/[id]`, `/learn/[courseId]` | Shared workspace/learning styling foundation only | Not run | Blocked |
 | `/portal` | Existing role router unchanged | Not run | Blocked |
 | `/teacher`, `/teacher/learning` | Shared workspace styling foundation only | Not run | Blocked |
@@ -70,4 +71,4 @@ The route inventory contains 31 page routes. The table intentionally does not eq
 
 ## Next single action
 
-Poll CI run `50540562511` for implementation head `c51c7e92ebf5fea84f2363db08c19db1ae17ddca`; verify the dashboard regression test, TypeScript and lint, then obtain a fresh full LMS/Quality run for the latest PR head before continuing route-specific student learning-journey refinement. Keep functional and visual verification statuses distinct.
+Poll runs `50540852882`, `50540852890` and `50540852910` for implementation head `a85687e719c59fde8d4d50292212fa24f7aa0da0`; verify the new assessment deep-link regression test, TypeScript, lint, production build and audit before continuing route-specific student learning-journey refinement. Keep functional and visual verification statuses distinct.
