@@ -2,7 +2,7 @@
   "version": 1,
   "task_id": "JMT-STUDENT-TODAY-HANDOFF-007",
   "created_at": "2026-12-19T18:13:59.682Z",
-  "objective": "Record the verified Student Today dependency stack, exact-head CI evidence, exact Render-to-Supabase QA binding, PR #68 live QA deployment and smoke-test observations; preserve the CI-only EIRS ledger and document the current non-CI evidence fixture limitation.",
+  "objective": "Record the verified Student Today dependency stack, exact-head CI evidence, exact Render-to-Supabase QA binding, PR #68 live QA deployment and smoke-test observations; preserve the CI-only EIRS ledger and document the current non-CI evidence fixture limitation. Authenticated synthetic-student QA was completed read-only; record the Student Today/calendar results and the billing-gated lesson-resume fixture blocker.",
   "repository": {
     "branch": "docs/student-today-stack-handoff-2026-12-19",
     "starting_commit": "22955a5e1e21336780f7b6ef0472a490e853eec9",
@@ -30,7 +30,10 @@
     "PR #66, #67 and #68 exact tested heads and workflow runs are verified in GitHub.",
     "Main remains unchanged at 22955a5e1e21336780f7b6ef0472a490e853eec9.",
     "PR #114 exact-head CI, Quality and LMS Quality workflows completed successfully with base main.",
-    "Existing Render QA service URL binding was independently verified to match JMT Test Supabase project; exact PR #68 branch head was deployed successfully."
+    "Existing Render QA service URL binding was independently verified to match JMT Test Supabase project; exact PR #68 branch head was deployed successfully.",
+    "Authenticated synthetic-student browser QA on the live PR #68 QA deployment completed; Student Today first-use recommendation and empty-data calendar navigation were observed.",
+    "Lesson-resume UI could not be reached because the synthetic enrollment did not satisfy the current paid-through/admission-fee gate; no payment or database write was performed.",
+    "A separate scoped JMT Test fixture task is required before writing synthetic enrollment, lesson, calendar-event or playback test records."
   ],
   "acceptance_criteria": [
     "Current work state records exact live main SHA, PR heads, bases, statuses, dependencies, CI results, exact QA deployment SHA and live smoke-test observations.",
@@ -39,7 +42,9 @@
     "PR #67 and #68 exact-head CI results are documented with their current stacked base associations and are not misrepresented as ledger-active under the current main-base verifier policy.",
     "All 19 pre-existing archived evidence records and their original timestamps and expiry values remain unchanged.",
     "Evidence ledger remains 44 CI records: 20 active and 24 archived; QA browser/test-environment observations are documented in CURRENT_WORK_STATE.md and are not fabricated as CI evidence.",
-    "Only the four explicitly allowed documentation/evidence paths are changed in GitHub; no application source, database schema/data, environment variables, payment configuration or Production resource is changed. The only deployment is the existing free QA service, after its database target and exact branch SHA were verified."
+    "Only the four explicitly allowed documentation/evidence paths are changed in GitHub; no application source, database schema/data, environment variables, payment configuration or Production resource is changed. The only deployment is the existing free QA service, after its database target and exact branch SHA were verified.",
+    "Current work state records authenticated QA observations, distinguishes empty-data calendar rendering from populated-event verification, and documents the exact lesson-resume eligibility blocker.",
+    "No product code, database records, payment state, environment variables, Production resources or EIRS ledger records are changed by this documentation task."
   ],
   "verification": [
     "npm run eirs:preflight",
@@ -50,9 +55,11 @@
     "Verify Render QA NEXT_PUBLIC_SUPABASE_URL equals the JMT Test API URL and branch ref equals PR #68 head before deployment.",
     "Verify Render deployment dep-dcjds1ks728c7381firg is live at exact PR #68 SHA; inspect build logs and smoke-test /api/health and unauthenticated /student redirect.",
     "Inspect JMT Test checkpoint table, RLS policy, role grants and row count without changing schema or data.",
-    "Record the current EIRS test-fixture limitation preventing non-CI records from being added to the CI-only evidence ledger."
+    "Record the current EIRS test-fixture limitation preventing non-CI records from being added to the CI-only evidence ledger.",
+    "Authenticated read-only browser inspection of /student, /academic, Student Today calendar views and synthetic course entry points; no forms submitted or records changed.",
+    "Read back app/student/page.tsx and app/learn/[courseId]/page.tsx from exact deployed PR #68 SHA to verify the current paid-through/admission-fee gate before interpreting missing lesson access."
   ],
   "recovery_plan": "If EIRS preflight or evidence validation fails, do not widen scope or rewrite historical records. Correct only the four allowed files on this documentation branch; if live GitHub verification fails, inspect exact run/job/check metadata and preserve the failure. Keep non-CI QA observations in CURRENT_WORK_STATE.md until a separately scoped test-harness correction allows non-CI evidence records.",
-  "resume_instruction": "Next, complete authenticated browser QA on the live PR #68 QA deployment using a dedicated synthetic student session. Verify Student Today recommendation, academic calendar, Asia/Dhaka time handling, filters, overlaps, lesson checkpoint save/resume, completed-lesson exclusion and authorization-denial cases. Current browser profiles have no recorded JMT Academy student login. Do not use real student accounts. After QA, reconcile the #66 -> #67 -> #68 dependency stack against current main, review all PR feedback/checks and update the canonical state. Do not merge without explicit merge authorization.",
+  "resume_instruction": "Next, open a separate narrowly scoped Test-only task/capsule to inspect the synthetic student's enrollment/payment eligibility and prepare rollback-safe fixtures on JMT Test only. Before any write, verify the exact project ref cullxqklmbdiosibgois, inspect relevant existing rows and constraints, and define cleanup/rollback. The fixture must satisfy the real entitlement contract (active enrollment, admission_fee_paid=true, paid_through covering the current Bangladesh billing period) and include a published course, chapter, lesson/video and representative calendar events (classes, assignments, quizzes, written exams, revision, undated work and a known timed overlap). Do not weaken application or RLS guards, submit a payment, or touch Production. Then authenticate with the synthetic student and test /learn/{courseId}, playback checkpoint save/resume/seek/refresh, completed-lesson exclusion, and authorization denials. Populate events and verify Agenda/Week/Month, filters, Asia/Dhaka dates, undated work and overlaps. Keep PRs #66–#68 draft and unmerged; only after QA is complete should the dependency stack be reconciled and reviewed. Preserve CI-only ledger policy until the non-CI evidence fixture is separately fixed.",
   "owner_decisions": []
 }
