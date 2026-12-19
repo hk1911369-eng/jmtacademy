@@ -1,55 +1,58 @@
 {
   "version": 1,
-  "task_id": "JMT-STUDENT-TODAY-RECONCILE-004",
-  "created_at": "2026-12-19T23:46:00+06:00",
-  "objective": "Reconcile the existing Student Today explainable-next-action feature branch with the verified current main while preserving all feature commits and establishing current EIRS scope.",
+  "task_id": "JMT-LESSON-RESUME-RESTACK-005",
+  "created_at": "2026-12-19T23:55:00+06:00",
+  "objective": "Restack the existing secure lesson-resume feature on the reconciled Student Today next-action branch without dropping feature changes; preserve scoped database security migrations and require exact-head CI before calendar restacking.",
   "repository": {
-    "branch": "feat/student-today-next-action",
-    "starting_commit": "22955a5e1e21336780f7b6ef0472a490e853eec9",
+    "branch": "feat/student-resume-progress",
+    "starting_commit": "3bc7ef51de14862e181bbe99b2322303de811406",
     "full_name": "hk1911369-eng/jmtacademy"
   },
   "scope": {
     "allowed_paths": [
+      "app/actions/learning.ts",
+      "app/api/learning/playback-checkpoint/route.ts",
       "app/globals.css",
+      "app/learn/[courseId]/page.tsx",
       "app/student/page.tsx",
       "components/learning-os-dashboard.tsx",
-      "docs/JMT_STUDENT_TODAY_NEXT_ACTION_BENCHMARK_2026-11-15.md",
-      "lib/learning-dashboard-availability.d.mts",
-      "lib/learning-dashboard-availability.mjs",
+      "components/lesson-video-player.tsx",
+      "docs/JMT_LESSON_RESUME_BENCHMARK_2026-11-15.md",
       "lib/learning-next-action.d.mts",
       "lib/learning-next-action.mjs",
-      "tests/learning-dashboard-availability.test.mjs",
+      "supabase/migrations/20261114185830_secure_lesson_playback_resume_checkpoints.sql",
+      "supabase/migrations/20261114190505_require_published_unarchived_course_for_playback_resume.sql",
       "tests/learning-next-action.test.mjs",
+      "tests/lesson-playback-progress.test.mjs",
       ".jmt/task-capsule.json"
     ],
     "prohibited_paths": [
-      "supabase/**",
       ".env*",
       "render.yaml",
-      "package-lock.json"
+      "package-lock.json",
+      "supabase/** except the two explicitly allowed migration files"
     ]
   },
-  "risk_level": "medium",
+  "risk_level": "high",
   "dependencies": [
-    "PR #66 is the base dependency for PR #67 and PR #68; do not merge dependent PRs out of order."
+    "PR #66 head 3bc7ef51de14862e181bbe99b2322303de811406 is the direct first-parent base.",
+    "PR #68 depends on this branch and must not be restacked until exact-head checks pass."
   ],
   "acceptance_criteria": [
-    "Current main is included as an ancestor of the PR #66 branch.",
-    "All ten existing Student Today feature files are preserved exactly from the recorded PR #66 head.",
-    "No unrelated main changes are overwritten.",
-    "The branch-specific task capsule matches this branch and the exact starting main commit.",
-    "Exact-head EIRS, test, lint and typecheck workflows complete successfully before restacking dependent PRs."
+    "Updated branch has reconciled PR #66 head as first parent and preserves old PR #67 head as second parent.",
+    "All 14 existing PR #67 changed files are byte-for-byte preserved from recorded PR #67 head.",
+    "The task capsule is specific to feat/student-resume-progress and scopes only the 14 feature paths plus itself.",
+    "No production database, deployment, secrets, payments or environment configuration are changed.",
+    "Exact-head EIRS, test, lint, typecheck, build and dependency-audit workflows pass before restacking PR #68."
   ],
   "verification": [
-    "npm run eirs:preflight",
-    "npm run eirs:evidence:validate",
-    "npm run eirs:evidence:verify-github",
-    "npm test",
-    "npm run lint",
-    "npm run typecheck",
-    "Inspect exact-head GitHub Actions checks and PR diff."
+    "Inspect exact compare of updated PR #67 head against updated PR #66 head.",
+    "Run npm run eirs:preflight, npm run eirs:evidence:validate and npm run eirs:evidence:verify-github in PR CI.",
+    "Run npm test, npm run lint, npm run typecheck, production build and dependency audit in GitHub Actions.",
+    "Review playback checkpoint migrations, RLS, grants, RPC authorization and route/player behavior; do not apply migrations to Production.",
+    "Inspect exact-head check runs and PR reviews/comments."
   ],
-  "recovery_plan": "The reconciliation is a merge commit whose first parent is current main and second parent is the previous PR #66 head. If validation fails, leave the PR draft and do not restack #67/#68; correct the merge on a new isolated branch or revert the reconciliation commit without changing main.",
-  "resume_instruction": "Read the canonical EIRS resume prompt and CURRENT_WORK_STATE.md. Verify this capsule, this branch head, PR #66 checks and diff. Fix any failed gate before proceeding. Once PR #66 is verified, restack PR #67 and then PR #68 in dependency order.",
+  "recovery_plan": "The restack commit has reconciled PR #66 as first parent and the previous PR #67 head as second parent. If validation fails, leave PR #67 draft, do not restack PR #68, and correct or revert only on the isolated feature branch. Never move main.",
+  "resume_instruction": "Verify feat/student-resume-progress, its task capsule, restack ancestry, exact 14-file preservation, exact-head checks and migration security review. Only after all gates pass may PR #68 be restacked on this updated head.",
   "owner_decisions": []
 }
