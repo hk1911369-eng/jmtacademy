@@ -4,7 +4,7 @@
 **Canonical repository:** https://github.com/hk1911369-eng/jmtacademy  
 **Active redesign branch:** `design/jmt-premium-institution-redesign`  
 **Latest application-code head:** `0d8573e3885202a8f196bc98ecab126a6c1e3adf`  
-**Latest handoff update:** Exam War Room route refinement; this record refresh follows  
+**Latest handoff update:** Exam War Room route refinement and exact-head verification; this record refresh follows  
 **Starting main SHA:** `22955a5e1e21336780f7b6ef0472a490e853eec9`  
 **Task:** `JMT-PREMIUM-REDESIGN-001`  
 **Pull request:** https://github.com/hk1911369-eng/jmtacademy/pull/116 (open, draft, unmerged)
@@ -46,7 +46,7 @@ Verification history on earlier application heads:
 - Quality run `50540852910`: cancelled after dependency installation; no additional results.
 - Prior application head `067b0f37fb235007fb4756f307a7886154e21dcb` passed CI and the complete LMS quality workflow, including production build and production dependency audit. That is prior-head evidence only.
 - LMS quality run `50541136920` for head `fdfaa94bd65f4118061e4216137d703ed4c1226a` completed EIRS continuity preflight, evidence-ledger validation, live GitHub evidence verification, ESLint, guardrail tests and TypeScript successfully; the production build was cancelled when a newer commit superseded it, and dependency audit was skipped. Do not count this as an exact-latest-head build pass.
-- Current application head `0d8573e3885202a8f196bc98ecab126a6c1e3adf`: CI `50541548244`, LMS quality `50541548263` and Quality `50541548254` are in progress. LMS preflight, evidence validation, live GitHub evidence verification, ESLint, guardrail tests and TypeScript have passed; production build is in progress. CI and Quality dependency installation had not completed at last inspection. Do not claim exact-head build or audit success yet.
+- Current application head `0d8573e3885202a8f196bc98ecab126a6c1e3adf`: CI run `50541548244` **passed**, including dependency install, TypeScript, regression tests and ESLint. LMS run `50541548263` was ultimately marked **cancelled** after a newer handoff commit arrived, but every substantive step including EIRS preflight, evidence validation, live GitHub evidence verification, ESLint, guardrail tests, TypeScript, production build and production dependency audit individually completed with **success**. Quality run `50541548254` was cancelled after dependency installation, guardrail tests and ESLint passed; TypeScript was cancelled and build/audit were skipped. Do not describe the Quality workflow as passed.
 - No browser visual QA is represented by these checks. Keep exact-head build status distinct from prior-head build evidence.
 
 ## Route-by-route status
@@ -80,4 +80,4 @@ The route inventory contains 31 page routes. The table intentionally does not eq
 
 ## Next single action
 
-Poll current application-head runs `50541548244`, `50541548263` and `50541548254`; confirm production build and dependency audit. Then continue route-specific student learning-journey refinement, beginning with the payment receipt experience. Keep functional and visual verification statuses distinct.
+Refresh live PR/branch state and poll the handoff commit's new checks. Then continue route-specific student learning-journey refinement, beginning with the payment receipt experience. Keep functional and visual verification statuses distinct.
