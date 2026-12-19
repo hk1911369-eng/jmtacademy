@@ -1,39 +1,44 @@
 {
   "version": 1,
-  "task_id": "JMT-POST-EIRS-HANDOFF-003",
-  "created_at": "2026-12-19T00:00:00.000Z",
-  "objective": "Record verified EIRS merge completion and refresh the Academy next-action handoff without changing product code.",
+  "task_id": "JMT-STUDENT-TODAY-RECONCILE-004",
+  "created_at": "2026-12-19T23:46:00+06:00",
+  "objective": "Reconcile the existing Student Today explainable-next-action feature branch with the verified current main while preserving all feature commits and establishing current EIRS scope.",
   "repository": {
-    "full_name": "hk1911369-eng/jmtacademy",
-    "branch": "docs/post-eirs-merge-handoff",
-    "starting_commit": "1977c2ac6841e9f67dc9de88384c9db55dbb1eb5"
+    "branch": "feat/student-today-next-action",
+    "starting_commit": "22955a5e1e21336780f7b6ef0472a490e853eec9",
+    "full_name": "hk1911369-eng/jmtacademy"
   },
   "scope": {
     "allowed_paths": [
-      ".jmt/task-capsule.json",
-      "docs/CURRENT_WORK_STATE.md"
+      "app/globals.css",
+      "app/student/page.tsx",
+      "components/learning-os-dashboard.tsx",
+      "docs/JMT_STUDENT_TODAY_NEXT_ACTION_BENCHMARK_2026-11-15.md",
+      "lib/learning-dashboard-availability.d.mts",
+      "lib/learning-dashboard-availability.mjs",
+      "lib/learning-next-action.d.mts",
+      "lib/learning-next-action.mjs",
+      "tests/learning-dashboard-availability.test.mjs",
+      "tests/learning-next-action.test.mjs",
+      ".jmt/task-capsule.json"
     ],
     "prohibited_paths": [
       "supabase/**",
       ".env*",
       "render.yaml",
-      "app/**",
-      "lib/**",
-      "components/**",
-      "middleware.ts",
-      "package-lock.json",
-      ".jmt/evidence-ledger.json"
+      "package-lock.json"
     ]
   },
-  "risk_level": "low",
-  "dependencies": [],
+  "risk_level": "medium",
+  "dependencies": [
+    "PR #66 is the base dependency for PR #67 and PR #68; do not merge dependent PRs out of order."
+  ],
   "acceptance_criteria": [
-    "Record PR #112 merged and exact-head checks passed.",
-    "Record the post-merge main commit as the EIRS integration checkpoint, not a permanently current SHA.",
-    "Refresh live PR #66, #67 and #68 heads, bases, dependency order and current divergence from main.",
-    "Set the next product action to reconcile the Student Today stack with current main before QA.",
-    "Keep all historical context linked and distinguish historical QA from current verification.",
-    "Capsule branch and path allowlist match this task."
+    "Current main is included as an ancestor of the PR #66 branch.",
+    "All ten existing Student Today feature files are preserved exactly from the recorded PR #66 head.",
+    "No unrelated main changes are overwritten.",
+    "The branch-specific task capsule matches this branch and the exact starting main commit.",
+    "Exact-head EIRS, test, lint and typecheck workflows complete successfully before restacking dependent PRs."
   ],
   "verification": [
     "npm run eirs:preflight",
@@ -41,9 +46,10 @@
     "npm run eirs:evidence:verify-github",
     "npm test",
     "npm run lint",
-    "npm run typecheck"
+    "npm run typecheck",
+    "Inspect exact-head GitHub Actions checks and PR diff."
   ],
-  "recovery_plan": "Close the docs-only branch without merging; no product code, database or Production state changes.",
-  "resume_instruction": "Read the canonical EIRS resume prompt and current state, refresh PR status, run EIRS preflight and evidence checks, and continue from the one next action.",
+  "recovery_plan": "The reconciliation is a merge commit whose first parent is current main and second parent is the previous PR #66 head. If validation fails, leave the PR draft and do not restack #67/#68; correct the merge on a new isolated branch or revert the reconciliation commit without changing main.",
+  "resume_instruction": "Read the canonical EIRS resume prompt and CURRENT_WORK_STATE.md. Verify this capsule, this branch head, PR #66 checks and diff. Fix any failed gate before proceeding. Once PR #66 is verified, restack PR #67 and then PR #68 in dependency order.",
   "owner_decisions": []
 }
