@@ -33,7 +33,7 @@
 
 **Verified hosted evidence:** PR #107's exact-head CI, Quality and LMS Quality workflows all completed successfully. PR #108's exact-head CI run `50493330252`, Quality run `50493330438` and LMS Quality run `50493330243` all completed successfully. The current PR #108 description has been refreshed to state the exact head, checks and remaining execution limitations.
 
-**Not yet verified:** dedicated `npm run eirs:preflight`, `npm run eirs:evidence:validate`, and live `npm run eirs:evidence:verify-github` CLI invocations from a trusted full-history checkout. The normal hosted regression/lint/typecheck/build jobs are not substitutes for these dedicated commands.
+**Not yet verified:** dedicated `npm run eirs:preflight`, `npm run eirs:evidence:validate`, and live `npm run eirs:evidence:verify-github` CLI invocations from a trusted full-history checkout. The hosted `npm test` logs execute the evidence-ledger `validate` and `verify` CLI subcommands through child-process integration tests, and PR #107's test suite exercises the preflight against a real Git worktree. However, the exact npm alias `npm run eirs:preflight`, the npm alias `npm run eirs:evidence:validate`, and the live GitHub API CLI command `npm run eirs:evidence:verify-github` were not separately invoked as capsule commands.
 
 ## 3. Related PRs / dependencies — refreshed 19 December 2026
 
@@ -5133,8 +5133,35 @@ Obtain an already-authorised trusted full-history checkout of PR #108 at exact S
 ### Verification and safety result
 - PR #107 exact-head workflows: CI `48128511200` / job `147697997744`, Quality `48128510994` / job `147698005470`, LMS Quality `48128510996` / job `147698033003`; all completed/success.
 - PR #108 exact-head workflows: CI `50493330252` / job `155800622028`, LMS Quality `50493330243` / job `155800631432`, Quality `50493330438` / job `155800656471`; all completed/success. Each job's step summary was refreshed; ordinary tests/lint/typecheck/build/audit steps passed as configured.
-- Still unexecuted in this runtime: PR #108 dedicated `npm run eirs:evidence:validate` and live `npm run eirs:evidence:verify-github`; PR #107 dedicated `npm run eirs:preflight`. The normal hosted workflows and GitHub metadata inspection do not substitute for these CLI invocations.
+- Actual hosted `npm test` runs passed on both exact heads: PR #107 154/154 including a real-Git-worktree preflight integration test; PR #108 186/186 including CLI subprocess tests for ledger validate/verify and fail-closed verify-github dispatch. The exact npm aliases `npm run eirs:preflight` and `npm run eirs:evidence:validate`, and the live `npm run eirs:evidence:verify-github` CLI invocation, were not separately run. I independently fetched and compared live GitHub run/job/check-run API records for all nine ledger entries; all identities and statuses matched, with expiry as the only failure.
 - No paid compute, metered browser automation, Vercel sandbox, external runner, merge, deployment, database, migration, Auth/RLS/Storage, secret, payment, Production/Test or student-data operation occurred. PRs #107 and #108 remain unchanged at their exact heads. PR #111 is closed/unmerged; its branch points to main.
 
 ### Single next action
 - Obtain a genuine user-originated trigger for the temporary standard-runner workflow or an already-authorised trusted full-history checkout. Then run the exact PR #108 and #107 capsule commands in order, preserving the nine expected expiry rejections and any other failure. Do not spend money or rewrite historical evidence. Keep #107/#108 draft and unmerged.
+
+
+## 2026-12-19 JMT-EIRS checkpoint 10 — hosted test logs and live evidence identities independently verified
+
+### Test-log inspection
+- Retrieved and inspected the actual GitHub Actions job logs, not only workflow status summaries.
+- PR #107 exact head `a1010252a64fe373771850957741f4adf8c05798`: CI, Quality and LMS Quality all show `npm test` with 154 tests, 154 pass, 0 fail. The test output includes `preflight accepts a real Git worktree when the recorded starting commit is an ancestor`. Lint and typecheck passed; Quality/LMS additionally built production and passed production dependency audit. The test suite invokes preflight functions and the real-Git integration fixture, but does not spawn the separate `npm run eirs:preflight` command.
+- PR #108 exact head `8f191b1a01216e95080415d497c83e95674467d5`: CI, Quality and LMS Quality all show 186 tests, 186 pass, 0 fail. Logs explicitly include CLI child-process tests for `validate` on an empty ledger, `verify` on a fresh exact-commit claim, unknown-option rejection, validation and claim verification of PR #107/#108 stored records, and fail-closed `verify-github` dispatch with no CI evidence. Lint, typecheck, production build and production dependency audit passed where configured.
+- The CLI test at `tests/jmt-eirs-evidence-ledger.test.mjs` uses `spawnSync(process.execPath, [scriptPath, 'validate', ...])` and likewise spawns `verify`; therefore the underlying Node CLI subcommands are genuinely executed by `npm test`, even though the npm alias `npm run eirs:evidence:validate` was not separately called. The live API CLI `npm run eirs:evidence:verify-github` remains unexecuted.
+
+### Live GitHub REST identity readback
+- Independently fetched each of the nine ledger records' workflow-run endpoint, run-jobs endpoint and commit check-runs endpoint from the canonical GitHub API.
+- All nine records match their exact workflow-run IDs, repository/head repository, commit SHAs, branches, workflow names/IDs, run attempts, completed-success conclusions, pull-request events and PR #/head/base associations.
+- All nine match exact job IDs, job/run/commit/branch/name/attempt, successful status, job URL, check-run URL and exact completion timestamp.
+- All nine match exact check-run IDs, commit SHA, check name, successful status, details/HTML/API URLs, GitHub Actions app slug, PR association, completion timestamp and check-suite ID matching the workflow run.
+- API readback outcome: **9/9 record identities matched; zero API errors or metadata mismatches.** Each record still has `expires_at` 15 December 2026, so all nine fail the current freshness rule on 19 December. Preserve those dates; expiry is the only failure observed in this independent live identity check.
+
+### Repository comparison
+- Live GitHub compare confirms PR #107 exact head is 25 commits ahead of its recorded capsule base and PR #108 exact head is 131 commits ahead; both are descendants of `da34ecc404e25a0462570682e95838cbfa4446b7` and change only their respective 5- and 8-file capsule allowlists.
+- Current `main` is `b44d26ebaaeff7dbafb3ddae8926d4640662dd19`, one commit ahead of the PR base, adding `LICENSE` and modifying `README.md`. Both feature branches are one commit behind current main. Do not rebase/retarget or change capsule base without explicit plan and fresh validation.
+- PR #107 and #108 descriptions were refreshed with exact test counts, actual test coverage, live API metadata readback and remaining limits. Both PR heads are unchanged, open, draft and unmerged.
+
+### Remaining exact gates
+- PR #107: run the standalone `npm run eirs:preflight` on the trusted full-history checkout; its underlying checks and real Git integration test have passed within `npm test`.
+- PR #108: run the standalone `npm run eirs:evidence:validate` alias (its underlying validate CLI is executed within `npm test`); run the live `npm run eirs:evidence:verify-github` CLI. Expect nine expiry rejections and no other mismatch if the runtime sees the same GitHub state.
+- Fresh ledger evidence for PR #107 still requires a new successful workflow run on its exact head. The current PR #108 exact-head green workflows are not yet ledger entries. Do not rewrite old expiry dates or use PR #108 evidence to claim PR #107 checks.
+- A genuine user-originated workflow trigger or trusted checkout remains unavailable from this session. No paid/metered runner or sandbox was used. Keep both PRs draft and unmerged.
