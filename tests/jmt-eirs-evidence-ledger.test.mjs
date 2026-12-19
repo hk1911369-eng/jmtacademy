@@ -660,7 +660,7 @@ test('GitHub API verifier rejects job attempt, run URL and check PR mismatches',
   }
 });
 
-test('GitHub API verifier independently checks all nine stored real CI record identities', async () => {
+test('GitHub API verifier checks active exact-head CI records and retains archived history', async () => {
   const ledgerPath = new URL('../.jmt/evidence-ledger.json', import.meta.url);
   const ledger = JSON.parse(await readFile(ledgerPath, 'utf8'));
   const fixtures = new Map(ledger.records.map((record) => [
@@ -686,11 +686,15 @@ test('GitHub API verifier independently checks all nine stored real CI record id
   const result = await verifyGitHubEvidence({
     ledger, validateLedger, fetchImpl,
     apiBaseUrl: 'https://api.github.test',
-    now: '2026-12-09T19:00:00.000Z',
+    now: '2026-12-19T14:00:00.000Z',
   });
   assert.equal(result.ok, true, result.errors.join('; '));
-  assert.equal(result.verifiedCiCount, 9);
-  assert.equal(result.totalCiCount, 9);
+  assert.equal(result.verifiedCiCount, 10);
+  assert.equal(result.totalCiCount, 10);
+  assert.equal(result.archivedCiCount, 9);
+  assert.equal(result.records.length, 19);
+  assert.equal(result.records.filter((record) => record.status === 'archived').length, 9);
+  assert.equal(result.records.filter((record) => record.status === 'active' && record.ok).length, 10);
 });
 
 
@@ -921,4 +925,60 @@ test('GitHub API verifier fails closed when all CI records are archived', async 
   assert.ok(result.errors.some((error) => error.includes('No CI evidence records exist')));
   assert.equal(result.archivedCiCount, 1);
   assert.equal(result.records[0].status, 'archived');
+});
+
+
+test('fresh exact-head PR 107 and PR 108 claims pass while old commits remain archived', async () => {
+  const ledgerPath = new URL('../.jmt/evidence-ledger.json', import.meta.url);
+  const ledger = JSON.parse(await readFile(ledgerPath, 'utf8'));
+  const now = '2026-12-19T14:00:00.000Z';
+  const cases = [
+    {
+      claimId: 'PR107-UNIT-TESTS-REFRESH',
+      claimType: 'unit-tests',
+      commitSha: '875409badceeb7e7fa3ff7d578005f2a6bd7661f',
+      branch: 'feat/jmt-eirs-continuity-mvp',
+    },
+    {
+      claimId: 'PR107-BUILD-REFRESH',
+      claimType: 'build',
+      commitSha: '875409badceeb7e7fa3ff7d578005f2a6bd7661f',
+      branch: 'feat/jmt-eirs-continuity-mvp',
+    },
+    {
+      claimId: 'PR108-UNIT-TESTS-ARCHIVE-POLICY',
+      claimType: 'unit-tests',
+      commitSha: 'f1c4d20a9717ab0da49325f3cb28ac54b0de6f8c',
+      branch: 'feat/jmt-eirs-evidence-ledger',
+    },
+    {
+      claimId: 'PR108-BUILD-ARCHIVE-POLICY',
+      claimType: 'build',
+      commitSha: 'f1c4d20a9717ab0da49325f3cb28ac54b0de6f8c',
+      branch: 'feat/jmt-eirs-evidence-ledger',
+    },
+  ];
+  for (const item of cases) {
+    const result = verifyClaim({
+      ledger,
+      claimId: item.claimId,
+      claimType: item.claimType,
+      repository: 'hk1911369-eng/jmtacademy',
+      commitSha: item.commitSha,
+      branch: item.branch,
+      now,
+    });
+    assert.equal(result.ok, true, item.claimId + ': ' + result.errors.join('; '));
+  }
+  const oldClaim = verifyClaim({
+    ledger,
+    claimId: 'PR107-CI-BASELINE',
+    claimType: 'build',
+    repository: 'hk1911369-eng/jmtacademy',
+    commitSha: 'a1010252a64fe373771850957741f4adf8c05798',
+    branch: 'feat/jmt-eirs-continuity-mvp',
+    now,
+  });
+  assert.equal(oldClaim.ok, false);
+  assert.ok(oldClaim.errors.some((error) => error.includes('archived history is audit-only')));
 });
