@@ -16,6 +16,7 @@ const EVIDENCE_CLASSES = new Set([
   'human-reviewed', 'inferred', 'unknown',
 ]);
 const RESULTS = new Set(['passed', 'failed', 'skipped', 'flaky', 'unavailable', 'inconclusive']);
+const RECORD_STATUSES = new Set(['active', 'archived']);
 const ENVIRONMENTS = new Set(['source', 'local', 'ci', 'test', 'browser', 'real-device', 'production', 'review']);
 const CLASS_ENVIRONMENT = {
   'source-inspected': 'source',
@@ -101,6 +102,18 @@ export function validateEvidenceRecord(record) {
   }
   if (parseTimestamp(record.observed_at) === null) errors.push('observed_at must be a timestamp with an explicit timezone.');
   if (parseTimestamp(record.expires_at) === null) errors.push('expires_at must be a timestamp with an explicit timezone.');
+  const recordStatus = record.record_status ?? 'active';
+  if (!RECORD_STATUSES.has(recordStatus)) errors.push('record_status must be active or archived.');
+  if (recordStatus === 'archived') {
+    if (parseTimestamp(record.archived_at) === null) errors.push('archived_at must be a timestamp with an explicit timezone for archived evidence.');
+    if (!nonEmptyString(record.archived_reason)) errors.push('archived_reason is required for archived evidence.');
+    if (parseTimestamp(record.archived_at) !== null && parseTimestamp(record.observed_at) !== null &&
+        parseTimestamp(record.archived_at) < parseTimestamp(record.observed_at)) {
+      errors.push('archived_at cannot be earlier than observed_at.');
+    }
+  } else if (record.archived_at !== undefined || record.archived_reason !== undefined) {
+    errors.push('archive metadata is only valid when record_status is archived.');
+  }
   if (parseTimestamp(record.observed_at) !== null && parseTimestamp(record.expires_at) !== null) {
     const observed = parseTimestamp(record.observed_at);
     const expires = parseTimestamp(record.expires_at);
@@ -184,16 +197,31 @@ export function verifyClaim({
   const related = ledger.records.filter((record) =>
     record.claim_id === claimId && record.claim_type === claimType && record.repository.toLowerCase() === repository.toLowerCase()
   );
-  if (related.length === 0) return { ok: false, errors: ['No evidence records exist for this claim and repository.'], evidence: [] };
+  if (related.length === 0) return { ok: false, errors: ['No evidence records exist for this claim and repository.'], evidence: [], archivedEvidence: [] };
+  const archivedEvidence = related.filter((record) => (record.record_status ?? 'active') === 'archived');
+  const activeRelated = related.filter((record) => (record.record_status ?? 'active') === 'active');
+  if (activeRelated.length === 0) {
+    return {
+      ok: false,
+      errors: ['No active evidence records exist for this claim and repository; archived history is audit-only.'],
+      evidence: [],
+      archivedEvidence,
+    };
+  }
 
-  let exact = related.filter((record) => record.commit_sha.toLowerCase() === commitSha.toLowerCase());
+  let exact = activeRelated.filter((record) => record.commit_sha.toLowerCase() === commitSha.toLowerCase());
   if (exact.length === 0) {
-    return { ok: false, errors: ['No evidence matches the required commit SHA; wrong-commit evidence cannot satisfy this claim.'], evidence: related };
+    return {
+      ok: false,
+      errors: ['No active evidence matches the required commit SHA; archived or wrong-commit evidence cannot satisfy this claim.'],
+      evidence: activeRelated,
+      archivedEvidence,
+    };
   }
   if (branch) {
     const branchMatches = exact.filter((record) => record.branch === branch);
     if (branchMatches.length === 0) {
-      return { ok: false, errors: ['Evidence branch does not match the required branch.'], evidence: exact };
+      return { ok: false, errors: ['Evidence branch does not match the required branch.'], evidence: exact, archivedEvidence };
     }
     exact = branchMatches;
   }
@@ -228,7 +256,7 @@ export function verifyClaim({
     }
   }
 
-  return { ok: errors.length === 0, errors, evidence: exact };
+  return { ok: errors.length === 0, errors, evidence: exact, archivedEvidence };
 }
 
 async function readLedger(path) {
@@ -287,8 +315,8 @@ async function main(argv) {
     }
     process.stdout.write(
       'GITHUB API VERIFIED: ' + result.verifiedCiCount + '/' + result.totalCiCount +
-      ' CI evidence records. Non-CI records not authenticated: ' + result.unverifiedNonCiCount +
-      '. ' + result.note + '\n'
+      ' active CI evidence records. Archived historical CI records retained for audit, not reverified: ' + result.archivedCiCount +
+      '. Non-CI records not authenticated: ' + result.unverifiedNonCiCount + '. ' + result.note + '\n'
     );
     return 0;
   }
