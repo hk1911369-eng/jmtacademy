@@ -1,7 +1,7 @@
 {
   "version": 1,
   "task_id": "JMT-STUDENT-TODAY-HANDOFF-007",
-  "created_at": "2026-12-19T23:58:00+06:00",
+  "created_at": "2026-12-19T18:12:42.186Z",
   "objective": "Record the verified Student Today PR stack reconciliation and exact-head CI evidence in the canonical handoff and EIRS evidence ledger; preserve historical evidence and define authenticated QA as the next product action.",
   "repository": {
     "branch": "docs/student-today-stack-handoff-2026-12-19",
@@ -33,18 +33,19 @@
   ],
   "acceptance_criteria": [
     "Current work state records exact live main SHA, PR heads, bases, statuses, dependencies, CI results and the QA deployment blocker.",
-    "Five new active evidence records bind PR #66 and five new active records bind PR #114 to exact GitHub run/job/check identities and completion timestamps.",
+    "Five active evidence records bind PR #66 and five active evidence records bind the current PR #114 head f2e595b632980f4693f912df990b5a7e97123cd1 to exact GitHub run/job/check identities and completion timestamps.",
+    "The five earlier PR #114 records on be0010c72d97038a158727e8064ae61e7cfef302 are archived with original timestamps and supersession reason.",
     "PR #67 and #68 exact-head CI results are documented with their current stacked base associations and are not misrepresented as ledger-active under the current main-base verifier policy.",
-    "All 19 archived evidence records and their original timestamps and expiry values remain unchanged.",
-    "Evidence ledger snapshot and current-claims table match the resulting 39-record count, 20 active and 19 archived.",
+    "All 19 pre-existing archived evidence records and their original timestamps and expiry values remain unchanged.",
+    "Evidence ledger snapshot and current-claims table match 44 total records, 20 active and 24 archived.",
     "Only the four explicitly allowed documentation/evidence paths are changed; no application, database, deployment, environment, payment or Production state is touched."
   ],
   "verification": [
     "npm run eirs:preflight",
     "npm run eirs:evidence:validate",
     "npm run eirs:evidence:verify-github",
-    "Inspect PR #114 exact-head CI, Quality and LMS Quality; verify 209/209 tests, production build, production audit and all EIRS steps.",
-    "Read back all five new PR #114 evidence records and confirm exact PR/base/head/run/job/check identities and seven-day freshness.",
+    "Inspect PR #114 exact-head CI 50521675201, Quality 50521675189 and LMS Quality 50521675260; verify 209/209 tests, production build, 0 production vulnerabilities and all EIRS steps.",
+    "Read back all five active PR #114 f2e595 records and verify the five superseded be0010c records are archived with original timestamps.",
     "Confirm the Render QA service live deployment SHA is stale and current Supabase target cannot be read through the safe connector; do not deploy until owner confirms target."
   ],
   "recovery_plan": "If preflight or evidence validation fails, do not widen scope or rewrite historical records. Correct only the four allowed files on this documentation branch; if live GitHub verification fails, inspect exact run/job/check metadata and preserve the failure rather than weakening the verifier.",
