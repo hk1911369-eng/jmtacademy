@@ -567,3 +567,140 @@ html[lang="bn"] button, html[lang="bn"] input, html[lang="bn"] select {
 .course-filter-panel input:focus, .course-filter-panel select:focus,
 .lesson-search input:focus { border-color: var(--jade); box-shadow: var(--focus-ring); outline: 0; }
 .course-result-count { color: var(--muted); font-size: 12px; }
+
+
+/* Workspace refinement: operational hierarchy, clear actions, and readable learning content. */
+.portal-content > .auth-kicker { display: inline-block; margin-bottom: 9px; }
+.portal-content > h1 { margin: 8px 0 13px; }
+.portal-content > h1 + p { max-width: 72ch; }
+.portal-content > h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 38px 0 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  letter-spacing: -.015em;
+}
+.portal-content > p > .btn { margin: 3px 8px 3px 0; }
+.portal-content .portal-card > h2 {
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+}
+.portal-card .auth-kicker { display: inline-block; margin: 0 0 8px; }
+.portal-card h3 { line-height: 1.35; }
+.portal-card > p:last-child { margin-bottom: 0; }
+.portal-stats { align-items: stretch; }
+.portal-stats article {
+  display: flex;
+  min-height: 112px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  padding: 18px 20px;
+}
+.portal-stats b { font-variant-numeric: tabular-nums; line-height: 1.15; }
+.portal-stats span { font-size: 11px; line-height: 1.5; }
+.portal-content .auth-form { gap: 14px; }
+.portal-content .auth-form label { line-height: 1.5; }
+.portal-content .auth-form input,
+.portal-content .auth-form select,
+.portal-content .auth-form textarea { width: 100%; }
+.portal-content .auth-submit,
+.portal-content button.auth-submit,
+.portal-content form button:not(.quiet-button) {
+  min-height: 44px;
+  border-radius: var(--radius-control);
+  font-weight: 750;
+}
+.portal-content .table-scroll { margin-block: 14px 24px; }
+.portal-content .table-scroll table { min-width: 640px; }
+.portal-content .table-scroll th { padding-block: 13px; }
+.portal-content .table-scroll td { padding-block: 13px; line-height: 1.55; }
+.portal-topbar { min-height: 76px; }
+.portal-topbar-actions { gap: 9px; }
+.portal-topbar-actions form { margin: 0; }
+.portal-mobile-drawer > summary {
+  min-height: 44px;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 9px;
+}
+.portal-mobile-drawer-panel {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--surface);
+  box-shadow: var(--shadow-hover);
+}
+.portal-mobile-drawer-panel a { min-height: 44px; color: var(--navy); }
+.portal-mobile-drawer-panel a.is-active { background: var(--jade-soft); color: var(--jade-deep); }
+.student-bottom-nav {
+  border-top: 1px solid var(--line);
+  background: rgba(255,254,250,.97);
+  box-shadow: 0 -6px 24px rgba(16,38,60,.045);
+  backdrop-filter: blur(12px);
+}
+.student-bottom-nav a { min-height: 58px; color: #66717b; }
+.student-bottom-nav a.is-active { color: var(--jade-deep); }
+.learning-lesson { padding: clamp(18px, 3vw, 28px); }
+.learning-lesson > .auth-kicker { margin-bottom: 9px; }
+.learning-lesson > h2 { margin: 4px 0 12px; font-size: clamp(21px, 2.4vw, 28px); line-height: 1.25; }
+.lesson-content { max-width: 78ch; padding-block: 8px 18px; }
+.lesson-content p { color: #334556; font-size: 15px; line-height: 1.9; }
+.lesson-video { overflow: hidden; border-radius: 14px; }
+.lesson-video video { display: block; width: 100%; max-height: min(64vw, 560px); aspect-ratio: 16 / 9; object-fit: contain; }
+.lesson-materials, .lesson-discussion { margin-top: 25px; padding-top: 20px; border-top: 1px solid var(--line); }
+.lesson-materials h3, .lesson-discussion h3 { font-size: 16px; }
+.resource-card { gap: 12px; padding: 14px; }
+.resource-meta { min-width: 0; }
+.resource-meta b { overflow-wrap: anywhere; }
+.lesson-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding-top: 18px; }
+.lesson-actions form { margin: 0; }
+.discussion-post { padding: 17px 0; border-bottom: 1px solid var(--line); }
+.discussion-author { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
+.discussion-author small { color: var(--muted); }
+.discussion-reply { margin: 12px 0 0 18px; padding: 12px 15px; border-left: 2px solid #c7d9cf; background: #f7f6f1; }
+.reply-details { margin-top: 12px; }
+.reply-details summary { min-height: 40px; color: var(--jade-deep); font-weight: 700; cursor: pointer; }
+.lesson-search { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin: 22px 0; }
+.lesson-search input { flex: 1 1 260px; min-width: 0; padding-inline: 13px; }
+.lesson-search button { min-width: 104px; }
+
+@media (max-width: 760px) {
+  .portal-topbar { min-height: 68px; padding-inline: 14px; gap: 8px; }
+  .portal-topbar-title { min-width: 0; }
+  .portal-topbar-title strong { display: block; max-width: 40vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .portal-topbar-actions { gap: 6px; }
+  .portal-topbar-actions .quiet-button, .portal-topbar-actions .language-button { padding-inline: 9px; font-size: 11px; }
+  .portal-content > h2 { margin-top: 30px; }
+  .portal-stats { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+  .portal-stats article { min-height: 94px; padding: 14px; }
+  .portal-stats b { font-size: 24px; }
+  .portal-grid { grid-template-columns: minmax(0,1fr); }
+  .portal-content .table-scroll { margin-inline: -2px; }
+  .lesson-actions { align-items: stretch; }
+  .lesson-actions form, .lesson-actions form button { flex: 1 1 auto; }
+  .lesson-video video { max-height: 56vw; }
+  .discussion-reply { margin-left: 8px; }
+}
+@media (max-width: 420px) {
+  .portal-stats { grid-template-columns: minmax(0,1fr); }
+  .portal-topbar-title span { font-size: 8px; }
+  .portal-topbar-title strong { max-width: 34vw; font-size: 14px; }
+  .portal-topbar-actions .quiet-button { min-height: 40px; padding-inline: 8px; }
+  .portal-content { padding-inline: 14px; }
+  .learning-lesson { padding: 16px; }
+}
+@media (min-width: 761px) {
+  .portal-layout { min-height: 100vh; }
+  .portal-sidebar { width: 264px; }
+  .portal-workspace { min-width: 0; }
+  .portal-content { width: min(100%, 1320px); }
+}
+html[lang="bn"] .portal-content,
+html[lang="bn"] .portal-content button,
+html[lang="bn"] .portal-content input,
+html[lang="bn"] .portal-content textarea,
+html[lang="bn"] .portal-content select {
+  line-height: 1.85;
+}
