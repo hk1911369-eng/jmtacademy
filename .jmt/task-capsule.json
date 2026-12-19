@@ -2,7 +2,7 @@
   "version": 1,
   "task_id": "JMT-STUDENT-TODAY-HANDOFF-007",
   "created_at": "2026-12-19T18:13:59.682Z",
-  "objective": "Record the verified Student Today dependency stack, exact-head CI evidence, exact Render-to-Supabase QA binding, PR #68 live QA deployment, read-only Supabase privilege inspection and browser smoke-test evidence; preserve historical evidence and define authenticated QA as the next product action.",
+  "objective": "Record the verified Student Today dependency stack, exact-head CI evidence, exact Render-to-Supabase QA binding, PR #68 live QA deployment and smoke-test observations; preserve the CI-only EIRS ledger and document the current non-CI evidence fixture limitation.",
   "repository": {
     "branch": "docs/student-today-stack-handoff-2026-12-19",
     "starting_commit": "22955a5e1e21336780f7b6ef0472a490e853eec9",
@@ -33,12 +33,12 @@
     "Existing Render QA service URL binding was independently verified to match JMT Test Supabase project; exact PR #68 branch head was deployed successfully."
   ],
   "acceptance_criteria": [
-    "Current work state records exact live main SHA, PR heads, bases, statuses, dependencies, CI results, exact QA deployment SHA and live smoke-test results.",
+    "Current work state records exact live main SHA, PR heads, bases, statuses, dependencies, CI results, exact QA deployment SHA and live smoke-test observations.",
     "Five active evidence records bind the exact tested PR #114 evidence commit f2e595b632980f4693f912df990b5a7e97123cd1; subsequent changes are documentation/evidence-only and are verified against the live branch ref.",
     "The five earlier PR #114 records on be0010c72d97038a158727e8064ae61e7cfef302 are archived with original timestamps and supersession reason.",
     "PR #67 and #68 exact-head CI results are documented with their current stacked base associations and are not misrepresented as ledger-active under the current main-base verifier policy.",
     "All 19 pre-existing archived evidence records and their original timestamps and expiry values remain unchanged.",
-    "Evidence ledger snapshot and current-claims table match 47 total records, 23 active and 24 archived; the three new QA records are separately identified as browser/test-environment evidence.",
+    "Evidence ledger remains 44 CI records: 20 active and 24 archived; QA browser/test-environment observations are documented in CURRENT_WORK_STATE.md and are not fabricated as CI evidence.",
     "Only the four explicitly allowed documentation/evidence paths are changed in GitHub; no application source, database schema/data, environment variables, payment configuration or Production resource is changed. The only deployment is the existing free QA service, after its database target and exact branch SHA were verified."
   ],
   "verification": [
@@ -49,9 +49,10 @@
     "Read back five active PR #114 f2e595 evidence records and verify five superseded be0010c records are archived with original timestamps.",
     "Verify Render QA NEXT_PUBLIC_SUPABASE_URL equals the JMT Test API URL and branch ref equals PR #68 head before deployment.",
     "Verify Render deployment dep-dcjds1ks728c7381firg is live at exact PR #68 SHA; inspect build logs and smoke-test /api/health and unauthenticated /student redirect.",
-    "Inspect JMT Test checkpoint table, RLS policy, role grants and row count without changing schema or data."
+    "Inspect JMT Test checkpoint table, RLS policy, role grants and row count without changing schema or data.",
+    "Record the current EIRS test-fixture limitation preventing non-CI records from being added to the CI-only evidence ledger."
   ],
-  "recovery_plan": "If EIRS preflight or evidence validation fails, do not widen scope or rewrite historical records. Correct only the four allowed files on this documentation branch; if live GitHub verification fails, inspect exact run/job/check metadata and preserve the failure. If authenticated QA cannot obtain a synthetic student session, record the exact browser-session blocker and do not fabricate authenticated test results.",
+  "recovery_plan": "If EIRS preflight or evidence validation fails, do not widen scope or rewrite historical records. Correct only the four allowed files on this documentation branch; if live GitHub verification fails, inspect exact run/job/check metadata and preserve the failure. Keep non-CI QA observations in CURRENT_WORK_STATE.md until a separately scoped test-harness correction allows non-CI evidence records.",
   "resume_instruction": "Next, complete authenticated browser QA on the live PR #68 QA deployment using a dedicated synthetic student session. Verify Student Today recommendation, academic calendar, Asia/Dhaka time handling, filters, overlaps, lesson checkpoint save/resume, completed-lesson exclusion and authorization-denial cases. Current browser profiles have no recorded JMT Academy student login. Do not use real student accounts. After QA, reconcile the #66 -> #67 -> #68 dependency stack against current main, review all PR feedback/checks and update the canonical state. Do not merge without explicit merge authorization.",
   "owner_decisions": []
 }
