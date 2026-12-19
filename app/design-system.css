@@ -704,3 +704,61 @@ html[lang="bn"] .portal-content textarea,
 html[lang="bn"] .portal-content select {
   line-height: 1.85;
 }
+
+
+/* Public navigation: keep the full information architecture reachable on touch screens. */
+.public-navigation { position: sticky; top: 0; z-index: 30; }
+.public-mobile-menu { display: none; position: relative; }
+.public-mobile-menu > summary {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 750;
+  list-style: none;
+  cursor: pointer;
+}
+.public-mobile-menu > summary::-webkit-details-marker { display: none; }
+.public-mobile-menu-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 40;
+  display: grid;
+  width: min( min(86vw, 340px), calc(100vw - 28px) );
+  gap: 3px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 18px 48px rgba(16,38,60,.16);
+}
+.public-mobile-menu-panel a {
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: none;
+}
+.public-mobile-menu-panel a:hover { background: var(--jade-soft); color: var(--jade-deep); }
+.public-mobile-menu-panel a.btn { justify-content: center; color: white; }
+.public-mobile-menu-panel .public-mobile-enrol { color: var(--jade-deep); }
+@media (max-width: 700px) {
+  .public-navigation .public-desktop-links { display: none; }
+  .public-mobile-menu { display: block; flex: 0 0 auto; }
+  .public-navigation { gap: 8px; }
+}
+@media (min-width: 701px) {
+  .public-mobile-menu { display: none; }
+}
