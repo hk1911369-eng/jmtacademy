@@ -182,3 +182,17 @@ test('lesson classroom gives the existing player, resources and discussion a cle
   assert.ok(styles.includes('.discussion-form'));
   assert.ok(styles.includes('@media (max-width: 680px)'));
 });
+
+test('student profile and operational sections use a responsive, scoped dashboard hierarchy', async () => {
+  const page = await read('app/student/page.tsx');
+  const styles = await read('app/design-system.css');
+  assert.ok(page.includes('student-dashboard-content'));
+  assert.ok(page.includes('student-profile-form'));
+  assert.ok(page.includes('action={updateStudentDetails}'));
+  assert.ok(page.includes('id="attendance"'));
+  assert.ok(page.includes('id="announcements"'));
+  assert.ok(page.includes('id="payments"'));
+  assert.ok(styles.includes('.student-dashboard-content > .student-profile-form'));
+  assert.ok(styles.includes('.student-dashboard-content > .table-scroll'));
+  assert.ok(styles.includes('@media (max-width: 700px)'));
+});
