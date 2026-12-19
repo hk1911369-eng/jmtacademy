@@ -1128,6 +1128,166 @@
       ],
       "expires_at": "2026-12-26T17:49:41.000Z",
       "verifier": "GitHub REST workflow/run/job/check-run readback; exact PR number, branch, commit SHA, workflow ID, run attempt, job/check ID, completion timestamp and stored main-base PR association independently matched."
+    },
+    {
+      "repository": "hk1911369-eng/jmtacademy",
+      "commit_sha": "be0010c72d97038a158727e8064ae61e7cfef302",
+      "branch": "docs/student-today-stack-handoff-2026-12-19",
+      "pull_request_number": 114,
+      "environment": "ci",
+      "evidence_class": "ci-tested",
+      "record_status": "active",
+      "limitations": [
+        "This documentation-only PR does not establish authenticated browser behavior, real-device responsiveness, screen-reader usability or student usability outcomes.",
+        "Does not establish the Render QA service's current Supabase target or hosted Test authorization/RLS behavior."
+      ],
+      "verifier": "GitHub REST workflow/run/job/check-run readback; exact PR number, branch, commit SHA, workflow ID, run attempt, job/check ID, completion timestamp and main-base PR association independently matched.",
+      "evidence_id": "EVD-PR114-CI-UT",
+      "claim_id": "PR114-UNIT-TESTS",
+      "claim_type": "unit-tests",
+      "workflow": {
+        "name": "CI",
+        "run_id": 50521156706,
+        "check_name": "Typecheck, tests and lint",
+        "check_run_id": 155886601275,
+        "workflow_id": 411501793,
+        "run_attempt": 1
+      },
+      "command": "npm ci && npm run typecheck && npm test && npm run lint",
+      "environment_id": "github-actions:ubuntu-latest:node20",
+      "observed_at": "2026-12-19T18:05:50Z",
+      "result": "passed",
+      "artifact_ref": "https://github.com/hk1911369-eng/jmtacademy/actions/runs/50521156706/job/155886601275",
+      "scope": "209/209 regression tests, TypeScript check and ESLint passed.",
+      "expires_at": "2026-12-26T18:05:50.000Z"
+    },
+    {
+      "repository": "hk1911369-eng/jmtacademy",
+      "commit_sha": "be0010c72d97038a158727e8064ae61e7cfef302",
+      "branch": "docs/student-today-stack-handoff-2026-12-19",
+      "pull_request_number": 114,
+      "environment": "ci",
+      "evidence_class": "ci-tested",
+      "record_status": "active",
+      "limitations": [
+        "This documentation-only PR does not establish authenticated browser behavior, real-device responsiveness, screen-reader usability or student usability outcomes.",
+        "Does not establish the Render QA service's current Supabase target or hosted Test authorization/RLS behavior."
+      ],
+      "verifier": "GitHub REST workflow/run/job/check-run readback; exact PR number, branch, commit SHA, workflow ID, run attempt, job/check ID, completion timestamp and main-base PR association independently matched.",
+      "evidence_id": "EVD-PR114-QUALITY-UT",
+      "claim_id": "PR114-UNIT-TESTS",
+      "claim_type": "unit-tests",
+      "workflow": {
+        "name": "Quality checks",
+        "run_id": 50521156704,
+        "check_name": "Test, lint, typecheck and build",
+        "check_run_id": 155886686906,
+        "workflow_id": 411121607,
+        "run_attempt": 1
+      },
+      "command": "npm ci && npm test && npm run lint && npm run typecheck && npm run build && npm audit --omit=dev --audit-level=high",
+      "environment_id": "github-actions:ubuntu-latest:node22",
+      "observed_at": "2026-12-19T18:06:55Z",
+      "result": "passed",
+      "artifact_ref": "https://github.com/hk1911369-eng/jmtacademy/actions/runs/50521156704/job/155886686906",
+      "scope": "209/209 regression tests, ESLint, TypeScript, production build and production dependency audit passed.",
+      "expires_at": "2026-12-26T18:06:55.000Z"
+    },
+    {
+      "repository": "hk1911369-eng/jmtacademy",
+      "commit_sha": "be0010c72d97038a158727e8064ae61e7cfef302",
+      "branch": "docs/student-today-stack-handoff-2026-12-19",
+      "pull_request_number": 114,
+      "environment": "ci",
+      "evidence_class": "ci-tested",
+      "record_status": "active",
+      "limitations": [
+        "This documentation-only PR does not establish authenticated browser behavior, real-device responsiveness, screen-reader usability or student usability outcomes.",
+        "Does not establish the Render QA service's current Supabase target or hosted Test authorization/RLS behavior."
+      ],
+      "verifier": "GitHub REST workflow/run/job/check-run readback; exact PR number, branch, commit SHA, workflow ID, run attempt, job/check ID, completion timestamp and main-base PR association independently matched.",
+      "evidence_id": "EVD-PR114-LMS-UT",
+      "claim_id": "PR114-UNIT-TESTS",
+      "claim_type": "unit-tests",
+      "workflow": {
+        "name": "LMS quality checks",
+        "run_id": 50521156736,
+        "check_name": "verify",
+        "check_run_id": 155886685333,
+        "workflow_id": 409874692,
+        "run_attempt": 1
+      },
+      "command": "npm ci; EIRS preflight; evidence validation; live GitHub evidence verification; lint; tests; typecheck; build; npm audit --omit=dev",
+      "environment_id": "github-actions:ubuntu-latest:node22",
+      "observed_at": "2026-12-19T18:06:29Z",
+      "result": "passed",
+      "artifact_ref": "https://github.com/hk1911369-eng/jmtacademy/actions/runs/50521156736/job/155886685333",
+      "scope": "209/209 regression tests, EIRS preflight, evidence validation, live GitHub evidence verification, ESLint, TypeScript, production build and production dependency audit passed.",
+      "expires_at": "2026-12-26T18:06:29.000Z"
+    },
+    {
+      "repository": "hk1911369-eng/jmtacademy",
+      "commit_sha": "be0010c72d97038a158727e8064ae61e7cfef302",
+      "branch": "docs/student-today-stack-handoff-2026-12-19",
+      "pull_request_number": 114,
+      "environment": "ci",
+      "evidence_class": "ci-tested",
+      "record_status": "active",
+      "limitations": [
+        "This documentation-only PR does not establish authenticated browser behavior, real-device responsiveness, screen-reader usability or student usability outcomes.",
+        "Does not establish the Render QA service's current Supabase target or hosted Test authorization/RLS behavior."
+      ],
+      "verifier": "GitHub REST workflow/run/job/check-run readback; exact PR number, branch, commit SHA, workflow ID, run attempt, job/check ID, completion timestamp and main-base PR association independently matched.",
+      "evidence_id": "EVD-PR114-QUALITY-BUILD",
+      "claim_id": "PR114-BUILD",
+      "claim_type": "build",
+      "workflow": {
+        "name": "Quality checks",
+        "run_id": 50521156704,
+        "check_name": "Test, lint, typecheck and build",
+        "check_run_id": 155886686906,
+        "workflow_id": 411121607,
+        "run_attempt": 1
+      },
+      "command": "npm run build && npm audit --omit=dev --audit-level=high",
+      "environment_id": "github-actions:ubuntu-latest:node22",
+      "observed_at": "2026-12-19T18:06:55Z",
+      "result": "passed",
+      "artifact_ref": "https://github.com/hk1911369-eng/jmtacademy/actions/runs/50521156704/job/155886686906",
+      "scope": "Next.js production build and production-only dependency audit passed; same workflow also passed 209/209 tests, ESLint and TypeScript.",
+      "expires_at": "2026-12-26T18:06:55.000Z"
+    },
+    {
+      "repository": "hk1911369-eng/jmtacademy",
+      "commit_sha": "be0010c72d97038a158727e8064ae61e7cfef302",
+      "branch": "docs/student-today-stack-handoff-2026-12-19",
+      "pull_request_number": 114,
+      "environment": "ci",
+      "evidence_class": "ci-tested",
+      "record_status": "active",
+      "limitations": [
+        "This documentation-only PR does not establish authenticated browser behavior, real-device responsiveness, screen-reader usability or student usability outcomes.",
+        "Does not establish the Render QA service's current Supabase target or hosted Test authorization/RLS behavior."
+      ],
+      "verifier": "GitHub REST workflow/run/job/check-run readback; exact PR number, branch, commit SHA, workflow ID, run attempt, job/check ID, completion timestamp and main-base PR association independently matched.",
+      "evidence_id": "EVD-PR114-LMS-BUILD",
+      "claim_id": "PR114-BUILD",
+      "claim_type": "build",
+      "workflow": {
+        "name": "LMS quality checks",
+        "run_id": 50521156736,
+        "check_name": "verify",
+        "check_run_id": 155886685333,
+        "workflow_id": 409874692,
+        "run_attempt": 1
+      },
+      "command": "npm run build && npm audit --omit=dev",
+      "environment_id": "github-actions:ubuntu-latest:node22",
+      "observed_at": "2026-12-19T18:06:29Z",
+      "result": "passed",
+      "artifact_ref": "https://github.com/hk1911369-eng/jmtacademy/actions/runs/50521156736/job/155886685333",
+      "scope": "Next.js production build and production-only dependency audit passed; same workflow also passed EIRS checks, 209/209 tests, ESLint and TypeScript.",
+      "expires_at": "2026-12-26T18:06:29.000Z"
     }
   ]
 }

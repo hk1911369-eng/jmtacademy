@@ -1,6 +1,6 @@
 # JMT Academy — CURRENT WORK STATE (single authoritative handoff)
 
-**Last refreshed:** 19 December 2026 (Asia/Dhaka)  
+**Last refreshed:** 20 December 2026 (Asia/Dhaka)  
 **Canonical repository:** https://github.com/hk1911369-eng/jmtacademy  
 **Live main SHA:** `22955a5e1e21336780f7b6ef0472a490e853eec9`  
 **Last merged EIRS integration:** PR #113, merge commit `22955a5e1e21336780f7b6ef0472a490e853eec9`
@@ -100,3 +100,13 @@ The stack is reconciled and CI is green. Read-only environment discovery found a
 ## 6. Current documentation task
 
 This handoff refresh is being delivered on a separate documentation branch based on live main. Its branch-specific capsule scopes only `docs/CURRENT_WORK_STATE.md`, `docs/JMT_EIRS_EVIDENCE_LEDGER_V1.md`, `.jmt/evidence-ledger.json` and `.jmt/task-capsule.json`. Do not apply this documentation capsule to product branches.
+
+
+## 7. Latest documentation handoff — PR #114
+
+- [PR #114](https://github.com/hk1911369-eng/jmtacademy/pull/114), branch `docs/student-today-stack-handoff-2026-12-19`, is open, draft and unmerged. Exact head `be0010c72d97038a158727e8064ae61e7cfef302`; base `main` at `22955a5e1e21336780f7b6ef0472a490e853eec9`. The diff is limited to the four task-capsule-allowed files: `.jmt/evidence-ledger.json`, `.jmt/task-capsule.json`, `docs/CURRENT_WORK_STATE.md`, and `docs/JMT_EIRS_EVIDENCE_LEDGER_V1.md`.
+- Exact-head CI, Quality and LMS Quality workflows all completed successfully: [CI 50521156706](https://github.com/hk1911369-eng/jmtacademy/actions/runs/50521156706), [Quality 50521156704](https://github.com/hk1911369-eng/jmtacademy/actions/runs/50521156704), [LMS Quality 50521156736](https://github.com/hk1911369-eng/jmtacademy/actions/runs/50521156736). All three executed 209/209 regression tests. Quality and LMS Quality production builds and production-only dependency audits passed. LMS Quality also passed EIRS preflight, ledger validation and live GitHub evidence verification. All five exact workflow/job/check identities are active in the ledger with seven-day expiry.
+- The ledger now contains 39 records: 20 active and 19 archived. The 19 archived records and their original timestamps/expiry remain unchanged.
+- Read-only Render discovery found the existing free QA service, but its live deployment is still commit `88daa1381712b0b0e4fc228e17aed9979c0fe5b5` from 23 November, not tested PR #68 head `d206728638876d5e5b3526397c1e5c8a945bd223`. The service has automatic deploy and PR previews disabled. Environment-variable names are visible but values are not; the current Supabase target therefore remains unverified. The historical handoff records that it was configured with JMT Test, but that historical note is not current proof.
+- The Render QA deployment has not been triggered. Next action remains: owner verifies in Render Dashboard that `NEXT_PUBLIC_SUPABASE_URL` equals the JMT Test URL `https://cullxqklmbdiosibgois.supabase.co`; only then deploy the already-tested PR #68 head to that existing free QA service and verify the exact live deployment SHA. No Production deployment or environment change is authorized.
+- Browser access through the connected Browser tool is unavailable in this chat because the originating browser context is absent. Existing TinyFish browser profiles have no JMT QA sign-in recorded. No credentials were entered or requested. After a verified QA deployment, the owner must sign in directly through an available browser handoff; authenticated UI QA remains pending.

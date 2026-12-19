@@ -28,25 +28,26 @@
   "risk_level": "low",
   "dependencies": [
     "PR #66, #67 and #68 exact tested heads and workflow runs are verified in GitHub.",
-    "Main remains unchanged at the recorded starting commit."
+    "Main remains unchanged at 22955a5e1e21336780f7b6ef0472a490e853eec9.",
+    "PR #114 exact-head CI, Quality and LMS Quality workflows completed successfully with base main."
   ],
   "acceptance_criteria": [
-    "Current work state records exact live main SHA, PR heads, bases, statuses, dependencies, CI results and next action.",
-    "Five new active evidence records bind PR #66 to exact GitHub run/job/check identities and completion timestamps.",
-    "PR #67 and #68 exact-head CI results are documented with their current stacked base associations and are not misrepresented as ledger-verified under the current main-base verifier policy.",
-    "All 19 pre-existing archived evidence records and their original timestamps remain unchanged.",
-    "Evidence ledger snapshot and current-claims table match the resulting ledger counts and exact tested commits.",
-    "Only the four explicitly allowed documentation/evidence paths are changed; no application, database, deployment or Production state is touched."
+    "Current work state records exact live main SHA, PR heads, bases, statuses, dependencies, CI results and the QA deployment blocker.",
+    "Five new active evidence records bind PR #66 and five new active records bind PR #114 to exact GitHub run/job/check identities and completion timestamps.",
+    "PR #67 and #68 exact-head CI results are documented with their current stacked base associations and are not misrepresented as ledger-active under the current main-base verifier policy.",
+    "All 19 archived evidence records and their original timestamps and expiry values remain unchanged.",
+    "Evidence ledger snapshot and current-claims table match the resulting 39-record count, 20 active and 19 archived.",
+    "Only the four explicitly allowed documentation/evidence paths are changed; no application, database, deployment, environment, payment or Production state is touched."
   ],
   "verification": [
     "npm run eirs:preflight",
     "npm run eirs:evidence:validate",
     "npm run eirs:evidence:verify-github",
-    "Inspect exact PR diff, task capsule, ledger record counts and all five new PR #66 GitHub associations; confirm PR #67/#68 checks remain documented with their stacked bases.",
-    "Confirm the live evidence verifier's main-base requirement; do not add stacked PR #67/#68 records as active while their final PR base refs are not main.",
-    "Read-only environment discovery: confirm the Render QA service is free-plan, branch-linked to feat/student-academic-calendar, and has a stale live deployment; confirm JMT Test is ACTIVE_HEALTHY with zero rows and RLS enabled; do not infer the service's DB target from variable names."
+    "Inspect PR #114 exact-head CI, Quality and LMS Quality; verify 209/209 tests, production build, production audit and all EIRS steps.",
+    "Read back all five new PR #114 evidence records and confirm exact PR/base/head/run/job/check identities and seven-day freshness.",
+    "Confirm the Render QA service live deployment SHA is stale and current Supabase target cannot be read through the safe connector; do not deploy until owner confirms target."
   ],
   "recovery_plan": "If preflight or evidence validation fails, do not widen scope or rewrite historical records. Correct only the four allowed files on this documentation branch; if live GitHub verification fails, inspect exact run/job/check metadata and preserve the failure rather than weakening the verifier.",
-  "resume_instruction": "After this docs PR's exact-head EIRS gates pass, ask the owner to confirm that the Render QA service NEXT_PUBLIC_SUPABASE_URL points to the isolated JMT Test project. Only then deploy the tested PR #68 head to the existing free QA service, verify the deployment SHA, and continue owner-authenticated browser QA. Do not deploy to an unknown database or Production.",
+  "resume_instruction": "After PR #114 exact-head checks and evidence validation pass, ask the owner to confirm in Render Dashboard that the existing QA service NEXT_PUBLIC_SUPABASE_URL is exactly the JMT Test URL. Only then deploy tested PR #68 head d206728638876d5e5b3526397c1e5c8a945bd223 to that existing free QA service, verify its live deployment SHA, and continue owner-authenticated browser QA. Do not deploy to an unknown database or Production.",
   "owner_decisions": []
 }
