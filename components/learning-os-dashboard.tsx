@@ -22,6 +22,10 @@ type UpcomingAssignment = {
   id:string; title:string; course_id:string; due_at:string; max_marks:number;
 };
 
+type NextAction =
+  | { kind: 'revision'; title: string; detail: string; taskId: string; scheduledAt?: string }
+  | { kind: 'exam' | 'assignment' | 'recommendation'; title: string; detail: string; href: string; scheduledAt?: string };
+
 const goalLabels: Record<string, string> = {
   lesson_completions: 'Lesson completions',
 };
@@ -62,7 +66,7 @@ export function LearningOSDashboard({ goals, revisionTasks, mastery, mistakes, r
       href: '/academic#assignments',
     })),
   ].sort((a, b) => new Date(a.scheduledAt).getTime() - new Date(b.scheduledAt).getTime());
-  const nextAction = overdueRevision
+  const nextAction: NextAction | null = overdueRevision
     ? {
         kind: 'revision' as const,
         title: overdueRevision.title,
