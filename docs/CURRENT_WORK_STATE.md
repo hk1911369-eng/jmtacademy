@@ -2,7 +2,7 @@
 
 > Replaceable operational checkpoint. Durable product requirements remain in the North Star and permanent benchmark standard. Refresh GitHub, Supabase and deployment evidence before every resume.
 
-**Last updated:** 19 December 2026 (Asia/Dhaka; EIRS final exact-head acceptance passed; 10 active / 19 archived evidence records)
+**Last updated:** 19 December 2026 (Asia/Dhaka; EIRS Phase 1 merged to main; post-merge CI/Quality/LMS all passed; 10 active / 19 archived evidence records)
 **Canonical repository:** https://github.com/hk1911369-eng/jmtacademy  
 **Handoff branch:** `docs/jmt-academy-project-north-star`
 
@@ -25,20 +25,20 @@
 
 ## 2. Active task — JMT Engineering Intelligence & Reliability System (EIRS), Phase 1 — technically verified
 
-**Status:** the bounded EIRS MVP is implemented and all dedicated acceptance commands have passed on exact repository checkouts. Keep PRs #107 and #108 open/draft/unmerged pending owner review; no merge or deployment was performed.
+**Status:** EIRS Phase 1 continuity preflight and evidence-ledger MVP are implemented, integrated, merged to `main`, and post-merge CI/Quality/LMS checks all passed. No deployment or Production/Test mutation was performed.
 
-- **PR #107 — continuity preflight:** branch `feat/jmt-eirs-continuity-mvp`, exact head `875409badceeb7e7fa3ff7d578005f2a6bd7661f`, capsule base `da34ecc404e25a0462570682e95838cbfa4446b7`. Five changed files, all capsule-allowed. CI, Quality and LMS Quality all passed; 154/154 tests in each. The final acceptance workflow ran `npm run eirs:preflight` on this exact head successfully after checking canonical origin, branch, clean worktree and base ancestry.
-- **PR #108 — evidence ledger and claim verifier:** branch `feat/jmt-eirs-evidence-ledger`, current PR head `b70254f3683ed3f91aba66addae0d97b3830e586`, tested source/test commit `74788c5ed04ddde5964f80a7663a3a206d272264`, same capsule base. Eight changed files, all capsule-allowed. The source/test commit passed CI, Quality and LMS Quality; 194/194 tests in each, plus lint, typecheck, production build and production dependency audit. The current PR head adds only ledger/capsule/documentation bookkeeping after that tested source/test commit. The final acceptance workflow checked out the current PR head and passed the complete acceptance sequence.
+- **PR #107 — continuity preflight:** branch `feat/jmt-eirs-continuity-mvp`, tested head `875409badceeb7e7fa3ff7d578005f2a6bd7661f`, capsule base `da34ecc404e25a0462570682e95838cbfa4446b7`. Five original changed files, all capsule-allowed. CI, Quality and LMS Quality passed; 154/154 tests in each. Dedicated `npm run eirs:preflight` passed in final acceptance run `50496962581`. Squash-merged to `main` as `e8580649b86c01eaceee94dba1beed68ecdb721`.
+- **PR #108 — evidence ledger and claim verifier:** branch `feat/jmt-eirs-evidence-ledger`, original tested source/test commit `74788c5ed04ddde5964f80a7663a3a206d272264`; integrated PR head `1a5065fe324b3d0113700c1e15658d457f293a40`. Its merge conflict with PR #107 was resolved by combining npm scripts, preserving both sets of preflight/evidence files, and consolidating one active Phase 1 task capsule with the union allowlist and acceptance criteria. CI, Quality and LMS Quality all passed on the integrated head (runs `50500155932`, `50500155887`, `50500155944`). Squash merge commit on `main`: `0bbcae824f8b35f10d08045af220fd5cb4a8f6e3`.
 - EIRS remains developer tooling, not an application feature, security boundary, mandatory CI gate, signed attestation or complete recovery guarantee.
 
 ## 3. Related PRs / dependencies — refreshed 19 December 2026
 
-- PR #107: https://github.com/hk1911369-eng/jmtacademy/pull/107 — open/draft/unmerged; exact head `875409badceeb7e7fa3ff7d578005f2a6bd7661f`; five allowed changed paths.
+- PR #107: https://github.com/hk1911369-eng/jmtacademy/pull/107 — closed/merged; squash commit `e8580649b86c01eaceee94dba1beed68ecdb721`; original tested head `875409badceeb7e7fa3ff7d578005f2a6bd7661f`.
   - CI run `50495419621`, job `155807000493`: 154/154 tests, TypeScript, ESLint — success.
   - Quality run `50495419605`, job `155807042547`: 154/154 tests, lint, typecheck, production build and dependency audit — success.
   - LMS Quality run `50495419600`, job `155807004906`: 154/154 tests, lint, typecheck, production build and dependency audit — success.
   - Dedicated `npm run eirs:preflight` on this exact head passed in final acceptance run `50496962581`, job `155811672606`.
-- PR #108: https://github.com/hk1911369-eng/jmtacademy/pull/108 — open/draft/unmerged; current head `b70254f3683ed3f91aba66addae0d97b3830e586`; eight allowed changed paths.
+- PR #108: https://github.com/hk1911369-eng/jmtacademy/pull/108 — closed/merged; integrated PR head `1a5065fe324b3d0113700c1e15658d457f293a40`; squash commit `0bbcae824f8b35f10d08045af220fd5cb4a8f6e3`.
   - Tested source/test commit `74788c5ed04ddde5964f80a7663a3a206d272264`.
   - CI run `50496599060`, job `155810584283`: 194/194 tests, TypeScript and ESLint — success.
   - LMS Quality run `50496599046`, job `155810584667`: 194/194 tests, lint, typecheck, production build and dependency audit — success.
@@ -51,13 +51,13 @@
 
 ## 4. The single next action
 
-**EIRS technical acceptance is complete. The next action is owner review of draft PRs #107 and #108.** Do not merge or deploy without explicit review/approval. Once the owner decides how to land the two bounded tooling PRs, return to the permanent Student Today / Learning Experience OS priority in the North Star.
+**EIRS Phase 1 is complete and merged to `main`. Return to the permanent Student Today / Learning Experience OS priority in the North Star.** Start by recovering the latest North Star and benchmark, then refresh live repository state and select the next bounded Student Today slice. Do not treat EIRS as a reason to expand into Production or infrastructure work.
 
 ## 5. Pending / unresolved / approval gates
 
 - No EIRS acceptance command remains unexecuted: `npm test`, lint, typecheck, `npm run eirs:preflight`, `npm run eirs:evidence:validate`, `npm run eirs:evidence:verify-github`, and four exact-commit claim verifications all passed in the final standard GitHub-hosted workflow.
 - Evidence lifecycle is explicit: archived records remain auditable but cannot satisfy current claims. Active records are time-limited; refresh them only with new exact-head CI evidence. Never rewrite original observation or expiry timestamps.
-- PR #107 and #108 remain draft/unmerged and one commit behind current main. Owner review is the only remaining project decision; no automatic merge.
+- PR #107 and #108 were merged after explicit owner approval on 19 December 2026. Both merges and post-merge main checks are verified; no deployment or Production/Test operation occurred.
 - The requested `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` still returns 404 on `main` and inspected continuation refs. Do not claim it was read or reconstruct its contents. The active North Star and this handoff contain the verified continuation state.
 - No Production/Test environment, database, migrations, Supabase, Auth/RLS/Storage, student data, payment, secrets, Render settings or deployments were touched. No paid compute, paid runner, Vercel sandbox or metered automation was used.
 - Student Today remains the permanent product priority after this bounded EIRS workstream.
@@ -5180,9 +5180,31 @@ Obtain an already-authorised trusted full-history checkout of PR #108 at exact S
 - Tests cover active/archived policy, expired and future evidence, failed active results, duplicates/conflicts, CLI integration, exact PR association and full audit visibility. PR #108 regression suite: 194/194 passed.
 
 ### Final repository and safety state
-- PR #107 remains open/draft/unmerged with five allowed changed paths. PR #108 remains open/draft/unmerged with eight allowed changed paths. PR descriptions refreshed with exact tested heads, run IDs, counts, ledger state and limitations.
+- PR #107 and #108 are closed/merged. PR descriptions now record the merge commits, integrated head, exact-head checks and post-merge main checks.
 - Temporary verification branches `ci/jmt-eirs-zero-cost-verify-20261219`, `ci/jmt-eirs-final-acceptance-20261219` and `ci/jmt-eirs-final-acceptance-v2-20261219` reset to main after runs; earlier PR #111 closed unmerged and its branch reset. No temporary verification workflow remains on those refs.
 - No merge, deployment, Production/Test operation, database, migration, Auth/RLS/Storage, student data, payment, secret or Render setting change. No paid/metered execution was used.
 
 ### Remaining decision
-- No technical EIRS acceptance gate remains. Owner review of PRs #107/#108 is the only next action. Keep both draft/unmerged until explicit review/approval. Then resume Student Today / Learning Experience OS per the North Star.
+- No technical EIRS acceptance gate or EIRS owner-review gate remains. EIRS Phase 1 is merged and post-merge main checks passed. Resume Student Today / Learning Experience OS per the North Star.
+
+
+
+## 2026-12-19 JMT-EIRS checkpoint 13 — owner-approved merge and post-merge verification
+
+### Merge result
+- Owner explicitly approved completion in chat on 19 December 2026.
+- PR #107 was marked ready and squash-merged into `main`: `e8580649b86c01eaceee94dba1beed68ecdb721`.
+- PR #108 was marked ready. Because both PRs changed `package.json` and `.jmt/task-capsule.json`, GitHub reported a real merge conflict after #107 landed. No force merge was attempted.
+- The conflict was resolved on PR #108's feature branch using a two-parent integration commit `1a5065fe324b3d0113700c1e15658d457f293a40`: both preflight files/templates/tests and evidence-ledger files/tests were preserved; all four EIRS npm commands were combined; one integrated Phase 1 task capsule now has the union of both allowlists and acceptance criteria.
+- Integrated PR #108 head passed exact-head CI `50500155932`, Quality `50500155887`, and LMS Quality `50500155944`, all completed/success. PR #108 was then squash-merged to `main` as `0bbcae824f8b35f10d08045af220fd5cb4a8f6e3`.
+- Live readback confirms both PRs are closed/merged and `main` points to `0bbcae824f8b35f10d08045af220fd5cb4a8f6e3`. The main tree contains the evidence ledger, evidence verifier, continuity preflight, both task/evidence templates and both test suites. `package.json` contains `eirs:preflight`, `eirs:evidence:validate`, `eirs:evidence:verify` and `eirs:evidence:verify-github`.
+- Post-merge workflows on the exact main merge commit all completed/success: CI `50500329616`, Quality `50500329606`, LMS Quality `50500329710`.
+
+### Scope and safety
+- No application UI/business logic, database, migrations, Supabase, Auth/RLS/Storage, student data, payments, secrets, Render settings, Production/Test operations or deployment were performed.
+- No paid compute, paid runner or metered automation was used.
+- PR descriptions were updated to remove stale draft/unmerged instructions and record merge and verification facts.
+- The combined active task capsule remains developer-work context only; it does not turn EIRS into a security boundary, mandatory CI gate or cryptographic attestation.
+
+### Next action
+- EIRS Phase 1 is complete. Return to Student Today / Learning Experience OS, following the North Star's strategic order. Refresh the canonical repository, North Star and benchmark before selecting the next bounded implementation slice.
