@@ -10,10 +10,11 @@
   },
   "scope": {
     "allowed_paths": [
+      ".github/workflows/lms-quality-checks.yml",
       ".jmt/task-capsule.json",
       "docs/CURRENT_WORK_STATE.md",
-      "docs/JMT_EIRS_SESSION_RESUME_PROMPT.md",
       "docs/JMT_ACADEMY_MASTER_EXECUTION_PROMPT.md",
+      "docs/JMT_EIRS_SESSION_RESUME_PROMPT.md",
       "scripts/jmt-eirs-github-evidence.mjs",
       "tests/jmt-eirs-evidence-ledger.test.mjs"
     ],
