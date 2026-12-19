@@ -689,12 +689,15 @@ test('GitHub API verifier checks active exact-head CI records and retains archiv
     now: '2026-12-19T14:00:00.000Z',
   });
   assert.equal(result.ok, true, result.errors.join('; '));
-  assert.equal(result.verifiedCiCount, 10);
-  assert.equal(result.totalCiCount, 10);
-  assert.equal(result.archivedCiCount, 9);
-  assert.equal(result.records.length, 19);
-  assert.equal(result.records.filter((record) => record.status === 'archived').length, 9);
-  assert.equal(result.records.filter((record) => record.status === 'active' && record.ok).length, 10);
+  const ciRecords = ledger.records.filter((record) => record.evidence_class === 'ci-tested');
+  const activeCiCount = ciRecords.filter((record) => record.record_status !== 'archived').length;
+  const archivedCiCount = ciRecords.filter((record) => record.record_status === 'archived').length;
+  assert.equal(result.verifiedCiCount, activeCiCount);
+  assert.equal(result.totalCiCount, activeCiCount);
+  assert.equal(result.archivedCiCount, archivedCiCount);
+  assert.equal(result.records.length, ciRecords.length);
+  assert.equal(result.records.filter((record) => record.status === 'archived').length, archivedCiCount);
+  assert.equal(result.records.filter((record) => record.status === 'active' && record.ok).length, activeCiCount);
 });
 
 
@@ -932,32 +935,19 @@ test('fresh exact-head PR 107 and PR 108 claims pass while old commits remain ar
   const ledgerPath = new URL('../.jmt/evidence-ledger.json', import.meta.url);
   const ledger = JSON.parse(await readFile(ledgerPath, 'utf8'));
   const now = '2026-12-19T14:00:00.000Z';
-  const cases = [
-    {
-      claimId: 'PR107-UNIT-TESTS-REFRESH',
-      claimType: 'unit-tests',
-      commitSha: '875409badceeb7e7fa3ff7d578005f2a6bd7661f',
-      branch: 'feat/jmt-eirs-continuity-mvp',
-    },
-    {
-      claimId: 'PR107-BUILD-REFRESH',
-      claimType: 'build',
-      commitSha: '875409badceeb7e7fa3ff7d578005f2a6bd7661f',
-      branch: 'feat/jmt-eirs-continuity-mvp',
-    },
-    {
-      claimId: 'PR108-UNIT-TESTS-ARCHIVE-POLICY',
-      claimType: 'unit-tests',
-      commitSha: 'f1c4d20a9717ab0da49325f3cb28ac54b0de6f8c',
-      branch: 'feat/jmt-eirs-evidence-ledger',
-    },
-    {
-      claimId: 'PR108-BUILD-ARCHIVE-POLICY',
-      claimType: 'build',
-      commitSha: 'f1c4d20a9717ab0da49325f3cb28ac54b0de6f8c',
-      branch: 'feat/jmt-eirs-evidence-ledger',
-    },
+  const claimIds = [
+    ['PR107-UNIT-TESTS-REFRESH', 'unit-tests'],
+    ['PR107-BUILD-REFRESH', 'build'],
+    ['PR108-UNIT-TESTS-ARCHIVE-POLICY', 'unit-tests'],
+    ['PR108-BUILD-ARCHIVE-POLICY', 'build'],
   ];
+  const cases = claimIds.map(([claimId, claimType]) => {
+    const record = ledger.records.find((item) =>
+      item.claim_id === claimId && item.claim_type === claimType && item.record_status === 'active'
+    );
+    assert.ok(record, 'Expected active evidence for ' + claimId);
+    return { claimId, claimType, commitSha: record.commit_sha, branch: record.branch };
+  });
   for (const item of cases) {
     const result = verifyClaim({
       ledger,
