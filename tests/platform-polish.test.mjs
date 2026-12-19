@@ -112,3 +112,11 @@ test('student course catalogue groups real course access states into a responsiv
   assert.ok(styles.includes('.student-course-section .portal-grid'));
   assert.ok(styles.includes('.student-course-card'));
 });
+
+test('course learning progress counts only this course published lessons', async () => {
+  const page = await read('app/learn/[courseId]/page.tsx');
+  assert.ok(page.includes('publishedLessonIds.has(p.lesson_id)'));
+  assert.ok(page.includes('const courseProgress = lessons?.length'));
+  assert.ok(page.includes('aria-valuenow={courseProgress}'));
+  assert.ok(page.includes('course-learning-progress'));
+});
