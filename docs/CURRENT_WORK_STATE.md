@@ -11,7 +11,7 @@
 
 ## Verified repository position
 
-- Latest checked PR #116 application head is `9045d82a5ce37bac493e46127314963399d17b05`; base is `main`; PR remains open, draft and unmerged. Refresh ahead/behind after this handoff update. Merge base remains `22955a5e1e21336780f7b6ef0472a490e853eec9`.
+- Latest checked PR #116 handoff head before this state-record commit is `7898433a4ae2e34aa8d48acc819da30edaf72a27`; latest application/style head is `9045d82a5ce37bac493e46127314963399d17b05`; corrected regression-test head is `425fa10d43d2a8cffcec46a3ec40801da2251dfd`. The branch is 75 commits ahead and 0 behind `main` at this comparison. PR remains open, draft and unmerged. Merge base remains `22955a5e1e21336780f7b6ef0472a490e853eec9`.
 - The task capsule branch and starting commit match the active PR. The latest compare lists only the capsule, application, component, design specification, handoff and test paths; no prohibited path appears.
 - Direction C — Modern Global Institution — remains the owner's selected direction. The Figma file has three concept pages; only the A homepage screenshot was visually inspected due to the Figma Starter MCP limit. Do not claim full concept visual QA.
 - The owner does not have a PC. Repository edits and hosted CI use GitHub tools/Actions; local browser/device QA remains blocked, not required for source changes.
@@ -84,4 +84,4 @@ The route inventory contains 31 page routes. The table intentionally does not eq
 
 ## Next single action
 
-Poll GitHub Actions for exact head `3a63caed833cc9538a39a8540499793e99dbc7e`; inspect any failed jobs and fix only evidenced failures. Then continue the lesson player and discussion refinement, preserving existing media, resource access, progress, discussion and reaction actions.
+Poll GitHub Actions for corrected head `425fa10d43d2a8cffcec46a3ec40801da2251dfd`; verify regression tests, lint and TypeScript. Then continue remaining student routes, beginning with the existing academic workflow route, without changing its authorization or data contracts.
