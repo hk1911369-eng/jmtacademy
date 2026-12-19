@@ -144,7 +144,7 @@ export async function verifyGitHubEvidence({
     } catch {
       throw new Error('GitHub API returned invalid JSON.');
     }
-    if (!isObject(data)) throw new Error('GitHub API returned an unexpected response shape.');
+    if (!isObject(data) && !Array.isArray(data)) throw new Error('GitHub API returned an unexpected response shape.');
     return { data, link: response.headers?.get?.('link') ?? '' };
   }
 
@@ -172,9 +172,31 @@ export async function verifyGitHubEvidence({
     throw new Error('GitHub API pagination exceeded 100 pages; verification stopped.');
   }
 
+  async function fetchArrayCollection(url, expectedPath) {
+    const values = [];
+    const visited = new Set();
+    let current = url;
+    for (let page = 0; page < 100; page += 1) {
+      if (visited.has(current)) throw new Error('GitHub API pagination loop detected.');
+      visited.add(current);
+      const response = await requestJson(current, expectedPath);
+      if (!Array.isArray(response.data)) throw new Error('GitHub API pull-request association endpoint returned an unexpected response shape.');
+      values.push(...response.data);
+      const next = nextLink(response.link);
+      if (!next) return values;
+      const parsedNext = new URL(next, current);
+      if (parsedNext.origin !== apiBase.origin || parsedNext.username || parsedNext.password || parsedNext.hash || parsedNext.pathname !== expectedPath) {
+        throw new Error('GitHub API pagination escaped the commit pull-request association endpoint.');
+      }
+      current = parsedNext.toString();
+    }
+    throw new Error('GitHub API pagination exceeded 100 pages; verification stopped.');
+  }
+
   const runCache = new Map();
   const jobsCache = new Map();
   const checksCache = new Map();
+  const pullsCache = new Map();
   const cached = (map, key, loader) => {
     if (!map.has(key)) map.set(key, loader());
     return map.get(key);
@@ -215,6 +237,19 @@ export async function verifyGitHubEvidence({
           fetchCollection(base + repoPath + '/commits/' + sha + '/check-runs?per_page=100&page=1', checksPath, 'check_runs')
         ),
       ]);
+      const checkForRecord = checks.find((item) => item?.id === checkRunId);
+      const runAssociationMatches = prAssociationMatches(run.pull_requests, record, DEFAULT_REPOSITORY, repositoryApiUrl);
+      const checkAssociationMatches = prAssociationMatches(checkForRecord?.pull_requests, record, DEFAULT_REPOSITORY, repositoryApiUrl);
+      const runAssociationMissing = !Array.isArray(run.pull_requests) || run.pull_requests.length === 0;
+      const checkAssociationMissing = !Array.isArray(checkForRecord?.pull_requests) || checkForRecord.pull_requests.length === 0;
+      let fallbackAssociationMatches = false;
+      if (runAssociationMissing || checkAssociationMissing) {
+        const pullsPath = repoPath + '/commits/' + sha + '/pulls';
+        const associatedPullRequests = await cached(pullsCache, sha, () =>
+          fetchArrayCollection(base + pullsPath + '?per_page=100&page=1', pullsPath)
+        );
+        fallbackAssociationMatches = prAssociationMatches(associatedPullRequests, record, DEFAULT_REPOSITORY, repositoryApiUrl);
+      }
 
       const job = jobs.find((item) => item?.id === checkRunId);
       const check = checks.find((item) => item?.id === checkRunId);
@@ -231,7 +266,7 @@ export async function verifyGitHubEvidence({
         errors.push('Workflow run is not completed successfully.');
       }
       if (run.event !== 'pull_request') errors.push('Workflow run was not triggered by a pull_request event.');
-      if (!prAssociationMatches(run.pull_requests, record, DEFAULT_REPOSITORY, repositoryApiUrl)) {
+      if (!(runAssociationMatches || (runAssociationMissing && fallbackAssociationMatches))) {
         errors.push('Workflow run is not associated with the recorded pull request, branch and commit.');
       }
 
@@ -268,7 +303,7 @@ export async function verifyGitHubEvidence({
         if (check.url !== expectedCheckRunUrl) errors.push('Check-run API URL does not match its exact ID.');
         if (check.check_suite?.id !== run.check_suite_id) errors.push('Check run and workflow run belong to different check suites.');
         if (check.app?.slug !== 'github-actions') errors.push('Check run was not created by the GitHub Actions app.');
-        if (!prAssociationMatches(check.pull_requests, record, DEFAULT_REPOSITORY, repositoryApiUrl)) {
+        if (!(checkAssociationMatches || (checkAssociationMissing && fallbackAssociationMatches))) {
           errors.push('Check run is not associated with the recorded pull request, branch and commit.');
         }
         if (!sameTimestamp(check.completed_at, record.observed_at)) {

@@ -365,6 +365,7 @@ function githubApiFixture(record, overrides = {}) {
     jobUrl,
     checkUrl,
     runUrl,
+    pulls: [pr],
   };
 }
 
@@ -384,6 +385,9 @@ function githubFetchFor(record, fixture, options = {}) {
     }
     if (parsed.pathname === prefix + '/actions/runs/' + record.workflow.run_id + '/jobs') {
       return new Response(JSON.stringify(fixture.jobs), { status: 200 });
+    }
+    if (parsed.pathname === prefix + '/commits/' + record.commit_sha + '/pulls') {
+      return new Response(JSON.stringify(fixture.pulls ?? []), { status: 200 });
     }
     if (parsed.pathname === prefix + '/commits/' + record.commit_sha + '/check-runs') {
       if (options.paginateChecks && parsed.searchParams.get('page') === '1') {
@@ -419,6 +423,46 @@ test('GitHub API verifier validates run, job and exact check-run metadata for CI
   assert.equal(result.unverifiedNonCiCount, 0);
   assert.equal(calls.length, 3);
   assert.ok(result.note.includes('does not inspect test-log contents'));
+});
+
+
+test('GitHub API verifier falls back to commit-associated pull requests when run/check metadata omits associations', async () => {
+  const record = validEvidence({
+    pull_request_number: 108,
+    artifact_ref: 'https://github.com/hk1911369-eng/jmtacademy/actions/runs/123/job/456',
+  });
+  const fixture = githubApiFixture(record);
+  fixture.run.pull_requests = [];
+  fixture.checks.check_runs[0].pull_requests = [];
+  const { fetchImpl, calls } = githubFetchFor(record, fixture);
+  const result = await verifyGitHubEvidence({
+    ledger: validLedger([record]), validateLedger, fetchImpl,
+    apiBaseUrl: 'https://api.github.test', now: '2026-12-09T00:00:00.000Z',
+  });
+  assert.equal(result.ok, true, result.errors.join('; '));
+  assert.equal(calls.length, 4);
+  assert.ok(calls.some((call) => call.url.includes('/commits/' + record.commit_sha + '/pulls?')));
+});
+
+test('GitHub API verifier rejects a mismatched commit-associated pull request fallback', async () => {
+  const record = validEvidence({
+    pull_request_number: 108,
+    artifact_ref: 'https://github.com/hk1911369-eng/jmtacademy/actions/runs/123/job/456',
+  });
+  const fixture = githubApiFixture(record);
+  fixture.run.pull_requests = [];
+  fixture.checks.check_runs[0].pull_requests = [];
+  fixture.pulls = fixture.pulls.map((pr) => ({
+    ...pr,
+    head: { ...pr.head, ref: 'another-branch' },
+  }));
+  const { fetchImpl } = githubFetchFor(record, fixture);
+  const result = await verifyGitHubEvidence({
+    ledger: validLedger([record]), validateLedger, fetchImpl,
+    apiBaseUrl: 'https://api.github.test', now: '2026-12-09T00:00:00.000Z',
+  });
+  assert.equal(result.ok, false);
+  assert.ok(result.errors.some((error) => error.includes('recorded pull request, branch and commit')));
 });
 
 test('GitHub API verifier sends an optional read token without exposing it in results', async () => {
@@ -466,7 +510,7 @@ test('GitHub API verifier rejects wrong repository, SHA, branch, workflow and PR
     { run: { head_sha: 'b'.repeat(40) } },
     { run: { head_branch: 'main' } },
     { run: { workflow_id: 999 } },
-    { run: { pull_requests: [] } },
+    { run: { pull_requests: [{ number: 999 }] } },
   ];
   for (const mutation of mutations) {
     const record = validEvidence({
@@ -664,7 +708,7 @@ test('GitHub API verifier rejects job attempt, run URL and check PR mismatches',
   for (const overrides of [
     { job: { run_attempt: 2 } },
     { job: { run_url: 'https://api.github.test/repos/other/repo/actions/runs/123' } },
-    { check: { pull_requests: [] } },
+    { check: { pull_requests: [{ number: 999 }] } },
   ]) {
     const fixture = githubApiFixture(record, overrides);
     const { fetchImpl } = githubFetchFor(record, fixture);
