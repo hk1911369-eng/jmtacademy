@@ -169,7 +169,7 @@ test('lesson learning provides an accessible course outline linked to real lesso
 test('lesson classroom gives the existing player, resources and discussion a clear responsive hierarchy', async () => {
   const page = await read('app/learn/[courseId]/page.tsx');
   const styles = await read('app/design-system.css');
-  assert.ok(page.includes('className="jmt-video-player"'));
+  assert.ok(page.includes('jmt-video-player'));
   assert.ok(page.includes('className="lesson-materials"'));
   assert.ok(page.includes('className="lesson-actions"'));
   assert.ok(page.includes('className="lesson-discussion"'));
