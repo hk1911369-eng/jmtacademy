@@ -183,3 +183,30 @@ Obtain authoritative read-only evidence of the existing Render QA service's `NEX
 ### Next single action
 
 Complete authenticated browser QA against this live PR #68 deployment using a synthetic student session: Student Today recommendation, calendar visibility/time-zone/filter/overlap behavior, checkpoint save/resume, completed-lesson exclusion and authorization-denial cases. Current TinyFish profiles do not have a recorded JMT Academy student login session; establish a dedicated synthetic test session without using real student accounts. Do not merge PRs until the complete dependency stack is reconciled and reviewed.
+
+## 13. Authenticated synthetic-student QA — 20 December 2026
+
+### Session and Student Today
+- Established an authenticated browser session using the dedicated synthetic-student QA account on the existing QA deployment. The `/student` route loaded directly without redirecting to login. The account identity is intentionally not reproduced in this handoff.
+- Student Today displayed the explainable next action **“Plan your next study week”** with the reason: no urgent item or evidence-backed review was available, so the student should set a manageable goal. This is consistent with the deterministic first-use branch; no goals or revision schedule existed.
+- The dashboard exposed the Learning OS, Academic Timeline, undated work, recommendations, topic mastery, profile, announcements, teacher feedback, courses, attendance and payment history. No page errors appeared.
+- No forms were submitted, no goals/payments were created, no records were changed and no playback was started.
+
+### Academic calendar
+- `/academic` loaded successfully (browser-reported HTTP 200) as the Academic Centre page. It contains notification inbox, live classes/timetable, assignments/homework, written exams, quizzes/model tests, and results/feedback. It is not the calendar grid and has no calendar view toggles or date filters.
+- The actual calendar is the Student Today Academic Timeline. Agenda, Week and Month views rendered; period navigation and the course selector worked. Event-type filter controls were present but had no visible effect because the synthetic account had no calendar events. All views showed empty event states.
+- This verifies calendar navigation/rendering with empty data only. It does not verify aggregation, filters, timezone display for populated events, undated work or overlap warnings against representative records.
+
+### Lesson-resume eligibility boundary
+- The synthetic account's course card displayed **Enrolled**, but also displayed the current-month tuition panel (৳0); no lesson-opening action was available. No lesson list, player, resume control or checkpoint UI could therefore be exercised in this session.
+- Source read-back from exact deployed PR #68 SHA `d206728638876d5e5b3526397c1e5c8a945bd223` explains the gate: Student Today renders `/learn/{courseId}` only when the enrollment is active **and** `paid_through` covers the current Bangladesh billing period. The learning route independently requires active enrollment, `admission_fee_paid`, and current-period payment for non-staff users. The payment panel means the test account did not satisfy the dashboard's current-period-paid condition. Do not bypass these guards or submit a payment to make the test pass.
+- The QA browser also visited a title-derived `/courses/SYNTHETIC-QA-Offline-Recording-Entitlement` path and received “Course not found”. This is not established as the canonical catalogue URL: the source uses the database `slug` for public course links, while the authenticated lesson route uses the course UUID at `/learn/{courseId}`. Do not treat that guessed title-derived path as proof of a product routing defect.
+- The Explore Courses label **“Enrolment opening soon”** reflects the public `enrollment_open` flag for new applicants; it can coexist with an existing student's enrollment and is not, by itself, a contradictory enrollment state.
+
+### QA conclusion and next action
+- The live QA deployment and authenticated Student Today first-use path are verified. The calendar UI is interactively navigable but was tested only with an empty event set.
+- Lesson resume remains **not verified**, not failed: the available synthetic enrollment does not satisfy the current billing/entitlement gate. The next QA task must use a dedicated synthetic fixture on JMT Test with an active enrollment, admission fee marked paid and a current `paid_through` date, plus at least one published lesson/video. Calendar verification also needs synthetic classes/assignments/quizzes/exams/revision rows with known Asia/Dhaka timestamps and overlap/undated cases.
+- Creating or changing those hosted Test fixtures is outside this documentation-only capsule. Create a separate, narrowly scoped Test-only task/capsule before any fixture writes; preserve RLS and entitlement guards. Do not use real student records or Production.
+- Keep the EIRS evidence ledger CI-only at 44 records (20 active, 24 archived). These browser observations belong in this work-state document, not in the ledger until its non-CI evidence fixture is separately corrected.
+- The two authenticated browser runs used existing TinyFish wallet credit; the balance moved from $2.363 to approximately $1.95. No top-up or auto-reload was made.
+- PR #66–#68 remain open/draft/unmerged and in dependency order. PR #114 remains a documentation-only branch. No PR merge, application-source change, database write, payment action, secret/environment change or Production change occurred.
