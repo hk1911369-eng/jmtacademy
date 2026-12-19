@@ -1,58 +1,53 @@
 {
   "version": 1,
-  "task_id": "JMT-LESSON-RESUME-RESTACK-005",
-  "created_at": "2026-12-19T23:55:00+06:00",
-  "objective": "Restack the existing secure lesson-resume feature on the reconciled Student Today next-action branch without dropping feature changes; preserve scoped database security migrations and require exact-head CI before calendar restacking.",
+  "task_id": "JMT-STUDENT-CALENDAR-RESTACK-006",
+  "created_at": "2026-12-19T23:58:00+06:00",
+  "objective": "Restack the existing unified Student Academic Calendar feature on the reconciled secure lesson-resume branch, preserving all existing calendar implementation and tests; require exact-head CI before authenticated QA.",
   "repository": {
-    "branch": "feat/student-resume-progress",
-    "starting_commit": "3bc7ef51de14862e181bbe99b2322303de811406",
+    "branch": "feat/student-academic-calendar",
+    "starting_commit": "09b211aa66bd536fbf0f2d83634451c83653813f",
     "full_name": "hk1911369-eng/jmtacademy"
   },
   "scope": {
     "allowed_paths": [
-      "app/actions/learning.ts",
-      "app/api/learning/playback-checkpoint/route.ts",
       "app/globals.css",
-      "app/learn/[courseId]/page.tsx",
       "app/student/page.tsx",
+      "components/learning-os-calendar.tsx",
       "components/learning-os-dashboard.tsx",
-      "components/lesson-video-player.tsx",
-      "docs/JMT_LESSON_RESUME_BENCHMARK_2026-11-15.md",
-      "lib/learning-next-action.d.mts",
-      "lib/learning-next-action.mjs",
-      "supabase/migrations/20261114185830_secure_lesson_playback_resume_checkpoints.sql",
-      "supabase/migrations/20261114190505_require_published_unarchived_course_for_playback_resume.sql",
-      "tests/learning-next-action.test.mjs",
-      "tests/lesson-playback-progress.test.mjs",
+      "docs/JMT_STUDENT_ACADEMIC_CALENDAR_BENCHMARK_2026-11-16.md",
+      "lib/learning-calendar.d.mts",
+      "lib/learning-calendar.mjs",
+      "tests/learning-calendar.test.mjs",
+      "tests/learning-os-foundation.test.mjs",
       ".jmt/task-capsule.json"
     ],
     "prohibited_paths": [
       ".env*",
       "render.yaml",
       "package-lock.json",
-      "supabase/** except the two explicitly allowed migration files"
+      "supabase/**"
     ]
   },
-  "risk_level": "high",
+  "risk_level": "medium",
   "dependencies": [
-    "PR #66 head 3bc7ef51de14862e181bbe99b2322303de811406 is the direct first-parent base.",
-    "PR #68 depends on this branch and must not be restacked until exact-head checks pass."
+    "PR #67 head 09b211aa66bd536fbf0f2d83634451c83653813f must be verified before this branch is advanced.",
+    "Do not merge #68 independently of #66 and #67."
   ],
   "acceptance_criteria": [
-    "Updated branch has reconciled PR #66 head as first parent and preserves old PR #67 head as second parent.",
-    "All 14 existing PR #67 changed files are byte-for-byte preserved from recorded PR #67 head.",
-    "The task capsule is specific to feat/student-resume-progress and scopes only the 14 feature paths plus itself.",
-    "No production database, deployment, secrets, payments or environment configuration are changed.",
-    "Exact-head EIRS, test, lint, typecheck, build and dependency-audit workflows pass before restacking PR #68."
+    "Updated branch has reconciled PR #67 head as first parent and preserves old PR #68 head as second parent.",
+    "All nine existing PR #68 changed files are byte-for-byte preserved from the recorded PR #68 head.",
+    "The task capsule is specific to feat/student-academic-calendar and scopes only the nine feature paths plus itself.",
+    "No schema, migration, grants, RLS policies, payment, production data, deployment, secrets or environment configuration are changed.",
+    "Exact-head EIRS, test, lint, typecheck, build and dependency-audit workflows pass before authenticated QA."
   ],
   "verification": [
-    "Inspect exact compare of updated PR #67 head against updated PR #66 head.",
+    "Inspect exact compare of updated PR #68 head against updated PR #67 head.",
     "Run npm run eirs:preflight, npm run eirs:evidence:validate and npm run eirs:evidence:verify-github in PR CI.",
     "Run npm test, npm run lint, npm run typecheck, production build and dependency audit in GitHub Actions.",
-    "Review playback checkpoint migrations, RLS, grants, RPC authorization and route/player behavior; do not apply migrations to Production.",
+    "Review calendar source queries, entitlement scoping, Asia/Dhaka handling, error/empty states, filters, overlap detection and responsive/accessibility behavior.",
     "Inspect exact-head check runs and PR reviews/comments."
   ],
-  "recovery_plan": "The restack commit has reconciled PR #66 as first parent and the previous PR #67 head as second parent. If validation fails, leave PR #67 draft, do not restack PR #68, and correct or revert only on the isolated feature branch. Never move main.",
-  "resume_instruction": "Verify feat/student-resume-progress, its task capsule, restack ancestry, exact 14-file preservation, exact-head checks and migration security review. Only after all gates pass may PR #68 be restacked on this updated head.",
+  "recovery_plan": "The restack commit has reconciled PR #67 as first parent and the previous PR #68 head as second parent. If validation fails, leave PR #68 draft and do not proceed to authenticated QA; correct or revert only on the isolated feature branch. Never move main.",
+  "resume_instruction": "Verify feat/student-academic-calendar, its task capsule, restack ancestry, exact nine-file preservation, exact-head checks and source-query/accessibility review. Only after all gates pass proceed to the isolated authenticated Student Today QA.",
   "owner_decisions": []
 }
