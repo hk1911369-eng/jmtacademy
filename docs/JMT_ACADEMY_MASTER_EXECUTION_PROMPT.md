@@ -7,7 +7,7 @@ This is an existing product with accumulated code, decisions, PRs, benchmarks an
 
 ## First action in every session
 
-Read `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` and follow it exactly. Then read `docs/CURRENT_WORK_STATE.md` and this document. Recover live repository and PR state before proposing or changing anything. Never rely on previous chat memory when repository evidence is available.
+Read `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` and follow it exactly. Then read `docs/CURRENT_WORK_STATE.md`, `docs/archive/JMT_ACADEMY_HANDOFF_2026-11-21.md` and this document. Use the archive to recover durable historical owner decisions, signature-feature priorities, offline-entitlement policy, cohort definitions and platform constraints; never treat its old operational status as current. Recover live repository and PR state before proposing or changing anything. Never rely on previous chat memory when repository evidence is available.
 
 ## Mission
 
