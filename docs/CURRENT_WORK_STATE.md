@@ -1,10 +1,10 @@
 # JMT Academy — CURRENT WORK STATE
 
-**Last refreshed:** 20 December 2026 (Asia/Dhaka; Exam War Room presentation and responsive refinement submitted for exact-head CI)  
+**Last refreshed:** 20 December 2026 (Asia/Dhaka; payment receipt verification passed; lesson outline implementation submitted)  
 **Canonical repository:** https://github.com/hk1911369-eng/jmtacademy  
 **Active redesign branch:** `design/jmt-premium-institution-redesign`  
-**Latest application-code head:** `0d8573e3885202a8f196bc98ecab126a6c1e3adf`  
-**Latest handoff update:** Exam War Room route refinement and exact-head verification; this record refresh follows  
+**Latest application-code head:** `3a63caed833cc9538a39a8540499793e99dbc7e4`  
+**Latest handoff update:** Student payment receipt and course lesson-outline refinements; exact-head lesson checks not yet visible  
 **Starting main SHA:** `22955a5e1e21336780f7b6ef0472a490e853eec9`  
 **Task:** `JMT-PREMIUM-REDESIGN-001`  
 **Pull request:** https://github.com/hk1911369-eng/jmtacademy/pull/116 (open, draft, unmerged)
@@ -32,6 +32,8 @@
 - The lesson-learning route now scopes completed-lesson counts to the current course's published lesson IDs. The previous implementation used all completed lesson IDs returned for the learner, which could overstate progress on an individual course. The progress display is now a single accessible progress bar with course-scoped completion and study-file context instead of four competing statistic tiles.
 - Regression tests cover the course access section's semantic/responsive structure and course-scoped lesson progress. The latest lesson-progress test is awaiting exact-head CI.
 - `/student/exam-war-room` now separates target-plan creation from saved-plan history, presents revision summaries and dated priority tasks with explicit status labels, and includes mobile-specific layout and empty/access states. Existing student-only role guard, active paid-enrolment query, plan creation/cancellation actions, task query and status calculations are retained. Added a regression assertion for semantic sections, revision task accessibility, role/access contracts and responsive styles.
+- `/student/receipt/[id]` now presents an official, printable payment receipt with transaction reference, approved-payment status, course/payment breakdown and configured academy contact details. Existing authentication, approved-payment condition, student ownership/admin access check, real Supabase queries and legacy-query fallback are preserved. No payment processing or backend changes were made. Added regression coverage for the access checks, semantic structure, print action and responsive/print styles.
+- `/learn/[courseId]` now includes a compact accessible course outline linking to the actual lesson section anchors, showing each lesson's existing completion state and chapter/position. It uses the current filtered lesson set and existing progress data; mobile layout becomes a single column. A regression assertion covers outline semantics, real lesson links, completion labels and responsive CSS; exact-head checks are not yet visible.
 - `components/learning-os-dashboard.tsx` now derives a single next action from pending revision tasks, upcoming exams, upcoming assignments and evidence-backed lesson recommendations. Overdue revision work is prioritised, with higher-priority tasks first; otherwise the earliest scheduled item is surfaced. Existing server actions and links are reused; no synthetic learning data or new backend capability is introduced.
 - `app/design-system.css` adds a responsive, accessible visual priority panel for the student dashboard.
 - Public page queries, course catalogue/detail behavior, course media, role guards, auth, and existing action handlers have not intentionally been changed.
@@ -46,7 +48,9 @@ Verification history on earlier application heads:
 - Quality run `50540852910`: cancelled after dependency installation; no additional results.
 - Prior application head `067b0f37fb235007fb4756f307a7886154e21dcb` passed CI and the complete LMS quality workflow, including production build and production dependency audit. That is prior-head evidence only.
 - LMS quality run `50541136920` for head `fdfaa94bd65f4118061e4216137d703ed4c1226a` completed EIRS continuity preflight, evidence-ledger validation, live GitHub evidence verification, ESLint, guardrail tests and TypeScript successfully; the production build was cancelled when a newer commit superseded it, and dependency audit was skipped. Do not count this as an exact-latest-head build pass.
-- Current application head `0d8573e3885202a8f196bc98ecab126a6c1e3adf`: CI run `50541548244` **passed**, including dependency install, TypeScript, regression tests and ESLint. LMS run `50541548263` was ultimately marked **cancelled** after a newer handoff commit arrived, but every substantive step including EIRS preflight, evidence validation, live GitHub evidence verification, ESLint, guardrail tests, TypeScript, production build and production dependency audit individually completed with **success**. Quality run `50541548254` was cancelled after dependency installation, guardrail tests and ESLint passed; TypeScript was cancelled and build/audit were skipped. Do not describe the Quality workflow as passed.
+- Application head `0d8573e3885202a8f196bc98ecab126a6c1e3adf`: CI run `50541548244` **passed**, including dependency install, TypeScript, regression tests and ESLint. LMS run `50541548263` was ultimately marked **cancelled** after a newer handoff commit arrived, but every substantive step including EIRS preflight, evidence validation, live GitHub evidence verification, ESLint, guardrail tests, TypeScript, production build and production dependency audit individually completed with **success**. Quality run `50541548254` was cancelled after dependency installation, guardrail tests and ESLint passed; TypeScript was cancelled and build/audit were skipped. Do not describe the Quality workflow as passed.
+- Receipt application commit `a4d2822331030e1dbd7640bb2c7e0d09f1f6bb7d`: CI run `50541944069` **passed**; Quality run `50541944119` **passed**; LMS quality run `50541944068` **passed**. LMS success includes EIRS preflight/evidence checks, lint, guardrails, TypeScript, production build and production dependency audit. This evidence is exact to the receipt commit, not the newer lesson-outline head `3a63caed833cc9538a39a8540499793e99dbc7e4`.
+- Lesson-outline test commit `948cf55ba333fe98acdd90c7d39cafb0828e081c` and implementation/style head `3a63caed833cc9538a39a8540499793e99dbc7e`: GitHub workflow runs were not yet returned when checked. Do not infer a pass from the receipt commit's results.
 - No browser visual QA is represented by these checks. Keep exact-head build status distinct from prior-head build evidence.
 
 ## Route-by-route status
@@ -64,7 +68,7 @@ Legend: **Implemented** = scoped visual source changes exist; **Functional test*
 | `/student` | Shared workspace, evidence-backed next-action panel, direct assessment links, and course-access catalogue hierarchy implemented | Previous-head CI passed for next-action/assessment links and course catalogue structure; latest-head CI pending | Blocked |
 | `/student/exam-war-room` | Plan builder and revision history hierarchy, status summaries, task dates and responsive presentation implemented; existing guards/actions retained | Latest-head checks pending | Blocked |
 | `/student/receipt/[id]` | Shared workspace styling foundation only | Not run | Blocked |
-| `/learn/[courseId]` | Course-scoped progress calculation and accessible progress display implemented; full lesson/player/discussion redesign incomplete | New regression assertion pending latest-head CI | Blocked |
+| `/learn/[courseId]` | Course-scoped progress and accessible progress display plus responsive course outline linked to real lesson sections implemented; full player/discussion redesign incomplete | Course-progress regression passed on earlier head; new outline regression awaits exact-head checks | Blocked |
 | `/portal` | Existing role router unchanged | Not run | Blocked |
 | `/teacher`, `/teacher/learning` | Shared workspace styling foundation only | Not run | Blocked |
 | `/admin`, `/admin/applications`, `/admin/courses`, `/admin/finance`, `/admin/learning`, `/admin/settings`, `/students/manage` | Shared operational styling foundation only | Not run | Blocked |
@@ -80,4 +84,4 @@ The route inventory contains 31 page routes. The table intentionally does not eq
 
 ## Next single action
 
-Refresh live PR/branch state and poll the handoff commit's new checks. Then continue route-specific student learning-journey refinement, beginning with the payment receipt experience. Keep functional and visual verification statuses distinct.
+Poll GitHub Actions for exact head `3a63caed833cc9538a39a8540499793e99dbc7e`; inspect any failed jobs and fix only evidenced failures. Then continue the lesson player and discussion refinement, preserving existing media, resource access, progress, discussion and reaction actions.
