@@ -1,39 +1,43 @@
 {
   "version": 1,
-  "task_id": "JMT-POST-EIRS-HANDOFF-003",
-  "created_at": "2026-12-19T00:00:00.000Z",
-  "objective": "Record verified EIRS merge completion and refresh the Academy next-action handoff without changing product code.",
+  "task_id": "JMT-PREMIUM-REDESIGN-001",
+  "created_at": "2026-12-20T00:00:00.000Z",
+  "objective": "Implement a product-wide Modern Global Institution redesign across existing JMT Academy routes while preserving all application behavior, authorization and data contracts.",
   "repository": {
     "full_name": "hk1911369-eng/jmtacademy",
-    "branch": "docs/post-eirs-merge-handoff",
-    "starting_commit": "1977c2ac6841e9f67dc9de88384c9db55dbb1eb5"
+    "branch": "design/jmt-premium-institution-redesign",
+    "starting_commit": "22955a5e1e21336780f7b6ef0472a490e853eec9"
   },
   "scope": {
     "allowed_paths": [
-      ".jmt/task-capsule.json",
-      "docs/CURRENT_WORK_STATE.md"
+      "app/**",
+      "components/**",
+      "docs/superpowers/specs/**",
+      "docs/CURRENT_WORK_STATE.md",
+      ".jmt/task-capsule.json"
     ],
     "prohibited_paths": [
       "supabase/**",
       ".env*",
       "render.yaml",
-      "app/**",
-      "lib/**",
-      "components/**",
       "middleware.ts",
+      "package.json",
       "package-lock.json",
-      ".jmt/evidence-ledger.json"
+      ".jmt/evidence-ledger.json",
+      "lib/**",
+      "scripts/**"
     ]
   },
-  "risk_level": "low",
+  "risk_level": "high",
   "dependencies": [],
   "acceptance_criteria": [
-    "Record PR #112 merged and exact-head checks passed.",
-    "Record the post-merge main commit as the EIRS integration checkpoint, not a permanently current SHA.",
-    "Refresh live PR #66, #67 and #68 heads, bases, dependency order and current divergence from main.",
-    "Set the next product action to reconcile the Student Today stack with current main before QA.",
-    "Keep all historical context linked and distinguish historical QA from current verification.",
-    "Capsule branch and path allowlist match this task."
+    "All 31 verified app page routes retain their URLs and existing data/auth behavior.",
+    "A coherent Modern Global Institution design system is implemented with accessible contrast, visible focus, reduced-motion support, responsive layouts and Bengali typography.",
+    "Public, student, teacher and admin interfaces use consistent tokens and reusable components without inventing backend capabilities or sample production data.",
+    "Authentication, role checks, Supabase queries, RLS assumptions, enrolment rules, lesson progress, assessments and validation behavior remain unchanged.",
+    "English and Bengali layouts remain usable with long translated strings and preserved route context when switching language.",
+    "Every route has an explicit implementation, functional-test and visual-verification status; unverified work is not marked complete.",
+    "No production, payment, database schema, RLS, environment, dependency or deployment changes are included."
   ],
   "verification": [
     "npm run eirs:preflight",
@@ -41,9 +45,13 @@
     "npm run eirs:evidence:verify-github",
     "npm test",
     "npm run lint",
-    "npm run typecheck"
+    "npm run typecheck",
+    "npm run build",
+    "Route-by-route desktop and mobile browser verification in English and Bengali, including role-gated states and critical workflows."
   ],
-  "recovery_plan": "Close the docs-only branch without merging; no product code, database or Production state changes.",
-  "resume_instruction": "Read the canonical EIRS resume prompt and current state, refresh PR status, run EIRS preflight and evidence checks, and continue from the one next action.",
-  "owner_decisions": []
+  "recovery_plan": "Keep all work on design/jmt-premium-institution-redesign. If verification fails, preserve the failing evidence, revert only the failing scoped commit, and leave all unrelated branches and PRs untouched. Never merge or deploy.",
+  "resume_instruction": "Read docs/JMT_EIRS_SESSION_RESUME_PROMPT.md and docs/CURRENT_WORK_STATE.md, verify this capsule and current branch/main ancestry, run EIRS preflight and evidence verification, then continue with design-system implementation. Do not change code until preflight passes.",
+  "owner_decisions": [
+    "Direction C — Modern Global Institution selected by owner; use as the foundation and refine against evidence."
+  ]
 }
