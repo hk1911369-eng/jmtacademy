@@ -1,6 +1,6 @@
 # JMT Academy — CURRENT WORK STATE
 
-**Last refreshed:** 20 December 2026 (Asia/Dhaka; public identity and workspace refinement implemented)  
+**Last refreshed:** 20 December 2026 (Asia/Dhaka; workspace and mobile navigation refinement implemented)  
 **Canonical repository:** https://github.com/hk1911369-eng/jmtacademy  
 **Active redesign branch:** `design/jmt-premium-institution-redesign`  
 **Starting main SHA:** `22955a5e1e21336780f7b6ef0472a490e853eec9`  
@@ -20,11 +20,11 @@
 
 ## Current implementation and verification
 
-- Branch head: `6888378e4b512d9aff12ac906de28e6ee5c95e9b` (13 commits ahead of main; zero commits behind at last comparison).
+- Branch head: `04809e71f22f7b9b138e06cf25cfcd420bc47467` (16 commits ahead of main; zero commits behind at last comparison).
 - Initial foundation commit `bd2dd14d160072992aaf9524ccd026f7a375353d` passed GitHub Actions CI, Quality checks and LMS quality checks. The LMS quality job explicitly passed EIRS continuity preflight, evidence-ledger validation and live GitHub evidence verification.
 - First application design-system pass is implemented on the branch: `app/design-system.css` adds the Modern Global Institution tokens and cross-product styling; `app/layout.tsx` loads DM Sans, Playfair Display and Noto Sans Bengali; homepage messaging now reflects JMT's multi-subject academic identity; the hero illustration is subject-neutral; the workspace brand icon is no longer chemistry-specific.
 - All changed files were fetched back from GitHub and their contents verified after writing.
-- Latest completed exact-head checks on `0154d702e03953f2a60c1ec1710ae246db4fcec7`: CI, LMS quality checks and Quality checks all passed. LMS quality included EIRS continuity preflight, evidence-ledger validation and live GitHub evidence verification. The latest workspace refinement commit `6888378e4b512d9aff12ac906de28e6ee5c95e9b` has been pushed; its exact-head CI run has not yet appeared in the Actions API.
+- Latest completed exact-head checks on `0154d702e03953f2a60c1ec1710ae246db4fcec7`: CI, LMS quality checks and Quality checks all passed. LMS quality included EIRS continuity preflight, evidence-ledger validation and live GitHub evidence verification. The latest workspace and public-navigation commits are on `04809e71f22f7b9b138e06cf25cfcd420bc47467`. Exact-head Actions runs have not yet appeared in the API; prior exact-head checks passed on `0154d702e03953f2a60c1ec1710ae246db4fcec7`.
 
 ## Blockers and limits
 
