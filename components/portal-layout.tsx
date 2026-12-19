@@ -95,7 +95,7 @@ export function PortalLayout({
     <main className={`portal-shell portal-layout portal-role-${role}`}>
       <aside className="portal-sidebar">
         <Link className="portal-brand" href="/" aria-label="JMT Academy home">
-          <span className="portal-brand-symbol"><PortalIcon name="flask" size={22}/></span>
+          <span className="portal-brand-symbol"><PortalIcon name="book-open" size={22}/></span>
           <span className="portal-brand-copy">JMT Academy<small>ONLINE & OFFLINE LEARNING</small></span>
         </Link>
         <div className="portal-role-label">{roleNames[role]}</div>
