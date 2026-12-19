@@ -30,7 +30,10 @@
         "Does not establish hosted Test authorization/RLS, penetration or Production functional readiness."
       ],
       "expires_at": "2026-12-15T18:18:58.000Z",
-      "verifier": "GitHub REST check-runs readback; exact head SHA verified"
+      "verifier": "GitHub REST check-runs readback; exact head SHA verified",
+      "record_status": "archived",
+      "archived_at": "2026-12-19T13:58:41.316Z",
+      "archived_reason": "Expired under the original seven-day freshness policy. Original observed_at and expires_at are preserved unchanged; this historical record is retained for audit and cannot satisfy a current claim."
     },
     {
       "evidence_id": "EVD-PR107-CI-02",
@@ -61,7 +64,10 @@
         "Does not establish hosted Test authorization/RLS, penetration or Production functional readiness."
       ],
       "expires_at": "2026-12-15T18:19:41.000Z",
-      "verifier": "GitHub REST check-runs readback; exact head SHA verified"
+      "verifier": "GitHub REST check-runs readback; exact head SHA verified",
+      "record_status": "archived",
+      "archived_at": "2026-12-19T13:58:41.316Z",
+      "archived_reason": "Expired under the original seven-day freshness policy. Original observed_at and expires_at are preserved unchanged; this historical record is retained for audit and cannot satisfy a current claim."
     },
     {
       "evidence_id": "EVD-PR107-CI-03",
@@ -92,7 +98,10 @@
         "Does not establish hosted Test authorization/RLS, penetration or Production functional readiness."
       ],
       "expires_at": "2026-12-15T18:19:39.000Z",
-      "verifier": "GitHub REST check-runs readback; exact head SHA verified"
+      "verifier": "GitHub REST check-runs readback; exact head SHA verified",
+      "record_status": "archived",
+      "archived_at": "2026-12-19T13:58:41.316Z",
+      "archived_reason": "Expired under the original seven-day freshness policy. Original observed_at and expires_at are preserved unchanged; this historical record is retained for audit and cannot satisfy a current claim."
     },
     {
       "evidence_id": "EVD-PR108-CI-01",
@@ -123,7 +132,10 @@
         "Does not establish hosted Test authorization/RLS, penetration or Production functional readiness."
       ],
       "expires_at": "2026-12-15T18:30:09.000Z",
-      "verifier": "GitHub REST check-runs readback; exact head SHA verified"
+      "verifier": "GitHub REST check-runs readback; exact head SHA verified",
+      "record_status": "archived",
+      "archived_at": "2026-12-19T13:58:41.316Z",
+      "archived_reason": "Expired under the original seven-day freshness policy. Original observed_at and expires_at are preserved unchanged; this historical record is retained for audit and cannot satisfy a current claim."
     },
     {
       "evidence_id": "EVD-PR108-CI-02",
@@ -154,7 +166,10 @@
         "Does not establish hosted Test authorization/RLS, penetration or Production functional readiness."
       ],
       "expires_at": "2026-12-15T18:31:02.000Z",
-      "verifier": "GitHub REST check-runs readback; exact head SHA verified"
+      "verifier": "GitHub REST check-runs readback; exact head SHA verified",
+      "record_status": "archived",
+      "archived_at": "2026-12-19T13:58:41.316Z",
+      "archived_reason": "Expired under the original seven-day freshness policy. Original observed_at and expires_at are preserved unchanged; this historical record is retained for audit and cannot satisfy a current claim."
     },
     {
       "evidence_id": "EVD-PR108-CI-03",
@@ -185,7 +200,10 @@
         "Does not establish hosted Test authorization/RLS, penetration or Production functional readiness."
       ],
       "expires_at": "2026-12-15T18:30:45.000Z",
-      "verifier": "GitHub REST check-runs readback; exact head SHA verified"
+      "verifier": "GitHub REST check-runs readback; exact head SHA verified",
+      "record_status": "archived",
+      "archived_at": "2026-12-19T13:58:41.316Z",
+      "archived_reason": "Expired under the original seven-day freshness policy. Original observed_at and expires_at are preserved unchanged; this historical record is retained for audit and cannot satisfy a current claim."
     },
     {
       "evidence_id": "EVD-PR108-FIX-CI-01",
@@ -216,7 +234,10 @@
         "The test suite does not itself execute the live GitHub API CLI path; that command remains pending trusted-checkout execution."
       ],
       "expires_at": "2026-12-15T19:10:46.000Z",
-      "verifier": "GitHub REST workflow/run/job/check-run readback; exact SHA, PR #108 association and successful conclusion independently matched"
+      "verifier": "GitHub REST workflow/run/job/check-run readback; exact SHA, PR #108 association and successful conclusion independently matched",
+      "record_status": "archived",
+      "archived_at": "2026-12-19T13:58:41.316Z",
+      "archived_reason": "Expired under the original seven-day freshness policy. Original observed_at and expires_at are preserved unchanged; this historical record is retained for audit and cannot satisfy a current claim."
     },
     {
       "evidence_id": "EVD-PR108-FIX-QUALITY-01",
@@ -248,7 +269,10 @@
         "The test suite does not itself execute the live GitHub API CLI path; that command remains pending trusted-checkout execution."
       ],
       "expires_at": "2026-12-15T19:11:58.000Z",
-      "verifier": "GitHub REST workflow/run/job/check-run readback; exact SHA, PR #108 association and successful conclusion independently matched"
+      "verifier": "GitHub REST workflow/run/job/check-run readback; exact SHA, PR #108 association and successful conclusion independently matched",
+      "record_status": "archived",
+      "archived_at": "2026-12-19T13:58:41.316Z",
+      "archived_reason": "Expired under the original seven-day freshness policy. Original observed_at and expires_at are preserved unchanged; this historical record is retained for audit and cannot satisfy a current claim."
     },
     {
       "evidence_id": "EVD-PR108-FIX-LMS-01",
@@ -280,7 +304,330 @@
         "The test suite does not itself execute the live GitHub API CLI path; that command remains pending trusted-checkout execution."
       ],
       "expires_at": "2026-12-15T19:11:05.000Z",
-      "verifier": "GitHub REST workflow/run/job/check-run readback; exact SHA, PR #108 association and successful conclusion independently matched"
+      "verifier": "GitHub REST workflow/run/job/check-run readback; exact SHA, PR #108 association and successful conclusion independently matched",
+      "record_status": "archived",
+      "archived_at": "2026-12-19T13:58:41.316Z",
+      "archived_reason": "Expired under the original seven-day freshness policy. Original observed_at and expires_at are preserved unchanged; this historical record is retained for audit and cannot satisfy a current claim."
+    },
+    {
+      "evidence_id": "EVD-PR107-REFRESH-CI-UT",
+      "claim_id": "PR107-UNIT-TESTS-REFRESH",
+      "claim_type": "unit-tests",
+      "repository": "hk1911369-eng/jmtacademy",
+      "commit_sha": "875409badceeb7e7fa3ff7d578005f2a6bd7661f",
+      "branch": "feat/jmt-eirs-continuity-mvp",
+      "pull_request_number": 107,
+      "workflow": {
+        "name": "CI",
+        "run_id": 50495419621,
+        "check_name": "Typecheck, tests and lint",
+        "check_run_id": 155807000493,
+        "workflow_id": 411501793,
+        "run_attempt": 1
+      },
+      "command": "TypeScript check, regression tests (154/154) and ESLint",
+      "environment": "ci",
+      "environment_id": "github-actions:ubuntu-latest:node20",
+      "evidence_class": "ci-tested",
+      "record_status": "active",
+      "observed_at": "2026-12-19T13:53:46Z",
+      "result": "passed",
+      "artifact_ref": "https://github.com/hk1911369-eng/jmtacademy/actions/runs/50495419621/job/155807000493",
+      "scope": "TypeScript check, regression tests (154/154) and ESLint",
+      "limitations": [
+        "Does not establish browser or real-device behavior.",
+        "Does not establish hosted Test authorization/RLS, penetration or Production functional readiness."
+      ],
+      "expires_at": "2026-12-26T13:53:46.000Z",
+      "verifier": "GitHub REST workflow/run/job/check-run readback; exact PR, branch, commit SHA and completed-success conclusion independently matched."
+    },
+    {
+      "evidence_id": "EVD-PR107-REFRESH-QUALITY-UT",
+      "claim_id": "PR107-UNIT-TESTS-REFRESH",
+      "claim_type": "unit-tests",
+      "repository": "hk1911369-eng/jmtacademy",
+      "commit_sha": "875409badceeb7e7fa3ff7d578005f2a6bd7661f",
+      "branch": "feat/jmt-eirs-continuity-mvp",
+      "pull_request_number": 107,
+      "workflow": {
+        "name": "Quality checks",
+        "run_id": 50495419605,
+        "check_name": "Test, lint, typecheck and build",
+        "check_run_id": 155807042547,
+        "workflow_id": 411121607,
+        "run_attempt": 1
+      },
+      "command": "154/154 tests, ESLint, TypeScript, production build and production dependency audit",
+      "environment": "ci",
+      "environment_id": "github-actions:ubuntu-latest:node22",
+      "evidence_class": "ci-tested",
+      "record_status": "active",
+      "observed_at": "2026-12-19T13:54:17Z",
+      "result": "passed",
+      "artifact_ref": "https://github.com/hk1911369-eng/jmtacademy/actions/runs/50495419605/job/155807042547",
+      "scope": "154/154 tests, ESLint, TypeScript, production build and production dependency audit",
+      "limitations": [
+        "Does not establish browser or real-device behavior.",
+        "Does not establish hosted Test authorization/RLS, penetration or Production functional readiness."
+      ],
+      "expires_at": "2026-12-26T13:54:17.000Z",
+      "verifier": "GitHub REST workflow/run/job/check-run readback; exact PR, branch, commit SHA and completed-success conclusion independently matched."
+    },
+    {
+      "evidence_id": "EVD-PR107-REFRESH-QUALITY-BUILD",
+      "claim_id": "PR107-BUILD-REFRESH",
+      "claim_type": "build",
+      "repository": "hk1911369-eng/jmtacademy",
+      "commit_sha": "875409badceeb7e7fa3ff7d578005f2a6bd7661f",
+      "branch": "feat/jmt-eirs-continuity-mvp",
+      "pull_request_number": 107,
+      "workflow": {
+        "name": "Quality checks",
+        "run_id": 50495419605,
+        "check_name": "Test, lint, typecheck and build",
+        "check_run_id": 155807042547,
+        "workflow_id": 411121607,
+        "run_attempt": 1
+      },
+      "command": "154/154 tests, ESLint, TypeScript, production build and production dependency audit",
+      "environment": "ci",
+      "environment_id": "github-actions:ubuntu-latest:node22",
+      "evidence_class": "ci-tested",
+      "record_status": "active",
+      "observed_at": "2026-12-19T13:54:17Z",
+      "result": "passed",
+      "artifact_ref": "https://github.com/hk1911369-eng/jmtacademy/actions/runs/50495419605/job/155807042547",
+      "scope": "154/154 tests, ESLint, TypeScript, production build and production dependency audit",
+      "limitations": [
+        "Does not establish browser or real-device behavior.",
+        "Does not establish hosted Test authorization/RLS, penetration or Production functional readiness."
+      ],
+      "expires_at": "2026-12-26T13:54:17.000Z",
+      "verifier": "GitHub REST workflow/run/job/check-run readback; exact PR, branch, commit SHA and completed-success conclusion independently matched."
+    },
+    {
+      "evidence_id": "EVD-PR107-REFRESH-LMS-UT",
+      "claim_id": "PR107-UNIT-TESTS-REFRESH",
+      "claim_type": "unit-tests",
+      "repository": "hk1911369-eng/jmtacademy",
+      "commit_sha": "875409badceeb7e7fa3ff7d578005f2a6bd7661f",
+      "branch": "feat/jmt-eirs-continuity-mvp",
+      "pull_request_number": 107,
+      "workflow": {
+        "name": "LMS quality checks",
+        "run_id": 50495419600,
+        "check_name": "verify",
+        "check_run_id": 155807004906,
+        "workflow_id": 409874692,
+        "run_attempt": 1
+      },
+      "command": "154/154 tests, ESLint, TypeScript, production build and production dependency audit",
+      "environment": "ci",
+      "environment_id": "github-actions:ubuntu-latest:node22",
+      "evidence_class": "ci-tested",
+      "record_status": "active",
+      "observed_at": "2026-12-19T13:53:46Z",
+      "result": "passed",
+      "artifact_ref": "https://github.com/hk1911369-eng/jmtacademy/actions/runs/50495419600/job/155807004906",
+      "scope": "154/154 tests, ESLint, TypeScript, production build and production dependency audit",
+      "limitations": [
+        "Does not establish browser or real-device behavior.",
+        "Does not establish hosted Test authorization/RLS, penetration or Production functional readiness."
+      ],
+      "expires_at": "2026-12-26T13:53:46.000Z",
+      "verifier": "GitHub REST workflow/run/job/check-run readback; exact PR, branch, commit SHA and completed-success conclusion independently matched."
+    },
+    {
+      "evidence_id": "EVD-PR107-REFRESH-LMS-BUILD",
+      "claim_id": "PR107-BUILD-REFRESH",
+      "claim_type": "build",
+      "repository": "hk1911369-eng/jmtacademy",
+      "commit_sha": "875409badceeb7e7fa3ff7d578005f2a6bd7661f",
+      "branch": "feat/jmt-eirs-continuity-mvp",
+      "pull_request_number": 107,
+      "workflow": {
+        "name": "LMS quality checks",
+        "run_id": 50495419600,
+        "check_name": "verify",
+        "check_run_id": 155807004906,
+        "workflow_id": 409874692,
+        "run_attempt": 1
+      },
+      "command": "154/154 tests, ESLint, TypeScript, production build and production dependency audit",
+      "environment": "ci",
+      "environment_id": "github-actions:ubuntu-latest:node22",
+      "evidence_class": "ci-tested",
+      "record_status": "active",
+      "observed_at": "2026-12-19T13:53:46Z",
+      "result": "passed",
+      "artifact_ref": "https://github.com/hk1911369-eng/jmtacademy/actions/runs/50495419600/job/155807004906",
+      "scope": "154/154 tests, ESLint, TypeScript, production build and production dependency audit",
+      "limitations": [
+        "Does not establish browser or real-device behavior.",
+        "Does not establish hosted Test authorization/RLS, penetration or Production functional readiness."
+      ],
+      "expires_at": "2026-12-26T13:53:46.000Z",
+      "verifier": "GitHub REST workflow/run/job/check-run readback; exact PR, branch, commit SHA and completed-success conclusion independently matched."
+    },
+    {
+      "evidence_id": "EVD-PR108-ARCHIVE-CI-UT",
+      "claim_id": "PR108-UNIT-TESTS-ARCHIVE-POLICY",
+      "claim_type": "unit-tests",
+      "repository": "hk1911369-eng/jmtacademy",
+      "commit_sha": "f1c4d20a9717ab0da49325f3cb28ac54b0de6f8c",
+      "branch": "feat/jmt-eirs-evidence-ledger",
+      "pull_request_number": 108,
+      "workflow": {
+        "name": "CI",
+        "run_id": 50495690656,
+        "check_name": "Typecheck, tests and lint",
+        "check_run_id": 155807839616,
+        "workflow_id": 411501793,
+        "run_attempt": 1
+      },
+      "command": "TypeScript check, regression tests (193/193) and ESLint",
+      "environment": "ci",
+      "environment_id": "github-actions:ubuntu-latest:node20",
+      "evidence_class": "ci-tested",
+      "record_status": "active",
+      "observed_at": "2026-12-19T13:56:46Z",
+      "result": "passed",
+      "artifact_ref": "https://github.com/hk1911369-eng/jmtacademy/actions/runs/50495690656/job/155807839616",
+      "scope": "TypeScript check, regression tests (193/193) and ESLint",
+      "limitations": [
+        "Does not establish browser or real-device behavior.",
+        "Does not establish hosted Test authorization/RLS, penetration or Production functional readiness."
+      ],
+      "expires_at": "2026-12-26T13:56:46.000Z",
+      "verifier": "GitHub REST workflow/run/job/check-run readback; exact PR, branch, commit SHA and completed-success conclusion independently matched."
+    },
+    {
+      "evidence_id": "EVD-PR108-ARCHIVE-QUALITY-UT",
+      "claim_id": "PR108-UNIT-TESTS-ARCHIVE-POLICY",
+      "claim_type": "unit-tests",
+      "repository": "hk1911369-eng/jmtacademy",
+      "commit_sha": "f1c4d20a9717ab0da49325f3cb28ac54b0de6f8c",
+      "branch": "feat/jmt-eirs-evidence-ledger",
+      "pull_request_number": 108,
+      "workflow": {
+        "name": "Quality checks",
+        "run_id": 50495690831,
+        "check_name": "Test, lint, typecheck and build",
+        "check_run_id": 155807863752,
+        "workflow_id": 411121607,
+        "run_attempt": 1
+      },
+      "command": "193/193 tests, ESLint, TypeScript, production build and production dependency audit",
+      "environment": "ci",
+      "environment_id": "github-actions:ubuntu-latest:node22",
+      "evidence_class": "ci-tested",
+      "record_status": "active",
+      "observed_at": "2026-12-19T13:57:32Z",
+      "result": "passed",
+      "artifact_ref": "https://github.com/hk1911369-eng/jmtacademy/actions/runs/50495690831/job/155807863752",
+      "scope": "193/193 tests, ESLint, TypeScript, production build and production dependency audit",
+      "limitations": [
+        "Does not establish browser or real-device behavior.",
+        "Does not establish hosted Test authorization/RLS, penetration or Production functional readiness."
+      ],
+      "expires_at": "2026-12-26T13:57:32.000Z",
+      "verifier": "GitHub REST workflow/run/job/check-run readback; exact PR, branch, commit SHA and completed-success conclusion independently matched."
+    },
+    {
+      "evidence_id": "EVD-PR108-ARCHIVE-QUALITY-BUILD",
+      "claim_id": "PR108-BUILD-ARCHIVE-POLICY",
+      "claim_type": "build",
+      "repository": "hk1911369-eng/jmtacademy",
+      "commit_sha": "f1c4d20a9717ab0da49325f3cb28ac54b0de6f8c",
+      "branch": "feat/jmt-eirs-evidence-ledger",
+      "pull_request_number": 108,
+      "workflow": {
+        "name": "Quality checks",
+        "run_id": 50495690831,
+        "check_name": "Test, lint, typecheck and build",
+        "check_run_id": 155807863752,
+        "workflow_id": 411121607,
+        "run_attempt": 1
+      },
+      "command": "193/193 tests, ESLint, TypeScript, production build and production dependency audit",
+      "environment": "ci",
+      "environment_id": "github-actions:ubuntu-latest:node22",
+      "evidence_class": "ci-tested",
+      "record_status": "active",
+      "observed_at": "2026-12-19T13:57:32Z",
+      "result": "passed",
+      "artifact_ref": "https://github.com/hk1911369-eng/jmtacademy/actions/runs/50495690831/job/155807863752",
+      "scope": "193/193 tests, ESLint, TypeScript, production build and production dependency audit",
+      "limitations": [
+        "Does not establish browser or real-device behavior.",
+        "Does not establish hosted Test authorization/RLS, penetration or Production functional readiness."
+      ],
+      "expires_at": "2026-12-26T13:57:32.000Z",
+      "verifier": "GitHub REST workflow/run/job/check-run readback; exact PR, branch, commit SHA and completed-success conclusion independently matched."
+    },
+    {
+      "evidence_id": "EVD-PR108-ARCHIVE-LMS-UT",
+      "claim_id": "PR108-UNIT-TESTS-ARCHIVE-POLICY",
+      "claim_type": "unit-tests",
+      "repository": "hk1911369-eng/jmtacademy",
+      "commit_sha": "f1c4d20a9717ab0da49325f3cb28ac54b0de6f8c",
+      "branch": "feat/jmt-eirs-evidence-ledger",
+      "pull_request_number": 108,
+      "workflow": {
+        "name": "LMS quality checks",
+        "run_id": 50495690743,
+        "check_name": "verify",
+        "check_run_id": 155807862602,
+        "workflow_id": 409874692,
+        "run_attempt": 1
+      },
+      "command": "193/193 tests, ESLint, TypeScript, production build and production dependency audit",
+      "environment": "ci",
+      "environment_id": "github-actions:ubuntu-latest:node22",
+      "evidence_class": "ci-tested",
+      "record_status": "active",
+      "observed_at": "2026-12-19T13:57:04Z",
+      "result": "passed",
+      "artifact_ref": "https://github.com/hk1911369-eng/jmtacademy/actions/runs/50495690743/job/155807862602",
+      "scope": "193/193 tests, ESLint, TypeScript, production build and production dependency audit",
+      "limitations": [
+        "Does not establish browser or real-device behavior.",
+        "Does not establish hosted Test authorization/RLS, penetration or Production functional readiness."
+      ],
+      "expires_at": "2026-12-26T13:57:04.000Z",
+      "verifier": "GitHub REST workflow/run/job/check-run readback; exact PR, branch, commit SHA and completed-success conclusion independently matched."
+    },
+    {
+      "evidence_id": "EVD-PR108-ARCHIVE-LMS-BUILD",
+      "claim_id": "PR108-BUILD-ARCHIVE-POLICY",
+      "claim_type": "build",
+      "repository": "hk1911369-eng/jmtacademy",
+      "commit_sha": "f1c4d20a9717ab0da49325f3cb28ac54b0de6f8c",
+      "branch": "feat/jmt-eirs-evidence-ledger",
+      "pull_request_number": 108,
+      "workflow": {
+        "name": "LMS quality checks",
+        "run_id": 50495690743,
+        "check_name": "verify",
+        "check_run_id": 155807862602,
+        "workflow_id": 409874692,
+        "run_attempt": 1
+      },
+      "command": "193/193 tests, ESLint, TypeScript, production build and production dependency audit",
+      "environment": "ci",
+      "environment_id": "github-actions:ubuntu-latest:node22",
+      "evidence_class": "ci-tested",
+      "record_status": "active",
+      "observed_at": "2026-12-19T13:57:04Z",
+      "result": "passed",
+      "artifact_ref": "https://github.com/hk1911369-eng/jmtacademy/actions/runs/50495690743/job/155807862602",
+      "scope": "193/193 tests, ESLint, TypeScript, production build and production dependency audit",
+      "limitations": [
+        "Does not establish browser or real-device behavior.",
+        "Does not establish hosted Test authorization/RLS, penetration or Production functional readiness."
+      ],
+      "expires_at": "2026-12-26T13:57:04.000Z",
+      "verifier": "GitHub REST workflow/run/job/check-run readback; exact PR, branch, commit SHA and completed-success conclusion independently matched."
     }
   ]
 }
