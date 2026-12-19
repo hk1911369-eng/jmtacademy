@@ -42,7 +42,8 @@
     "CI evidence includes the exact GitHub workflow run ID and check-run ID, not just a check name.",
     "Each record names a specific environment_id in addition to the environment class.",
     "CI records include workflow ID, run attempt and PR identity, and the API verifier checks the exact run, job and check-run against GitHub.",
-    "The API verifier fails closed on missing, stale, mismatched, failed or unavailable GitHub evidence and does not authenticate non-CI evidence."
+    "The API verifier fails closed on missing, stale, mismatched, failed or unavailable GitHub evidence and does not authenticate non-CI evidence.",
+    "Expired or superseded evidence is explicitly archived with an actual archived_at timestamp and archived_reason; original observed_at and expires_at are preserved, and archived records remain visible but cannot satisfy current claims or count as active CI verification."
   ],
   "verification": [
     "npm test",
@@ -50,9 +51,10 @@
     "npm run typecheck",
     "npm run eirs:evidence:validate",
     "CLI integration tests for validate and verify commands.",
-    "npm run eirs:evidence:verify-github against all nine GitHub CI evidence records present in the active ledger."
+    "npm run eirs:evidence:verify-github against all active CI evidence records; archived history must remain visible and excluded from active verification.",
+    "npm run eirs:evidence:verify for current PR #107 and PR #108 unit-test/build claims at their recorded exact commits."
   ],
   "recovery_plan": "Revert the isolated feature branch; it changes no application behavior, database schema, credentials or Production state.",
-  "resume_instruction": "Read docs/JMT_EIRS_EVIDENCE_LEDGER_V1.md, run npm test, npm run eirs:evidence:validate and npm run eirs:evidence:verify-github, then inspect exact-head checks.",
+  "resume_instruction": "Read docs/JMT_EIRS_EVIDENCE_LEDGER_V1.md, run npm test, npm run eirs:evidence:validate, npm run eirs:evidence:verify-github and the current exact-commit claim verification commands, then inspect exact-head checks.",
   "owner_decisions": []
 }
