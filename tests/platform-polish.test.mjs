@@ -163,5 +163,5 @@ test('lesson learning provides an accessible course outline linked to real lesso
   assert.ok(page.includes("href={'#lesson-' + l.id}"));
   assert.ok(page.includes("done.has(l.id) ? 'Completed' : 'Not completed'"));
   assert.ok(styles.includes('.lesson-outline'));
-  assert.ok(styles.includes('@media (max-width:700px)'));
+  assert.ok(styles.includes('@media(max-width:700px)'));
 });
