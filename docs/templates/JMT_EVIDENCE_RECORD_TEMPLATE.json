@@ -17,6 +17,7 @@
   "command": "npm run build",
   "environment": "ci",
   "evidence_class": "ci-tested",
+  "record_status": "active",
   "observed_at": "2026-12-09T00:00:00.000Z",
   "result": "passed",
   "artifact_ref": "https://github.com/hk1911369-eng/jmtacademy/actions/runs/1",
