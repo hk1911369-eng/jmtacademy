@@ -102,7 +102,7 @@ export function validateEvidenceRecord(record) {
   }
   if (parseTimestamp(record.observed_at) === null) errors.push('observed_at must be a timestamp with an explicit timezone.');
   if (parseTimestamp(record.expires_at) === null) errors.push('expires_at must be a timestamp with an explicit timezone.');
-  const recordStatus = record.record_status ?? 'active';
+  const recordStatus = record.record_status === undefined ? 'active' : record.record_status;
   if (!RECORD_STATUSES.has(recordStatus)) errors.push('record_status must be active or archived.');
   if (recordStatus === 'archived') {
     if (parseTimestamp(record.archived_at) === null) errors.push('archived_at must be a timestamp with an explicit timezone for archived evidence.');
@@ -198,8 +198,8 @@ export function verifyClaim({
     record.claim_id === claimId && record.claim_type === claimType && record.repository.toLowerCase() === repository.toLowerCase()
   );
   if (related.length === 0) return { ok: false, errors: ['No evidence records exist for this claim and repository.'], evidence: [], archivedEvidence: [] };
-  const archivedEvidence = related.filter((record) => (record.record_status ?? 'active') === 'archived');
-  const activeRelated = related.filter((record) => (record.record_status ?? 'active') === 'active');
+  const archivedEvidence = related.filter((record) => record.record_status === 'archived');
+  const activeRelated = related.filter((record) => record.record_status === undefined || record.record_status === 'active');
   if (activeRelated.length === 0) {
     return {
       ok: false,
