@@ -81,8 +81,8 @@ export async function verifyGitHubEvidence({
   }
 
   const allCiRecords = ledger.records.filter((record) => record.evidence_class === 'ci-tested');
-  const ciRecords = allCiRecords.filter((record) => (record.record_status ?? 'active') === 'active');
-  const archivedCiRecords = allCiRecords.filter((record) => (record.record_status ?? 'active') === 'archived');
+  const ciRecords = allCiRecords.filter((record) => (record.record_status === undefined || record.record_status === 'active'));
+  const archivedCiRecords = allCiRecords.filter((record) => record.record_status === 'archived');
   const unverifiedNonCiCount = ledger.records.length - allCiRecords.length;
   const archivedSummaries = archivedCiRecords.map((record) => ({
     evidence_id: record.evidence_id,
@@ -304,7 +304,7 @@ export async function verifyGitHubEvidence({
   const activeResults = await Promise.all(ciRecords.map(verifyRecord));
   const activeById = new Map(activeResults.map((record) => [record.evidence_id, record]));
   const records = allCiRecords.map((record) =>
-    (record.record_status ?? 'active') === 'archived'
+    record.record_status === 'archived'
       ? archivedSummaries.find((summary) => summary.evidence_id === record.evidence_id)
       : activeById.get(record.evidence_id)
   );
