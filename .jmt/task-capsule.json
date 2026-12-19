@@ -42,7 +42,7 @@
     "npm run eirs:preflight",
     "npm run eirs:evidence:validate",
     "npm run eirs:evidence:verify-github",
-    "Inspect exact PR diff, task capsule, ledger record counts and all 15 new GitHub associations.",
+    "Inspect exact PR diff, task capsule, ledger record counts and all five new PR #66 GitHub associations; confirm PR #67/#68 checks remain documented with their stacked bases.",
     "Confirm the live evidence verifier's main-base requirement; do not add stacked PR #67/#68 records as active while their final PR base refs are not main."
   ],
   "recovery_plan": "If preflight or evidence validation fails, do not widen scope or rewrite historical records. Correct only the four allowed files on this documentation branch; if live GitHub verification fails, inspect exact run/job/check metadata and preserve the failure rather than weakening the verifier.",
