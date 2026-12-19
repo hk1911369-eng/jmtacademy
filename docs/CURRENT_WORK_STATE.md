@@ -2,7 +2,7 @@
 
 > Replaceable operational checkpoint. Durable product requirements remain in the North Star and permanent benchmark standard. Refresh GitHub, Supabase and deployment evidence before every resume.
 
-**Last updated:** 19 December 2026 (JMT-EIRS continuation checkpoint 4; trusted checkout and local execution remain blocked)
+**Last updated:** 19 December 2026 (JMT-EIRS continuation checkpoint 5; hosted workflow logs inspected; trusted checkout remains blocked)
 **Canonical repository:** https://github.com/hk1911369-eng/jmtacademy  
 **Handoff branch:** `docs/jmt-academy-project-north-star`
 
@@ -5005,5 +5005,46 @@ Obtain an already-authorised trusted full-history checkout of PR #108 at exact S
 2. Run `npm test`, `npm run lint`, `npm run typecheck`, `npm run eirs:evidence:validate`, CLI integration tests and `npm run eirs:evidence:verify-github`. Preserve raw output. Expect the nine expired records to fail closed; do not change their expiry. Use any read token only through `GITHUB_TOKEN` or `GH_TOKEN`, never chat or source.
 3. Only after #108 independent verification, check out PR #107 at exact SHA `a1010252a64fe373771850957741f4adf8c05798`; verify origin/branch/clean state, then run `npm test`, `npm run eirs:preflight` and real-Git integration tests. Record the one-commit main divergence; do not silently rebase/retarget.
 4. Keep #107, #108 and #64 open/draft/unmerged. After both bounded EIRS gates, return to Student Today / Learning Experience OS.
+
+**Safety:** EIRS remains bounded developer tooling, not a security boundary, signed attestation or mandatory CI gate. No Production/Test changes, secret changes, payment activation, PR merge, release or paid compute without explicit owner approval.
+
+
+## 2026-12-19 JMT-EIRS continuation checkpoint 5
+
+### Resume protocol and current sources
+- Read the default-branch `docs/CURRENT_WORK_STATE.md` (blob `6d64ccfc70e910b0daa806e148595bfb2237b185`); it remains the stale 21 November Student Today handoff. Did not overwrite or treat it as the active EIRS task.
+- Read the active handoff on `docs/jmt-academy-project-north-star` (pre-update blob `a0d43306fe8135af302d1ade43086e83b848577d`), Project North Star (blob `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`) and benchmark standard (blob `525c4df279e770b830a66aa46975790d16d0462e`).
+- Checked `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` again on `main`, `docs/jmt-academy-project-north-star`, `feat/jmt-eirs-evidence-ledger` and `feat/jmt-eirs-continuity-mvp`; all four return 404. It is absent on every checked ref; its instructions cannot be followed verbatim. Continue only from the live handoff and actual task capsules, and do not invent missing instructions.
+- Re-read PR #108 capsule (blob `d0b1880bc0f60583f7bc8e48959f67c94c5cb5b8`), ledger (blob `e412c63890b51b2ae85edd60e78871384815924c`) and PR #107 capsule (blob `a14605831bd08156d6f1cfdee747604fad4c4810`). The #108 capsule still calls for test/lint/typecheck, ledger validation, CLI integration and API verification of all nine ledger records. The #107 capsule calls for test, `eirs:preflight` and real-Git integration/regression coverage.
+
+### Live repository state (GitHub API)
+- `main`: `b44d26ebaaeff7dbafb3ddae8926d4640662dd19`.
+- PR #108: open, draft, unmerged, GitHub API mergeable=true; branch `feat/jmt-eirs-evidence-ledger`, head `d6022d696d1f5ffe7894d22c0a351e3f015f0fdd`, base `main` at `da34ecc404e25a0462570682e95838cbfa4446b7`, 8 changed files.
+- PR #107: open, draft, unmerged, GitHub API mergeable=true; branch `feat/jmt-eirs-continuity-mvp`, head `a1010252a64fe373771850957741f4adf8c05798`, same base SHA, 5 changed files.
+- PR #64: open, draft, unmerged, GitHub API mergeable=false; handoff branch head before this update `038f8a0ca1f53b89778cd89e9eed12e4e698ca99`, base `main` at `141d49343d80452c0871cec77fbc02367346e847`. This commit updates only the handoff.
+- Compare API confirms main is one commit ahead and zero behind the common EIRS PR base. The extra commit adds `LICENSE` and updates `README.md`. Do not silently rebase or retarget #107/#108.
+
+### Hosted workflow evidence — deeper inspection
+- Re-fetched exact-head run metadata, job summaries, step summaries and decoded logs for all six recorded workflow jobs. All six remain completed/successful on the exact PR head and `pull_request` event:
+  - PR #108: run `50142980075` / job `154619981841` (typecheck, tests, lint); run `50142980092` / job `154619982670` (tests, lint, typecheck, build, production dependency audit); run `50142980000` / job `154619982523` (guardrail tests, lint, typecheck, build, production dependency audit).
+  - PR #107: run `48128511200` / job `147697997744`; run `48128510994` / job `147698005470`; run `48128510996` / job `147698033003`. Their logs show `npm test`, `npm run lint`, `npm run typecheck`, and build/production-audit steps where configured. The test output explicitly includes the regression subtest `preflight accepts a real Git worktree when the recorded starting commit is an ancestor` (subtest 29) and it passed.
+- Important boundary: the available logs do **not** show a dedicated `npm run eirs:preflight` invocation on #107, nor `npm run eirs:evidence:validate`, CLI integration commands or `npm run eirs:evidence:verify-github` on #108. The #107 passing real-Git subtest is useful hosted regression evidence, but it does not prove the complete dedicated preflight gate ran. Do not conflate general hosted tests with the task capsule's full acceptance sequence.
+- The ledger remains exactly nine records, all with expiry timestamps on 15 December 2026 (blob unchanged). They are expired on this checkpoint date. Do not alter historical timestamps. The successful 17 December workflow jobs on #108 head remain outside the ledger.
+
+### Trusted execution attempt
+- Re-scanned `/workspace`, `/workspaces`, `/mnt/data` and `/tmp`; no `.git` checkout found.
+- Re-ran `git ls-remote https://github.com/hk1911369-eng/jmtacademy.git HEAD`; exit 128, `Could not resolve host: github.com`.
+- Desktop Commander reports no connected devices. Read-only Vercel Git deployment context reports the MBK Hobby team with no linked projects and no Cursor Origin workspaces. No desktop or sandbox was provisioned; the sandbox route creates billable team compute and explicit owner approval remains required.
+- Consequently no trusted full-history checkout is available. GitHub API file/commit reads and hosted Actions logs are not substitutes for the exact checkout. No local tests, EIRS CLI validators/verifiers or dedicated preflight were run in this session. No local acceptance claim is made.
+
+### Change and safety record
+- Only `docs/CURRENT_WORK_STATE.md` on the handoff branch is being updated. No source code, task capsule, evidence ledger, app, database, migration, Supabase, Auth/RLS/Storage, Render, Production/Test configuration, secret, payment or student data changed.
+- No PR was merged, rebased, retargeted, marked ready or deployed. No billable compute was provisioned.
+
+### Single next action (unchanged)
+1. Obtain an already-authorised trusted full-history checkout of PR #108 at exact SHA `d6022d696d1f5ffe7894d22c0a351e3f015f0fdd`; verify canonical origin, branch, clean worktree and exact SHA before commands.
+2. Run `npm test`, `npm run lint`, `npm run typecheck`, `npm run eirs:evidence:validate`, CLI integration tests and `npm run eirs:evidence:verify-github`. Preserve raw output. The nine expired ledger records are expected to fail closed; do not change their expiry. Supply any read token only through `GITHUB_TOKEN` or `GH_TOKEN`, never chat or source.
+3. Only after #108 independent verification, check out PR #107 at exact SHA `a1010252a64fe373771850957741f4adf8c05798`; verify origin/branch/clean state, then run `npm test`, `npm run eirs:preflight` and real-Git integration tests. Record the one-commit main divergence; do not silently rebase/retarget.
+4. Keep #107, #108 and #64 open/draft/unmerged. After both bounded EIRS gates, return to Student Today / Learning Experience OS. Reconcile the stale main handoff only through a separately scoped, reviewed documentation change.
 
 **Safety:** EIRS remains bounded developer tooling, not a security boundary, signed attestation or mandatory CI gate. No Production/Test changes, secret changes, payment activation, PR merge, release or paid compute without explicit owner approval.
