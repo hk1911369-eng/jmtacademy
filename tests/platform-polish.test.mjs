@@ -165,3 +165,20 @@ test('lesson learning provides an accessible course outline linked to real lesso
   assert.ok(styles.includes('.lesson-outline'));
   assert.ok(styles.includes('@media(max-width:700px)'));
 });
+ 
+test('lesson classroom gives the existing player, resources and discussion a clear responsive hierarchy', async () => {
+  const page = await read('app/learn/[courseId]/page.tsx');
+  const styles = await read('app/design-system.css');
+  assert.ok(page.includes('className="jmt-video-player"'));
+  assert.ok(page.includes('className="lesson-materials"'));
+  assert.ok(page.includes('className="lesson-actions"'));
+  assert.ok(page.includes('className="lesson-discussion"'));
+  assert.ok(page.includes('className="reaction-row"'));
+  assert.ok(page.includes('className="discussion-form"'));
+  assert.ok(styles.includes('.jmt-video-player'));
+  assert.ok(styles.includes('.lesson-materials'));
+  assert.ok(styles.includes('.lesson-discussion'));
+  assert.ok(styles.includes('.reaction-row'));
+  assert.ok(styles.includes('.discussion-form'));
+  assert.ok(styles.includes('@media (max-width: 680px)'));
+});
