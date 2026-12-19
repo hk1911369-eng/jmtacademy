@@ -64,6 +64,7 @@ The dependency order is #66 → #67 → #68. All three branches have been reconc
 - PR reviews and issue comments are empty on all three PRs as of this refresh. All remain draft/unmerged; no merge was performed.
 - The exact CI runs above were triggered with PRs #67 and #68 temporarily targeting main because existing workflows only listen to PRs whose base is main. Their dependency bases were restored after all checks completed. PR #66 was checked against current main.
 - GitHub Actions is the source of the reported automated test/build results. No local test run is claimed. The Remote Desktop Commander device list returned no connected devices; no authenticated browser session or real-device/screen-reader test was available in this continuation.
+- The EIRS ledger contains five active exact-head records for PR #66. PR #67 and #68 CI results are documented here and in their PR descriptions but are intentionally not ledger-active: the live verifier requires PR associations to use a main base, while their restored dependency bases are #66 and #67. The exact check-run associations show those final stacked bases; do not falsify them.
 
 ## 4. Single next action — authenticated Student Today QA
 

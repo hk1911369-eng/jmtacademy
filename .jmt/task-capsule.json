@@ -32,7 +32,8 @@
   ],
   "acceptance_criteria": [
     "Current work state records exact live main SHA, PR heads, bases, statuses, dependencies, CI results and next action.",
-    "Fifteen new active evidence records bind PR #66, #67 and #68 to exact GitHub run/job/check identities and completion timestamps.",
+    "Five new active evidence records bind PR #66 to exact GitHub run/job/check identities and completion timestamps.",
+    "PR #67 and #68 exact-head CI results are documented with their current stacked base associations and are not misrepresented as ledger-verified under the current main-base verifier policy.",
     "All 19 pre-existing archived evidence records and their original timestamps remain unchanged.",
     "Evidence ledger snapshot and current-claims table match the resulting ledger counts and exact tested commits.",
     "Only the four explicitly allowed documentation/evidence paths are changed; no application, database, deployment or Production state is touched."
@@ -41,7 +42,8 @@
     "npm run eirs:preflight",
     "npm run eirs:evidence:validate",
     "npm run eirs:evidence:verify-github",
-    "Inspect exact PR diff, task capsule, ledger record counts and all 15 new GitHub associations."
+    "Inspect exact PR diff, task capsule, ledger record counts and all 15 new GitHub associations.",
+    "Confirm the live evidence verifier's main-base requirement; do not add stacked PR #67/#68 records as active while their final PR base refs are not main."
   ],
   "recovery_plan": "If preflight or evidence validation fails, do not widen scope or rewrite historical records. Correct only the four allowed files on this documentation branch; if live GitHub verification fails, inspect exact run/job/check metadata and preserve the failure rather than weakening the verifier.",
   "resume_instruction": "After this docs PR's exact-head EIRS gates pass, discover current preview deployments and authenticated browser capabilities. Verify a safe non-Production environment and continue owner-controlled Student Today QA. Do not merge product PRs out of order.",
