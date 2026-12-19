@@ -18,7 +18,7 @@ export function PublicNavigation({ academyName }: { academyName: string }) {
         <summary aria-label="Open main menu"><span aria-hidden="true">☰</span><span>Menu</span></summary>
         <div className="public-mobile-menu-panel">
           <Link href="/courses">Explore courses</Link>
-          <Link href="/academic">Our academic approach</Link>
+          <Link href="/about#approach">Our academic approach</Link>
           <Link href="/about">About JMT Academy</Link>
           <Link href="/contact">Contact and support</Link>
           <Link href="/help">Help centre</Link>
