@@ -1,18 +1,17 @@
 # JMT Academy — CURRENT WORK STATE
 
-**Last refreshed:** 20 December 2026 (Asia/Dhaka; payment receipt verification passed; lesson outline implementation submitted)  
+**Last refreshed:** 20 December 2026 (Asia/Dhaka; lesson outline regression corrected; classroom/player presentation refined)  
 **Canonical repository:** https://github.com/hk1911369-eng/jmtacademy  
 **Active redesign branch:** `design/jmt-premium-institution-redesign`  
-**Latest application-code head:** `3a63caed833cc9538a39a8540499793e99dbc7e4`  
-**Latest handoff update:** Student payment receipt and course lesson-outline refinements; exact-head lesson checks not yet visible  
+**Latest application-code head:** `9045d82a5ce37bac493e46127314963399d17b05`  
+**Latest handoff update:** Responsive lesson classroom/player/discussion presentation and lesson-outline test correction; exact-head checks queued  
 **Starting main SHA:** `22955a5e1e21336780f7b6ef0472a490e853eec9`  
 **Task:** `JMT-PREMIUM-REDESIGN-001`  
 **Pull request:** https://github.com/hk1911369-eng/jmtacademy/pull/116 (open, draft, unmerged)
 
 ## Verified repository position
 
-- Immediately before this handoff-record refresh, PR #116 was at `471b1ce565b75ca6578b97f61f4f46cd4cb4feb0`; latest application-code head is `3a63caed833cc9538a39a8540499793e99dbc7e4`; base is `main`.
-- At that comparison, the branch was isolated from `main`, 67 commits ahead and 0 behind. This documentation refresh adds one further handoff commit. Merge base remains `22955a5e1e21336780f7b6ef0472a490e853eec9`.
+- Latest checked PR #116 application head is `9045d82a5ce37bac493e46127314963399d17b05`; base is `main`; PR remains open, draft and unmerged. Refresh ahead/behind after this handoff update. Merge base remains `22955a5e1e21336780f7b6ef0472a490e853eec9`.
 - The task capsule branch and starting commit match the active PR. The latest compare lists only the capsule, application, component, design specification, handoff and test paths; no prohibited path appears.
 - Direction C — Modern Global Institution — remains the owner's selected direction. The Figma file has three concept pages; only the A homepage screenshot was visually inspected due to the Figma Starter MCP limit. Do not claim full concept visual QA.
 - The owner does not have a PC. Repository edits and hosted CI use GitHub tools/Actions; local browser/device QA remains blocked, not required for source changes.
@@ -33,7 +32,8 @@
 - Regression tests cover the course access section's semantic/responsive structure and course-scoped lesson progress. The lesson-progress regression passed on application head `0d8573e3885202a8f196bc98ecab126a6c1e3adf`; the newer lesson-outline regression is awaiting exact-head CI.
 - `/student/exam-war-room` now separates target-plan creation from saved-plan history, presents revision summaries and dated priority tasks with explicit status labels, and includes mobile-specific layout and empty/access states. Existing student-only role guard, active paid-enrolment query, plan creation/cancellation actions, task query and status calculations are retained. Added a regression assertion for semantic sections, revision task accessibility, role/access contracts and responsive styles.
 - `/student/receipt/[id]` now presents an official, printable payment receipt with transaction reference, approved-payment status, course/payment breakdown and configured academy contact details. Existing authentication, approved-payment condition, student ownership/admin access check, real Supabase queries and legacy-query fallback are preserved. No payment processing or backend changes were made. Added regression coverage for the access checks, semantic structure, print action and responsive/print styles.
-- `/learn/[courseId]` now includes a compact accessible course outline linking to the actual lesson section anchors, showing each lesson's existing completion state and chapter/position. It uses the current filtered lesson set and existing progress data; mobile layout becomes a single column. A regression assertion covers outline semantics, real lesson links, completion labels and responsive CSS; exact-head checks are not yet visible.
+- `/learn/[courseId]` now includes a compact accessible course outline linking to the actual lesson section anchors, showing each lesson's existing completion state and chapter/position. It uses the current filtered lesson set and existing progress data; mobile layout becomes a single column. A regression assertion covers outline semantics, real lesson links, completion labels and responsive CSS. The first test expectation used the wrong whitespace form for the media-query selector; the failing assertion was corrected to match the CSS.
+- The lesson classroom presentation is refined without changing its server actions or data contracts: the native video player has a restrained branded frame; lesson resources have clearer file metadata/action hierarchy; completion/bookmark actions are separated; discussions, role badges, replies, reactions and reply forms have a clearer responsive reading order. Touch targets, text wrapping, textarea focus and narrow-screen stacking are styled. Existing video URLs, resource access component, progress/bookmark actions, discussion post/reply, reaction and staff pin actions remain the source of truth. Added regression coverage for the existing classroom feature hooks and responsive CSS.
 - `components/learning-os-dashboard.tsx` now derives a single next action from pending revision tasks, upcoming exams, upcoming assignments and evidence-backed lesson recommendations. Overdue revision work is prioritised, with higher-priority tasks first; otherwise the earliest scheduled item is surfaced. Existing server actions and links are reused; no synthetic learning data or new backend capability is introduced.
 - `app/design-system.css` adds a responsive, accessible visual priority panel for the student dashboard.
 - Public page queries, course catalogue/detail behavior, course media, role guards, auth, and existing action handlers have not intentionally been changed.
@@ -68,7 +68,7 @@ Legend: **Implemented** = scoped visual source changes exist; **Functional test*
 | `/student` | Shared workspace, evidence-backed next-action panel, direct assessment links, and course-access catalogue hierarchy implemented | Previous-head CI passed for next-action/assessment links and course catalogue structure; latest-head CI pending | Blocked |
 | `/student/exam-war-room` | Plan builder and revision history hierarchy, status summaries, task dates and responsive presentation implemented; existing guards/actions retained | Latest-head checks pending | Blocked |
 | `/student/receipt/[id]` | Route-specific printable receipt layout implemented; access and payment data behavior retained | Receipt regression test included in CI run `50541944069` (passed on exact receipt commit) | Blocked |
-| `/learn/[courseId]` | Course-scoped progress and accessible progress display plus responsive course outline linked to real lesson sections implemented; full player/discussion redesign incomplete | Course-progress regression passed on earlier head; new outline regression awaits exact-head checks | Blocked |
+| `/learn/[courseId]` | Course-scoped progress, responsive course outline, and lesson player/resources/discussion presentation implemented; deeper player interaction and full bilingual refinement remain | Earlier course-progress regression passed; corrected outline test passed in CI on `03642e2`; current classroom regression awaits exact-head checks | Blocked |
 | `/portal` | Existing role router unchanged | Not run | Blocked |
 | `/teacher`, `/teacher/learning` | Shared workspace styling foundation only | Not run | Blocked |
 | `/admin`, `/admin/applications`, `/admin/courses`, `/admin/finance`, `/admin/learning`, `/admin/settings`, `/students/manage` | Shared operational styling foundation only | Not run | Blocked |
