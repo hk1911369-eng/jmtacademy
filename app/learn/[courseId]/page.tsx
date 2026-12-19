@@ -110,6 +110,21 @@ export default async function LearningPage({
         </form>
 
         {!filteredLessons.length && <p className="muted">{search ? 'No lessons or files matched your search.' : 'No lessons have been published for this course yet.'}</p>}
+        {!!filteredLessons.length && <nav className="lesson-outline" aria-labelledby="course-outline-title">
+          <div className="lesson-outline-heading">
+            <div><span className="auth-kicker">COURSE MAP</span><h2 id="course-outline-title">Course outline</h2></div>
+            <span className="lesson-outline-count">{filteredLessons.length} {filteredLessons.length === 1 ? 'lesson' : 'lessons'}</span>
+          </div>
+          <ol>
+            {filteredLessons.map(l => <li key={l.id}>
+              <Link href={'#lesson-' + l.id}>
+                <span className="lesson-outline-copy"><span>{l.title}</span><small>{l.chapter_id ? chapterNames.get(l.chapter_id) ?? 'Lesson' : 'Lesson'} · {l.position}</small></span>
+                <span className={done.has(l.id) ? 'lesson-outline-status is-complete' : 'lesson-outline-status'}>{done.has(l.id) ? 'Completed' : 'Not completed'}</span>
+              </Link>
+            </li>)}
+          </ol>
+        </nav>}
+
         <div className="learning-list">
           {filteredLessons.map(l => {
             const lessonResources = resources.filter(r => r.lesson_id === l.id);
