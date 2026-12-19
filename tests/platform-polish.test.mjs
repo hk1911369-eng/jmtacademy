@@ -45,6 +45,10 @@ test('public information and catalogue routes share the responsive institutional
   const navigation = await read('components/public-navigation.tsx');
   assert.ok(navigation.includes('public-mobile-menu'));
   assert.ok(navigation.includes('aria-label="Main navigation"'));
+  assert.equal(navigation.includes('href="/academic"'), false, 'public navigation must not link to the authenticated academic hub');
+  assert.ok(navigation.includes('href="/about#approach"'));
+  const about = await read('app/about/page.tsx');
+  assert.ok(about.includes('id="approach"'));
 });
 
 test('portal has a consistent icon set, student bottom navigation and staff menu', async () => {
