@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "task_id": "JMT-POST-EIRS-HANDOFF-003",
-  "created_at": "2026-12-19T00:00:00.000Z",
-  "objective": "Record verified EIRS merge completion and refresh the Academy next-action handoff without changing product code.",
+  "task_id": "JMT-STUDENT-TODAY-SYNTHETIC-QA-008",
+  "created_at": "2026-12-20T00:00:00+06:00",
+  "objective": "Run rollback-safe authenticated Student Today, calendar, and lesson playback-checkpoint QA using synthetic records on the isolated JMT Test project only.",
   "repository": {
     "full_name": "hk1911369-eng/jmtacademy",
-    "branch": "docs/post-eirs-merge-handoff",
-    "starting_commit": "1977c2ac6841e9f67dc9de88384c9db55dbb1eb5"
+    "branch": "qa/student-today-synthetic-fixtures-2026-12-20",
+    "starting_commit": "22955a5e1e21336780f7b6ef0472a490e853eec9"
   },
   "scope": {
     "allowed_paths": [
@@ -14,36 +14,75 @@
       "docs/CURRENT_WORK_STATE.md"
     ],
     "prohibited_paths": [
-      "supabase/**",
       ".env*",
-      "render.yaml",
       "app/**",
-      "lib/**",
       "components/**",
-      "middleware.ts",
+      "lib/**",
+      "supabase/**",
       "package-lock.json",
-      ".jmt/evidence-ledger.json"
-    ]
+      "render.yaml"
+    ],
+    "database_scope": {
+      "project_ref": "cullxqklmbdiosibgois",
+      "course_id": "d1000000-0000-4000-8000-000000000001",
+      "course_slug": "jmt-qa-offline-recording-entitlement",
+      "synthetic_student_profile_id": "ed43acfe-12ff-477a-8364-41b3cad18b57",
+      "synthetic_student_code": "SKC-2026-000002",
+      "teacher_profile_id": "eb0ef575-71b8-493d-87ca-33406bde45a8",
+      "allowed_tables": [
+        "enrollments: only the identified synthetic enrollment; temporarily change paid_through from 2026-11-30 to 2026-12-31, then restore",
+        "chapters: one uniquely tagged published QA chapter",
+        "lessons: one uniquely tagged published QA lesson with public MDN CC0 sample video URL",
+        "assignments: one dated and one undated published QA assignment",
+        "quizzes: one published timed QA quiz",
+        "written_exams: one published timed QA exam",
+        "revision_tasks: one pending QA revision task for the synthetic student",
+        "lesson_playback_progress: only the row created by the authenticated app RPC for the QA lesson"
+      ],
+      "excluded_operations": [
+        "No live_classes inserts: offline enrollment RLS excludes live-class reads.",
+        "No payment transaction, receipt, payment approval, Auth user, schema, migration, grant, RLS, function, storage, environment or production changes.",
+        "No other student, course or enrollment rows."
+      ],
+      "rollback": [
+        "Record every inserted UUID and unique QA marker.",
+        "Delete playback progress for the exact synthetic student/lesson and delete inserted revision, exam, quiz, assignment, lesson and chapter rows by UUID in FK-safe order.",
+        "Restore the exact enrollment paid_through value to 2026-11-30; do not change admission_fee_paid or create payment records.",
+        "Verify original enrollment state and zero remaining QA-marker rows."
+      ]
+    }
   },
-  "risk_level": "low",
-  "dependencies": [],
+  "risk_level": "medium",
+  "dependencies": [
+    "QA deployment https://jmtacademy-qa-20261116.onrender.com is live at PR #68 SHA d206728638876d5e5b3526397c1e5c8a945bd223.",
+    "Render QA is bound to JMT Test project cullxqklmbdiosibgois.",
+    "Dedicated synthetic student browser session is authenticated.",
+    "Read-only inspection confirmed active enrollment, admission_fee_paid=true, paid_through=2026-11-30, zero published lessons/chapters, and payment_due redirect.",
+    "Relevant table constraints and student RLS read policies were inspected; no schema or policy change is required."
+  ],
   "acceptance_criteria": [
-    "Record PR #112 merged and exact-head checks passed.",
-    "Record the post-merge main commit as the EIRS integration checkpoint, not a permanently current SHA.",
-    "Refresh live PR #66, #67 and #68 heads, bases, dependency order and current divergence from main.",
-    "Set the next product action to reconcile the Student Today stack with current main before QA.",
-    "Keep all historical context linked and distinguish historical QA from current verification.",
-    "Capsule branch and path allowlist match this task."
+    "Only the exact JMT Test project and identified synthetic course/enrollment/student are touched.",
+    "Temporarily make only the synthetic enrollment current-period eligible without any payment transaction; restore its original paid_through date after QA.",
+    "Student opens /learn/{courseId} and sees the single published test lesson.",
+    "Short playback writes a checkpoint through the normal authenticated app RPC; checkpoint is read back and restored after refresh.",
+    "Agenda, Week and Month render dated test events; filters and course selector work; undated assignment appears in undated work; known quiz/exam overlap is reported.",
+    "Asia/Dhaka display matches the fixture wall-clock times.",
+    "No production, payment, schema, RLS, migration, secret, environment or application-code changes.",
+    "All fixture rows/checkpoints are removed and original paid_through is restored and verified."
   ],
   "verification": [
-    "npm run eirs:preflight",
-    "npm run eirs:evidence:validate",
-    "npm run eirs:evidence:verify-github",
-    "npm test",
-    "npm run lint",
-    "npm run typecheck"
+    "Reconfirm JMT Test project identity and ACTIVE_HEALTHY status before writes.",
+    "Capture pre-write row counts and exact original paid_through value.",
+    "Insert uniquely tagged synthetic chapter, lesson, assignments, quiz, written exam and revision task; retain UUIDs.",
+    "Read back rows and verify course/student scope, publication, timestamps and expected overlap.",
+    "Run authenticated browser QA on /student and /learn/{courseId}; do not mark lesson complete.",
+    "Verify playback checkpoint row/position and player restore after refresh.",
+    "Restore paid_through, delete all inserted rows/checkpoint, and verify no QA-marker rows remain.",
+    "Update docs/CURRENT_WORK_STATE.md with exact results and cleanup evidence."
   ],
-  "recovery_plan": "Close the docs-only branch without merging; no product code, database or Production state changes.",
-  "resume_instruction": "Read the canonical EIRS resume prompt and current state, refresh PR status, run EIRS preflight and evidence checks, and continue from the one next action.",
-  "owner_decisions": []
+  "recovery_plan": "If project identity, row identity, constraints or RLS expectations differ, stop before writing. If a write or browser action fails, clean only task-created rows, restore paid_through to 2026-11-30, and verify cleanup. Never broaden scope or touch Production.",
+  "resume_instruction": "Continue from completed read-only schema, constraint and RLS inspection. Reconfirm the exact synthetic enrollment and original paid_through. Temporarily set only that enrollment's paid_through to 2026-12-31; create a uniquely tagged published chapter/lesson and dated/undated assignment, quiz, written exam and revision fixtures. Verify readback, then run authenticated playback and calendar QA. Do not create live_classes for this offline enrollment because its student RLS policy excludes live-class reads. Clean all inserted rows and restore paid_through before ending.",
+  "owner_decisions": [
+    "Owner authorized autonomous synthetic-account QA on isolated JMT Test; no production or financial actions are authorized."
+  ]
 }
