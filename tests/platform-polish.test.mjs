@@ -37,6 +37,16 @@ test('public pages have route-specific canonical URLs and caching', async () => 
   assert.ok(detail.includes("'@type':'Course'"));
 });
 
+test('public information and catalogue routes share the responsive institutional navigation', async () => {
+  for (const path of ['app/about/page.tsx','app/contact/page.tsx','app/help/page.tsx','app/privacy/page.tsx','app/terms/page.tsx','app/courses/page.tsx','app/courses/[slug]/page.tsx']) {
+    const page = await read(path);
+    assert.ok(page.includes('PublicNavigation'), path);
+  }
+  const navigation = await read('components/public-navigation.tsx');
+  assert.ok(navigation.includes('public-mobile-menu'));
+  assert.ok(navigation.includes('aria-label="Main navigation"'));
+});
+
 test('portal has a consistent icon set, student bottom navigation and staff menu', async () => {
   const layout = await read('components/portal-layout.tsx');
   const icons = await read('components/portal-icon.tsx');
