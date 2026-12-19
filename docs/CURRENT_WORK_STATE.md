@@ -1,47 +1,68 @@
 # JMT Academy — CURRENT WORK STATE
 
-**Last refreshed:** 20 December 2026 (Asia/Dhaka; workspace and mobile navigation refinement implemented)  
+**Last refreshed:** 20 December 2026 (Asia/Dhaka; shared public navigation extended to public route families)  
 **Canonical repository:** https://github.com/hk1911369-eng/jmtacademy  
 **Active redesign branch:** `design/jmt-premium-institution-redesign`  
+**Current branch head:** `d827b928525239749b4a251a2f4dee19c5eada76`  
 **Starting main SHA:** `22955a5e1e21336780f7b6ef0472a490e853eec9`  
-**Task:** `JMT-PREMIUM-REDESIGN-001`
+**Task:** `JMT-PREMIUM-REDESIGN-001`  
+**Pull request:** https://github.com/hk1911369-eng/jmtacademy/pull/116 (open, draft, unmerged)
 
-## Current verified position
+## Verified repository position
 
-- Owner selected Direction C — Modern Global Institution.
-- Live main was confirmed at `22955a5e1e21336780f7b6ef0472a490e853eec9` before branch creation.
-- A separate branch `design/jmt-premium-institution-redesign` was created from that exact main SHA. No existing feature branch or PR was modified.
-- The owner does not have a PC. Execution now uses the connected GitHub repository tools and GitHub Actions hosted runners; no Desktop Commander device is required for source edits or CI checks.
-- The actual route tree contains 31 page routes. See the redesign design specification for the verified route inventory and product constraints.
-- Existing homepage is server-rendered and reads published courses and academy settings from Supabase. The redesign must preserve that query and course-media behavior.
-- Existing root layout loads Inter and Noto Sans Bengali; global styles use an older navy/blue visual system.
-- Open PRs #66 → #67 → #68 remain a dependent student-feature chain. PRs #114 and #115 are separate documentation branches. None were changed or merged.
-- Figma concept file: https://www.figma.com/design/JIy1HAMcmi8Cgy0bk2Tv9T. Three concept directions exist. Known issue: literal newline escapes in screenshot text; only Direction A homepage was screenshot-inspected before Starter plan tool limit blocked further inspection. Use as inspiration, not verified implementation source.
+- Live PR #116 head is `d827b928525239749b4a251a2f4dee19c5eada76`; base is `main`.
+- Live compare: 27 commits ahead, 0 behind; merge base remains `22955a5e1e21336780f7b6ef0472a490e853eec9`.
+- The task capsule branch and starting commit match the active PR. The latest compare lists only the capsule, application, component, design specification, handoff and test paths; no prohibited path appears.
+- Direction C — Modern Global Institution — remains the owner's selected direction. The Figma file has three concept pages; only the A homepage screenshot was visually inspected due to the Figma Starter MCP limit. Do not claim full concept visual QA.
+- The owner does not have a PC. Repository edits and hosted CI use GitHub tools/Actions; local browser/device QA remains blocked, not required for source changes.
+- Existing PRs #66 → #67 → #68 and documentation PRs #114/#115 remain outside this task and untouched.
 
-## Current implementation and verification
+## Implemented on this branch
 
-- Branch head: `04809e71f22f7b9b138e06cf25cfcd420bc47467` (16 commits ahead of main; zero commits behind at last comparison).
-- Initial foundation commit `bd2dd14d160072992aaf9524ccd026f7a375353d` passed GitHub Actions CI, Quality checks and LMS quality checks. The LMS quality job explicitly passed EIRS continuity preflight, evidence-ledger validation and live GitHub evidence verification.
-- First application design-system pass is implemented on the branch: `app/design-system.css` adds the Modern Global Institution tokens and cross-product styling; `app/layout.tsx` loads DM Sans, Playfair Display and Noto Sans Bengali; homepage messaging now reflects JMT's multi-subject academic identity; the hero illustration is subject-neutral; the workspace brand icon is no longer chemistry-specific.
-- All changed files were fetched back from GitHub and their contents verified after writing.
-- Latest completed exact-head checks on `0154d702e03953f2a60c1ec1710ae246db4fcec7`: CI, LMS quality checks and Quality checks all passed. LMS quality included EIRS continuity preflight, evidence-ledger validation and live GitHub evidence verification. The latest workspace and public-navigation commits are on `04809e71f22f7b9b138e06cf25cfcd420bc47467`. Exact-head Actions runs have not yet appeared in the API; prior exact-head checks passed on `0154d702e03953f2a60c1ec1710ae246db4fcec7`.
+- `app/design-system.css`: institutional design tokens, typography hierarchy, public identity, shared workspace surfaces, forms, tables, lesson surfaces, reduced-motion and responsive refinements.
+- `app/layout.tsx`: DM Sans, Playfair Display and Noto Sans Bengali font setup.
+- `app/page.tsx` and `components/jmt-hero-graphic.tsx`: multi-subject academy identity, data-backed featured course content and original subject-neutral academic artwork. Existing Supabase homepage queries/media behavior retained.
+- `components/portal-layout.tsx`: shared workspace identity and role navigation styling; student bottom navigation and staff mobile drawer retained.
+- `components/public-navigation.tsx`: accessible touch-friendly public navigation with desktop links and native details-based mobile menu.
+- Public navigation is now shared by `/`, `/about`, `/contact`, `/help`, `/privacy`, `/terms`, `/courses` and `/courses/[slug]`. The latest CSS adds route-family styling for this shared header.
+- `tests/platform-polish.test.mjs`: regression assertion that all seven public information/catalogue routes use the shared navigation.
+- Public page queries, course catalogue/detail behavior, course media, role guards, auth, and existing action handlers have not intentionally been changed.
 
-## Blockers and limits
+## Latest exact-head verification
 
-No PC is available, but this is not a blocker for repository edits or hosted CI. Full local browser/device QA is still unavailable in the current session. No production deployment or preview environment has been started. Browser visual verification remains blocked; do not equate hosted build success with visual acceptance.
+For current head `d827b928525239749b4a251a2f4dee19c5eada76`, GitHub Actions PR workflows:
+- LMS quality checks: run `50539845232`, in progress; its EIRS preflight, evidence validation, lint, tests, typecheck and build steps have not yet completed on this head.
+- Quality checks: run `50539845123`, in progress.
+- CI: run `50539845287`, in progress.
+- Earlier exact-head `8d9c29f41ea9a1f21686283138ac00de772e6759` had successful EIRS preflight, evidence-ledger validation, live GitHub evidence verification, ESLint, guardrail tests and TypeScript check; its production build was still running when last inspected. This older result is not evidence for the current head.
+- No current-head test/build result is marked passed until the three runs finish.
+
+## Route-by-route status
+
+Legend: **Implemented** = scoped visual source changes exist; **Functional test** and **visual verification** are separate evidence and are not inferred from source edits.
+
+| Route(s) | Implementation status | Functional test | Visual verification |
+|---|---|---|---|
+| `/` | Shared design foundation implemented | Automated checks pending current head | Partial concept screenshot only; browser QA blocked |
+| `/about`, `/contact`, `/help`, `/privacy`, `/terms` | Shared navigation + global public styling implemented; route-specific redesign incomplete | Pending | Blocked |
+| `/courses`, `/courses/[slug]` | Shared navigation + catalogue/detail styling foundation implemented; route-specific redesign incomplete | Pending | Blocked |
+| `/academic`, `/apply` | Not yet redesigned route-by-route; existing workflows preserved by source scope | Not run | Blocked |
+| `/labs` | Shared workspace styling only | Not run | Blocked |
+| `/login`, `/register`, `/forgot-password`, `/reset-password`, `/account-disabled`, `/account-pending` | Shared auth styling foundation implemented; route-specific refinement incomplete | Not run | Blocked |
+| `/student`, `/student/exam-war-room`, `/student/receipt/[id]`, `/learn/[courseId]` | Shared workspace/learning styling foundation only | Not run | Blocked |
+| `/portal` | Existing role router unchanged | Not run | Blocked |
+| `/teacher`, `/teacher/learning` | Shared workspace styling foundation only | Not run | Blocked |
+| `/admin`, `/admin/applications`, `/admin/courses`, `/admin/finance`, `/admin/learning`, `/admin/settings`, `/students/manage` | Shared operational styling foundation only | Not run | Blocked |
+
+The route inventory contains 31 page routes. The table intentionally does not equate shared CSS with a completed route redesign.
+
+## Constraints and blockers
+
+- No production deployment, database/schema/RLS, auth, payment, environment, dependency or security-configuration changes.
+- No PR merges.
+- Browser visual verification, real-device checks, authenticated role journeys and live bilingual QA remain blocked because no browser/preview session is available in this execution context. This is separate from the owner's lack of a PC; GitHub-hosted source/CI work continues.
+- The design system currently has English-first content on many existing routes. Bengali font support and line-height safeguards exist, but complete bilingual parity and language-switch route/context behavior have not been verified.
 
 ## Next single action
 
-Read exact-head GitHub Actions results for `6888378e4b512d9aff12ac906de28e6ee5c95e9b`; repair any failures. Continue with route-specific public page refinements, then student, teacher and admin route audits on this branch. Keep visual/browser/device checks explicitly blocked until a safe preview and browser session are available.
-
-## Status
-
-- Product and route audit: source-inspected; visual inspection partial.
-- Three concepts: created; further screenshot QA blocked by Figma Starter MCP limit.
-- Direction selection: complete (C).
-- Design specification and task capsule: prepared on isolated branch.
-- Design-system implementation: implemented (tokens, font system, public identity, workspace and responsive refinements); visual QA pending.
-- Public/student/teacher/admin implementation: partial shared styling implemented; route-by-route implementation and functional QA not complete.
-- Hosted CI/EIRS: passed on `0154d702e03953f2a60c1ec1710ae246db4fcec7`; newer commit CI pending. Responsive and bilingual browser QA: blocked; not run.
-- Production/database/payment/security configuration: untouched.
-- PR merge/deployment: none.
+Read the three exact-head workflow results for `d827b928525239749b4a251a2f4dee19c5eada76`; repair any failures. Then continue route-specific catalogue/public refinements and student learning journeys, keeping functional and visual verification statuses distinct.
