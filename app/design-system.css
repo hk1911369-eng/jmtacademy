@@ -844,3 +844,48 @@ html[lang="bn"] .portal-content select {
 @media (max-width: 600px) {
   .learning-next-step { margin: 16px 0 20px; padding: 17px; }
 }
+
+
+/* Student course access — make the next enrolment/learning decision legible. */
+.student-course-section { margin-block: 38px 44px; }
+.student-course-heading {
+  display:flex; align-items:flex-end; justify-content:space-between; gap:20px;
+  margin:0 0 22px; padding:0 0 18px; border-bottom:1px solid var(--line);
+}
+.student-course-heading h2 { margin:5px 0 4px; color:var(--navy); font-family:var(--font-display),Georgia,serif; font-size:clamp(27px,3vw,36px); font-weight:500; line-height:1.15; }
+.student-course-heading p { margin:0; max-width:620px; font-size:13px; }
+.student-course-count {
+  flex:none; padding:6px 11px; border:1px solid var(--line); border-radius:999px;
+  color:var(--muted); background:var(--surface); font-size:11px; font-weight:750;
+}
+.student-course-section .portal-grid { align-items:stretch; gap:18px; }
+.student-course-card {
+  display:flex; flex-direction:column; min-width:0; padding:23px;
+  border:1px solid var(--line); border-top:3px solid #c9c4ba;
+  border-radius:var(--radius-card); background:var(--surface);
+  box-shadow:var(--shadow-soft);
+}
+.student-course-card.is-enrolled { border-top-color:var(--jade); }
+.student-course-card.is-approved { border-top-color:var(--copper); }
+.student-course-card.is-review { border-top-color:#b58b43; }
+.student-course-card-top { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+.student-course-card-top .auth-kicker { margin:0; font-size:9px; }
+.student-course-state {
+  max-width:55%; padding:4px 8px; border-radius:999px; background:var(--surface-muted);
+  color:var(--muted); font-size:10px; font-weight:750; text-align:center; text-transform:capitalize;
+}
+.student-course-card.is-enrolled .student-course-state { background:var(--jade-soft); color:var(--jade-deep); }
+.student-course-card.is-approved .student-course-state { background:var(--copper-soft); color:#79501f; }
+.student-course-card h3 { margin:16px 0 8px; font-size:21px; line-height:1.25; }
+.student-course-card > .muted { font-size:13px; line-height:1.75; }
+.student-course-card > p:last-child { margin-top:auto; padding-top:12px; }
+.student-course-card .payment-details { margin-top:12px; border-radius:12px; }
+.student-course-card .btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; }
+@media (max-width:680px) {
+  .student-course-section { margin-block:28px 34px; }
+  .student-course-heading { align-items:flex-start; }
+  .student-course-count { margin-top:8px; }
+  .student-course-section .portal-grid { grid-template-columns:minmax(0,1fr); gap:13px; }
+  .student-course-card { padding:19px; }
+  .student-course-card h3 { font-size:19px; }
+}
