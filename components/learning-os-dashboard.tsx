@@ -171,8 +171,8 @@ export function LearningOSDashboard({ goals, revisionTasks, mastery, mistakes, r
         </details>)}</div>}
 
     <h3>Recommended next steps</h3>
-    {availability.hasIssue('recommendations')
-      ? <p className="learning-os-data-error">Personal lesson recommendations could not be checked. This does not mean that no useful lesson is available.</p>
+    {availability.hasIssue('recommendations') || availability.hasIssue('enrollments')
+      ? <p className="learning-os-data-error">Personal lesson recommendations could not be checked because course access or learning evidence is unavailable. This does not mean that no useful lesson is available.</p>
       : recommendations.length === 0
       ? <p className="learning-os-muted">Personal lesson recommendations will appear when a topic has at least three verified learning signals and a published lesson is available in a currently paid course. Recommendations are based on evidence, not guesses.</p>
       : <ul className="learning-os-list">{recommendations.map(item => <li key={item.lessonId}>

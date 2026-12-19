@@ -267,8 +267,9 @@ export async function toggleLessonReaction(formData: FormData) {
   const { data: discussion } = await supabase.from('lesson_discussions')
     .select('id,course_id,lesson_id').eq('id', discussionId).maybeSingle();
   if (!discussion) redirect('/student');
-  const { data: existing } = await supabase.from('lesson_discussion_reactions')
+  const { data: existing, error: existingError } = await supabase.from('lesson_discussion_reactions')
     .select('id').eq('discussion_id', discussionId).eq('user_id', user.id).eq('reaction', reaction).maybeSingle();
+  if (existingError) redirect('/learn/' + discussion.course_id + '?reaction_error=1#discussion-' + discussion.lesson_id);
   const result = existing
     ? await supabase.from('lesson_discussion_reactions').delete().eq('id', existing.id)
     : await supabase.from('lesson_discussion_reactions').insert({ discussion_id: discussionId, user_id: user.id, reaction });
@@ -284,8 +285,9 @@ export async function toggleLessonBookmark(formData: FormData) {
   const lessonId = String(formData.get('lesson_id') ?? '');
   const courseId = String(formData.get('course_id') ?? '');
   if (!lessonId || !courseId) redirect('/student');
-  const { data: existing } = await supabase.from('lesson_bookmarks')
+  const { data: existing, error: existingError } = await supabase.from('lesson_bookmarks')
     .select('id').eq('lesson_id', lessonId).eq('student_id', user.id).maybeSingle();
+  if (existingError) redirect('/learn/' + courseId + '?bookmark_error=1#lesson-' + lessonId);
   const result = existing
     ? await supabase.from('lesson_bookmarks').delete().eq('id', existing.id)
     : await supabase.from('lesson_bookmarks').insert({ lesson_id: lessonId, student_id: user.id });

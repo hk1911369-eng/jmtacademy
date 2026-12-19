@@ -106,9 +106,11 @@ test('learning page reads only the signed-in student checkpoint and does not res
   assert.ok(page.includes(".in('lesson_id', lessonIds)"));
   assert.ok(page.includes(".eq('student_id', user.id)"));
   assert.ok(page.includes("profile?.role === 'student'"));
-  assert.ok(page.includes('initialPositionSeconds={!progressAvailable || done.has(l.id) ? 0'));
+  assert.ok(page.includes('const playbackProgressAvailable = !playbackProgressResult.error'));
+  assert.ok(page.includes('initialPositionSeconds={!progressAvailable || !playbackProgressAvailable || done.has(l.id) ? 0'));
   assert.ok(page.includes('completed={done.has(l.id)}'));
-  assert.ok(page.includes("enabled={profile?.role === 'student' && progressAvailable}"));
+  assert.ok(page.includes("enabled={profile?.role === 'student' && progressAvailable && playbackProgressAvailable}"));
+  assert.ok(page.includes('!playbackProgressAvailable && <p className="form-error" role="status">'));
   assert.ok(page.includes('!progressAvailable && <p className=\"form-error\" role=\"status\">'));
   assert.ok(page.includes('progressAvailable && !done.has(l.id) && <form action={markLessonComplete}>'));
   assert.ok(page.includes('<LessonVideoPlayer'));
@@ -122,6 +124,11 @@ test('Student Today offers the latest saved lesson only from current paid publis
   assert.ok(page.includes(".eq('completed', true)"));
   assert.ok(page.includes('Number(row.position_seconds) < Number(row.duration_seconds) - 5'));
   assert.ok(page.includes('continueLesson={continueLesson}'));
+  assert.ok(page.includes('error: playbackError'));
+  assert.ok(page.includes("if (playbackError)"));
+  assert.ok(page.includes("learningDataIssues.add('continueLesson')"));
+  assert.ok(page.includes('error: completedPlaybackError'));
+  assert.ok(page.includes('if (completedPlaybackError)'));
   const dashboard = await readFile(new URL('../components/learning-os-dashboard.tsx', import.meta.url), 'utf8');
   assert.ok(dashboard.includes('learning-os-continue-card'));
   assert.ok(dashboard.includes('Resume lesson'));
@@ -135,5 +142,77 @@ test('course completion progress is scoped to published lessons and fails closed
   assert.ok(page.includes("progressAvailable ? done.size : '—'"));
   assert.ok(page.includes("progressAvailable ? (lessons?.length ? Math.round(done.size / lessons.length * 100) : 0) + '%' : '—'"));
   assert.ok(page.includes('Progress unavailable'));
-  assert.ok(page.includes("enabled={profile?.role === 'student' && progressAvailable}"));
+  assert.ok(page.includes("enabled={profile?.role === 'student' && progressAvailable && playbackProgressAvailable}"));
+});
+
+
+test('learning page distinguishes failed lesson, resource and discussion reads from true empty states', async () => {
+  const page = await readFile(new URL('../app/learn/[courseId]/page.tsx', import.meta.url), 'utf8');
+  assert.ok(page.includes('error: lessonsError'));
+  assert.ok(page.includes('const lessonsAvailable = !lessonsError'));
+  assert.ok(page.includes('const progressAvailable = !progressResult.error && lessonsAvailable'));
+  assert.ok(page.includes("lessonsAvailable ? lessons?.length ?? 0 : '—'"));
+  assert.ok(page.includes('Published lessons could not be loaded'));
+  assert.ok(page.includes('lessonsAvailable && (!search || resourcesAvailable) && !filteredLessons.length'));
+  assert.ok(page.includes('error: resourcesError'));
+  assert.ok(page.includes('const resourcesAvailable = !resourcesError && lessonsAvailable'));
+  assert.ok(page.includes('Class files could not be loaded'));
+  assert.ok(page.includes('error: discussionsError'));
+  assert.ok(page.includes('const discussionsAvailable = !discussionsError && lessonsAvailable'));
+  assert.ok(page.includes('Lesson questions could not be loaded'));
+  assert.ok(page.includes('!discussionsAvailable'));
+  assert.ok(page.includes('No comments yet'));
+});
+
+
+test('learning page does not convert failed account, course or enrollment reads into false access decisions', async () => {
+  const page = await readFile(new URL('../app/learn/[courseId]/page.tsx', import.meta.url), 'utf8');
+  assert.ok(page.includes('error: profileError'));
+  assert.ok(page.includes('error: courseError'));
+  assert.ok(page.includes('error: enrollmentError'));
+  assert.ok(page.includes('Your account role could not be verified'));
+  assert.ok(page.includes('Course information could not be loaded'));
+  assert.ok(page.includes('Course access could not be verified'));
+  assert.ok(page.indexOf('if (courseError)') < page.indexOf('if (!course) notFound()'));
+  assert.ok(page.indexOf('if (enrollmentError && !isStaff)') < page.indexOf("if (!isStaff && enrollment?.status !== 'active')"));
+  assert.ok(page.includes('(!search || resourcesAvailable)'));
+});
+
+
+test('Student Today does not infer empty courses or zero active enrolments from failed source reads', async () => {
+  const page = await readFile(new URL('../app/student/page.tsx', import.meta.url), 'utf8');
+  const dashboard = await readFile(new URL('../components/learning-os-dashboard.tsx', import.meta.url), 'utf8');
+  const availability = await readFile(new URL('../lib/learning-dashboard-availability.mjs', import.meta.url), 'utf8');
+  assert.ok(page.includes('const { data: courses, error: coursesError } = courseResult'));
+  assert.ok(page.includes('enrollmentDataError = fallback.error'));
+  assert.ok(page.includes("if (enrollmentDataUnavailable) learningDataIssues.add('enrollments')"));
+  assert.ok(page.includes("if (coursesDataUnavailable) learningDataIssues.add('courses')"));
+  assert.ok(page.includes("activeCount === null ? '—' : activeCount"));
+  assert.ok(page.includes('(enrollmentDataUnavailable ? 1 : 0)'));
+  assert.ok(page.includes('Enrollment information could not be loaded'));
+  assert.ok(page.includes('Course information could not be loaded'));
+  assert.ok(dashboard.includes("availability.hasIssue('enrollments')"));
+  assert.ok(availability.includes("'enrollments'"));
+});
+
+test('course page preserves chapter, bookmark, author-role and reaction read failures', async () => {
+  const page = await readFile(new URL('../app/learn/[courseId]/page.tsx', import.meta.url), 'utf8');
+  assert.ok(page.includes('error: chaptersError'));
+  assert.ok(page.includes('error: bookmarksError'));
+  assert.ok(page.includes('error: authorProfilesError'));
+  assert.ok(page.includes('error: reactionsError'));
+  assert.ok(page.includes('const bookmarksAvailable = !bookmarksError && lessonsAvailable'));
+  assert.ok(page.includes('Chapter labels could not be loaded'));
+  assert.ok(page.includes('Saved lesson status could not be loaded'));
+  assert.ok(page.includes('Author roles could not be verified'));
+  assert.ok(page.includes('Reactions could not be loaded'));
+  assert.ok(page.includes('{bookmarksAvailable && <form action={toggleLessonBookmark}>'));
+  assert.ok(page.includes('{reactionsAvailable && <div className="reaction-row">'));
+});
+
+test('bookmark and reaction mutations fail closed when existing state cannot be read', async () => {
+  const actions = await readFile(new URL('../app/actions/learning.ts', import.meta.url), 'utf8');
+  assert.equal((actions.match(/if \(existingError\) redirect/g) ?? []).length, 2);
+  assert.ok(actions.includes("?reaction_error=1#discussion-"));
+  assert.ok(actions.includes("?bookmark_error=1#lesson-"));
 });
