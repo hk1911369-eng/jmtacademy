@@ -2,7 +2,7 @@
 
 > Replaceable operational checkpoint. Durable product requirements remain in the North Star and permanent benchmark standard. Refresh GitHub, Supabase and deployment evidence before every resume.
 
-**Last updated:** 19 December 2026 (JMT-EIRS continuation checkpoint; CLI verification blocked by unavailable trusted checkout)
+**Last updated:** 19 December 2026 (JMT-EIRS continuation checkpoint 2; CLI verification blocked by unavailable trusted checkout)
 **Canonical repository:** https://github.com/hk1911369-eng/jmtacademy  
 **Handoff branch:** `docs/jmt-academy-project-north-star`
 
@@ -4922,7 +4922,7 @@ Obtain an already-authorised trusted full-history checkout of PR #108 at exact S
 - PR #108 remains open/draft/unmerged at `d6022d696d1f5ffe7894d22c0a351e3f015f0fdd`, branch `feat/jmt-eirs-evidence-ledger`, base ref `main` at `da34ecc404e25a0462570682e95838cbfa4446b7`; 8 changed files. The changed-file list matches the eight paths in its capsule. No issue comments or submitted reviews were returned.
 - PR #107 remains open/draft/unmerged at `a1010252a64fe373771850957741f4adf8c05798`, branch `feat/jmt-eirs-continuity-mvp`, base ref `main` at `da34ecc404e25a0462570682e95838cbfa4446b7`; 5 changed files. The changed-file list matches the five paths in its capsule. No issue comments or submitted reviews were returned.
 - PRs #107 and #108 are each one commit behind current `main`: GitHub compare of their common base `da34ecc...` to current main reports one commit ahead and zero behind (AGPL licence/README commit `b44d26e...`). Preserve this divergence; do not rebase or retarget silently.
-- PR #64, the handoff branch, remains open/draft/unmerged and not mergeable; its head is now `66a58da0c00ab4bdc10c35b5490f727fce456f61`, base `141d49343d80452c0871cec77fbc02367346e847`. This checkpoint advances only the handoff branch. Do not merge it or either EIRS PR.
+- PR #64, the handoff branch, remains open/draft/unmerged and not mergeable; immediately before this checkpoint its head was `66a58da0c00ab4bdc10c35b5490f727fce456f61`, base `141d49343d80452c0871cec77fbc02367346e847`. This checkpoint commit advances only the handoff branch; refresh the new exact head/checks on the next resume. Do not merge it or either EIRS PR.
 - Exact-head Actions metadata and jobs were refreshed. PR #108: CI run `50142980075` / job `154619981841`, Quality `50142980092` / job `154619982670`, LMS Quality `50142980000` / job `154619982523`; all completed with conclusion `success` on exact head `d6022d6...`. PR #107: CI `48128511200` / job `147697997744`, Quality `48128510994` / job `147698005470`, LMS Quality `48128510996` / job `147698033003`; all completed with conclusion `success` on exact head `a101025...`. These are hosted workflow metadata results; they do not substitute for the capsule's dedicated local commands or real-Git checks.
 - The evidence ledger still has exactly nine records, each with expiry `2026-12-15`; all are expired on 19 December. Do not rewrite or extend historical expiry. The verifier validates the ledger before API calls, so expired records are expected to block live API verification before it reaches the network stage.
 - Source-level inspection confirms PR #108's capsule requires tests, lint, typecheck, ledger validation, CLI integration and GitHub API verification of all nine stored records. PR #107's capsule requires tests, `eirs:preflight`, and real-Git integration/regression coverage.
