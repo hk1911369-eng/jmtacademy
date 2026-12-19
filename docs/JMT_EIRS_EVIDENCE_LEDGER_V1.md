@@ -9,9 +9,10 @@ Prevent a code change, green build or confident statement from being mistaken fo
 The ledger is deliberately conservative:
 - missing evidence is not a pass;
 - wrong-commit evidence cannot satisfy a claim;
-- expired or future-dated evidence is rejected;
-- failed, skipped, flaky, unavailable and inconclusive results remain visible;
-- only the latest fresh, passed evidence for every required class can support a claim;
+- expired active evidence is rejected; future-dated evidence is always rejected;
+- failed, skipped, flaky, unavailable and inconclusive active results remain visible;
+- archived records remain in the ledger for audit, but cannot satisfy a current claim or count as verified;
+- only the latest fresh, passed active evidence for every required class can support a claim;
 - conflicting latest results with the same timestamp block the claim.
 
 ## Evidence classes and environments
@@ -65,12 +66,13 @@ Maximum allowed expiry windows are enforced from observed_at, not trusted from a
 - human-reviewed: 30 days
 - inferred / unknown: 1 day
 
-These are initial operational defaults, not universal scientific constants. Revisit them using JMT release cadence, incident data and the risk of each claim.
+These are initial operational defaults, not universal scientific constants. Revisit them using JMT release cadence, incident data and the risk of each claim. Expiry timestamps are immutable historical facts: do not extend or backdate them. When a record expires or is superseded, set `record_status` to `archived`, record the actual `archived_at` timestamp and a concise `archived_reason`, and retain the original observation and expiry fields. Archived records remain inspectable but are excluded from current claim and GitHub verification; at least one fresh active record is required to verify a current CI claim.
 
 ## Record fields
 
 Required fields:
-- evidence_id, claim_id, claim_type
+- evidence_id, claim_id, claim_type, record_status (`active` by default or `archived`)
+- archived records additionally require `archived_at` and `archived_reason`; active records must not carry archive metadata
 - repository, exact 40-character commit_sha, branch, environment class and specific environment_id; pull_request_number is required for CI evidence in this verifier
 - workflow name, immutable workflow_id, run_id, run_attempt, check_run_id and check_name for ci-tested evidence
 - command, environment, evidence_class, observed_at, result
@@ -94,7 +96,7 @@ Verify every CI record against GitHub's live REST API:
 
     npm run eirs:evidence:verify-github
 
-This command independently retrieves each workflow run, its jobs and the commit's check-runs. It cross-checks the canonical repository, PR/head branch/commit association, workflow ID/name, run attempt, exact job/check-run IDs, check suite, GitHub Actions app, completed-success conclusions, timestamps and exact job URL. It fails closed on API errors, missing records, mismatches, expired evidence and rate limits. Set `GITHUB_TOKEN` or `GH_TOKEN` in the environment to use an existing read-capable token; never put tokens in command-line arguments or the ledger. Public-repository unauthenticated access may work but is subject to GitHub's lower API rate limit.
+This command independently retrieves each active workflow run, its jobs and the commit's check-runs. Archived CI records are returned in the audit output with `verified: false`, are not fetched again and cannot satisfy a current claim. It cross-checks the canonical repository, PR/head branch/commit association, workflow ID/name, run attempt, exact job/check-run IDs, check suite, GitHub Actions app, completed-success conclusions, timestamps and exact job URL. It fails closed on API errors, missing records, mismatches, expired active evidence, an empty active CI set and rate limits. Set `GITHUB_TOKEN` or `GH_TOKEN` in the environment to use an existing read-capable token; never put tokens in command-line arguments or the ledger. Public-repository unauthenticated access may work but is subject to GitHub's lower API rate limit.
 
 GitHub's embedded PR object can reflect a newer PR head than the historical workflow run. The verifier therefore checks the PR number, head branch/repository and `main` base separately, while the run, job and check-run each bind the exact historical commit SHA. It deliberately does not require the PR's current head SHA to equal the old workflow SHA. GitHub's nested PR repository objects may expose the canonical repository API URL rather than `full_name`; both representations are checked against the canonical repository.
 
