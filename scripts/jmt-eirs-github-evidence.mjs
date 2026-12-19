@@ -80,10 +80,29 @@ export async function verifyGitHubEvidence({
     return { ok: false, errors: ['This verifier is pinned to the canonical JMT Academy repository.'], records: [], unverifiedNonCiCount: 0 };
   }
 
-  const ciRecords = ledger.records.filter((record) => record.evidence_class === 'ci-tested');
-  const unverifiedNonCiCount = ledger.records.length - ciRecords.length;
+  const allCiRecords = ledger.records.filter((record) => record.evidence_class === 'ci-tested');
+  const ciRecords = allCiRecords.filter((record) => (record.record_status ?? 'active') === 'active');
+  const archivedCiRecords = allCiRecords.filter((record) => (record.record_status ?? 'active') === 'archived');
+  const unverifiedNonCiCount = ledger.records.length - allCiRecords.length;
+  const archivedSummaries = archivedCiRecords.map((record) => ({
+    evidence_id: record.evidence_id,
+    status: 'archived',
+    ok: null,
+    verified: false,
+    errors: [],
+    archived_at: record.archived_at,
+    archived_reason: record.archived_reason,
+  }));
   if (ciRecords.length === 0) {
-    return { ok: false, errors: ['No CI evidence records exist to verify.'], records: [], unverifiedNonCiCount };
+    return {
+      ok: false,
+      errors: ['No CI evidence records exist to verify (none are active; archived records are audit-only).'],
+      records: archivedSummaries,
+      verifiedCiCount: 0,
+      totalCiCount: 0,
+      archivedCiCount: archivedCiRecords.length,
+      unverifiedNonCiCount,
+    };
   }
 
   const owner = DEFAULT_REPOSITORY.split('/')[0];
@@ -265,6 +284,7 @@ export async function verifyGitHubEvidence({
       if (parseTimestamp(record.expires_at) <= nowMs) errors.push('Evidence record is expired.');
       return {
         evidence_id: record.evidence_id,
+        status: 'active',
         ok: errors.length === 0,
         errors,
         verified_at: now,
@@ -274,21 +294,29 @@ export async function verifyGitHubEvidence({
     } catch (error) {
       return {
         evidence_id: record.evidence_id,
+        status: 'active',
         ok: false,
         errors: [error instanceof Error ? error.message : 'GitHub API verification failed.'],
       };
     }
   }
 
-  const records = await Promise.all(ciRecords.map(verifyRecord));
-  const failed = records.filter((record) => !record.ok);
+  const activeResults = await Promise.all(ciRecords.map(verifyRecord));
+  const activeById = new Map(activeResults.map((record) => [record.evidence_id, record]));
+  const records = allCiRecords.map((record) =>
+    (record.record_status ?? 'active') === 'archived'
+      ? archivedSummaries.find((summary) => summary.evidence_id === record.evidence_id)
+      : activeById.get(record.evidence_id)
+  );
+  const failed = activeResults.filter((record) => !record.ok);
   return {
     ok: failed.length === 0,
     errors: failed.flatMap((record) => record.errors.map((error) => record.evidence_id + ': ' + error)),
     records,
-    verifiedCiCount: records.length - failed.length,
-    totalCiCount: records.length,
+    verifiedCiCount: activeResults.length - failed.length,
+    totalCiCount: activeResults.length,
+    archivedCiCount: archivedCiRecords.length,
     unverifiedNonCiCount,
-    note: 'GitHub API metadata was checked. This does not inspect test-log contents, prove test quality, authenticate non-CI evidence or verify cryptographic build provenance.',
+    note: 'Active GitHub CI metadata was checked. Archived CI records remain visible for audit but are not reverified and cannot satisfy current claims. This does not inspect test-log contents, prove test quality, authenticate non-CI evidence or verify cryptographic build provenance.',
   };
 }
