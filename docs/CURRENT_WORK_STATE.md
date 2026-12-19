@@ -13,6 +13,9 @@
 5. Run EIRS preflight and evidence validation for the active task. Continue from the single next action below.
 6. After meaningful work, update this handoff and verify the stored version by fetching it back from GitHub.
 
+## Historical context retained
+The detailed 21 November handoff has been preserved at [docs/archive/JMT_ACADEMY_HANDOFF_2026-11-21.md](archive/JMT_ACADEMY_HANDOFF_2026-11-21.md). It contains the longer product policy history, signature-feature priorities, offline academy entitlement rules, cohort definitions, hosting topology and prior QA notes. Treat it as historical context only; never reuse its old operational state, PR SHAs, QA session identifiers or next actions without live verification.
+
 ## 1. Permanent project direction
 JMT Academy is a Bangladesh-focused, multi-subject Learning Operating System. Preserve the strategic order: (1) Learning Experience OS and student-first UX; (2) distinct AI Teacher and Exam Question Predictor capabilities; (3) complete learning ecosystem. Quality, security, accessibility, evidence-based design and ethical engagement apply to every feature. Benchmark before building. Do not restart, duplicate work, invent progress or drift from the existing product strategy.
 
