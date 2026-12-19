@@ -9,7 +9,7 @@ export function PublicNavigation({ academyName }: { academyName: string }) {
       </Link>
       <div className="navlinks public-desktop-links">
         <Link href="/courses">Courses</Link>
-        <Link href="/academic">Our approach</Link>
+        <Link href="/about#approach">Our approach</Link>
         <Link href="/about">About</Link>
         <Link href="/contact">Contact</Link>
         <Link className="btn" href="/login">Student login ↗</Link>
