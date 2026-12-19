@@ -13,6 +13,14 @@ import {
 import { verifyGitHubEvidence } from '../scripts/jmt-eirs-github-evidence.mjs';
 
 const commit = 'a'.repeat(40);
+const freshVerificationTime = (ledger) => {
+  const activeObservations = ledger.records
+    .filter((record) => record.record_status !== 'archived')
+    .map((record) => Date.parse(record.observed_at))
+    .filter(Number.isFinite);
+  return new Date(Math.max(...activeObservations) + 60_000).toISOString();
+};
+
 const validEvidence = (overrides = {}) => ({
   evidence_id: 'EVD-001',
   claim_id: 'BUILD-001',
@@ -250,7 +258,7 @@ test('validates and verifies the fresh exact-head PR #107 unit-test records in t
     repository: 'hk1911369-eng/jmtacademy',
     commitSha: record.commit_sha,
     branch: record.branch,
-    now: '2026-12-19T14:00:00.000Z',
+    now: freshVerificationTime(ledger),
   });
   assert.equal(result.ok, true, result.errors.join('; '));
   assert.equal(result.evidence.length, 3);
@@ -261,9 +269,9 @@ test('validates and verifies the fresh exact-head PR #108 unit-test records in t
   const ledgerPath = new URL('../.jmt/evidence-ledger.json', import.meta.url);
   const ledger = JSON.parse(await readFile(ledgerPath, 'utf8'));
   assert.deepEqual(validateLedger(ledger), []);
-  const record = ledger.records.find((item) =>
-    item.claim_id === 'PR108-UNIT-TESTS-ARCHIVE-POLICY' && item.record_status === 'active'
-  );
+  const record = ledger.records
+    .filter((item) => item.claim_id === 'PR108-UNIT-TESTS-ARCHIVE-POLICY' && item.record_status === 'active')
+    .sort((a, b) => Date.parse(b.observed_at) - Date.parse(a.observed_at))[0];
   assert.ok(record);
   const result = verifyClaim({
     ledger,
@@ -272,7 +280,7 @@ test('validates and verifies the fresh exact-head PR #108 unit-test records in t
     repository: 'hk1911369-eng/jmtacademy',
     commitSha: record.commit_sha,
     branch: record.branch,
-    now: '2026-12-19T14:00:00.000Z',
+    now: freshVerificationTime(ledger),
   });
   assert.equal(result.ok, true, result.errors.join('; '));
   assert.equal(result.evidence.length, 3);
@@ -694,7 +702,7 @@ test('GitHub API verifier checks active exact-head CI records and retains archiv
   const result = await verifyGitHubEvidence({
     ledger, validateLedger, fetchImpl,
     apiBaseUrl: 'https://api.github.test',
-    now: '2026-12-19T14:00:00.000Z',
+    now: freshVerificationTime(ledger),
   });
   assert.equal(result.ok, true, result.errors.join('; '));
   const ciRecords = ledger.records.filter((record) => record.evidence_class === 'ci-tested');
@@ -942,7 +950,7 @@ test('GitHub API verifier fails closed when all CI records are archived', async 
 test('fresh exact-head PR 107 and PR 108 claims pass while old commits remain archived', async () => {
   const ledgerPath = new URL('../.jmt/evidence-ledger.json', import.meta.url);
   const ledger = JSON.parse(await readFile(ledgerPath, 'utf8'));
-  const now = '2026-12-19T14:00:00.000Z';
+  const now = freshVerificationTime(ledger);
   const claimIds = [
     ['PR107-UNIT-TESTS-REFRESH', 'unit-tests'],
     ['PR107-BUILD-REFRESH', 'build'],
@@ -950,9 +958,9 @@ test('fresh exact-head PR 107 and PR 108 claims pass while old commits remain ar
     ['PR108-BUILD-ARCHIVE-POLICY', 'build'],
   ];
   const cases = claimIds.map(([claimId, claimType]) => {
-    const record = ledger.records.find((item) =>
-      item.claim_id === claimId && item.claim_type === claimType && item.record_status === 'active'
-    );
+    const record = ledger.records
+      .filter((item) => item.claim_id === claimId && item.claim_type === claimType && item.record_status === 'active')
+      .sort((a, b) => Date.parse(b.observed_at) - Date.parse(a.observed_at))[0];
     assert.ok(record, 'Expected active evidence for ' + claimId);
     return { claimId, claimType, commitSha: record.commit_sha, branch: record.branch };
   });
