@@ -3,7 +3,8 @@
 **Last refreshed:** 20 December 2026 (Asia/Dhaka; shared public navigation extended to public route families)  
 **Canonical repository:** https://github.com/hk1911369-eng/jmtacademy  
 **Active redesign branch:** `design/jmt-premium-institution-redesign`  
-**Current branch head:** `d827b928525239749b4a251a2f4dee19c5eada76`  
+**Last verified application-code head before handoff bookkeeping:** `d827b928525239749b4a251a2f4dee19c5eada76`  
+**Handoff refresh commit:** `25bf2cad207d808c2caebe070afe9c4597392315`  
 **Starting main SHA:** `22955a5e1e21336780f7b6ef0472a490e853eec9`  
 **Task:** `JMT-PREMIUM-REDESIGN-001`  
 **Pull request:** https://github.com/hk1911369-eng/jmtacademy/pull/116 (open, draft, unmerged)
