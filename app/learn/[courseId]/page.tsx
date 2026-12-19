@@ -63,7 +63,10 @@ export default async function LearningPage({
     ...r, file_name: r.file_name.replace(/sanjay[-_ ]*kumar[-_ ]*chemistry/ig, 'JMT Academy'),
   }));
 
-  const done = new Set((progress ?? []).filter(p => p.completed).map(p => p.lesson_id));
+  const publishedLessonIds = new Set(lessonIds);
+  // Progress is fetched for the learner; scope this course's completion count to its published lessons.
+  const done = new Set((progress ?? []).filter(p => p.completed && publishedLessonIds.has(p.lesson_id)).map(p => p.lesson_id));
+  const courseProgress = lessons?.length ? Math.round(done.size / lessons.length * 100) : 0;
   const saved = new Set((bookmarks ?? []).map(b => b.lesson_id));
   const chapterNames = new Map((chapters ?? []).map((ch: any) => [ch.id, ch.title] as const));
   const reactionSummary = (discussionId: string, reaction: string) => ({
@@ -86,12 +89,19 @@ export default async function LearningPage({
         {query.progress_saved && <p className="form-success">Lesson progress saved.</p>}
         {query.progress_error && <p className="form-error">Progress could not be saved.</p>}
         {discussionError && <p className="form-error">{discussionError === 'rate_limit' ? 'You have posted too many comments. Please wait a minute and try again.' : 'That action could not be completed. Please try again.'}</p>}
-        <div className="portal-stats">
-          <article><b>{done.size}</b><span>Lessons completed</span></article>
-          <article><b>{lessons?.length ?? 0}</b><span>Published lessons</span></article>
-          <article><b>{lessons?.length ? Math.round(done.size / lessons.length * 100) : 0}%</b><span>Course progress</span></article>
-          <article><b>{resources.length}</b><span>Study files</span></article>
-        </div>
+        <section className="course-learning-progress" aria-label="Course learning progress">
+          <div className="course-learning-progress-copy">
+            <div><span className="auth-kicker">YOUR PROGRESS</span><h2>Learning at your pace</h2></div>
+            <strong>{courseProgress}%</strong>
+          </div>
+          <div className="course-progress-track" role="progressbar" aria-label="Published lesson completion" aria-valuemin={0} aria-valuemax={100} aria-valuenow={courseProgress}>
+            <span style={{ width: courseProgress + '%' }}/>
+          </div>
+          <div className="course-learning-progress-meta">
+            <span>{done.size} of {lessons?.length ?? 0} published lessons completed</span>
+            <span>{resources.length} study files available</span>
+          </div>
+        </section>
 
         <form method="get" className="lesson-search">
           <input name="q" defaultValue={query.q ?? ''} placeholder="Search lessons, PDFs, slides and class files…" aria-label="Search course materials"/>
