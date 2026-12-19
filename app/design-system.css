@@ -762,3 +762,63 @@ html[lang="bn"] .portal-content select {
 @media (min-width: 701px) {
   .public-mobile-menu { display: none; }
 }
+
+
+/* Shared institutional navigation for public information and course routes. */
+.portal-shell:not(.portal-layout) > .public-navigation {
+  display: flex;
+  min-height: 76px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding-inline: var(--page-gutter);
+  border-bottom: 1px solid var(--line);
+  background: rgba(255,254,250,.97);
+  box-shadow: 0 3px 18px rgba(16,38,60,.035);
+  backdrop-filter: blur(14px);
+}
+.public-navigation .brand {
+  flex: 0 1 auto;
+  min-width: 0;
+  color: var(--navy);
+  font-size: 12px;
+  letter-spacing: .035em;
+}
+.public-navigation .brand small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 8px;
+  letter-spacing: .14em;
+}
+.public-navigation .navlinks { gap: clamp(12px, 2vw, 25px); }
+.public-navigation .navlinks a:not(.btn) {
+  color: #435363;
+  font-size: 12px;
+  font-weight: 650;
+  text-decoration: none;
+}
+.public-navigation .navlinks a:not(.btn):hover { color: var(--jade); }
+.public-navigation .logo {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 12px;
+  background: var(--navy);
+  color: #fffefa;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 24px;
+  font-weight: 600;
+}
+@media (max-width: 700px) {
+  .portal-shell:not(.portal-layout) > .public-navigation {
+    min-height: 68px;
+    padding-inline: 14px;
+  }
+  .public-navigation .brand { gap: 9px; font-size: 10px; }
+  .public-navigation .brand small { font-size: 7px; letter-spacing: .1em; }
+}
