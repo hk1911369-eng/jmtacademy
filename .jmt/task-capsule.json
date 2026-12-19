@@ -14,7 +14,8 @@
       "components/**",
       "docs/superpowers/specs/**",
       "docs/CURRENT_WORK_STATE.md",
-      ".jmt/task-capsule.json"
+      ".jmt/task-capsule.json",
+      "tests/**"
     ],
     "prohibited_paths": [
       "supabase/**",
