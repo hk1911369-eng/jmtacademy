@@ -34,10 +34,9 @@
 
 ## Latest exact-head verification
 
-For implementation head `c51c7e92ebf5fea84f2363db08c19db1ae17ddca`, workflow runs had not appeared in the GitHub PR-run listing at last inspection. The prior implementation head `aabe2eff24a5d25e79c66f230e6f0382d60b5b22` produced:
-- CI run `50540458758`: still in progress at dependency installation when last inspected; no test or typecheck result yet.
-- LMS quality run `50540458702`: EIRS preflight, evidence-ledger validation, live GitHub evidence verification, ESLint and guardrail tests all passed; TypeScript failed with two errors in `components/learning-os-dashboard.tsx` caused by the inferred `nextAction` union omitting the recommendation branch.
-- Quality run `50540458730`: in progress at setup when last inspected.
+For implementation head `c51c7e92ebf5fea84f2363db08c19db1ae17ddca`, GitHub Actions PR workflows now show:
+- CI run `50540562511`: in progress at dependency installation at last inspection; TypeScript, regression tests and ESLint have not run yet.
+- LMS quality run `50540562595` and Quality run `50540562465`: cancelled after a newer commit superseded the workflow. These are not passes or failures of the implementation.
 - The TypeScript narrowing issue was corrected on the current head by explicitly declaring the `NextAction` discriminated union. This correction has not yet been verified by an exact-head TypeScript run.
 - Earlier head `f2f6b362cabf6862034cd5ef602f97c2a6073432`: TypeScript passed; regression suite ran 211 tests with 210 passing and one expected failure in the new next-action test because the dashboard lacked `Your next step`.
 - Do not mark current-head tests, build or evidence checks as passed until current-head runs complete. No browser visual QA is represented by these checks.
@@ -71,4 +70,4 @@ The route inventory contains 31 page routes. The table intentionally does not eq
 
 ## Next single action
 
-Refresh GitHub Actions for current PR head `c51c7e92ebf5fea84f2363db08c19db1ae17ddca`; verify the dashboard tests and TypeScript correction, repair any failures, then continue route-specific student learning-journey refinement. Keep functional and visual verification statuses distinct.
+Poll CI run `50540562511` for implementation head `c51c7e92ebf5fea84f2363db08c19db1ae17ddca`; verify the dashboard regression test, TypeScript and lint, then obtain a fresh full LMS/Quality run for the latest PR head before continuing route-specific student learning-journey refinement. Keep functional and visual verification statuses distinct.
