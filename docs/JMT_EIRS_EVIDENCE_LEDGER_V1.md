@@ -78,7 +78,18 @@ Required fields:
 - command, environment, evidence_class, observed_at, result
 - artifact_ref, scope, limitations, expires_at, verifier
 
-The template is docs/templates/JMT_EVIDENCE_RECORD_TEMPLATE.json. The active ledger is .jmt/evidence-ledger.json and currently contains nine GitHub check-run records: three for PR #107's exact head, three for PR #108's earlier baseline, and three for PR #108's CLI-fix commit `56a0b8cd982445b9d0f77cf6ec323a6ebd1cdc2b`. Each record links to the exact workflow run/check, commit and result. These records are time-limited and are not cryptographically signed; add future records only after independently reading the underlying evidence.
+The template is docs/templates/JMT_EVIDENCE_RECORD_TEMPLATE.json. The active ledger is .jmt/evidence-ledger.json. Current snapshot (19 December 2026): 24 CI records total — 10 active and 14 archived. Five active records bind PR #107's current tested head `875409badceeb7e7fa3ff7d578005f2a6bd7661f` (three unit-test records and two build records); five active records bind PR #108's current tested code head `037c622f4474a5cb01168809fe8ebc0934b87ba6` (three unit-test records and two build records). The 14 archived records comprise nine older records whose original seven-day windows expired on 15 December and five PR #108 records superseded by the newer exact-head run. Every original `observed_at` and `expires_at` value is preserved. Archived records remain in the ledger and verifier output for audit, but cannot satisfy claims or count as current CI evidence. Active records link to exact workflow runs/checks, commits and results. These records are time-limited and are not cryptographically signed; add future records only after independently reading the underlying evidence.
+
+## Current verified claims — 19 December 2026
+
+| Pull request | Exact tested commit | Active CI evidence | Regression tests | Result |
+|---|---|---:|---:|---|
+| #107 continuity preflight | `875409badceeb7e7fa3ff7d578005f2a6bd7661f` | 5 records (3 unit-test, 2 build) | 154/154 | CI, Quality and LMS Quality passed |
+| #108 evidence ledger/archive policy | `037c622f4474a5cb01168809fe8ebc0934b87ba6` | 5 records (3 unit-test, 2 build) | 194/194 | CI, Quality and LMS Quality passed |
+
+The three PR #107 workflow runs are CI `50495419621`, Quality `50495419605`, and LMS Quality `50495419600`. The three PR #108 workflow runs are CI `50496099251`, LMS Quality `50496099354`, and Quality `50496099272`. Their exact job/check-run IDs and completion timestamps are stored in the ledger.
+
+The PR #108 current branch head may contain later ledger/capsule/documentation-only commits. The active evidence intentionally binds the exact code-and-test commit that the successful workflows actually executed; it is not rewritten to the later ledger bookkeeping commit. The verifier checks each historical run's exact SHA and PR association, and permits the PR head to advance while retaining the historical branch/repository/base association.
 
 ## Commands
 
