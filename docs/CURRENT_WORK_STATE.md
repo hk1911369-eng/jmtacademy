@@ -51,5 +51,5 @@ Live GitHub PR metadata refreshed 19 December 2026:
 Branch: `docs/eirs-academy-resume-recovery`  
 Starting commit: `0bbcae824f8b35f10d08045af220fd5cb4a8f6e3`  
 Task capsule: `.jmt/task-capsule.json`  
-Allowed paths: task capsule, current handoff, two prompt documents, GitHub evidence verifier and its regression tests, plus the existing LMS quality workflow that runs EIRS gates on pull requests. PR: https://github.com/hk1911369-eng/jmtacademy/pull/112.  
+Allowed paths: task capsule, current handoff, historical handoff archive, two prompt documents, GitHub evidence verifier and its regression tests, plus the existing LMS quality workflow that runs EIRS gates on pull requests. PR: https://github.com/hk1911369-eng/jmtacademy/pull/112.  
 After any path expansion, stop and update the capsule before proceeding.
