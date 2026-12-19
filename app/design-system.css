@@ -1063,3 +1063,20 @@ html[lang="bn"] .portal-content select {
   .receipt-amount { background:#edf4ef !important; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
   .receipt-verification,.receipt-monogram { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
 }
+
+
+/* Course outline: a compact, accessible map to the real lesson sections. */
+.lesson-outline{margin:24px 0 28px;padding:22px;border:1px solid var(--line,#e2ded5);border-radius:16px;background:var(--surface,#fff)}
+.lesson-outline-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:14px}
+.lesson-outline-heading h2{margin:5px 0 0;font-size:21px;color:var(--navy,#10263c)}
+.lesson-outline-count{color:var(--muted,#65717d);font-size:12px;font-weight:700;white-space:nowrap}
+.lesson-outline ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;margin:0;padding:0;list-style:none}
+.lesson-outline li{min-width:0}
+.lesson-outline li a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:10px 12px;border:1px solid var(--line,#e2ded5);border-radius:10px;color:var(--ink,#1b2836);text-decoration:none}
+.lesson-outline li a:hover{border-color:var(--jade,#147a68);background:var(--jade-soft,#eaf2ee)}
+.lesson-outline-copy{display:grid;gap:3px;min-width:0}
+.lesson-outline-copy>span{font-size:13px;font-weight:750;overflow-wrap:anywhere}
+.lesson-outline-copy small{font-size:10px;color:var(--muted,#65717d)}
+.lesson-outline-status{flex-shrink:0;color:var(--muted,#65717d);font-size:10px;font-weight:750;text-align:right}
+.lesson-outline-status.is-complete{color:var(--jade,#147a68)}
+@media(max-width:700px){.lesson-outline{padding:16px}.lesson-outline ol{grid-template-columns:1fr}.lesson-outline-heading h2{font-size:18px}}
