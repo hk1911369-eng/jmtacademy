@@ -241,8 +241,9 @@ export default async function StudentDashboard({ searchParams }: { searchParams:
         const monthlyFee = Number(enrollment?.monthly_fee_bdt ?? (activeMode==='live_recorded'?c.live_price_bdt:activeMode==='recorded_only'?c.recorded_price_bdt:activeMode==='offline'?c.offline_price_bdt:c.monthly_fee_bdt) ?? MONTHLY_FEE_BDT);
         const application = latestApplicationByCourse.get(c.id);
         const modePrice = (mode:string) => mode==='live_recorded'?c.live_price_bdt:mode==='recorded_only'?c.recorded_price_bdt:c.offline_price_bdt;
-        return <article className="portal-card" key={c.id}>
-          <span className="auth-kicker">JMT ACADEMY COURSE</span><h3>{c.title}</h3><p className="muted">{c.description}</p>
+        return <article className={`portal-card student-course-card ${isActive ? 'is-enrolled' : application?.status === 'accepted' ? 'is-approved' : initialPending ? 'is-review' : 'is-available'}`} key={c.id}>
+          <div className="student-course-card-top"><span className="auth-kicker">JMT ACADEMY COURSE</span><span className="student-course-state">{isActive ? 'Enrolled' : initialPending ? 'Payment review' : application?.status === 'accepted' ? 'Accepted' : application ? application.status.replace('_',' ') : 'Open for application'}</span></div>
+          <h3>{c.title}</h3><p className="muted">{c.description}</p>
           {isActive && <p><b>{activeMode==='offline'?'Offline':activeMode==='recorded_only'?'Recorded-only':activeMode==='live_recorded'?'Live + recorded':'Legacy'} monthly fee: ৳{monthlyFee.toLocaleString('en-BD')}</b></p>}
           {!isActive && <p className="muted">Available formats: {(c.delivery_modes??[]).map((mode:string)=>{const label=mode==='live_recorded'?'Live + recorded':mode==='recorded_only'?'Recorded only':'Offline';const price=modePrice(mode);return label+' · '+(price===null||price===undefined?'Contact academy':'৳'+Number(price).toLocaleString('en-BD')+'/month');}).join(' | ')}</p>}
           <p>{isActive ? <span className="status-approved">Enrolled</span> : initialPending ? <span className="status-pending">Initial payment under review</span> : <span className="muted">Not enrolled</span>}</p>
