@@ -94,3 +94,10 @@ test('student learning dashboard exposes an evidence-backed next action before s
   assert.ok(dashboard.includes('id="revision-queue"'));
   assert.ok(dashboard.includes('aria-labelledby="learning-next-step-title"'));
 });
+
+test('student dashboard opens the selected assessment rather than only the academic index', async () => {
+  const dashboard = await read('components/learning-os-dashboard.tsx');
+  assert.ok(dashboard.includes("exam.kind === 'Quiz'"));
+  assert.ok(dashboard.includes("`/academic?attempt=${exam.id}`"));
+  assert.ok(dashboard.includes("`/academic?written=${exam.id}`"));
+});
