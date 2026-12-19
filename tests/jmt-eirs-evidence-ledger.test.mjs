@@ -780,6 +780,8 @@ test('archived evidence requires an explicit timestamp and audit reason', () => 
   assert.deepEqual(validateEvidenceRecord(archived), []);
   assert.ok(validateEvidenceRecord(validEvidence({ record_status: 'archived' }))
     .some((error) => error.includes('archived_at')));
+  assert.ok(validateEvidenceRecord(validEvidence({ record_status: null }))
+    .some((error) => error.includes('record_status')));
   assert.ok(validateEvidenceRecord(validEvidence({
     record_status: 'archived',
     archived_at: '2026-12-16T18:00:00.000Z',
