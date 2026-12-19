@@ -889,3 +889,27 @@ html[lang="bn"] .portal-content select {
   .student-course-card { padding:19px; }
   .student-course-card h3 { font-size:19px; }
 }
+
+
+/* Course learning progress — a single, course-scoped signal rather than a stats wall. */
+.course-learning-progress {
+  margin:26px 0 30px; padding:22px 24px;
+  border:1px solid var(--line); border-radius:var(--radius-card);
+  background:var(--surface); box-shadow:var(--shadow-soft);
+}
+.course-learning-progress-copy { display:flex; align-items:flex-end; justify-content:space-between; gap:18px; }
+.course-learning-progress-copy h2 {
+  margin:5px 0 0; font-family:var(--font-display),Georgia,serif;
+  font-size:clamp(22px,2.6vw,30px); font-weight:500; line-height:1.2;
+}
+.course-learning-progress-copy > strong { color:var(--jade-deep); font-size:clamp(27px,3.5vw,38px); font-variant-numeric:tabular-nums; line-height:1; }
+.course-progress-track { height:9px; margin:20px 0 12px; overflow:hidden; border-radius:99px; background:var(--surface-muted); }
+.course-progress-track > span { display:block; height:100%; border-radius:inherit; background:var(--jade); transition:width .25s ease; }
+.course-learning-progress-meta { display:flex; justify-content:space-between; gap:12px; color:var(--muted); font-size:11px; font-weight:650; }
+@media (max-width:560px) {
+  .course-learning-progress { padding:18px; }
+  .course-learning-progress-meta { flex-direction:column; gap:4px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .course-progress-track > span { transition:none; }
+}
