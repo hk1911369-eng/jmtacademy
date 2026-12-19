@@ -1,4 +1,5 @@
 import { redirect } from 'next/navigation';
+import Link from 'next/link';
 import { PortalLayout } from '@/components/portal-layout';
 import { createClient } from '@/lib/supabase/server';
 import { billingMonthEnd,currentBangladeshBillingPeriod } from '@/lib/pricing';
@@ -38,15 +39,21 @@ export default async function ExamWarRoomPage({searchParams}:{searchParams:Promi
 
   return <PortalLayout role="student" active="exam-war-room" title="Exam War Room" returnTo="/student">
     <section className="portal-content exam-war-room">
-      <span className="auth-kicker">PERSONALISED EXAM PREPARATION</span>
-      <h1>Exam War Room</h1>
-      <p className="muted">Choose your target exam and daily study time. Your plan prioritises mapped concepts with the weakest verified mastery first. It does not predict or promise an exam result.</p>
-      {params.created&&<p className="form-success">Your exam plan has been created.</p>}
-      {params.cancelled&&<p className="form-success">The plan was cancelled and its pending tasks were closed.</p>}
-      {params.error&&<p className="form-error">We could not complete that request. Check the course, exam date and your active paid access.</p>}
+      <header className="exam-war-room-intro">
+        <span className="auth-kicker">PERSONALISED EXAM PREPARATION</span>
+        <h1>Exam War Room</h1>
+        <p className="muted">Build a realistic revision rhythm around your target exam. Your plan prioritises mapped concepts with the weakest verified mastery first; it does not predict or promise an exam result.</p>
+      </header>
+      {params.created&&<p className="form-success" role="status">Your exam plan has been created.</p>}
+      {params.cancelled&&<p className="form-success" role="status">The plan was cancelled and its pending tasks were closed.</p>}
+      {params.error&&<p className="form-error" role="alert">We could not complete that request. Check the course, exam date and your active paid access.</p>}
 
-      {courses?.length ? <article className="portal-card">
-        <h2>Create an exam plan</h2>
+      <section className="exam-plan-builder" aria-labelledby="exam-plan-builder-title">
+        <div className="exam-section-heading">
+          <div><span className="auth-kicker">START WITH A CLEAR TARGET</span><h2 id="exam-plan-builder-title">Build your revision plan</h2></div>
+          <span className="exam-section-index">01 / PLAN</span>
+        </div>
+        {courses?.length ? <article className="portal-card exam-plan-form-card">
         <form action={createExamWarRoomTarget} className="auth-form exam-war-room-form">
           <label>Course
             <select name="course_id" required>{courses.map(course=><option key={course.id} value={course.id}>{course.title} · {(course.subjects??[]).join(', ')}</option>)}</select>
@@ -68,34 +75,47 @@ export default async function ExamWarRoomPage({searchParams}:{searchParams:Promi
           </label>
           <button type="submit">Generate my revision plan</button>
         </form>
-      </article> : <article className="portal-card"><h2>No active paid course</h2><p className="muted">An active paid course is required to build a course-linked exam plan.</p></article>}
+      </article> : <article className="portal-card exam-plan-unavailable"><span className="auth-kicker">COURSE ACCESS REQUIRED</span><h3>No active paid course</h3><p className="muted">An active paid course is required to build a course-linked exam plan.</p><Link href="/student">Review your courses</Link></article>}
+      </section>
 
-      <div className="exam-war-room-plans">
-        {(targets??[]).map(target=>{
-          const targetTasks=(tasks??[]).filter(task=>task.source_id===target.id);
-          const pending=targetTasks.filter(task=>task.status==='pending');
-          const completed=targetTasks.filter(task=>task.status==='completed');
-          const skipped=targetTasks.filter(task=>task.status==='skipped');
-          const cancelled=targetTasks.filter(task=>task.status==='cancelled');
-          return <article className="portal-card" key={target.id}>
-            <div className="studio-heading"><div><span className="auth-kicker">{trackLabels[target.target_track]??target.target_track}</span>
-              <h2>{courseNames.get(target.course_id)??'Course'} · {target.exam_date}</h2>
-              <p className="muted">{target.daily_minutes} minutes/day · Target {target.target_score}% · {target.status}</p></div>
-              {target.status==='active'&&<form action={cancelExamWarRoomTarget}><input type="hidden" name="target_id" value={target.id}/><button type="submit" className="quiet-button">Cancel plan</button></form>}
-            </div>
-            <div className="learning-os-stats">
-              <div className="learning-os-stat"><strong>{targetTasks.length}</strong><span>Planned tasks</span></div>
-              <div className="learning-os-stat"><strong>{pending.length}</strong><span>Pending</span></div>
-              <div className="learning-os-stat"><strong>{completed.length}</strong><span>Completed</span></div>
-              <div className="learning-os-stat"><strong>{skipped.length}</strong><span>Skipped</span></div>
-              <div className="learning-os-stat"><strong>{cancelled.length}</strong><span>Cancelled</span></div>
-            </div>
-            {targetTasks.length===0?<p className="muted">No concepts are mapped to this exam track yet. Your teacher can tag published concepts in the knowledge graph.</p>:
-              <ul className="learning-os-list">{targetTasks.slice(0,30).map(task=><li key={task.id}><b>{task.title}</b><small className="muted"> · {new Date(task.scheduled_for).toLocaleString('en-GB',{timeZone:'Asia/Dhaka'})} · Priority {task.priority}/5 · {task.status}</small></li>)}</ul>}
-          </article>;
-        })}
-        {!targets?.length&&<article className="portal-card"><p className="muted">You have not created an exam plan yet.</p></article>}
-      </div>
+      <section className="exam-plan-history" aria-labelledby="exam-plan-history-title">
+        <div className="exam-section-heading">
+          <div><span className="auth-kicker">YOUR PREPARATION</span><h2 id="exam-plan-history-title">Exam plans</h2><p className="muted">Track the work scheduled for each target. Counts reflect the saved revision tasks.</p></div>
+          <span className="exam-section-index">{(targets??[]).length.toString().padStart(2,'0')} / PLANS</span>
+        </div>
+        <div className="exam-war-room-plans">
+          {(targets??[]).map(target=>{
+            const targetTasks=(tasks??[]).filter(task=>task.source_id===target.id);
+            const pending=targetTasks.filter(task=>task.status==='pending');
+            const completed=targetTasks.filter(task=>task.status==='completed');
+            const skipped=targetTasks.filter(task=>task.status==='skipped');
+            const cancelled=targetTasks.filter(task=>task.status==='cancelled');
+            return <article className="portal-card exam-plan-card" key={target.id}>
+              <header className="exam-plan-card-heading">
+                <div><span className="auth-kicker">{trackLabels[target.target_track]??target.target_track}</span>
+                  <h3>{courseNames.get(target.course_id)??'Course'} <span aria-hidden="true">·</span> <time dateTime={target.exam_date}>{target.exam_date}</time></h3>
+                  <p className="muted">{target.daily_minutes} minutes/day <span aria-hidden="true">·</span> Target {target.target_score}%</p></div>
+                <div className="exam-plan-card-actions"><span className="exam-plan-status" data-status={target.status}>{target.status.replaceAll('_',' ')}</span>
+                  {target.status==='active'&&<form action={cancelExamWarRoomTarget}><input type="hidden" name="target_id" value={target.id}/><button type="submit" className="quiet-button">Cancel plan</button></form>}
+                </div>
+              </header>
+              <div className="exam-plan-summary" aria-label="Revision task summary">
+                <div><strong>{targetTasks.length}</strong><span>Planned</span></div>
+                <div><strong>{pending.length}</strong><span>Pending</span></div>
+                <div><strong>{completed.length}</strong><span>Completed</span></div>
+                <div><strong>{skipped.length}</strong><span>Skipped</span></div>
+                <div><strong>{cancelled.length}</strong><span>Cancelled</span></div>
+              </div>
+              {targetTasks.length===0?<p className="exam-plan-empty muted">No concepts are mapped to this exam track yet. Your teacher can tag published concepts in the knowledge graph.</p>:
+                <><ol className="exam-plan-task-list" aria-label="Scheduled revision tasks">{targetTasks.slice(0,30).map(task=><li key={task.id}>
+                  <div><b>{task.title}</b><small><time dateTime={task.scheduled_for}>{new Date(task.scheduled_for).toLocaleString('en-GB',{timeZone:'Asia/Dhaka'})}</time> <span aria-hidden="true">·</span> Priority {task.priority}/5</small></div>
+                  <span className="exam-task-status" data-status={task.status}>{task.status.replaceAll('_',' ')}</span>
+                </li>)}</ol>{targetTasks.length>30&&<p className="exam-plan-list-note">Showing the first 30 of {targetTasks.length} scheduled tasks.</p>}</>}
+            </article>;
+          })}
+          {!targets?.length&&<article className="portal-card exam-plan-empty-state"><span className="auth-kicker">NO PLANS YET</span><h3>Your preparation starts with a target</h3><p className="muted">Create a plan above when you are ready. Your saved plans and revision tasks will appear here.</p></article>}
+        </div>
+      </section>
     </section>
   </PortalLayout>;
 }
