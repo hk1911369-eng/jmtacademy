@@ -60,3 +60,46 @@ Starting commit: `1977c2ac6841e9f67dc9de88384c9db55dbb1eb5`
 Task capsule: `.jmt/task-capsule.json`  
 Allowed paths: `.jmt/task-capsule.json`, `docs/CURRENT_WORK_STATE.md`.  
 This is a docs-only post-merge handoff refresh. After PR #113 merges, its capsule is historical; create a new task capsule on a fresh branch for the Student Today stack reconciliation.
+
+
+---
+
+## Live continuation refresh — 20 December 2026 (Asia/Dhaka)
+
+This section supersedes the older operational statuses above where they conflict with the live GitHub and QA-environment reads below. Historical entries are retained for audit.
+
+### Repository and Student Today stack
+
+- Live `main`: `22955a5e1e21336780f7b6ef0472a490e853eec9`.
+- Active QA documentation branch: `qa/student-today-synthetic-fixtures-2026-12-20`, head `10c5d699ec789e8fcd2cf10ad3d9a95c49dd514e`; 2 commits ahead / 0 behind main. The branch-specific capsule matches the branch and starts at the current main SHA.
+- PR #66: open/draft/unmerged; `feat/student-today-next-action`; head `3bc7ef51de14862e181bbe99b2322303de811406`, base main `22955a5e1e21336780f7b6ef0472a490e853eec9`; 17 ahead / 0 behind.
+- PR #67: open/draft/unmerged; `feat/student-resume-progress`; head `09b211aa66bd536fbf0f2d83634451c83653813f`, base #66 head `3bc7ef51de14862e181bbe99b2322303de811406`; 54 ahead / 0 behind.
+- PR #68: open/draft/unmerged; `feat/student-academic-calendar`; head `d206728638876d5e5b3526397c1e5c8a945bd223`, base #67 head `09b211aa66bd536fbf0f2d83634451c83653813f`; 39 ahead / 0 behind.
+- Exact-head CI, Quality and LMS Quality workflows all completed successfully on each of those three heads. Run IDs:
+  - #66: CI `50519464810`, Quality `50519464785`, LMS Quality `50519464789`.
+  - #67: CI `50519998388`, Quality `50519998398`, LMS Quality `50519998414`.
+  - #68: CI `50520273716`, Quality `50520273718`, LMS Quality `50520273770`.
+- The LMS Quality jobs explicitly passed EIRS continuity preflight, evidence-ledger validation, live GitHub evidence verification, ESLint, guardrail tests, TypeScript, production build and production dependency audit. CI regression-test steps and Quality workflow steps also passed. Reviews, inline review threads and issue comments were empty for #66–#68.
+- **Correction to the older handoff:** PR #66 is already based on the current main SHA and is not behind main. The previous 16-ahead/7-behind warning is stale. The #66 → #67 → #68 dependency chain is intact; no restack is currently required. Keep all three draft and unmerged pending owner review/approval.
+
+### Isolated QA environment — read-only refresh
+
+- Render QA service `jmtacademy-qa-20261116` (`srv-dbt15jt6e07s73b50l50`) is not suspended, uses the free plan, has auto-deploy off and PR previews off, and points at branch `feat/student-academic-calendar`. Public IP allow-list remains `0.0.0.0/0`; do not change it as part of this task.
+- Deployment `dep-dcjds1ks728c7381firg` is live on PR #68 SHA `d206728638876d5e5b3526397c1e5c8a945bd223`. No deployment action was performed in this refresh.
+- Supabase project `cullxqklmbdiosibgois` identifies as **JMT Test**, region `ap-south-1`, status `ACTIVE_HEALTHY`.
+- Read-only Test database snapshot for course `d1000000-0000-4000-8000-000000000001` and synthetic student `ed43acfe-12ff-477a-8364-41b3cad18b57`: one active enrollment, `admission_fee_paid=true`, `paid_through=2026-11-30`; 0 chapters, 0 lessons, 0 assignments, 0 quizzes, 0 written exams, 0 revision tasks and 0 playback-progress rows.
+- No database writes were made. The prior rejected fixture insert remains atomic and no rows were created. Do not bypass `public.enforce_teacher_curriculum_draft_integrity()`, fabricate JWT claims, disable triggers or use a service-role shortcut.
+- The existing isolated admin browser profile has no confirmed saved sign-in for the QA host. An owner-controlled sign-in setup page was issued in this chat; **waiting for the owner to sign in to the QA app and save the browser session**. No password or token should be sent in chat.
+
+### Exact next action
+
+1. Owner completes the sign-in setup page supplied in this chat for `jmtacademy-qa-20261116.onrender.com` and returns after saving the authenticated synthetic admin session.
+2. Use only supported authenticated admin UI flows to create the uniquely tagged synthetic curriculum and assessment fixtures permitted by the QA capsule. If the account lacks the required role or the UI does not support a fixture, stop and preserve the failure; do not bypass authorization.
+3. Only after fixture creation is authorized and read back, use the permitted Test-only admin workflow to temporarily set the one synthetic enrollment's `paid_through` to `2026-12-31`; then perform student playback/calendar QA and fully roll back every fixture and the enrollment date.
+4. Verify cleanup, restore `paid_through=2026-11-30`, and record exact browser/database evidence. No Production, payment, schema, RLS, migration, secret, environment or application-code changes.
+
+### Other open PR note
+
+- PR #114 remains open/draft and its exact-head CI, Quality and LMS Quality workflows passed on `4ebc0ab881f504f3e722c3ed59a6f537ea597f9f`.
+- PR #115 remains open/draft on `fa0239343041e36c384784a7e3e5f1577bc8f03e`. CI passed, but LMS Quality run `50535232275` failed at **EIRS continuity preflight**; all later steps were skipped. This is not a product-code failure and is not part of the Student Today QA task. Investigate/fix the branch-specific capsule/preflight mismatch before claiming PR #115 checks are green.
+- No PR was merged or closed during this refresh. No Production, payment, secret, environment or deployment changes were made.
