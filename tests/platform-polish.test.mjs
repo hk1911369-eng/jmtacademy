@@ -137,3 +137,20 @@ test('exam preparation separates the plan builder from accessible revision histo
   assert.ok(styles.includes('.exam-plan-task-list'));
   assert.ok(styles.includes('@media (max-width:560px)'));
 });
+
+
+test('verified payment receipt presents an accessible responsive record without changing access rules', async () => {
+  const page = await read('app/student/receipt/[id]/page.tsx');
+  const styles = await read('app/design-system.css');
+  assert.ok(page.includes("if(!user)redirect('/login')"));
+  assert.ok(page.includes("payment.status!=='approved'"));
+  assert.ok(page.includes("actor?.role!=='admin'"));
+  assert.ok(page.includes('aria-labelledby="receipt-title"'));
+  assert.ok(page.includes('aria-labelledby="receipt-details-title"'));
+  assert.ok(page.includes('<dt>Transaction ID</dt>'));
+  assert.ok(page.includes('PrintButton'));
+  assert.ok(page.includes('receipt-note'));
+  assert.ok(styles.includes('.receipt-grid'));
+  assert.ok(styles.includes('@media (max-width:620px)'));
+  assert.ok(styles.includes('@media print'));
+});
