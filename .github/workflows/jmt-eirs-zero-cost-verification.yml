@@ -33,7 +33,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "8f191b1a01216e95080415d497c83e95674467d5"
           test "$(git branch --show-current)" = "feat/jmt-eirs-evidence-ledger"
           origin="$(git remote get-url origin)"
-          origin="\${origin%.git}"
+          origin="${origin%.git}"
           test "$origin" = "https://github.com/hk1911369-eng/jmtacademy"
           test -z "$(git status --porcelain)"
           git merge-base --is-ancestor da34ecc404e25a0462570682e95838cbfa4446b7 HEAD
@@ -66,7 +66,7 @@ jobs:
       - name: PR 108 live GitHub evidence verifier — expect expiry-only rejection
         working-directory: eirs108
         env:
-          GH_TOKEN: \${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set +e
@@ -98,7 +98,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "a1010252a64fe373771850957741f4adf8c05798"
           test "$(git branch --show-current)" = "feat/jmt-eirs-continuity-mvp"
           origin="$(git remote get-url origin)"
-          origin="\${origin%.git}"
+          origin="${origin%.git}"
           test "$origin" = "https://github.com/hk1911369-eng/jmtacademy"
           test -z "$(git status --porcelain)"
           git merge-base --is-ancestor da34ecc404e25a0462570682e95838cbfa4446b7 HEAD
