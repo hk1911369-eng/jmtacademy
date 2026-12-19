@@ -7,7 +7,8 @@ const read = path => readFile(new URL('../' + path, import.meta.url), 'utf8');
 test('public pages have route-specific canonical URLs and caching', async () => {
   const layout = await read('app/layout.tsx');
   assert.ok(layout.includes("from 'next/font/google'"));
-  assert.ok(layout.includes('Inter('));
+  assert.ok(layout.includes('DM_Sans('));
+  assert.ok(layout.includes('Playfair_Display('));
   assert.ok(layout.includes('Noto_Sans_Bengali('));
   assert.equal(layout.includes("alternates: { canonical: '/' }"), false);
   for (const [path,canonical] of [
@@ -51,11 +52,16 @@ test('home hero has original SVG artwork and accessible motion defaults', async 
   const home = await read('app/page.tsx');
   const art = await read('components/jmt-hero-graphic.tsx');
   const css = await read('app/globals.css');
+  const design = await read('app/design-system.css');
   assert.ok(home.includes('JmtHeroGraphic'));
   assert.ok(art.includes('<svg'));
-  assert.ok(art.includes('benzene molecule'));
+  assert.ok(art.includes('connected academic disciplines'));
+  for (const subject of ['SCIENCE','LANGUAGE','MATHS','HUMANITIES']) assert.ok(art.includes(subject), subject);
   assert.ok(css.includes(':focus-visible'));
   assert.ok(css.includes('prefers-reduced-motion'));
+  assert.ok(design.includes('--jade: #147a68'));
+  assert.ok(design.includes('--copper: #98612d'));
+  assert.ok(design.includes('font-family: var(--font-display)'));
 });
 
 test('duplicate profile action and unused payment adapter are removed', async () => {
