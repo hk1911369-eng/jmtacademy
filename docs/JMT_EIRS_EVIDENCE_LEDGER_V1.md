@@ -1409,3 +1409,27 @@ These are GitHub Actions results. They do not prove the dedicated local CLI comm
 - Dedicated local commands remain unexecuted. On #108: `npm test`, `npm run lint`, `npm run typecheck`, `npm run eirs:evidence:validate`, CLI integration tests and `npm run eirs:evidence:verify-github`. On #107: `npm test`, `npm run eirs:preflight` and real-Git integration tests.
 - Next: first observe PR #108 Quality run `50490835280` to completion and inspect every job step. Then, when an already-authorised trusted full-history checkout with GitHub connectivity is available, verify canonical origin, branch, exact SHA and ancestry; execute the #108 capsule sequence; settle the evidence archival/active-record contract with tests; and execute the #107 capsule sequence. Preserve raw outputs and checkout metadata.
 - Keep both PRs open/draft/unmerged. EIRS remains developer tooling, not a security boundary, mandatory CI gate, signed attestation or complete recovery guarantee. No claim of 100% completion is warranted until local verification and ledger-policy acceptance gates are genuinely complete.
+
+## Resume verification — 19 December 2026, subsequent live check (Asia/Dhaka)
+
+### Resume protocol and governing documents
+- Attempted `main:docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` first; GitHub Contents API returned 404. It remains unavailable and has not been reconstructed.
+- Read `main:docs/CURRENT_WORK_STATE.md` (blob `6d64ccfc70e910bdaa806e148595bfb2237b185`), which still identifies Student Today authenticated QA as the repository-wide active product task. Re-read North Star blob `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001` and benchmark standard blob `525c4df279e770b830a66aa46975790d16d0462e` from `docs/jmt-academy-project-north-star`. EIRS remains a separate owner-requested developer-tooling stream.
+- Re-read the #108 task capsule (blob `d0b1880bc0f60583f7bc8e48959f67c94c5cb5b8`): task `EIRS-EVIDENCE-001`; eight allowed paths; no application, database, secrets or production scope.
+
+### Live PRs and exact-head workflows
+- PR #107 remains open/draft/unmerged/mergeable at `a1010252a64fe373771850957741f4adf8c05798`; base `da34ecc404e25a0462570682e95838cbfa4446b7`. Its live five-file list matches its capsule.
+- PR #108 remains open/draft/unmerged/mergeable at `493180c69cabf63cc8a691652f3ca26e78c52b88`; same base. Its live eight-file list matches its capsule exactly.
+- PR #108 prior Quality run `50490835280`, job `155792901343`, has now completed successfully. Every returned step succeeded: setup, checkout, Node setup, install, guardrail tests, ESLint, TypeScript, production build, production dependency audit and post-job cleanup.
+- On current exact head `493180c69cabf63cc8a691652f3ca26e78c52b88`:
+  - CI run `50491045831`, job `155793545754`: completed/success; TypeScript, regression tests and ESLint all succeeded.
+  - LMS quality run `50491045841`, job `155793546101`: completed/success; ESLint, guardrail tests, TypeScript, production build and production dependency audit all succeeded.
+  - Quality checks run `50491045843`, job `155793545855`: still in progress at the latest read. Setup, checkout, install, guardrail tests, ESLint, TypeScript and production build succeeded; production dependency audit was in progress. Do not report this third workflow as green until its final conclusion is read.
+- These are hosted GitHub Actions results only. They do not substitute for the dedicated local CLI commands or a trusted full-history checkout.
+
+### Execution blocker and next action
+- Retried `git ls-remote https://github.com/hk1911369-eng/jmtacademy.git HEAD` in the active container. It failed with exit 128: `Could not resolve host: github.com`. No trusted checkout was obtained. Do not bypass DNS or provision external compute without explicit owner approval.
+- Dedicated local commands remain unexecuted: #108 `npm test`, `npm run lint`, `npm run typecheck`, `npm run eirs:evidence:validate`, validate/verify CLI integration tests and `npm run eirs:evidence:verify-github`; #107 `npm test`, `npm run eirs:preflight` and real-Git integration tests.
+- The nine historical CI ledger records remain expired (15 December 2026). Preserve original timestamps and expiry. The verifier's all-record behavior and intended archive/active-record policy remain unresolved; do not filter stale records or add fresh records as a workaround.
+- Next: recheck run `50491045843` to completion and inspect all steps. When an already-authorised trusted full-history checkout is available, verify canonical origin, branch, exact SHA and ancestry; run the #108 capsule sequence; settle archival/active-record semantics with regression tests; then run the #107 capsule sequence.
+- Keep #107 and #108 open/draft/unmerged. No merge, deployment, application, Supabase, database/migration, Auth/RLS/Storage, Render, payment, secret, Production or student-data changes. EIRS is developer tooling, not a security boundary, mandatory CI gate, signed attestation or complete recovery guarantee.
