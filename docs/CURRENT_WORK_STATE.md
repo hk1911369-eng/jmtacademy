@@ -1,6 +1,6 @@
 # JMT Academy — CURRENT WORK STATE
 
-**Last refreshed:** 20 December 2026 (Asia/Dhaka; cloud GitHub execution path established; first design-system implementation committed)  
+**Last refreshed:** 20 December 2026 (Asia/Dhaka; public identity and workspace refinement implemented)  
 **Canonical repository:** https://github.com/hk1911369-eng/jmtacademy  
 **Active redesign branch:** `design/jmt-premium-institution-redesign`  
 **Starting main SHA:** `22955a5e1e21336780f7b6ef0472a490e853eec9`  
@@ -20,19 +20,19 @@
 
 ## Current implementation and verification
 
-- Branch head: `7ef5c9fe922cc9c7f8a069ad67bbfa075dad2915` (six commits ahead of main; zero commits behind at last comparison).
+- Branch head: `6888378e4b512d9aff12ac906de28e6ee5c95e9b` (13 commits ahead of main; zero commits behind at last comparison).
 - Initial foundation commit `bd2dd14d160072992aaf9524ccd026f7a375353d` passed GitHub Actions CI, Quality checks and LMS quality checks. The LMS quality job explicitly passed EIRS continuity preflight, evidence-ledger validation and live GitHub evidence verification.
 - First application design-system pass is implemented on the branch: `app/design-system.css` adds the Modern Global Institution tokens and cross-product styling; `app/layout.tsx` loads DM Sans, Playfair Display and Noto Sans Bengali; homepage messaging now reflects JMT's multi-subject academic identity; the hero illustration is subject-neutral; the workspace brand icon is no longer chemistry-specific.
 - All changed files were fetched back from GitHub and their contents verified after writing.
-- Current-head CI runs are pending/queued: LMS quality `50539087267`, Quality checks `50539087289`, CI `50539087291`, on `7ef5c9fe922cc9c7f8a069ad67bbfa075dad2915`. Do not report these as passed until completed.
+- Latest completed exact-head checks on `0154d702e03953f2a60c1ec1710ae246db4fcec7`: CI, LMS quality checks and Quality checks all passed. LMS quality included EIRS continuity preflight, evidence-ledger validation and live GitHub evidence verification. The latest workspace refinement commit `6888378e4b512d9aff12ac906de28e6ee5c95e9b` has been pushed; its exact-head CI run has not yet appeared in the Actions API.
 
 ## Blockers and limits
 
-No PC is available, but this is not a blocker for repository edits or hosted CI. Full local browser/device QA is still unavailable in the current session. No production deployment or preview environment has been started.
+No PC is available, but this is not a blocker for repository edits or hosted CI. Full local browser/device QA is still unavailable in the current session. No production deployment or preview environment has been started. Browser visual verification remains blocked; do not equate hosted build success with visual acceptance.
 
 ## Next single action
 
-Read the exact-head GitHub Actions results for `7ef5c9fe922cc9c7f8a069ad67bbfa075dad2915`; repair any failures, then continue the public-route redesign on the same isolated branch. Keep visual/browser/device checks explicitly blocked until a safe preview and browser session are available.
+Read exact-head GitHub Actions results for `6888378e4b512d9aff12ac906de28e6ee5c95e9b`; repair any failures. Continue with route-specific public page refinements, then student, teacher and admin route audits on this branch. Keep visual/browser/device checks explicitly blocked until a safe preview and browser session are available.
 
 ## Status
 
@@ -40,8 +40,8 @@ Read the exact-head GitHub Actions results for `7ef5c9fe922cc9c7f8a069ad67bbfa07
 - Three concepts: created; further screenshot QA blocked by Figma Starter MCP limit.
 - Direction selection: complete (C).
 - Design specification and task capsule: prepared on isolated branch.
-- Design-system implementation: not started.
-- Public/student/teacher/admin implementation: not started.
-- Functional tests, build, responsive and bilingual browser QA: blocked; not run.
+- Design-system implementation: implemented (tokens, font system, public identity, workspace and responsive refinements); visual QA pending.
+- Public/student/teacher/admin implementation: partial shared styling implemented; route-by-route implementation and functional QA not complete.
+- Hosted CI/EIRS: passed on `0154d702e03953f2a60c1ec1710ae246db4fcec7`; newer commit CI pending. Responsive and bilingual browser QA: blocked; not run.
 - Production/database/payment/security configuration: untouched.
 - PR merge/deployment: none.
