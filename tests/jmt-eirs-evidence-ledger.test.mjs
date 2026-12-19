@@ -235,36 +235,44 @@ test('CLI rejects unknown options instead of silently ignoring typos', () => {
 });
 
 
-test('validates and verifies the real exact-head PR #107 CI records in the project ledger', async () => {
+test('validates and verifies the fresh exact-head PR #107 unit-test records in the project ledger', async () => {
   const ledgerPath = new URL('../.jmt/evidence-ledger.json', import.meta.url);
   const ledger = JSON.parse(await readFile(ledgerPath, 'utf8'));
   assert.deepEqual(validateLedger(ledger), []);
+  const record = ledger.records.find((item) =>
+    item.claim_id === 'PR107-UNIT-TESTS-REFRESH' && item.record_status === 'active'
+  );
+  assert.ok(record);
   const result = verifyClaim({
     ledger,
-    claimId: 'PR107-CI-BASELINE',
-    claimType: 'build',
+    claimId: 'PR107-UNIT-TESTS-REFRESH',
+    claimType: 'unit-tests',
     repository: 'hk1911369-eng/jmtacademy',
-    commitSha: 'a1010252a64fe373771850957741f4adf8c05798',
-    branch: 'feat/jmt-eirs-continuity-mvp',
-    now: '2026-12-09T18:20:00.000Z',
+    commitSha: record.commit_sha,
+    branch: record.branch,
+    now: '2026-12-19T14:00:00.000Z',
   });
   assert.equal(result.ok, true, result.errors.join('; '));
   assert.equal(result.evidence.length, 3);
 });
 
 
-test('validates and verifies the real exact-head PR #108 CI records in the project ledger', async () => {
+test('validates and verifies the fresh exact-head PR #108 unit-test records in the project ledger', async () => {
   const ledgerPath = new URL('../.jmt/evidence-ledger.json', import.meta.url);
   const ledger = JSON.parse(await readFile(ledgerPath, 'utf8'));
   assert.deepEqual(validateLedger(ledger), []);
+  const record = ledger.records.find((item) =>
+    item.claim_id === 'PR108-UNIT-TESTS-ARCHIVE-POLICY' && item.record_status === 'active'
+  );
+  assert.ok(record);
   const result = verifyClaim({
     ledger,
-    claimId: 'PR108-CI-BASELINE',
-    claimType: 'build',
+    claimId: 'PR108-UNIT-TESTS-ARCHIVE-POLICY',
+    claimType: 'unit-tests',
     repository: 'hk1911369-eng/jmtacademy',
-    commitSha: 'cb81afa008d2491af763c317f318ced5c5da8b70',
-    branch: 'feat/jmt-eirs-evidence-ledger',
-    now: '2026-12-09T18:32:00.000Z',
+    commitSha: record.commit_sha,
+    branch: record.branch,
+    now: '2026-12-19T14:00:00.000Z',
   });
   assert.equal(result.ok, true, result.errors.join('; '));
   assert.equal(result.evidence.length, 3);
