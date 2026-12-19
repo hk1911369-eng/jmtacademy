@@ -2,7 +2,7 @@
 
 > Replaceable operational checkpoint. Durable product requirements remain in the North Star and permanent benchmark standard. Refresh GitHub, Supabase and deployment evidence before every resume.
 
-**Last updated:** 19 December 2026 (Asia/Dhaka; EIRS test logs and all nine live GitHub evidence identities independently verified)
+**Last updated:** 19 December 2026 (Asia/Dhaka; EIRS exact-head tests, live API readback and user-triggered free runner prepared)
 **Canonical repository:** https://github.com/hk1911369-eng/jmtacademy  
 **Handoff branch:** `docs/jmt-academy-project-north-star`
 
@@ -51,11 +51,12 @@
 
 ## 4. The single next action
 
-**Obtain a trusted, zero-cost execution trigger for the exact PR heads, then run the dedicated CLI gates.**
+**Trigger the prepared zero-cost workflow with one user-originated commit to the temporary marker file, then inspect its run and close/reset the temporary branch.**
 
 - The canonical repository is public. GitHub documents standard GitHub-hosted runners in public repositories as free; use only standard `ubuntu-latest`, never larger runners or paid sandboxes.
-- A temporary workflow was prepared on `ci/jmt-eirs-zero-cost-verification-20261219` to check out both feature branches at their exact SHAs, run the capsule commands, and treat the nine-record expiry-only verifier rejection as an expected fail-closed outcome. The connected GitHub integration's push and PR writes did not trigger Actions. Temporary PR #111 was closed unmerged and the branch reset to `main`; no harness file remains. Do not repeat the same ineffective connector-trigger attempt.
+- The earlier connector-triggered harness/PR #111 was closed unmerged and reset. A new trigger-ready, no-PR branch `ci/jmt-eirs-zero-cost-verify-20261219` now contains `.github/workflows/jmt-eirs-zero-cost-verify.yml` plus `.jmt/trigger-zero-cost-eirs.txt`. It checks out both feature branches at their exact SHAs, runs the capsule commands, and expects only the nine known expiry rejections. Its workflow is intentionally waiting for one user-originated edit/commit to the marker file; connector-authored writes did not create Actions runs. Do not merge this temporary branch.
 - A fresh `git ls-remote https://github.com/hk1911369-eng/jmtacademy.git HEAD` attempt failed with exit 128 because this runtime cannot resolve `github.com`. No trusted local checkout exists here.
+- The prepared marker edit URL is `https://github.com/hk1911369-eng/jmtacademy/edit/ci/jmt-eirs-zero-cost-verify-20261219/.jmt/trigger-zero-cost-eirs.txt`. Change `ready` to `run` and commit directly to the temporary branch; the `push` event then triggers standard `ubuntu-latest` verification. No PR, token sharing, payment or merge is required.
 
 When a genuine user-originated GitHub Actions trigger or already-authorised trusted checkout is available:
 1. On PR #108 exact head `8f191b1a01216e95080415d497c83e95674467d5`, verify origin, branch, clean worktree and full history; run `npm test`, `npm run lint`, `npm run typecheck`, `npm run eirs:evidence:validate`, the CLI integration tests and `npm run eirs:evidence:verify-github`. Pass any existing read-only token only through `GITHUB_TOKEN` or `GH_TOKEN`, never chat or source.
@@ -5165,3 +5166,12 @@ Obtain an already-authorised trusted full-history checkout of PR #108 at exact S
 - PR #108: run the standalone `npm run eirs:evidence:validate` alias (its underlying validate CLI is executed within `npm test`); run the live `npm run eirs:evidence:verify-github` CLI. Expect nine expiry rejections and no other mismatch if the runtime sees the same GitHub state.
 - Fresh ledger evidence for PR #107 still requires a new successful workflow run on its exact head. The current PR #108 exact-head green workflows are not yet ledger entries. Do not rewrite old expiry dates or use PR #108 evidence to claim PR #107 checks.
 - A genuine user-originated workflow trigger or trusted checkout remains unavailable from this session. No paid/metered runner or sandbox was used. Keep both PRs draft and unmerged.
+
+
+## 2026-12-19 JMT-EIRS checkpoint 11 — final zero-cost runner trigger prepared
+
+- Created temporary branch `ci/jmt-eirs-zero-cost-verify-20261219` from current main `b44d26ebaaeff7dbafb3ddae8926d4640662dd19`. It contains workflow `.github/workflows/jmt-eirs-zero-cost-verify.yml` (blob `046ac74a83a2a3d1b0aa53bc288c45ebefdbdf3a`) and marker `.jmt/trigger-zero-cost-eirs.txt`. Branch head after setup is `92d27630c1da516dca5b2e99a91a3f7bde2fca05`.
+- Workflow uses standard `ubuntu-latest`, read-only GitHub token permissions and Node 22. It checks out PR #108 at exact SHA `8f191b1a01216e95080415d497c83e95674467d5` and runs `npm ci`, `npm test`, lint, typecheck, `npm run eirs:evidence:validate`, and live `npm run eirs:evidence:verify-github`; it asserts the live verifier exits 1 with exactly nine expiry errors and nine BLOCKED lines. It then checks out PR #107 at exact SHA `a1010252a64fe373771850957741f4adf8c05798` and runs `npm ci`, `npm test`, lint, typecheck and `npm run eirs:preflight`.
+- The workflow was read back from GitHub and its exact-head pins and all six required commands were confirmed. It is push-triggered only on the temporary branch. The connected GitHub writes did not trigger Actions previously; a user-originated edit/commit to the marker file will create the push event.
+- Exact edit URL: https://github.com/hk1911369-eng/jmtacademy/edit/ci/jmt-eirs-zero-cost-verify-20261219/.jmt/trigger-zero-cost-eirs.txt. Change `ready` to `run` and commit directly to that temporary branch. Do not create or merge a PR for this branch.
+- This is the only remaining interaction needed to start the final zero-cost run. Once the run starts, inspect the workflow/job logs, update this handoff, then delete/reset the temporary branch and leave PRs #107/#108 open/draft/unmerged. No money, metered automation, paid runner or secret sharing is involved.
