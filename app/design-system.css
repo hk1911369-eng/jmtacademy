@@ -1080,3 +1080,67 @@ html[lang="bn"] .portal-content select {
 .lesson-outline-status{flex-shrink:0;color:var(--muted,#65717d);font-size:10px;font-weight:750;text-align:right}
 .lesson-outline-status.is-complete{color:var(--jade,#147a68)}
 @media(max-width:700px){.lesson-outline{padding:16px}.lesson-outline ol{grid-template-columns:1fr}.lesson-outline-heading h2{font-size:18px}}
+
+
+
+/* Lesson classroom — prioritise instruction, study materials and meaningful discussion. */
+.learning-list { display:grid; gap:22px; margin-top:24px; }
+.learning-lesson { min-width:0; scroll-margin-top:24px; padding:clamp(20px,3.2vw,32px); }
+.learning-lesson > .auth-kicker { display:inline-flex; margin:0 0 9px; }
+.learning-lesson > h2 { max-width:34ch; margin:0 0 10px; color:var(--navy); font-family:var(--font-display),Georgia,serif; font-size:clamp(23px,3vw,31px); font-weight:500; line-height:1.2; overflow-wrap:anywhere; }
+.learning-lesson > p { max-width:76ch; line-height:1.75; }
+.lesson-content { max-width:82ch; color:var(--ink); font-size:14px; line-height:1.9; }
+.lesson-content p { margin:0 0 12px; overflow-wrap:anywhere; }
+.lesson-video { margin:20px 0 24px; border:1px solid var(--line); background:#101d2b; }
+.jmt-video-player .video-brand { display:flex; align-items:center; gap:10px; min-height:54px; padding:10px 15px; color:#fff; }
+.jmt-video-player .video-brand > span { display:grid; width:30px; height:30px; place-items:center; border:1px solid rgba(255,255,255,.32); border-radius:8px; font-family:var(--font-display),Georgia,serif; font-size:20px; }
+.jmt-video-player .video-brand b { font-size:10px; letter-spacing:.12em; }
+.jmt-video-player .video-brand small { margin-left:auto; color:rgba(255,255,255,.65); font-size:8px; letter-spacing:.12em; }
+.jmt-video-player video { display:block; width:100%; max-height: min(68vh,620px); aspect-ratio:16/9; background:#080f17; object-fit:contain; }
+.lesson-materials { display:grid; gap:10px; margin:22px 0; padding:19px; border:1px solid var(--line); border-radius:13px; background:var(--surface-muted); }
+.lesson-materials > h3 { margin:0 0 3px; color:var(--navy); font-size:14px; font-weight:750; }
+.lesson-materials .resource-card { display:flex; align-items:center; justify-content:space-between; gap:16px; min-width:0; padding:13px 14px; border:1px solid var(--line); border-radius:10px; background:var(--surface); box-shadow:none; }
+.lesson-materials .resource-meta { display:grid; min-width:0; gap:4px; }
+.lesson-materials .resource-meta b { color:var(--ink); font-size:12px; overflow-wrap:anywhere; }
+.lesson-materials .resource-meta span,.lesson-materials .resource-meta small { color:var(--muted); font-size:10px; line-height:1.55; }
+.lesson-actions { display:flex; align-items:center; flex-wrap:wrap; gap:10px 14px; margin-top:20px; padding:16px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.lesson-actions > span { margin-right:auto; font-size:11px; }
+.lesson-actions form { margin:0; }
+.lesson-actions button,.lesson-materials button,.lesson-materials a { min-height:42px; }
+.lesson-discussion { margin-top:26px; padding:22px; border:1px solid var(--line); border-radius:14px; background:var(--surface-muted); }
+.lesson-discussion > h3 { margin:0 0 6px; color:var(--navy); font-family:var(--font-display),Georgia,serif; font-size:21px; font-weight:500; }
+.lesson-discussion > p { max-width:72ch; margin:0 0 13px; font-size:12px; line-height:1.7; }
+.lesson-discussion .discussion-post { padding:17px 0; border-top:1px solid var(--line); border-bottom:0; }
+.lesson-discussion .discussion-author { display:flex; align-items:center; flex-wrap:wrap; gap:8px 11px; }
+.lesson-discussion .discussion-author > b,.lesson-discussion .discussion-reply > b { color:var(--navy); font-size:12px; }
+.lesson-discussion .discussion-author > small { color:var(--muted); font-size:10px; }
+.lesson-discussion .discussion-author form { margin-left:auto; }
+.lesson-discussion .discussion-post > p { margin:10px 0; color:var(--ink); font-size:13px; line-height:1.75; overflow-wrap:anywhere; }
+.lesson-discussion .reaction-row { display:flex; flex-wrap:wrap; gap:7px; }
+.lesson-discussion .reaction-row form { margin:0; }
+.lesson-discussion .reaction-row button { min-height:34px; padding:6px 10px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--muted); font-size:10px; font-weight:700; cursor:pointer; }
+.lesson-discussion .reaction-row button:hover,.lesson-discussion .reaction-row button:focus-visible { border-color:var(--jade); color:var(--jade-deep); }
+.lesson-discussion .reaction-row button.reaction-active { border-color:#b9d4c5; background:var(--jade-soft); color:var(--jade-deep); }
+.lesson-discussion .discussion-reply { margin:12px 0 0 18px; padding:12px 14px; border-left:2px solid var(--jade); border-radius:0 9px 9px 0; background:var(--surface); }
+.lesson-discussion .discussion-reply p { margin:5px 0 0; font-size:12px; line-height:1.7; overflow-wrap:anywhere; }
+.lesson-discussion .reply-details { margin:12px 0 0 18px; }
+.lesson-discussion .reply-details summary { width:fit-content; color:var(--jade-deep); font-size:11px; font-weight:750; cursor:pointer; text-underline-offset:3px; }
+.lesson-discussion .discussion-form { display:grid; gap:9px; margin:14px 0 0; }
+.lesson-discussion > .discussion-form { padding-top:17px; border-top:1px solid var(--line); }
+.lesson-discussion .discussion-form textarea { width:100%; min-height:92px; resize:vertical; padding:12px 13px; border:1px solid var(--line-strong); border-radius:10px; background:var(--surface); color:var(--ink); font:inherit; font-size:12px; line-height:1.65; }
+.lesson-discussion .discussion-form textarea:focus-visible { outline:3px solid var(--focus-ring); outline-offset:2px; }
+.lesson-discussion .discussion-form button { justify-self:start; min-height:42px; }
+@media (max-width: 680px) {
+  .learning-list { gap:15px; margin-top:18px; }
+  .learning-lesson { padding:18px 15px; }
+  .jmt-video-player .video-brand { min-height:46px; padding:8px 10px; }
+  .jmt-video-player .video-brand small { font-size:7px; }
+  .lesson-materials { padding:13px; }
+  .lesson-materials .resource-card { align-items:flex-start; flex-direction:column; }
+  .lesson-discussion { padding:16px 13px; }
+  .lesson-discussion .discussion-author form { margin-left:0; }
+  .lesson-discussion .discussion-reply,.lesson-discussion .reply-details { margin-left:8px; }
+  .lesson-discussion .discussion-form button { width:100%; }
+  .lesson-actions { align-items:stretch; }
+  .lesson-actions > span { width:100%; margin:0; }
+}
