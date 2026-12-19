@@ -3,7 +3,7 @@
 **Last refreshed:** 19 December 2026 (Asia/Dhaka)  
 **Canonical repository:** https://github.com/hk1911369-eng/jmtacademy  
 **Verified main commit:** `0bbcae824f8b35f10d08045af220fd5cb4a8f6e3`  
-**Handoff branch:** `docs/eirs-academy-resume-recovery` (this PR must merge before this handoff becomes canonical on main)
+**Handoff delivery:** PR #112 carries this handoff update into `main`. This file remains authoritative after merge; refresh its operational facts on every resume.
 
 ## 0. Resume protocol
 1. Read `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md`, this file and `docs/JMT_ACADEMY_MASTER_EXECUTION_PROMPT.md`.
@@ -25,7 +25,7 @@ JMT Academy is a Bangladesh-focused, multi-subject Learning Operating System. Pr
 - Existing commands: `npm run eirs:preflight`, `npm run eirs:evidence:validate`, `npm run eirs:evidence:verify`, `npm run eirs:evidence:verify-github`.
 - Post-merge continuity gap addressed in this branch: when GitHub workflow/check-run metadata omits `pull_requests`, verify the exact commit's PR association through GitHub's commit-to-pulls endpoint. Populated mismatched associations remain failures; missing or mismatched fallback data fails closed.
 - The canonical resume prompt was absent from main. This branch restores it and adds a separate Academy master execution prompt.
-- EIRS is not closed until this branch's exact-head CI and EIRS commands pass, main is refreshed after merge, and the handoff is read back from main.
+- Closure gate: if PR #112 is still open, finish its exact-head checks and review. If merged, confirm its merge commit is on `main`, post-merge workflows pass, and the prompt/handoff files are readable from `main` before calling this recovery closed.
 
 ## 3. Main Academy checkpoint — Student Today
 Live GitHub PR metadata refreshed 19 December 2026:
@@ -36,9 +36,10 @@ Live GitHub PR metadata refreshed 19 December 2026:
 - Historical product handoff identifies owner-controlled authenticated QA as the blocker. Its deployment/session details are historical, not proof of a currently available QA environment. Re-discover a safe isolated QA environment and ask the owner to take over authentication directly; never request credentials in chat.
 
 ## 4. Single next action
-**Finish this EIRS recovery PR first:** review commit-association fallback and tests, run the complete EIRS command set and full quality checks in GitHub Actions on this exact PR head, inspect logs and confirm no prohibited files changed. If checks pass, integrate only this isolated EIRS recovery PR under the existing owner-approval rules, then refresh this handoff on main.
-
-**Immediately after EIRS recovery:** return to the live Student Today stack. Re-check #66–#68 and the isolated QA environment. The next product task remains owner-controlled authenticated QA of the Student Today journey, then continue in dependency order. Do not begin unrelated feature work.
+At every resume, inspect [PR #112](https://github.com/hk1911369-eng/jmtacademy/pull/112) live.
+- If it is open: review its exact diff, head SHA, dependency state and checks. Finish any failed or pending gates; merge only after all required checks pass and the existing owner-approval rule is satisfied.
+- If it is merged: verify the merge commit is on `main`, verify post-merge workflows, fetch the two prompt files and this handoff from `main`, and then treat EIRS recovery as closed.
+- After closure, return to Student Today. Re-check #66–#68 and the isolated QA environment. The next product task remains owner-controlled authenticated QA of the Student Today journey, then continue in dependency order. Do not begin unrelated feature work.
 
 ## 5. Safety and scope
 - No Production database, application runtime, payments, secrets, environment variables or deployment changes in the EIRS recovery task.
@@ -52,4 +53,4 @@ Branch: `docs/eirs-academy-resume-recovery`
 Starting commit: `0bbcae824f8b35f10d08045af220fd5cb4a8f6e3`  
 Task capsule: `.jmt/task-capsule.json`  
 Allowed paths: task capsule, current handoff, historical handoff archive, two prompt documents, GitHub evidence verifier and its regression tests, plus the existing LMS quality workflow that runs EIRS gates on pull requests. PR: https://github.com/hk1911369-eng/jmtacademy/pull/112.  
-After any path expansion, stop and update the capsule before proceeding.
+After any path expansion, stop and update the capsule before proceeding. Once PR #112 is merged, this capsule describes a completed branch task; do not run it against `main`. Create a fresh task capsule on a new branch for the next Academy task.
