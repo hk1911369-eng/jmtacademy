@@ -858,6 +858,7 @@ test('GitHub API verifier reports archived records for audit but verifies only a
     evidence_id: 'EVD-ACTIVE',
     observed_at: '2026-12-18T18:00:00.000Z',
     expires_at: '2026-12-25T18:00:00.000Z',
+    artifact_ref: 'https://github.com/hk1911369-eng/jmtacademy/actions/runs/123/job/456',
   });
   const fixture = githubApiFixture(active);
   const { fetchImpl } = githubFetchFor(active, fixture);
