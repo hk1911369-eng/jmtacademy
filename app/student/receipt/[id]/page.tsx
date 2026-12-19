@@ -22,5 +22,47 @@ export default async function PaymentReceipt({params}:{params:Promise<{id:string
  const mode=payment.delivery_mode==='live_recorded'?'Live + Recorded':payment.delivery_mode==='recorded_only'?'Recorded only':payment.delivery_mode==='offline'?'Offline':'Legacy';
  const type=payment.payment_kind==='initial'?'Admission + first month':payment.payment_kind==='monthly'?'Monthly tuition':'Previous payment';
  const date=payment.reviewed_at?new Date(payment.reviewed_at).toLocaleString('en-GB',{timeZone:'Asia/Dhaka',dateStyle:'long',timeStyle:'short'}):'—';
- return <main className="portal-shell receipt-shell"><header className="portal-header no-print"><Link className="brand" href="/student">JMT ACADEMY</Link><Link href="/student#payments">Back to payment history</Link></header><section className="receipt-card"><div className="receipt-top"><div><span className="auth-kicker">OFFICIAL PAYMENT RECEIPT</span><h1>{academy?.academy_name||'JMT Academy'}</h1><p className="muted">Online & Offline Learning</p></div><span className="status-approved">PAYMENT VERIFIED</span></div><div className="receipt-amount"><span>Amount received</span><strong>{money(Number(payment.amount_bdt))}</strong></div><div className="receipt-grid"><div><span>Receipt reference</span><b>{payment.id.slice(0,8).toUpperCase()}</b></div><div><span>Verified on</span><b>{date}</b></div><div><span>Student</span><b>{student?.full_name||'Student'}</b></div><div><span>Student ID</span><b>{student?.student_code||'—'}</b></div><div><span>Course</span><b>{course?.title||'Course'}</b></div><div><span>Learning format</span><b>{mode}</b></div><div><span>Payment type</span><b>{type}</b></div>{payment.fee_monthly_bdt!==null&&payment.fee_monthly_bdt!==undefined&&<><div><span>Monthly course fee</span><b>{money(Number(payment.fee_monthly_bdt))}</b></div><div><span>One-time admission fee</span><b>{money(Number(payment.fee_admission_bdt??0))}</b></div></>}<div><span>Billing period</span><b>{payment.billing_period||'—'}</b></div><div><span>Payment method</span><b>{String(payment.provider).toUpperCase()}</b></div><div><span>Transaction ID</span><b>{payment.transaction_id}</b></div></div><p className="receipt-note">This receipt confirms that JMT Academy has reviewed and approved the payment reference. Keep it for your records. It is not a bank or mobile-wallet transaction statement.</p>{academy?.contact_phone&&<p className="muted">Academy phone: {academy.contact_phone}</p>}{academy?.contact_email&&<p className="muted">Email: {academy.contact_email}</p>}{academy?.physical_address&&<p className="muted">Academy: {academy.physical_address}</p>}<div className="receipt-actions no-print"><PrintButton/><Link className="quiet-button" href="/student#payments">Return to dashboard</Link></div><footer>JMT Academy · Official verified payment receipt</footer></section></main>;
+ return <main className="portal-shell receipt-shell">
+  <header className="portal-header no-print">
+   <Link className="brand" href="/student">JMT ACADEMY</Link>
+   <Link href="/student#payments">Back to payment history</Link>
+  </header>
+  <article className="receipt-card" aria-labelledby="receipt-title">
+   <header className="receipt-top">
+    <div className="receipt-brand-lockup">
+     <span className="receipt-monogram" aria-hidden="true">J</span>
+     <div><span className="auth-kicker">OFFICIAL PAYMENT RECEIPT</span><h1 id="receipt-title">{academy?.academy_name||'JMT Academy'}</h1><p className="muted">Online &amp; Offline Learning</p></div>
+    </div>
+    <span className="receipt-verification"><span aria-hidden="true">✓</span> Payment verified</span>
+   </header>
+   <section className="receipt-amount" aria-label="Payment amount received">
+    <span>Amount received</span><strong>{money(Number(payment.amount_bdt))}</strong>
+    <small>Verified {date}</small>
+   </section>
+   <section className="receipt-details" aria-labelledby="receipt-details-title">
+    <div className="receipt-section-heading"><span className="auth-kicker">TRANSACTION RECORD</span><h2 id="receipt-details-title">Payment details</h2></div>
+    <dl className="receipt-grid">
+     <div><dt>Receipt reference</dt><dd>{payment.id.slice(0,8).toUpperCase()}</dd></div>
+     <div><dt>Verified on</dt><dd>{date}</dd></div>
+     <div><dt>Student</dt><dd>{student?.full_name||'Student'}</dd></div>
+     <div><dt>Student ID</dt><dd>{student?.student_code||'—'}</dd></div>
+     <div><dt>Course</dt><dd>{course?.title||'Course'}</dd></div>
+     <div><dt>Learning format</dt><dd>{mode}</dd></div>
+     <div><dt>Payment type</dt><dd>{type}</dd></div>
+     {payment.fee_monthly_bdt!==null&&payment.fee_monthly_bdt!==undefined&&<><div><dt>Monthly course fee</dt><dd>{money(Number(payment.fee_monthly_bdt))}</dd></div><div><dt>One-time admission fee</dt><dd>{money(Number(payment.fee_admission_bdt??0))}</dd></div></>}
+     <div><dt>Billing period</dt><dd>{payment.billing_period||'—'}</dd></div>
+     <div><dt>Payment method</dt><dd>{String(payment.provider).toUpperCase()}</dd></div>
+     <div className="receipt-transaction"><dt>Transaction ID</dt><dd>{payment.transaction_id}</dd></div>
+    </dl>
+   </section>
+   <aside className="receipt-note"><strong>Important note</strong><p>This receipt confirms that JMT Academy has reviewed and approved the payment reference. Keep it for your records. It is not a bank or mobile-wallet transaction statement.</p></aside>
+   {(academy?.contact_phone||academy?.contact_email||academy?.physical_address)&&<footer className="receipt-contact" aria-label="Academy contact details">
+    {academy?.contact_phone&&<p><span>Phone</span><b>{academy.contact_phone}</b></p>}
+    {academy?.contact_email&&<p><span>Email</span><b>{academy.contact_email}</b></p>}
+    {academy?.physical_address&&<p><span>Address</span><b>{academy.physical_address}</b></p>}
+   </footer>}
+   <div className="receipt-actions no-print"><PrintButton/><Link className="quiet-button" href="/student#payments">Return to dashboard</Link></div>
+   <div className="receipt-footer">JMT Academy <span aria-hidden="true">·</span> Official verified payment receipt</div>
+  </article>
+ </main>;
 }
