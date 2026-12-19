@@ -2,7 +2,7 @@
 
 > Replaceable operational checkpoint. Durable product requirements remain in the North Star and permanent benchmark standard. Refresh GitHub, Supabase and deployment evidence before every resume.
 
-**Last updated:** 19 December 2026 (Asia/Dhaka; EIRS exact-head tests, live API readback and user-triggered free runner prepared)
+**Last updated:** 19 December 2026 (Asia/Dhaka; EIRS final exact-head acceptance passed; 10 active / 19 archived evidence records)
 **Canonical repository:** https://github.com/hk1911369-eng/jmtacademy  
 **Handoff branch:** `docs/jmt-academy-project-north-star`
 
@@ -23,55 +23,44 @@
 - No Production changes, real-money activation, PR merges or releases without required approval. Do not ask the owner to repeat recorded information or log in again.
 - Never claim “100x” improvement without comparable measurements. No protected branding/code/assets or unlicensed question-bank/textbook reuse.
 
-## 2. Active task — JMT Engineering Intelligence & Reliability System (EIRS), Phase 1
+## 2. Active task — JMT Engineering Intelligence & Reliability System (EIRS), Phase 1 — technically verified
 
-**Task:** complete and independently verify the bounded EIRS developer-tooling MVP across draft PRs #107 and #108. EIRS is not an application feature, security boundary, mandatory CI gate, signed attestation or complete recovery guarantee.
+**Status:** the bounded EIRS MVP is implemented and all dedicated acceptance commands have passed on exact repository checkouts. Keep PRs #107 and #108 open/draft/unmerged pending owner review; no merge or deployment was performed.
 
-- **PR #107 — continuity preflight:** branch `feat/jmt-eirs-continuity-mvp`, exact head `a1010252a64fe373771850957741f4adf8c05798`, base `main` at `da34ecc404e25a0462570682e95838cbfa4446b7`. Five changed paths, all capsule-allowed. The implementation validates task capsules and checks canonical Git origin, branch, starting-commit ancestry and changed-file scope, including real temporary-Git-worktree tests.
-- **PR #108 — evidence ledger and claim verifier:** branch `feat/jmt-eirs-evidence-ledger`, exact head `8f191b1a01216e95080415d497c83e95674467d5`, same base SHA. Eight changed paths, all capsule-allowed. The implementation validates a versioned evidence ledger, claim policy, freshness and exact GitHub workflow/job/check-run identities.
-- Both PRs remain open, draft and unmerged. Do not merge, rebase or retarget them as part of this task.
-
-**Verified hosted evidence:** PR #107's exact-head CI, Quality and LMS Quality workflows all completed successfully. PR #108's exact-head CI run `50493330252`, Quality run `50493330438` and LMS Quality run `50493330243` all completed successfully. The current PR #108 description has been refreshed to state the exact head, checks and remaining execution limitations.
-
-**Not yet verified:** dedicated `npm run eirs:preflight`, `npm run eirs:evidence:validate`, and live `npm run eirs:evidence:verify-github` CLI invocations from a trusted full-history checkout. The hosted `npm test` logs execute the evidence-ledger `validate` and `verify` CLI subcommands through child-process integration tests, and PR #107's test suite exercises the preflight against a real Git worktree. However, the exact npm alias `npm run eirs:preflight`, the npm alias `npm run eirs:evidence:validate`, and the live GitHub API CLI command `npm run eirs:evidence:verify-github` were not separately invoked as capsule commands.
+- **PR #107 — continuity preflight:** branch `feat/jmt-eirs-continuity-mvp`, exact head `875409badceeb7e7fa3ff7d578005f2a6bd7661f`, capsule base `da34ecc404e25a0462570682e95838cbfa4446b7`. Five changed files, all capsule-allowed. CI, Quality and LMS Quality all passed; 154/154 tests in each. The final acceptance workflow ran `npm run eirs:preflight` on this exact head successfully after checking canonical origin, branch, clean worktree and base ancestry.
+- **PR #108 — evidence ledger and claim verifier:** branch `feat/jmt-eirs-evidence-ledger`, current PR head `b70254f3683ed3f91aba66addae0d97b3830e586`, tested source/test commit `74788c5ed04ddde5964f80a7663a3a206d272264`, same capsule base. Eight changed files, all capsule-allowed. The source/test commit passed CI, Quality and LMS Quality; 194/194 tests in each, plus lint, typecheck, production build and production dependency audit. The current PR head adds only ledger/capsule/documentation bookkeeping after that tested source/test commit. The final acceptance workflow checked out the current PR head and passed the complete acceptance sequence.
+- EIRS remains developer tooling, not an application feature, security boundary, mandatory CI gate, signed attestation or complete recovery guarantee.
 
 ## 3. Related PRs / dependencies — refreshed 19 December 2026
 
-- PR #107: https://github.com/hk1911369-eng/jmtacademy/pull/107 — open/draft/unmerged; exact head `a1010252a64fe373771850957741f4adf8c05798`; five changed paths, all allowed.
-  - CI run `48128511200`, job `147697997744`: success.
-  - Quality run `48128510994`, job `147698005470`: success.
-  - LMS Quality run `48128510996`, job `147698033003`: success.
-- PR #108: https://github.com/hk1911369-eng/jmtacademy/pull/108 — open/draft/unmerged; exact head `8f191b1a01216e95080415d497c83e95674467d5`; eight changed paths, all allowed.
-  - CI run `50493330252`, job `155800622028`: success.
-  - LMS Quality run `50493330243`, job `155800631432`: success.
-  - Quality run `50493330438`, job `155800656471`: success.
-- PR #111 was a temporary verification-harness experiment. It was closed unmerged; its branch was reset to the current `main` commit and the temporary workflow file is absent. No workflow run was triggered by the connected GitHub write operations.
-- `main` is currently `b44d26ebaaeff7dbafb3ddae8926d4640662dd19`; both EIRS PRs still target their recorded base `da34ecc404e25a0462570682e95838cbfa4446b7`. Do not silently rebase or retarget.
-- The default-branch `docs/CURRENT_WORK_STATE.md` is still the older 21 November Student Today handoff. This branch is the active continuation handoff. The requested `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` is absent (GitHub 404) on `main` and the inspected continuation refs; do not claim it was read or reconstruct it.
+- PR #107: https://github.com/hk1911369-eng/jmtacademy/pull/107 — open/draft/unmerged; exact head `875409badceeb7e7fa3ff7d578005f2a6bd7661f`; five allowed changed paths.
+  - CI run `50495419621`, job `155807000493`: 154/154 tests, TypeScript, ESLint — success.
+  - Quality run `50495419605`, job `155807042547`: 154/154 tests, lint, typecheck, production build and dependency audit — success.
+  - LMS Quality run `50495419600`, job `155807004906`: 154/154 tests, lint, typecheck, production build and dependency audit — success.
+  - Dedicated `npm run eirs:preflight` on this exact head passed in final acceptance run `50496962581`, job `155811672606`.
+- PR #108: https://github.com/hk1911369-eng/jmtacademy/pull/108 — open/draft/unmerged; current head `b70254f3683ed3f91aba66addae0d97b3830e586`; eight allowed changed paths.
+  - Tested source/test commit `74788c5ed04ddde5964f80a7663a3a206d272264`.
+  - CI run `50496599060`, job `155810584283`: 194/194 tests, TypeScript and ESLint — success.
+  - LMS Quality run `50496599046`, job `155810584667`: 194/194 tests, lint, typecheck, production build and dependency audit — success.
+  - Quality run `50496599047`, job `155810584431`: 194/194 tests, lint, typecheck, production build and dependency audit — success.
+- **Final exact-head acceptance:** [run `50496962581`](https://github.com/hk1911369-eng/jmtacademy/actions/runs/50496962581), job `155811672606`, completed/success. It asserted exact canonical checkouts for both PR heads; ran PR #108 regression tests, lint, typecheck, ledger validation, live GitHub evidence verification and four current claim verifications; then ran PR #107 regression tests, lint, typecheck and dedicated continuity preflight. All steps passed.
+- **Evidence ledger:** 29 records total — 10 active, 19 archived. Five active records bind PR #107 head `875409badceeb7e7fa3ff7d578005f2a6bd7661f`; five active records bind PR #108 tested code commit `74788c5ed04ddde5964f80a7663a3a206d272264`. Live GitHub verifier passed 10/10 active records and retained all 19 archived records in audit output. Four exact-commit unit-test/build claims passed.
+- Nineteen archived records: nine historical entries whose original freshness windows expired on 15 December, five superseded PR #108 entries for an earlier tested head, and five superseded entries for the next tested head. Original `observed_at` and `expires_at` values were preserved; no backdating or expiry extension.
+- Current `main` is `b44d26ebaaeff7dbafb3ddae8926d4640662dd19`; both feature branches remain one commit behind main because main added the AGPL license and README update. Their recorded capsule base remains an ancestor. Do not rebase or retarget without updating the capsule and revalidating.
+- Temporary verification branches were reset to main after successful/failed attempts; PR #111 was closed unmerged. No temporary verification workflow remains on those branch refs.
 
 ## 4. The single next action
 
-**Trigger the prepared zero-cost workflow with one user-originated commit to the temporary marker file, then inspect its run and close/reset the temporary branch.**
-
-- The canonical repository is public. GitHub documents standard GitHub-hosted runners in public repositories as free; use only standard `ubuntu-latest`, never larger runners or paid sandboxes.
-- The earlier connector-triggered harness/PR #111 was closed unmerged and reset. A new trigger-ready, no-PR branch `ci/jmt-eirs-zero-cost-verify-20261219` now contains `.github/workflows/jmt-eirs-zero-cost-verify.yml` plus `.jmt/trigger-zero-cost-eirs.txt`. It checks out both feature branches at their exact SHAs, runs the capsule commands, and expects only the nine known expiry rejections. Its workflow is intentionally waiting for one user-originated edit/commit to the marker file; connector-authored writes did not create Actions runs. Do not merge this temporary branch.
-- A fresh `git ls-remote https://github.com/hk1911369-eng/jmtacademy.git HEAD` attempt failed with exit 128 because this runtime cannot resolve `github.com`. No trusted local checkout exists here.
-- The prepared marker edit URL is `https://github.com/hk1911369-eng/jmtacademy/edit/ci/jmt-eirs-zero-cost-verify-20261219/.jmt/trigger-zero-cost-eirs.txt`. Change `ready` to `run` and commit directly to the temporary branch; the `push` event then triggers standard `ubuntu-latest` verification. No PR, token sharing, payment or merge is required.
-
-When a genuine user-originated GitHub Actions trigger or already-authorised trusted checkout is available:
-1. On PR #108 exact head `8f191b1a01216e95080415d497c83e95674467d5`, verify origin, branch, clean worktree and full history; run `npm test`, `npm run lint`, `npm run typecheck`, `npm run eirs:evidence:validate`, the CLI integration tests and `npm run eirs:evidence:verify-github`. Pass any existing read-only token only through `GITHUB_TOKEN` or `GH_TOKEN`, never chat or source.
-2. Preserve the expected expiry failures. Do not renew, backdate or rewrite historical evidence. Resolve the archive-versus-current-evidence policy in a separately reviewed change with tests; expired records must not satisfy current claims.
-3. On PR #107 exact head `a1010252a64fe373771850957741f4adf8c05798`, verify origin, branch, clean worktree and full history; run `npm test`, lint, typecheck and `npm run eirs:preflight`. Preserve the real-Git integration results.
-4. Refresh exact-head checks and update this handoff. Keep PRs #107 and #108 draft/unmerged. After the bounded EIRS gates, return to Student Today / Learning Experience OS.
+**EIRS technical acceptance is complete. The next action is owner review of draft PRs #107 and #108.** Do not merge or deploy without explicit review/approval. Once the owner decides how to land the two bounded tooling PRs, return to the permanent Student Today / Learning Experience OS priority in the North Star.
 
 ## 5. Pending / unresolved / approval gates
 
-- **Evidence freshness:** the ledger contains nine historical CI records. All nine expiry timestamps are on 15 December 2026 and are expired as of 19 December. Preserve their history. The GitHub API verifier deliberately rejects expired evidence; a live run must expose any additional API mismatches separately.
-- **Trusted execution:** no local EIRS CLI command is claimed as executed in this runtime. GitHub API source/metadata reads and green generic CI workflows are not equivalent to the capsule's dedicated command sequence.
-- **Cost:** no paid compute, Vercel sandbox, metered browser automation, subscription, or external runner may be provisioned. Standard GitHub-hosted Ubuntu runners in this public repository are the zero-cost option.
-- **Safety:** no Production/Test changes, secrets, payments, database, migrations, Supabase, Auth/RLS/Storage, student data, Render settings, deployments or PR merges. Do not expand the two feature capsules' allowed paths.
-- **Priority:** EIRS is the temporarily owner-prioritised bounded workstream. Once its verification gates are resolved, return to the permanent Student Today / Learning Experience OS priority.
-- Never invent provider accounts, credentials, official academic sources, test results or production verification.
+- No EIRS acceptance command remains unexecuted: `npm test`, lint, typecheck, `npm run eirs:preflight`, `npm run eirs:evidence:validate`, `npm run eirs:evidence:verify-github`, and four exact-commit claim verifications all passed in the final standard GitHub-hosted workflow.
+- Evidence lifecycle is explicit: archived records remain auditable but cannot satisfy current claims. Active records are time-limited; refresh them only with new exact-head CI evidence. Never rewrite original observation or expiry timestamps.
+- PR #107 and #108 remain draft/unmerged and one commit behind current main. Owner review is the only remaining project decision; no automatic merge.
+- The requested `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` still returns 404 on `main` and inspected continuation refs. Do not claim it was read or reconstruct its contents. The active North Star and this handoff contain the verified continuation state.
+- No Production/Test environment, database, migrations, Supabase, Auth/RLS/Storage, student data, payment, secrets, Render settings or deployments were touched. No paid compute, paid runner, Vercel sandbox or metered automation was used.
+- Student Today remains the permanent product priority after this bounded EIRS workstream.
 
 ## 6. Completed this session — 27 November 2026, Asia/Dhaka
 - Recovered this handoff, full North Star and permanent benchmark standard; verified the canonical repository and docs branch.
@@ -5175,3 +5164,25 @@ Obtain an already-authorised trusted full-history checkout of PR #108 at exact S
 - The workflow was read back from GitHub and its exact-head pins and all six required commands were confirmed. It is push-triggered only on the temporary branch. The connected GitHub writes did not trigger Actions previously; a user-originated edit/commit to the marker file will create the push event.
 - Exact edit URL: https://github.com/hk1911369-eng/jmtacademy/edit/ci/jmt-eirs-zero-cost-verify-20261219/.jmt/trigger-zero-cost-eirs.txt. Change `ready` to `run` and commit directly to that temporary branch. Do not create or merge a PR for this branch.
 - This is the only remaining interaction needed to start the final zero-cost run. Once the run starts, inspect the workflow/job logs, update this handoff, then delete/reset the temporary branch and leave PRs #107/#108 open/draft/unmerged. No money, metered automation, paid runner or secret sharing is involved.
+
+
+## 2026-12-19 JMT-EIRS checkpoint 12 — final acceptance complete
+
+### Final exact-head results
+- PR #107 current head: `875409badceeb7e7fa3ff7d578005f2a6bd7661f`. Three PR-associated workflows passed: CI `50495419621` / job `155807000493`, Quality `50495419605` / job `155807042547`, LMS Quality `50495419600` / job `155807004906`. Each suite ran 154/154 tests; configured lint, typecheck, build and audit steps passed. Dedicated `npm run eirs:preflight` passed on this exact commit in the final acceptance run.
+- PR #108 tested source/test commit: `74788c5ed04ddde5964f80a7663a3a206d272264`. Three PR-associated workflows passed: CI `50496599060` / job `155810584283`, LMS Quality `50496599046` / job `155810584667`, Quality `50496599047` / job `155810584431`. Each suite ran 194/194 tests; lint, typecheck, production build and production dependency audit passed. Current PR head `b70254f3683ed3f91aba66addae0d97b3830e586` adds only ledger/capsule/documentation bookkeeping after the tested source/test commit.
+- Final acceptance workflow run `50496962581`, job `155811672606`, completed/success on standard `ubuntu-latest`. It checked out PR #108 current head and PR #107 exact head, verified canonical repository/branch/clean worktree/base ancestry, ran both regression suites, lint and typecheck, then ran PR #108 ledger validation, live GitHub API verification, four claim verifications, and PR #107 `npm run eirs:preflight`. Every step passed.
+
+### Final evidence ledger
+- 29 records total: 10 active, 19 archived. Active records: five for PR #107 commit `875409badceeb7e7fa3ff7d578005f2a6bd7661f`, five for PR #108 tested code commit `74788c5ed04ddde5964f80a7663a3a206d272264`. Archived records: nine expired historical records plus ten superseded PR #108 prior-head records.
+- All original `observed_at` and `expires_at` values preserved. Archive metadata records actual archive time/reason. No expiry date was extended, backdated or falsified.
+- Live verifier returned 10/10 active CI evidence records verified and 19 archived records retained for audit. All four exact-commit build/unit-test claims passed.
+- Tests cover active/archived policy, expired and future evidence, failed active results, duplicates/conflicts, CLI integration, exact PR association and full audit visibility. PR #108 regression suite: 194/194 passed.
+
+### Final repository and safety state
+- PR #107 remains open/draft/unmerged with five allowed changed paths. PR #108 remains open/draft/unmerged with eight allowed changed paths. PR descriptions refreshed with exact tested heads, run IDs, counts, ledger state and limitations.
+- Temporary verification branches `ci/jmt-eirs-zero-cost-verify-20261219`, `ci/jmt-eirs-final-acceptance-20261219` and `ci/jmt-eirs-final-acceptance-v2-20261219` reset to main after runs; earlier PR #111 closed unmerged and its branch reset. No temporary verification workflow remains on those refs.
+- No merge, deployment, Production/Test operation, database, migration, Auth/RLS/Storage, student data, payment, secret or Render setting change. No paid/metered execution was used.
+
+### Remaining decision
+- No technical EIRS acceptance gate remains. Owner review of PRs #107/#108 is the only next action. Keep both draft/unmerged until explicit review/approval. Then resume Student Today / Learning Experience OS per the North Star.
