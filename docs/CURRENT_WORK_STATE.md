@@ -159,3 +159,10 @@ Obtain authoritative read-only evidence of the QA service's `NEXT_PUBLIC_SUPABAS
 ### Next single action
 
 Obtain authoritative read-only evidence of the existing Render QA service's `NEXT_PUBLIC_SUPABASE_URL` value through an available authenticated dashboard/configuration view or a reliable deployed-build source. Proceed with a QA deploy of #68 only if the value exactly equals `https://cullxqklmbdiosibgois.supabase.co`. The currently available Render connector intentionally exposes environment-variable names only, and the connected Browser session is unavailable in this chat; do not infer the value, deploy to an unknown database, use metered browser automation, or modify Production.
+
+## 11. Verification of this handoff refresh commit — 20 December 2026
+
+- The Section 10 refresh was committed on the existing documentation branch as `656fa902de33851849c76f1abdc7758140959bd1`. Live PR #114 now points to this commit, remains open/draft/mergeable/unmerged, and is 14 commits ahead / 0 behind `main`.
+- Exact-head workflow runs for this commit were started automatically: CI `50530600395`, Quality checks `50530600396`, LMS quality checks `50530600450`. At the time of this record all three were still in progress. The LMS job had already passed EIRS preflight, evidence-ledger validation, live GitHub evidence verification, ESLint, guardrail tests and TypeScript; production build/audit were still running. Quality had passed guardrail tests, ESLint and TypeScript; production build/audit were still running. CI was still installing dependencies. Refresh the exact run IDs before making any pass/fail claim.
+- The Section 10 text was fetched back from GitHub and its new section, prior exact-head SHAs and run IDs were confirmed present. The evidence ledger was not changed by this handoff refresh.
+- The only file changed in this refresh commit was `docs/CURRENT_WORK_STATE.md`, which is within task capsule `JMT-STUDENT-TODAY-HANDOFF-007`'s allowlist. No product source, database, deployment, environment variable, secret, payment or Production resource was changed.
