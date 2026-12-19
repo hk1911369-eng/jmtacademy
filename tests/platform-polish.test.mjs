@@ -83,3 +83,14 @@ test('duplicate profile action and unused payment adapter are removed', async ()
   assert.equal(learning.includes('updateStudentProfile'), false);
   await assert.rejects(read('lib/payments.ts'));
 });
+
+test('student learning dashboard exposes an evidence-backed next action before secondary analytics', async () => {
+  const dashboard = await read('components/learning-os-dashboard.tsx');
+  assert.ok(dashboard.includes('Your next step'));
+  assert.ok(dashboard.includes('nextAction'));
+  assert.ok(dashboard.includes('revisionTasks'));
+  assert.ok(dashboard.includes('upcomingExams'));
+  assert.ok(dashboard.includes('upcomingAssignments'));
+  assert.ok(dashboard.includes('id="revision-queue"'));
+  assert.ok(dashboard.includes('aria-labelledby="learning-next-step-title"'));
+});
