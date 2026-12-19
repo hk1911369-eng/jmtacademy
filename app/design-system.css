@@ -509,3 +509,42 @@ html[lang="bn"] button, html[lang="bn"] input, html[lang="bn"] select {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Public information pages use a reading measure; catalogue and detail pages keep their wider grids. */
+.portal-shell { background: var(--bg); }
+.portal-shell:not(.portal-layout) > .portal-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  min-height: 72px;
+  padding-inline: var(--page-gutter);
+}
+.portal-shell:not(.portal-layout) > .portal-content:not(.catalogue-page):not(.course-detail-page) {
+  width: min(100%, 920px);
+  max-width: 920px;
+  padding-block: clamp(42px, 6vw, 76px);
+}
+.portal-shell:not(.portal-layout) > .portal-content h1 {
+  max-width: 18ch;
+  margin-block: 12px 24px;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(34px, 4.5vw, 52px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -.03em;
+}
+.portal-shell:not(.portal-layout) > .portal-content h2,
+.portal-shell:not(.portal-layout) > .portal-content h3 {
+  color: var(--navy);
+}
+.portal-shell:not(.portal-layout) > .portal-content p,
+.portal-shell:not(.portal-layout) > .portal-content li {
+  max-width: 74ch;
+  color: #4f5f6d;
+  font-size: 14px;
+  line-height: 1.9;
+}
+.portal-shell:not(.portal-layout) > .portal-content .portal-grid p {
+  font-size: 12px;
+}
