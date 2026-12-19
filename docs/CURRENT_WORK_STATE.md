@@ -3,7 +3,7 @@
 **Last refreshed:** 20 December 2026 (Asia/Dhaka; shared public navigation extended to public route families)  
 **Canonical repository:** https://github.com/hk1911369-eng/jmtacademy  
 **Active redesign branch:** `design/jmt-premium-institution-redesign`  
-**Last verified application-code head before handoff bookkeeping:** `d827b928525239749b4a251a2f4dee19c5eada76`  
+**Last verified application-code head before handoff bookkeeping:** `4579b979570b77afdc74c43f08c3b64e7b55e501`  
 **Latest verified handoff commit before this refresh:** `02d1ee833ceaf0783a71727924cbc32eff9b7e48`  
 **Starting main SHA:** `22955a5e1e21336780f7b6ef0472a490e853eec9`  
 **Task:** `JMT-PREMIUM-REDESIGN-001`  
@@ -12,7 +12,7 @@
 ## Verified repository position
 
 - Live PR #116 head is `d827b928525239749b4a251a2f4dee19c5eada76`; base is `main`.
-- Live compare: 29 commits ahead, 0 behind; merge base remains `22955a5e1e21336780f7b6ef0472a490e853eec9`.
+- Live compare: 34 commits ahead, 0 behind; merge base remains `22955a5e1e21336780f7b6ef0472a490e853eec9`.
 - The task capsule branch and starting commit match the active PR. The latest compare lists only the capsule, application, component, design specification, handoff and test paths; no prohibited path appears.
 - Direction C — Modern Global Institution — remains the owner's selected direction. The Figma file has three concept pages; only the A homepage screenshot was visually inspected due to the Figma Starter MCP limit. Do not claim full concept visual QA.
 - The owner does not have a PC. Repository edits and hosted CI use GitHub tools/Actions; local browser/device QA remains blocked, not required for source changes.
@@ -27,14 +27,15 @@
 - `components/public-navigation.tsx`: accessible touch-friendly public navigation with desktop links and native details-based mobile menu.
 - Public navigation is now shared by `/`, `/about`, `/contact`, `/help`, `/privacy`, `/terms`, `/courses` and `/courses/[slug]`. The latest CSS adds route-family styling for this shared header.
 - `tests/platform-polish.test.mjs`: regression assertion that all seven public information/catalogue routes use the shared navigation.
+- Public navigation no longer points to `/academic`, which is an authenticated student/staff academic hub rather than a public approach page. Both desktop and mobile links now lead to `/about#approach`; that section explains the existing lessons → practice → feedback → progress experience without claiming unsupported capabilities.
 - Public page queries, course catalogue/detail behavior, course media, role guards, auth, and existing action handlers have not intentionally been changed.
 
 ## Latest exact-head verification
 
-For current head `d827b928525239749b4a251a2f4dee19c5eada76`, GitHub Actions PR workflows:
-- LMS quality checks: run `50539845232`, in progress; its EIRS preflight, evidence validation, lint, tests, typecheck and build steps have not yet completed on this head.
-- Quality checks: run `50539845123`, in progress.
-- CI: run `50539845287`, in progress.
+For application-code head `4579b979570b77afdc74c43f08c3b64e7b55e501`, GitHub Actions PR workflows:
+- CI: run `50540026182`, queued at last inspection.
+- LMS quality checks: run `50540026172`, queued at last inspection; includes EIRS preflight and evidence verification.
+- Quality checks: run `50540026222`, pending at last inspection.
 - Earlier exact-head `8d9c29f41ea9a1f21686283138ac00de772e6759` had successful EIRS preflight, evidence-ledger validation, live GitHub evidence verification, ESLint, guardrail tests and TypeScript check; its production build was still running when last inspected. This older result is not evidence for the current head.
 - No current-head test/build result is marked passed until the three runs finish.
 
@@ -45,7 +46,7 @@ Legend: **Implemented** = scoped visual source changes exist; **Functional test*
 | Route(s) | Implementation status | Functional test | Visual verification |
 |---|---|---|---|
 | `/` | Shared design foundation implemented | Automated checks pending current head | Partial concept screenshot only; browser QA blocked |
-| `/about`, `/contact`, `/help`, `/privacy`, `/terms` | Shared navigation + global public styling implemented; route-specific redesign incomplete | Pending | Blocked |
+| `/about`, `/contact`, `/help`, `/privacy`, `/terms` | Shared navigation + global public styling implemented; About now includes a public learning-approach section; remaining route-specific redesign incomplete | Pending | Blocked |
 | `/courses`, `/courses/[slug]` | Shared navigation + catalogue/detail styling foundation implemented; route-specific redesign incomplete | Pending | Blocked |
 | `/academic`, `/apply` | Not yet redesigned route-by-route; existing workflows preserved by source scope | Not run | Blocked |
 | `/labs` | Shared workspace styling only | Not run | Blocked |
