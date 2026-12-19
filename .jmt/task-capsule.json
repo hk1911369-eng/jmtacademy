@@ -1,49 +1,49 @@
 {
   "version": 1,
-  "task_id": "JMT-POST-EIRS-HANDOFF-003",
-  "created_at": "2026-12-19T00:00:00.000Z",
-  "objective": "Record verified EIRS merge completion and refresh the Academy next-action handoff without changing product code.",
+  "task_id": "JMT-STUDENT-TODAY-HANDOFF-007",
+  "created_at": "2026-12-19T23:58:00+06:00",
+  "objective": "Record the verified Student Today PR stack reconciliation and exact-head CI evidence in the canonical handoff and EIRS evidence ledger; preserve historical evidence and define authenticated QA as the next product action.",
   "repository": {
-    "full_name": "hk1911369-eng/jmtacademy",
-    "branch": "docs/post-eirs-merge-handoff",
-    "starting_commit": "1977c2ac6841e9f67dc9de88384c9db55dbb1eb5"
+    "branch": "docs/student-today-stack-handoff-2026-12-19",
+    "starting_commit": "22955a5e1e21336780f7b6ef0472a490e853eec9",
+    "full_name": "hk1911369-eng/jmtacademy"
   },
   "scope": {
     "allowed_paths": [
-      ".jmt/task-capsule.json",
-      "docs/CURRENT_WORK_STATE.md"
+      "docs/CURRENT_WORK_STATE.md",
+      "docs/JMT_EIRS_EVIDENCE_LEDGER_V1.md",
+      ".jmt/evidence-ledger.json",
+      ".jmt/task-capsule.json"
     ],
     "prohibited_paths": [
-      "supabase/**",
       ".env*",
-      "render.yaml",
       "app/**",
-      "lib/**",
       "components/**",
-      "middleware.ts",
+      "lib/**",
+      "supabase/**",
       "package-lock.json",
-      ".jmt/evidence-ledger.json"
+      "render.yaml"
     ]
   },
   "risk_level": "low",
-  "dependencies": [],
+  "dependencies": [
+    "PR #66, #67 and #68 exact tested heads and workflow runs are verified in GitHub.",
+    "Main remains unchanged at the recorded starting commit."
+  ],
   "acceptance_criteria": [
-    "Record PR #112 merged and exact-head checks passed.",
-    "Record the post-merge main commit as the EIRS integration checkpoint, not a permanently current SHA.",
-    "Refresh live PR #66, #67 and #68 heads, bases, dependency order and current divergence from main.",
-    "Set the next product action to reconcile the Student Today stack with current main before QA.",
-    "Keep all historical context linked and distinguish historical QA from current verification.",
-    "Capsule branch and path allowlist match this task."
+    "Current work state records exact live main SHA, PR heads, bases, statuses, dependencies, CI results and next action.",
+    "Fifteen new active evidence records bind PR #66, #67 and #68 to exact GitHub run/job/check identities and completion timestamps.",
+    "All 19 pre-existing archived evidence records and their original timestamps remain unchanged.",
+    "Evidence ledger snapshot and current-claims table match the resulting ledger counts and exact tested commits.",
+    "Only the four explicitly allowed documentation/evidence paths are changed; no application, database, deployment or Production state is touched."
   ],
   "verification": [
     "npm run eirs:preflight",
     "npm run eirs:evidence:validate",
     "npm run eirs:evidence:verify-github",
-    "npm test",
-    "npm run lint",
-    "npm run typecheck"
+    "Inspect exact PR diff, task capsule, ledger record counts and all 15 new GitHub associations."
   ],
-  "recovery_plan": "Close the docs-only branch without merging; no product code, database or Production state changes.",
-  "resume_instruction": "Read the canonical EIRS resume prompt and current state, refresh PR status, run EIRS preflight and evidence checks, and continue from the one next action.",
+  "recovery_plan": "If preflight or evidence validation fails, do not widen scope or rewrite historical records. Correct only the four allowed files on this documentation branch; if live GitHub verification fails, inspect exact run/job/check metadata and preserve the failure rather than weakening the verifier.",
+  "resume_instruction": "After this docs PR's exact-head EIRS gates pass, discover current preview deployments and authenticated browser capabilities. Verify a safe non-Production environment and continue owner-controlled Student Today QA. Do not merge product PRs out of order.",
   "owner_decisions": []
 }
