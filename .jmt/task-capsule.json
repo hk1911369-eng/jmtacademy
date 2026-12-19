@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "task_id": "EIRS-EVIDENCE-001",
+  "task_id": "EIRS-PHASE1-INTEGRATION-001",
   "created_at": "2026-12-09T00:00:00.000Z",
-  "objective": "Create a versioned evidence ledger and fail-closed claim verifier, including independent GitHub API checks for recorded CI evidence.",
+  "objective": "Integrate the JMT EIRS continuity preflight, versioned evidence ledger and fail-closed claim verifier, including independent GitHub API checks for recorded CI evidence.",
   "repository": {
     "full_name": "hk1911369-eng/jmtacademy",
     "branch": "feat/jmt-eirs-evidence-ledger",
@@ -17,7 +17,10 @@
       "package.json",
       "scripts/jmt-eirs-evidence-ledger.mjs",
       "scripts/jmt-eirs-github-evidence.mjs",
-      "tests/jmt-eirs-evidence-ledger.test.mjs"
+      "tests/jmt-eirs-evidence-ledger.test.mjs",
+      "docs/templates/JMT_TASK_CAPSULE_TEMPLATE.json",
+      "scripts/jmt-eirs-preflight.mjs",
+      "tests/jmt-eirs-preflight.test.mjs"
     ],
     "prohibited_paths": [
       "supabase/**",
@@ -43,7 +46,9 @@
     "Each record names a specific environment_id in addition to the environment class.",
     "CI records include workflow ID, run attempt and PR identity, and the API verifier checks the exact run, job and check-run against GitHub.",
     "The API verifier fails closed on missing, stale, mismatched, failed or unavailable GitHub evidence and does not authenticate non-CI evidence.",
-    "Expired or superseded evidence is explicitly archived with an actual archived_at timestamp and archived_reason; original observed_at and expires_at are preserved, and archived records remain visible but cannot satisfy current claims or count as active CI verification."
+    "Expired or superseded evidence is explicitly archived with an actual archived_at timestamp and archived_reason; original observed_at and expires_at are preserved, and archived records remain visible but cannot satisfy current claims or count as active CI verification.",
+    "The continuity preflight rejects incomplete capsules, wrong branches, stale ancestry and changed paths outside the explicit allowlist.",
+    "The continuity preflight accepts only canonical github.com HTTPS and SSH origins, rejects lookalike hosts, handles rename paths and double-star globs, and has real-Git-worktree integration coverage."
   ],
   "verification": [
     "npm test",
@@ -52,7 +57,8 @@
     "npm run eirs:evidence:validate",
     "CLI integration tests for validate and verify commands.",
     "npm run eirs:evidence:verify-github against all active CI evidence records; archived history must remain visible and excluded from active verification.",
-    "npm run eirs:evidence:verify for current PR #107 and PR #108 unit-test/build claims at their recorded exact commits."
+    "npm run eirs:evidence:verify for current PR #107 and PR #108 unit-test/build claims at their recorded exact commits.",
+    "npm run eirs:preflight"
   ],
   "recovery_plan": "Revert the isolated feature branch; it changes no application behavior, database schema, credentials or Production state.",
   "resume_instruction": "Read docs/JMT_EIRS_EVIDENCE_LEDGER_V1.md, run npm test, npm run eirs:evidence:validate, npm run eirs:evidence:verify-github and the current exact-commit claim verification commands, then inspect exact-head checks.",
