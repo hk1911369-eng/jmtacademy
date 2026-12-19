@@ -154,3 +154,14 @@ test('verified payment receipt presents an accessible responsive record without 
   assert.ok(styles.includes('@media (max-width:620px)'));
   assert.ok(styles.includes('@media print'));
 });
+ 
+test('lesson learning provides an accessible course outline linked to real lesson sections', async () => {
+  const page = await read('app/learn/[courseId]/page.tsx');
+  const styles = await read('app/design-system.css');
+  assert.ok(page.includes('aria-labelledby="course-outline-title"'));
+  assert.ok(page.includes('className="lesson-outline"'));
+  assert.ok(page.includes("href={'#lesson-' + l.id}"));
+  assert.ok(page.includes("done.has(l.id) ? 'Completed' : 'Not completed'"));
+  assert.ok(styles.includes('.lesson-outline'));
+  assert.ok(styles.includes('@media (max-width:700px)'));
+});
