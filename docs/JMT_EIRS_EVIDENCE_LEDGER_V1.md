@@ -1483,3 +1483,18 @@ These are GitHub Actions results. They do not prove the dedicated local CLI comm
 - Retried `git ls-remote https://github.com/hk1911369-eng/jmtacademy.git HEAD` from the active container. It again failed with exit 128: `Could not resolve host: github.com`. This independently confirms the trusted-checkout blocker remains. No local checkout, npm commands or Git integration tests were executed.
 - No repository code, task capsule, evidence ledger records, application, database, hosting, credentials or Production state changed. No PR merged.
 - **Next action remains:** finish inspecting the three current #108 exact-head workflows; then, only when an already-authorised trusted full-history checkout with GitHub connectivity is available, verify origin/branch/SHA/ancestry and run the local capsule sequence. Do not bypass DNS or provision external compute without explicit approval.
+
+
+## Resume verification — 19 December 2026, post-handoff exact-head refresh
+
+- Repeated the mandatory reads. `main:docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` remains unavailable (GitHub Contents API 404); `main:docs/CURRENT_WORK_STATE.md` remains blob `6d64ccfc70e910bdaa806e148595bfb2237b185`. North Star blob remains `d2a7ab7b94eabb93bfe69eae0d0683dfc23fc001`; benchmark standard blob remains `525c4df279e770b830a66aa46975790d16d0462e`.
+- Refreshed PRs and changed paths. PR #107 remains open/draft/unmerged/mergeable at `a1010252a64fe373771850957741f4adf8c05798`; its five changed files remain within the capsule allowlist and its exact-head CI `48128511200`, Quality `48128510994`, and LMS Quality `48128510996` are completed/success. PR #108 remains open/draft/unmerged/mergeable at `dcc6ada423b0cb01fcbd7ee678942192d0ab4874`; its eight changed files remain within the capsule allowlist; base for both is `da34ecc404e25a0462570682e95838cbfa4446b7`.
+- Refreshed and inspected every job step returned for the current exact PR #108 head:
+  - CI run `50493188997`: install, TypeScript, regression tests and ESLint all completed successfully. The job was still in progress at post-checkout cleanup; no terminal workflow conclusion was returned.
+  - LMS Quality run `50493188993`: install, ESLint, guardrail tests and TypeScript completed successfully; production build was in progress and production dependency audit pending.
+  - Quality checks run `50493189049`: install was still in progress; later steps pending.
+  These are step-level observations, not three completed successful workflows.
+- Retried the trusted checkout probe `git ls-remote https://github.com/hk1911369-eng/jmtacademy.git HEAD`; exit 128 again, with `Could not resolve host: github.com`. No trusted full-history checkout is available, so no local npm, capsule, real-Git integration or live CLI verifier commands were run.
+- Reconfirmed current ledger policy blocker: nine historical CI records remain preserved with their original timestamps; each expired 15 December 2026. The current GitHub verifier checks all CI records and expired records fail. No filtering, timestamp rewriting or policy code changes were made. Explicit archive/active semantics and mixed-state regression coverage remain necessary.
+- No application code, task capsule, evidence ledger data, database, hosting, credentials, student data or Production state changed. Both PRs remain draft/unmerged.
+- **Next action:** continue polling the three current exact-head #108 workflows to terminal conclusions. After that, wait for an already-authorised trusted checkout with GitHub connectivity; verify origin, branch, exact SHA and ancestry before executing the capsule sequences. Do not provision compute, bypass DNS or change network controls without explicit owner approval.
