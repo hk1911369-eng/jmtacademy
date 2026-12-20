@@ -188,3 +188,8 @@ The backlog's historical 36% whole-project estimate was explicitly low-confidenc
 ## 22. North-Star product and engineering standard
 
 The full North-Star standard from PR #42 is incorporated into section 26 of the feature inventory: configurable academic knowledge graph; evidence-backed learner model; explainable recommendations; grounded bilingual AI tutor and teacher copilot; secure assessment/paper assembly/item analysis; teacher and guardian operating systems; reviewed virtual-lab safety; moderated social learning; three explicit online/offline course models; dynamic academy operations; future-only multi-tenant architecture; security/privacy/reliability; and measurable learning/trust/performance quality gates. These are acceptance requirements, not shipped-feature claims.
+
+
+## 23. Practice Studio evidence and publication rules
+
+PR #42's evidence-based Practice Studio specification is summarized in inventory section 27. Practice must teach before testing, remain low-stakes, match syllabus question formats, use spaced retrieval and delayed-retention evidence, interleave only after foundations, and preserve full syllabus coverage. Questions require source/rights provenance and independent review; edits to approved questions return to review. An empty approved-question corpus must produce an honest empty state, not invented sample sets. HSC 2028 ICT chapter headings are not sufficient evidence to invent subtopics or marks distributions.
