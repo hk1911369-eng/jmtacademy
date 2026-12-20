@@ -311,6 +311,7 @@ test('public editorial, contact, help and course detail routes use the shared in
   const help = await read('app/help/page.tsx');
   const courses = await read('app/courses/page.tsx');
   const detail = await read('app/courses/[slug]/page.tsx');
+  const catalogue = await read('components/course-catalogue.tsx');
   const styles = await read('app/design-system.css');
   assert.ok(about.includes('public-reading-page about-page'));
   assert.ok(about.includes('id="approach"'));
@@ -438,19 +439,19 @@ test('institutional interaction layer provides tactile feedback, restrained moti
 
 test('course discovery exposes accessible labels and announces live search result changes', async () => {
   const catalogue = await read('components/course-catalogue.tsx');
-  assert.ok(catalogue.includes('aria-label="Search courses, subjects and topics"'));
-  assert.ok(catalogue.includes('aria-label="Filter courses by programme"'));
-  assert.ok(catalogue.includes('aria-label="Filter courses by learning format"'));
+  assert.ok(catalogue.includes('aria-label={copy.searchLabel}'));
+  assert.ok(catalogue.includes('aria-label={copy.programmeLabel}'));
+  assert.ok(catalogue.includes('aria-label={copy.formatLabel}'));
   assert.ok(catalogue.includes('aria-live="polite" aria-atomic="true"'));
 });
 
 
 test('course discovery keeps published courses with no programme label visible', async () => {
   const catalogue = await read('components/course-catalogue.tsx');
-  assert.ok(catalogue.includes("const programmeLabel = (course: Course) => course.programme_group?.trim() || 'Other courses'")); 
-  assert.ok(catalogue.includes('courses.map(programmeLabel)'));
-  assert.ok(catalogue.includes('programmeLabel(c)===group'));
-  assert.ok(catalogue.includes('programmeLabel(rows[0])}</h2>'));
+  assert.ok(catalogue.includes('const programmeLabel = (course: Course, otherCourses:string)'));
+  assert.ok(catalogue.includes('courses.map(course=>programmeLabel(course,copy.otherCourses))'));
+  assert.ok(catalogue.includes('programmeLabel(c,copy.otherCourses)===group'));
+  assert.ok(catalogue.includes('programmeLabel(rows[0],copy.otherCourses)')}</h2>'));
 });
 
 
@@ -510,6 +511,9 @@ test('public experience renders real Bengali copy from the selected locale, not 
   for (const page of [home, about, contact, help, courses, detail]) {
     assert.ok(page.includes('getPublicCopy'), 'each public route should localize its own interface copy');
   }
+  assert.ok(catalogue.includes('copy.searchLabel'));
+  assert.ok(catalogue.includes('copy.noMatches'));
+  assert.ok(catalogue.includes('copy.monthlyLive'));
   assert.ok(styles.includes('html[lang="bn"]'));
   assert.ok(styles.includes('line-height'));
   assert.ok(home.includes('course.title'));
