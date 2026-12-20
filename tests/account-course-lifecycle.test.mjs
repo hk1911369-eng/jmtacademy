@@ -26,7 +26,8 @@ test('student deactivation is reversible, audited and enforced at database level
   assert.ok(publicCopy.includes('Your enrolment, payment and academic history have not been deleted'));
   assert.ok(publicCopy.includes('আপনার ভর্তি, পেমেন্ট ও শিক্ষাগত ইতিহাস মুছে ফেলা হয়নি'));
   assert.ok(management.includes('setStudentAccountActive'));
-  assert.ok(management.includes('Reactivate student account'));
+  assert.ok(management.includes('t.reactivate'));
+  assert.ok(publicCopy.includes('reactivate: "Reactivate student account"'));
 });
 
 test('course archive hides and disables new enrolment without deleting records', async () => {
