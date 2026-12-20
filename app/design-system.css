@@ -2061,3 +2061,41 @@ html[lang="bn"] .catalogue-card-body > p {
   html[lang="bn"] .jmt-hero-copy h1 { font-size: clamp(32px, 9vw, 48px); }
   html[lang="bn"] .portal-content h1 { font-size: clamp(27px, 7vw, 35px); }
 }
+
+/* Student records search — keep the query and action together on desktop, stack cleanly on mobile. */
+.student-records .student-record-search {
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: end;
+  gap: 12px;
+}
+.student-records .student-record-search > label {
+  grid-column: 1;
+  min-width: 0;
+}
+.student-records .student-record-search > button {
+  grid-column: 2;
+  min-width: 142px;
+  min-height: 44px;
+  margin: 0;
+}
+.student-records .student-record-search input[type="search"] {
+  width: 100%;
+}
+.student-records .student-record-search input:focus-visible,
+.student-records .student-record-search button:focus-visible {
+  outline: 3px solid rgba(20,122,104,.25);
+  outline-offset: 3px;
+}
+@media (max-width: 680px) {
+  .student-records .student-record-search {
+    grid-template-columns: minmax(0,1fr);
+  }
+  .student-records .student-record-search > label,
+  .student-records .student-record-search > button {
+    grid-column: auto;
+  }
+  .student-records .student-record-search > button {
+    width: 100%;
+  }
+}
+
