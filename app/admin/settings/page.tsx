@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import {redirect} from 'next/navigation';
 import {PortalLayout} from '@/components/portal-layout';
-import {getPublicCopy} from '@/components/public-copy';
+import { getPublicCopy } from '@/components/public-copy';
 import {createClient} from '@/lib/supabase/server';
 import {saveAcademyProfile} from '@/app/actions/academy-settings';
 
