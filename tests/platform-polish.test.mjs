@@ -645,6 +645,34 @@ test('student course access and payment instructions use shared bilingual copy w
   assert.ok(page.includes("supabase.from('manual_payment_submissions')"));
 });
 
+
+test('academic centre uses bilingual interface copy while preserving student and staff workflows', async () => {
+  const page = await read('app/academic/page.tsx');
+  const copy = await read('components/public-copy.ts');
+  assert.ok(page.includes("import { getPublicCopy } from '@/components/public-copy'"));
+  assert.ok(page.includes('const { locale, academic } = await getPublicCopy()'));
+  for (const key of [
+    'kicker', 'title', 'intro', 'notifications', 'liveClasses', 'assignments',
+    'questionBank', 'writtenExams', 'quizzes', 'results', 'scheduleClass',
+    'createAssignment', 'submitAssignment', 'gradeSubmission', 'createQuiz',
+    'startQuiz', 'submitQuiz', 'saveQuestion', 'createModelTest', 'saveWrittenExam',
+    'submitWrittenExam', 'saveGradeFeedback', 'unread', 'markRead', 'noNotifications',
+    'noClasses', 'noAssignments', 'noQuestions', 'noWrittenExams', 'noQuizzes',
+    'due', 'noDeadline', 'yourAnswer', 'attachmentOptional', 'marks', 'feedback',
+    'submit', 'published', 'draft', 'startTest', 'submitTest', 'score',
+    'submitted', 'awaitingMarking', 'result', 'reviewAnswers', 'finalSubmission',
+    'course', 'titleLabel', 'instructions', 'dueDate', 'maximumMarks',
+    'meetingLink', 'startDateTime', 'endDateTime', 'openAttachment'
+  ]) {
+    assert.ok(page.includes(`academic.${key}`), `academic page must use academic.${key}`);
+    assert.match(copy, new RegExp(`${key}:\\\\s*['"]`), `shared copy must define ${key}`);
+  }
+  for (const label of ['একাডেমিক কেন্দ্র','ক্লাস, অ্যাসাইনমেন্ট ও পরীক্ষা','বিজ্ঞপ্তির ইনবক্স','লাইভ ক্লাস ও সময়সূচি','অ্যাসাইনমেন্ট ও বাড়ির কাজ','লিখিত পরীক্ষা','কুইজ ও মডেল টেস্ট','ফলাফল ও প্রতিক্রিয়া']) assert.ok(copy.includes(label), label);
+  assert.ok(page.includes("if(!profile||!['student','admin','teacher','staff'].includes(profile.role)) redirect('/portal')"));
+  for (const action of ['createLiveClass','createAssignment','submitAssignment','gradeAssignment','createQuiz','startQuiz','submitQuiz','createBankQuestion','createQuizFromBank','submitWrittenExam','gradeWrittenExam','markNotificationRead']) assert.ok(page.includes(`action={${action}}`) || page.includes(action), action);
+  for (const table of ['live_classes','assignments','quizzes','quiz_attempts','assignment_submissions','notifications','question_bank','written_exams','written_exam_submissions']) assert.ok(page.includes(`supabase.from('${table}')`), table);
+});
+
 test('course learning workspace uses bilingual interface copy without changing lesson access or actions', async () => {
   const page = await read('app/learn/[courseId]/page.tsx');
   const copy = await read('components/public-copy.ts');
