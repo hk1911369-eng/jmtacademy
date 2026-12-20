@@ -15,8 +15,8 @@ type StudentProfile = {
   emergency_contact: string | null; created_at: string; role: string; is_active: boolean;
 };
 
-function monthLabel(period: string) {
-  return new Date(period + 'T00:00:00Z').toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+function monthLabel(period: string, locale: 'en' | 'bn') {
+  return new Date(period + 'T00:00:00Z').toLocaleDateString(locale === 'bn' ? 'bn-BD' : 'en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 }
 function monthSequence(from: string, through: string) {
   const result: string[] = [];
@@ -36,6 +36,8 @@ export default async function StudentManagement({searchParams}:{searchParams:Pro
   const statusLabel = (value:string) => value === 'in_progress' ? t.inProgress : value === 'resolved' ? t.resolved : value === 'open' ? t.open : value;
   const priorityLabel = (value:string) => value === 'urgent' ? t.urgent : value === 'high' ? t.high : value === 'low' ? t.low : t.normal;
   const reasonLabel = (value:string) => value === 'homework' ? t.homeworkNotCompleted : value === 'attendance' ? t.attendanceIssue : value === 'academic' ? t.academicPerformance : value === 'illness' ? t.illness : value === 'discipline' ? t.discipline : value === 'guardian_call' ? t.guardianPhoneCall : t.other;
+  const paymentStatusLabel = (value:string) => value === 'paid' ? t.paid : value === 'pending_review' ? t.pendingReview : value === 'rejected' ? t.rejected : t.due;
+  const enrollmentStatusLabel = (value:string) => value === 'active' ? t.enrollmentActive : value === 'pending' ? t.enrollmentPending : value === 'completed' ? t.enrollmentCompleted : value === 'cancelled' ? t.enrollmentCancelled : value;
   const q = (params.q ?? '').trim().slice(0,100);
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
@@ -134,32 +136,32 @@ export default async function StudentManagement({searchParams}:{searchParams:Pro
             </div>
           </div>
           <div className="portal-grid" style={{marginTop:16}}>
-            <div><b>{t.studentMobile}</b><p>{student.phone??'Not supplied'}</p><b>{t.guardian}</b><p>{student.guardian_name??'Not supplied'}</p><b>{t.guardianMobile}</b><p>{student.guardian_phone??'Not supplied'}</p></div>
+            <div><b>{t.studentMobile}</b><p>{student.phone??t.notSupplied}</p><b>{t.guardian}</b><p>{student.guardian_name??t.notSupplied}</p><b>{t.guardianMobile}</b><p>{student.guardian_phone??t.notSupplied}</p></div>
             <div><b>{t.location}</b><p>{student.location??'Not supplied'}</p><b>{t.dobGender}</b><p>{student.date_of_birth??'—'} / {student.gender??'—'}</p><b>{t.bloodGroup}</b><p>{student.blood_group??'—'}</p></div>
             <div><b>{t.emergencyContact}</b><p>{student.emergency_contact??'—'}</p><b>{t.accountCreated}</b><p>{new Date(student.created_at).toLocaleDateString(locale==='bn'?'bn-BD':'en-GB',{timeZone:'Asia/Dhaka'})}</p></div>
           </div>
           {role === 'admin' && <>
-          <h3>Courses & monthly payment calendar</h3>
+          <h3>{t.coursesAndPaymentCalendar}</h3>
           {studentEnrollments.length===0?<p className="muted">{t.noCourseEnrollment}</p>:studentEnrollments.map(enrollment=>{
             const coursePayments=calendar.filter((p:any)=>p.course_id===enrollment.course_id);
             const months=monthSequence((enrollment.starts_at??student.admission_date??today).slice(0,10),currentPeriod);
             const pendingMonths=months.filter(month=>coursePayments.some((p:any)=>p.billing_period===month&&p.payment_status==='pending_review')).length;
             const dueMonths=months.filter(month=>!(enrollment.paid_through&&enrollment.paid_through>=billingMonthEnd(month))&&!coursePayments.some((p:any)=>p.billing_period===month&&p.payment_status==='pending_review')).length;
             return <div key={enrollment.id} className="payment-instructions">
-              <b>{courseNames.get(enrollment.course_id)??'Chemistry course'}</b> · {enrollment.status} · Admission fee: {enrollment.admission_fee_paid?'Recorded as paid':'Not recorded'}
-              <p>Paid through: <b>{enrollment.paid_through??'No monthly payment recorded'}</b> · Pending review: <b>{pendingMonths}</b> month(s) · Due: <b>{dueMonths}</b> month(s) / ৳{dueMonths*700}</p>
-              <div className="table-scroll"><table><thead><tr><th>Month</th><th>Payment</th><th>Amount</th><th>Submitted</th></tr></thead><tbody>
+              <b>{courseNames.get(enrollment.course_id)??t.courseFallback}</b> · {enrollmentStatusLabel(enrollment.status)} · {t.admissionFeeLabel}: {enrollment.admission_fee_paid?t.recordedAsPaid:t.notRecordedAsPaid}
+              <p>{t.paidThrough}: <b>{enrollment.paid_through??t.noMonthlyPayment}</b> · {t.pendingReview}: <b>{formatNumber(pendingMonths)}</b> {t.months} · {t.due}: <b>{formatNumber(dueMonths)}</b> {t.months} / ৳{formatNumber(dueMonths*700)}</p>
+              <div className="table-scroll"><table><thead><tr><th>{t.month}</th><th>{t.payment}</th><th>{t.amount}</th><th>{t.submitted}</th></tr></thead><tbody>
                 {months.map(month=>{
                   const payment=coursePayments.find((p:any)=>p.billing_period===month);
                   const paid=Boolean(enrollment.paid_through&&enrollment.paid_through>=billingMonthEnd(month));
-                  const label=paid?'Paid':payment?.payment_status==='pending_review'?'Pending review':payment?.payment_status==='rejected'?'Rejected':'Due';
-                  return <tr key={month}><td>{monthLabel(month)}</td><td>{label}</td><td>{payment?'৳'+payment.amount_bdt:paid?'৳700':'৳700'}</td><td>{payment?new Date(payment.submitted_at).toLocaleDateString('en-GB',{timeZone:'Asia/Dhaka'}):'—'}</td></tr>;
+                  const label=paid?t.paid:paymentStatusLabel(payment?.payment_status??'due');
+                  return <tr key={month}><td>{monthLabel(month,locale)}</td><td>{label}</td><td>৳{formatNumber(payment?Number(payment.amount_bdt):700)}</td><td>{payment?new Date(payment.submitted_at).toLocaleDateString(locale==='bn'?'bn-BD':'en-GB',{timeZone:'Asia/Dhaka'}):'—'}</td></tr>;
                 })}
               </tbody></table></div>
-              {enrollment.paid_through&&enrollment.paid_through<currentEnd&&<p className="form-error">Current month tuition is due. Ask the student/guardian to contact the office.</p>}
+              {enrollment.paid_through&&enrollment.paid_through<currentEnd&&<p className="form-error" title={t.contactOffice}>{t.currentTuitionDue}</p>}
             </div>;
           })}
-          {studentEnrollments.length===0&&calendar.length>0&&<><h3>Admission / payment requests</h3><div className="table-scroll"><table><thead><tr><th>Course</th><th>Type</th><th>Month</th><th>Amount</th><th>Status</th></tr></thead><tbody>{calendar.map((payment:any,index:number)=><tr key={index}><td>{courseNames.get(payment.course_id)??'Chemistry course'}</td><td>{payment.payment_kind}</td><td>{monthLabel(payment.billing_period)}</td><td>৳{payment.amount_bdt}</td><td>{payment.payment_status}</td></tr>)}</tbody></table></div></>}
+          {studentEnrollments.length===0&&calendar.length>0&&<><h3>{t.admissionPaymentRequests}</h3><div className="table-scroll"><table><thead><tr><th>{t.course}</th><th>{t.paymentType}</th><th>{t.month}</th><th>{t.amount}</th><th>{t.status}</th></tr></thead><tbody>{calendar.map((payment:any,index:number)=><tr key={index}><td>{courseNames.get(payment.course_id)??'Chemistry course'}</td><td>{payment.payment_kind==='admission'?t.admissionPayment:payment.payment_kind==='monthly'?t.monthlyPayment:payment.payment_kind}</td><td>{monthLabel(payment.billing_period)}</td><td>৳{formatNumber(Number(payment.amount_bdt))}</td><td>{paymentStatusLabel(payment.payment_status)}</td></tr>)}</tbody></table></div></>}
           </>}
           {role !== 'admin' && <><h3>{t.enrolledCourses}</h3>{studentEnrollments.length===0?<p className="muted">{t.noCourseEnrollment}</p>:studentEnrollments.map(enrollment=><p key={enrollment.id}><b>{courseNames.get(enrollment.course_id)??t.courseFallback}</b> · {enrollment.status}</p>)}</>}
           <h3>{t.attendanceRecent}</h3>
@@ -191,7 +193,7 @@ export default async function StudentManagement({searchParams}:{searchParams:Pro
           {role==='admin'&&<form action={setStudentAccountActive} className="auth-form portal-card" style={{marginTop:16}}>
             <input type="hidden" name="profile_id" value={student.id}/>
             <input type="hidden" name="is_active" value={student.is_active?'false':'true'}/>
-            <b>{t.accountAccess}</b><p className="muted">{student.is_active?'{t.canSignIn}':'{t.inactiveBlocked}'}</p>
+            <b>{t.accountAccess}</b><p className="muted">{student.is_active?t.canSignIn:t.inactiveBlocked}</p>
             <button className={student.is_active?'quiet-button':'auth-submit'}>{student.is_active?t.deactivateAccount:t.reactivateAccount}</button>
           </form>}
           {role==='admin'&&<form action={updateAccountRole} className="auth-form portal-card" style={{marginTop:16}}><input type="hidden" name="profile_id" value={student.id}/><b>{t.accountManagement}</b><label>{t.accountRole}<select name="role" defaultValue={student.role}><option value="student">{t.student}</option><option value="teacher">{t.teacher}</option><option value="staff">{t.staff}</option></select></label><button className="auth-submit" >{t.saveAccountRole}</button></form>}
