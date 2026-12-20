@@ -220,8 +220,8 @@ export default async function StudentDashboard({ searchParams }: { searchParams:
         <button className="auth-submit">{student.saveProfile}</button>
       </form>
       <h2 id="announcements">{student.announcements}</h2>{(notices??[]).length===0?<p className="muted">{student.noAnnouncements}</p>:<div className="portal-grid">{notices!.map(n=><article className="portal-card" key={n.id}><h3>{n.title}</h3><p>{n.body}</p></article>)}</div>}
-      <h2 id="feedback">{student.teacherFeedback}</h2>{(studentNotes??[]).length===0?<p className="muted">{student.noTeacherFeedback}</p>:<div className="portal-grid">{studentNotes!.map(note=><article className="portal-card" key={note.id}><b>{note.category.replace('_',' ').toUpperCase()} · {note.severity.toUpperCase()}</b><p>{note.details}</p><p className="muted">Status: {note.follow_up_status} · {new Date(note.created_at).toLocaleDateString(locale==='bn'?'bn-BD':'en-GB',{timeZone:'Asia/Dhaka'})}</p></article>)}</div>}
-      <section className="student-course-section" aria-label="Available courses and enrolment status">
+      <h2 id="feedback">{student.teacherFeedback}</h2>{(studentNotes??[]).length===0?<p className="muted">{student.noTeacherFeedback}</p>:<div className="portal-grid">{studentNotes!.map(note=><article className="portal-card" key={note.id}><b>{note.category.replace('_',' ').toUpperCase()} · {note.severity.toUpperCase()}</b><p>{note.details}</p><p className="muted">{student.followUpStatus}: {note.follow_up_status} · {new Date(note.created_at).toLocaleDateString(locale==='bn'?'bn-BD':'en-GB',{timeZone:'Asia/Dhaka'})}</p></article>)}</div>}
+      <section className="student-course-section" aria-label={student.availableCoursesAndStatus}>
         <div className="student-course-heading">
           <div><span className="auth-kicker">{student.academicPath}</span><h2 id="courses">{student.availableCourses}</h2>
             <p className="muted">{student.courseAccessIntro}</p></div>
