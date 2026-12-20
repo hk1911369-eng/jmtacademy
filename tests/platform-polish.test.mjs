@@ -419,3 +419,16 @@ test('legal information pages use the same readable public editorial layout', as
   assert.ok(styles.includes('.legal-page > h1'));
   assert.ok(styles.includes('@media (max-width: 680px)'));
 });
+
+test('institutional interaction layer provides tactile feedback, restrained motion and reduced-motion fallbacks', async () => {
+  const styles = await read('app/design-system.css');
+  assert.ok(styles.includes('--motion-fast:'));
+  assert.ok(styles.includes('--motion-standard:'));
+  assert.ok(styles.includes('.btn:active'));
+  assert.ok(styles.includes('.portal-nav-link.is-active'));
+  assert.ok(styles.includes('.catalogue-card:hover'));
+  assert.ok(styles.includes('.virtual-lab-choice.is-active'));
+  assert.ok(styles.includes('@media (prefers-reduced-motion: reduce)'));
+  assert.ok(styles.includes('animation-duration: 0.01ms !important'));
+  assert.ok(styles.includes('transition-duration: 0.01ms !important'));
+});
