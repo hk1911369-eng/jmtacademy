@@ -194,3 +194,16 @@ Before creating A/B/C coded explorations, complete the route-to-atomic-backlog r
 ### Current next concrete task
 
 Finish the per-export permission/ownership map for academic.ts and learning.ts, tracing each action to its RPC/table policy and corresponding PR #42 test. Then complete the remaining PR #64 spec-to-route acceptance reconciliation and refresh the current-main UI/component map before any coded A/B/C exploration.
+
+
+### 2026-12-20 follow-up — export-level academic and learning action map
+
+- Extended the feature inventory with an export-by-export source map for all 12 exports in app/actions/academic.ts and all 14 exports in app/actions/learning.ts at canonical main f92f28d0d80226690896a5b85710728564971865.
+- Recorded explicit role checks, assigned-course checks, self-owned identifiers, RPC delegation, and where RLS/database proof remains mandatory. This clarifies the intended screen boundaries for lesson authoring, live classes, assignments, quizzes, written exams, grading, revision, bookmarks, discussions and resource delivery.
+- Important unresolved proof remains: markLessonComplete and getLessonResourceUrl rely on database policy/entitlement boundaries beyond the visible application-layer checks; exam submission and revision completion delegate to RPCs. This is not a vulnerability finding. No RLS/RPC behavior has been independently verified in this pass.
+- Inventory and handoff are documentation-only updates. No application code, tests, database, production data, provider or deployment state changed.
+- Latest branch ref observed before this handoff update: 46c5f067fab34a350bcb62383e25b6924d0fd809. The two inventory additions and this handoff update have been read back from GitHub; no local preflight/test claim is made.
+
+### Current next concrete task
+
+Trace the relevant current-main Supabase policies/RPC definitions and matching PR #42 regression tests for the academic/learning actions, then reconcile the remaining PR #64 screen-spec acceptance rows against the 31-route main baseline. Keep this read-only until the authorization and product-route matrix is complete.
