@@ -82,8 +82,11 @@ test('lesson discussion identity and pin privileges are enforced in the database
   assert.match(migration, /authors and assigned teachers update discussion body or pin/);
   assert.match(action, /consume_app_rate_limit.*lesson_discussion/s);
   assert.match(action, /pinLessonDiscussion/);
-  assert.match(page, /Teacher/);
-  assert.match(page, /Pin comment/);
+  assert.ok(page.includes('learning.teacher'));
+  assert.ok(page.includes('learning.pinComment'));
+  const copy = await read('components/public-copy.ts');
+  assert.ok(copy.includes("teacher: 'Teacher'"));
+  assert.ok(copy.includes("teacher: 'শিক্ষক'"));
 });
 
 test('manual payment submission is throttled by authenticated user', async () => {
