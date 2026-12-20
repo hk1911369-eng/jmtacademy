@@ -8,7 +8,7 @@ export async function PublicNavigation({ academyName, returnTo }: { academyName:
     <nav className="public-navigation" aria-label="Main navigation">
       <Link className="brand" href="/" aria-label={academyName + ' home'}>
         <span className="logo">J</span>
-        <span>{academyName.toUpperCase()}<small>LEARN · PRACTISE · ACHIEVE</small></span>
+        <span>{academyName.toUpperCase()}<small>{copy.brandSubline}</small></span>
       </Link>
       <div className="navlinks public-desktop-links">
         <Link href="/courses">{copy.navCourses}</Link>
