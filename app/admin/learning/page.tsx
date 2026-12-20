@@ -67,9 +67,9 @@ export default async function LearningGraphPage({ searchParams }: { searchParams
           <p className="muted">Build one connected curriculum for every subject. Concepts can be reused across courses without creating subject-specific code.</p></div>
         <Link className="quiet-button" href="/admin/courses">Course studio</Link>
       </div>
-      {params.error && <p className="form-error">{messages[params.error] ?? 'The request could not be completed.'}</p>}
+      {params.error && <p role="alert" className="form-error">{messages[params.error] ?? 'The request could not be completed.'}</p>}
       {(params.saved || params.subject_saved || params.concept_saved || params.prerequisite_saved || params.lesson_mapped) &&
-        <p className="form-success">{savedMessages[params.saved || (params.subject_saved ? 'subject' : params.concept_saved ? 'concept' : params.prerequisite_saved ? 'prerequisite' : 'lesson_map')] ?? 'Saved.'}</p>}
+        <p role="status" className="form-success">{savedMessages[params.saved || (params.subject_saved ? 'subject' : params.concept_saved ? 'concept' : params.prerequisite_saved ? 'prerequisite' : 'lesson_map')] ?? 'Saved.'}</p>}
 
       <div className="learning-graph-stats">
         <article className="portal-card"><strong>{subjects.length}</strong><span>Subjects</span></article>
