@@ -3,7 +3,7 @@ import { cookies } from 'next/headers';
 const copy = {
   en: {
     navCourses: 'Courses', navApproach: 'Our approach', navAbout: 'About', navContact: 'Contact',
-    navLogin: 'Student login', menu: 'Menu', menuCourses: 'Explore courses',
+    navLogin: 'Student login', brandSubline: 'LEARN · PRACTISE · ACHIEVE', flexibleLearning: 'Flexible learning', formatSequence: 'Live · Recorded · Offline', privacy: 'Privacy', terms: 'Terms', contactAndVisit: 'Contact & visit', menu: 'Menu', menuCourses: 'Explore courses',
     menuApproach: 'Our academic approach', menuAbout: 'About JMT Academy',
     menuContact: 'Contact and support', helpCentre: 'Help centre', startEnrolment: 'Start enrolment',
     homeTop: 'ONLINE & OFFLINE LEARNING', homeEyebrow: 'A THOUGHTFUL APPROACH TO LEARNING',
@@ -62,7 +62,7 @@ const copy = {
   },
   bn: {
     navCourses: 'কোর্সসমূহ', navApproach: 'আমাদের শিক্ষাপদ্ধতি', navAbout: 'পরিচিতি', navContact: 'যোগাযোগ',
-    navLogin: 'শিক্ষার্থী লগইন', menu: 'মেনু', menuCourses: 'কোর্স দেখুন',
+    navLogin: 'শিক্ষার্থী লগইন', brandSubline: 'শিখুন · অনুশীলন করুন · অর্জন করুন', flexibleLearning: 'নমনীয় শিক্ষাব্যবস্থা', formatSequence: 'সরাসরি · রেকর্ড করা · অফলাইন', privacy: 'গোপনীয়তা', terms: 'শর্তাবলি', contactAndVisit: 'যোগাযোগ ও পরিদর্শন', menu: 'মেনু', menuCourses: 'কোর্স দেখুন',
     menuApproach: 'আমাদের শিক্ষাপদ্ধতি', menuAbout: 'জেএমটি একাডেমি পরিচিতি',
     menuContact: 'যোগাযোগ ও সহায়তা', helpCentre: 'সহায়তা কেন্দ্র', startEnrolment: 'ভর্তি শুরু করুন',
     homeTop: 'অনলাইন ও অফলাইন শিক্ষা', homeEyebrow: 'শেখার একটি চিন্তাশীল পদ্ধতি',
