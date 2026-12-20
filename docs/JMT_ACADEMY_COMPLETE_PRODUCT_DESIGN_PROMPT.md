@@ -358,3 +358,19 @@ Permanent rules:
 - Keep Production/Test projects separate. No risky migrations, production data changes, secrets changes, payment activation, merge or deployment without explicit task-specific approval.
 - Report evidence as PASS, FAIL, BLOCKED, NOT RUN or NOT VERIFIED. A mergeable PR, successful build or live deployment does not prove an accepted user journey.
 - Take initiative and do the work; do not make the owner repeat known requirements or perform avoidable chores. Keep CURRENT_WORK_STATE as the live checkpoint and read it back after updates.
+
+
+## 12. Canonical execution records
+
+Use these committed records as the working source of truth; do not rely on conversational memory alone:
+
+- `docs/JMT_ACADEMY_COMPLETE_PRODUCT_REDESIGN_HANDOFF.md` — mission, owner corrections, production/current-main findings, founder governance and continuation state.
+- `docs/JMT_ACADEMY_PRODUCT_ARCHITECTURE_AND_BENCHMARK_V1.md` — concise architecture and route baseline.
+- `docs/superpowers/specs/JMT_COMPLETE_PRODUCT_FEATURE_INVENTORY_V1.md` — recovered feature families, atomic acceptance IDs, PR #42/#64 reuse map, Student Today boundaries, permissions, E2E gates and product standard.
+- `docs/superpowers/specs/JMT_FEATURE_BENCHMARK_MATRIX_V1.md` — competitor/open-source references, licence gates, matched-task measurement and research gaps.
+- `docs/superpowers/specs/JMT_PRODUCT_SITEMAP_AND_ROLE_NAVIGATION_V1.md` — role navigation and end-to-end user journeys.
+- `docs/superpowers/specs/JMT_PR42_PR64_RECOVERY_MATRIX_V1.md` — precise 424-file/19-file recovery and reuse-risk map.
+- `docs/CURRENT_WORK_STATE.md` and `.jmt/task-capsule.json` — live checkpoint and active scope.
+- Founder Project Constitution and append-only Founder Lecture Archive on governance PR #83; FL-015 records the complete-product correction.
+
+These documents are a recovery baseline, not a claim that all 54 PR #42 research files, all current server actions/RLS policies, production synthetic data or runtime workflows have been fully audited. Finish the named discovery gates before selecting a final design or claiming feature acceptance.
