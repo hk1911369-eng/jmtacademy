@@ -96,3 +96,12 @@ Read and reconcile all 19 PR #64 specifications and map the 424 PR #42 changed f
 - Added distinct states for true empty, source failure/unavailable, permission denied, partial data, expired/revoked, offline/stale, success and destructive confirmation.
 - Visual QA baseline: 360x800, 390x844, 768x1024, 1440x900; 44px targets; keyboard/screen-reader; WCAG AA; Bangla expansion; BDT and Asia/Dhaka time.
 - This matrix is a design contract only. It has not been validated against every current server action, schema or RLS policy; that reconciliation remains part of the audit.
+
+
+### 2026-12-20 follow-up — precise PR #42 / #64 recovery register
+
+- Added docs/superpowers/specs/JMT_PR42_PR64_RECOVERY_MATRIX_V1.md.
+- PR #42 exact changed-file families: 424 total; 133 database/Supabase, 125 tests, 54 research/specification/docs, 35 app pages/routes, 26 UI components, 16 server actions, 13 domain libraries, 3 API routes, 3 scripts/operations, 3 CI workflows, 4 curriculum/benchmark datasets, 1 deployment config and 8 other files.
+- PR #64: 19 changed paths; 15 substantive design specifications individually inspected, plus the North Star and continuity/design-system/catalogue/benchmark material.
+- The recovery register maps capabilities, constraints, reuse risks and uncompleted discovery gates. It explicitly distinguishes changed-file evidence from current CI, deployment or runtime evidence.
+- Remaining gates: read all 54 PR #42 research/spec docs; map each atomic backlog item to current route/component/test/status; inspect full PR #42 UI patches; refresh PR head/base/check/review state; investigate production-visible synthetic cohort read-only; complete current-main server-action/permission audit.
