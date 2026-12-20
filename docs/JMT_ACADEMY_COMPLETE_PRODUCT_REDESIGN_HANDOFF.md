@@ -96,3 +96,13 @@ Execution: (1) recover/deduplicate source-linked feature inventory; (2) complete
 Read the EIRS resume prompt, master execution prompt, North Star and benchmark standard, Learning OS roadmap, atomic acceptance backlog, expanded scope, screen catalogue, detailed role/screen specs and relevant PR #42/#44/#45/#64/#65–#73/#81/#96/#102/#114–#115. Some key specifications are on open, old-base PRs; preserve and reconcile, do not blindly merge.
 
 Recovery established the Top 3, Top 10, additional feature families, current route/auth/payment gaps, production deploy state and relevant unmerged work. The atomic inventory and full route-by-route audit are not yet complete. No product UI implementation has started on this branch. EIRS preflight, evidence-ledger validation and GitHub evidence verification passed at the starting commit. Next: complete the atomic feature-to-screen matrix before UI implementation.
+
+
+## 11. Recovered feature inventory checkpoint
+
+The first consolidated inventory and proposed route matrix now lives at:
+`docs/superpowers/specs/JMT_COMPLETE_PRODUCT_FEATURE_INVENTORY_V1.md`.
+
+It covers the Top 3 strategic systems, Top 10 pillars, public and identity journeys, Student OS, AI, academic/practice, labs/toolkit, community, teacher, guardian, admin, finance, offline/resilience, communication and interaction patterns. It records current-main gaps, status vocabulary, route families, open-source reuse constraints and unresolved policy/integration decisions.
+
+Version 0.1 is a recovery baseline, not the final exhaustive atomic backlog. Continue reconciling the complete PR #42 424-file scope, all PR #64 screen specifications, other stacked branches and available project conversation records before declaring the inventory complete.
