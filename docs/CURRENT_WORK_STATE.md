@@ -147,3 +147,18 @@ Exact-head checks for `7a27f69ad34954b688ef80407ab35abfc3a4c1c3` all passed: CI 
 - The branch remains `design/jmt-premium-institution-redesign`; PR #116 remains open, draft and unmerged. Main and production remain unchanged.
 - Browser/device visual verification remains blocked because no connected browser or remote desktop device is available. Automated source assertions do not count as visual verification or live authenticated journey testing.
 - Current verified route inventory remains 31 app page routes. Preserve the route matrix above; continue marking visual verification as blocked until actual desktop/mobile inspection is available.
+
+## Continuation update — authenticated workspace localization and dashboard regression (20 December 2026)
+
+- `components/portal-layout.tsx` now consumes the shared locale and renders bilingual role labels, navigation groups, workspace headings, student quick navigation, sign-out labels, footer tagline and accessible navigation names. Existing role-aware route groups and navigation destinations remain in place.
+- `app/student/page.tsx` passes the selected locale to `components/learning-os-dashboard.tsx`. The student Learning OS now has a Bengali copy dictionary covering its key priorities, goals, revision queue, exams, assignments, mistake review, topic mastery, next-step labels and several date/time/assessment terms. Existing revision-completion and study-goal server actions, academic assignment anchor and lesson routes remain wired.
+- A dashboard translation-key uniqueness regression assertion was corrected after the test itself used an over-escaped regular expression. The latest exact code/test head is `a8ccbe7f68b988e0f7f06af735547068894ecc40`.
+- All three workflows passed on that exact head:
+  - CI run `50598686050`: TypeScript, regression tests and ESLint — success.
+  - Quality run `50598686053`: guardrail tests, ESLint, TypeScript, production build and production dependency audit — success.
+  - LMS quality run `50598686069`: EIRS continuity preflight, evidence-ledger validation, live GitHub evidence verification, ESLint, guardrail tests, TypeScript, production build and production dependency audit — success.
+- PR #116 remains open, draft and unmerged, targeting `main`. Its current head is `a8ccbe7f...`; the current `main` SHA remains `22955a5e1e21336780f7b6ef0472a490e853eec9`. No production deployment, merge, payment change, schema/RLS change, environment change or dependency change was made.
+- The live branch tree still contains 31 app page routes. The route matrix above remains the implementation/automated-regression record; its functional evidence is source-level and automated, not proof of live authenticated user journeys.
+- Bengali student dashboard copy is materially broader but not yet complete: some dynamic database-owned labels/content and time/date formatting may remain English. Teacher/admin content parity is also incomplete. Do not claim complete bilingual parity.
+- Browser/device visual QA remains blocked because no connected browser or remote desktop device is available. No route is marked visually verified. The A/B/C six-screen comparative design exercise also remains incomplete; Direction C is the owner's selected implementation foundation.
+- Next implementation priority: audit the remaining student workspace routes for untranslated interface copy and responsive/accessibility gaps, then continue teacher/admin bilingual parity. Before each scoped implementation change, follow the capsule's EIRS preflight/evidence requirements and TDD; keep browser QA explicitly blocked until an actual browser session is available.
