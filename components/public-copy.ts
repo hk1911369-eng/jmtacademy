@@ -61,6 +61,23 @@ const copy = {
       paymentProofNote: 'Upload the payment confirmation screenshot. It is stored privately and visible only to authorised academy administrators.',
       submitForVerification: 'Submit for admin verification'
     },
+    learning: {
+      kicker: 'JMT ACADEMY · LEARNING SPACE', progressSaved: 'Lesson progress saved.', progressError: 'Progress could not be saved.',
+      rateLimit: 'You have posted too many comments. Please wait a minute and try again.', actionFailed: 'That action could not be completed. Please try again.',
+      courseProgress: 'Course learning progress', yourProgress: 'YOUR PROGRESS', progressTitle: 'Learning at your pace',
+      publishedLessonCompletion: 'Published lesson completion', lessonsCompleted: 'published lessons completed', studyFilesAvailable: 'study files available',
+      searchPlaceholder: 'Search lessons, PDFs, slides and class files…', searchMaterials: 'Search course materials', search: 'Search', clear: 'Clear',
+      noSearchMatches: 'No lessons or files matched your search.', noLessonsPublished: 'No lessons have been published for this course yet.',
+      courseMap: 'COURSE MAP', courseOutline: 'Course outline', lesson: 'Lesson', lessons: 'lessons', completed: 'Completed', notCompleted: 'Not completed',
+      officialPlayer: 'OFFICIAL LEARNING PLAYER', videoUnsupported: 'Your browser does not support video playback.',
+      classMaterials: 'Class videos, slides and files', savedLesson: '★ Saved lesson', saveLesson: '☆ Save lesson', markCompleted: 'Mark as completed',
+      discussionTitle: 'Class discussion & questions', discussionIntro: 'Ask a doubt, discuss this lesson or reply to your classmates. Keep comments respectful and related to your course.',
+      member: 'Member', teacher: 'Teacher', pinned: 'Pinned', unpin: 'Unpin', pinComment: 'Pin comment',
+      like: '👍 Like', love: '❤️ Love', helpful: '💡 Helpful', replyToComment: 'Reply to this comment',
+      replyPlaceholder: 'Write a helpful reply…', postReply: 'Post reply', noComments: 'No comments yet. Start the discussion with your first question.',
+      questionPlaceholder: 'Ask a question or share a useful explanation…', postComment: 'Post comment / question'
+    },
+
     navCourses: 'Courses', navApproach: 'Our approach', navAbout: 'About', navContact: 'Contact',
     navLogin: 'Student login', brandSubline: 'LEARN · PRACTISE · ACHIEVE', flexibleLearning: 'Flexible learning', formatSequence: 'Live · Recorded · Offline', privacy: 'Privacy', terms: 'Terms', contactAndVisit: 'Contact & visit', menu: 'Menu', menuCourses: 'Explore courses',
     menuApproach: 'Our academic approach', menuAbout: 'About JMT Academy',
@@ -179,6 +196,23 @@ const copy = {
       paymentProofNote: 'পেমেন্ট নিশ্চিতকরণের স্ক্রিনশট আপলোড করুন। এটি ব্যক্তিগতভাবে সংরক্ষিত হয় এবং শুধু অনুমোদিত একাডেমি প্রশাসকেরা দেখতে পারেন।',
       submitForVerification: 'প্রশাসকের যাচাইয়ের জন্য জমা দিন'
     },
+    learning: {
+      kicker: 'জেএমটি একাডেমি · শেখার পরিবেশ', progressSaved: 'পাঠের অগ্রগতি সংরক্ষিত হয়েছে।', progressError: 'অগ্রগতি সংরক্ষণ করা যায়নি।',
+      rateLimit: 'আপনি অল্প সময়ে অনেক মন্তব্য করেছেন। এক মিনিট অপেক্ষা করে আবার চেষ্টা করুন।', actionFailed: 'কাজটি সম্পন্ন করা যায়নি। আবার চেষ্টা করুন।',
+      courseProgress: 'কোর্সে শেখার অগ্রগতি', yourProgress: 'আপনার অগ্রগতি', progressTitle: 'নিজের গতিতে শিখুন',
+      publishedLessonCompletion: 'প্রকাশিত পাঠ সম্পন্নের অগ্রগতি', lessonsCompleted: 'টি প্রকাশিত পাঠ সম্পন্ন', studyFilesAvailable: 'টি শেখার ফাইল উপলভ্য',
+      searchPlaceholder: 'পাঠ, PDF, স্লাইড ও ক্লাসের ফাইল খুঁজুন…', searchMaterials: 'কোর্সের উপকরণ খুঁজুন', search: 'খুঁজুন', clear: 'মুছুন',
+      noSearchMatches: 'আপনার অনুসন্ধানের সঙ্গে কোনো পাঠ বা ফাইল মেলেনি।', noLessonsPublished: 'এই কোর্সে এখনো কোনো পাঠ প্রকাশ করা হয়নি।',
+      courseMap: 'কোর্সের মানচিত্র', courseOutline: 'কোর্সের পাঠ্যসূচি', lesson: 'পাঠ', lessons: 'টি পাঠ', completed: 'সম্পন্ন', notCompleted: 'অসম্পন্ন',
+      officialPlayer: 'অফিশিয়াল লার্নিং প্লেয়ার', videoUnsupported: 'আপনার ব্রাউজারে ভিডিও চালানো যাচ্ছে না।',
+      classMaterials: 'ক্লাসের ভিডিও, স্লাইড ও ফাইল', savedLesson: '★ সংরক্ষিত পাঠ', saveLesson: '☆ পাঠ সংরক্ষণ করুন', markCompleted: 'সম্পন্ন হিসেবে চিহ্নিত করুন',
+      discussionTitle: 'ক্লাস আলোচনা ও প্রশ্ন', discussionIntro: 'প্রশ্ন করুন, এই পাঠ নিয়ে আলোচনা করুন বা সহপাঠীদের উত্তর দিন। মন্তব্যে শ্রদ্ধাশীল থাকুন এবং কোর্সের বিষয়েই আলোচনা করুন।',
+      member: 'সদস্য', teacher: 'শিক্ষক', pinned: 'পিন করা', unpin: 'পিন সরান', pinComment: 'মন্তব্য পিন করুন',
+      like: '👍 ভালো লেগেছে', love: '❤️ ভালোবাসি', helpful: '💡 সহায়ক', replyToComment: 'এই মন্তব্যের উত্তর দিন',
+      replyPlaceholder: 'সহায়ক উত্তর লিখুন…', postReply: 'উত্তর প্রকাশ করুন', noComments: 'এখনো কোনো মন্তব্য নেই। প্রথম প্রশ্নটি করে আলোচনা শুরু করুন।',
+      questionPlaceholder: 'প্রশ্ন করুন বা উপকারী ব্যাখ্যা শেয়ার করুন…', postComment: 'মন্তব্য / প্রশ্ন প্রকাশ করুন'
+    },
+
     navCourses: 'কোর্সসমূহ', navApproach: 'আমাদের শিক্ষাপদ্ধতি', navAbout: 'পরিচিতি', navContact: 'যোগাযোগ',
     navLogin: 'শিক্ষার্থী লগইন', brandSubline: 'শিখুন · অনুশীলন করুন · অর্জন করুন', flexibleLearning: 'নমনীয় শিক্ষাব্যবস্থা', formatSequence: 'সরাসরি · রেকর্ড করা · অফলাইন', privacy: 'গোপনীয়তা', terms: 'শর্তাবলি', contactAndVisit: 'যোগাযোগ ও পরিদর্শন', menu: 'মেনু', menuCourses: 'কোর্স দেখুন',
     menuApproach: 'আমাদের শিক্ষাপদ্ধতি', menuAbout: 'জেএমটি একাডেমি পরিচিতি',
