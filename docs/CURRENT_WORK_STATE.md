@@ -3,27 +3,26 @@
 **Last refreshed:** 20 December 2026 (Asia/Dhaka)  
 **Canonical repository:** https://github.com/hk1911369-eng/jmtacademy  
 **Active redesign branch:** `design/jmt-premium-institution-redesign`  
-**Latest application and test head:** `34faf62e6197c1acbc91eaba16ea29ca1750856b` (latest source/test commit)  
+**Latest application and test head:** `eb56692d393ad1ef153a11d70bf441adbc65ebed` (latest source/test commit)  
 **Starting main SHA / merge base:** `22955a5e1e21336780f7b6ef0472a490e853eec9`  
 **Task:** `JMT-PREMIUM-REDESIGN-001`  
 **Pull request:** https://github.com/hk1911369-eng/jmtacademy/pull/116 (open, draft, unmerged)
 
 ## Latest continuation verification — 20 December 2026
 
-- Exact source/test head inspected and locally verified: `34faf62e6197c1acbc91eaba16ea29ca1750856b` (the active PR branch head at this update).
+- Exact source/test head inspected and locally verified: `eb56692d393ad1ef153a11d70bf441adbc65ebed`.
 - `npm run eirs:preflight`: passed on this exact head.
 - `npm run eirs:evidence:validate`: passed; 29 evidence records valid.
 - `npm run eirs:evidence:verify-github`: passed; 10/10 active CI evidence records verified, 19 archived records retained for audit. This verifier does not inspect test-log contents or authenticate non-CI evidence.
-- `npm run build`: passed (exit 0). Its prebuild ran TypeScript, the full regression suite (255 passed, 0 failed) and ESLint; Next.js production compilation completed and generated all 39 page outputs. The prior Autoprefixer `align-items:end` warning was corrected to `flex-end`.
-- `git diff --check 627581091547dbb6535abe9acc2a32a8ee73523b...HEAD`: passed.
-- Browser smoke: 24/24 combinations passed for `/about`, `/login`, `/terms`, `/privacy`, `/help` and `/forgot-password`, across English/Bengali and desktop (1440px) / mobile (390px). All returned HTTP 200 with no horizontal overflow or browser page/console errors. Bengali headings were verified on About, Login, Help, Forgot Password, Terms and Privacy. About was visually inspected at desktop and mobile; this is not a complete route-by-route visual sign-off.
-- Privacy and Terms now use the selected locale for their full draft content and links. Their wording remains draft material and requires owner/legal review before public launch.
-- A 31-route local HTTP smoke was also attempted. 9 routes returned 200 without backend configuration; 22 routes that invoke Supabase returned 500 because this isolated cloud checkout has no `NEXT_PUBLIC_SUPABASE_URL` or `NEXT_PUBLIC_SUPABASE_ANON_KEY`. These failures establish a missing local runtime configuration, not a production outage. No fake credentials or private student data were used.
+- `npm run build`: passed (exit 0). Its prebuild ran TypeScript, the full regression suite (256 passed, 0 failed) and ESLint; Next.js production compilation completed and generated all 39 page outputs.
+- `npm audit --omit=dev`: 0 vulnerabilities. `git diff --check`: passed.
+- Exact-head hosted GitHub workflows all passed on `eb56692...`: CI `50612609322` (TypeScript, regression tests, ESLint); Quality `50612609404` (guardrail tests, ESLint, TypeScript, production build and dependency audit); LMS Quality `50612609325` (EIRS preflight, evidence validation, live GitHub evidence verification, guardrail tests, ESLint, TypeScript, production build and dependency audit).
+- Public browser smoke: 24/24 combinations passed for `/about`, `/login`, `/terms`, `/privacy`, `/help` and `/forgot-password`, across English/Bengali and desktop (1440px) / mobile (390px). All returned HTTP 200 with no horizontal overflow or browser page/console errors. About was visually inspected at desktop and mobile; this is not a complete route-by-route visual sign-off.
+- Virtual-lab component QA used a temporary local-only preview route with fixture course data, then removed that route before the final build. English and Bengali were exercised at desktop and mobile; subject switching changed the active simulation, adjusting a control enabled the completion action, and no overflow or browser errors were observed. The production `/labs` route itself remains blocked from authenticated runtime testing without Supabase configuration.
+- Privacy, Terms, Virtual Labs and Student Payment Receipt now render Bengali and English interface copy. A source scan found `/portal` is the only page component without locale copy because it is a role-based redirect with no rendered content. Full product-wide translation and editorial parity still needs human route-by-route review. Privacy and Terms wording remains draft and requires owner/legal review before launch.
+- A 31-route local HTTP smoke was attempted. 9 routes returned 200 without backend configuration; 22 routes that invoke Supabase returned 500 because this isolated cloud checkout has no `NEXT_PUBLIC_SUPABASE_URL` or `NEXT_PUBLIC_SUPABASE_ANON_KEY`. These failures establish a missing local runtime configuration, not a production outage. No fake credentials or private student data were used.
 - Requests from the cloud QA runner to `https://jmtacademy-web.onrender.com` returned HTTP 429, so the live Render deployment could not be visually inspected from this runner.
 - Authenticated student, teacher and administrator journeys remain untested: no authorized test accounts/session were available in this isolated checkout. Do not claim role workflows are manually verified.
-- `npm audit --omit=dev`: 0 vulnerabilities in the local checkout.
-- Hosted workflows all passed on the handoff commit `e60826d09b9872131e25489f782738d9d66722cd` (which contains the exact source/test head `34faf62...`): CI `50611315120` (TypeScript, regression tests, ESLint); Quality `50611315161` (guardrail tests, ESLint, TypeScript, production build and dependency audit); LMS Quality `50611315160` (EIRS preflight, evidence validation, live GitHub evidence verification, guardrail tests, ESLint, TypeScript, production build and dependency audit). All three concluded **success**.
-- Source inspection found that `/labs` and `/student/receipt/[id]` still have English-only interface copy; `/portal` is a role router with no rendered content. Full bilingual parity across every route is still outstanding.
 - The three-direction six-screen comparison remains incomplete; Direction C remains the owner's selected direction.
 - No database/schema/RLS, authentication, payment, environment, dependency, production, merge or deployment changes were made.
 
