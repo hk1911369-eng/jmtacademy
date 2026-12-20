@@ -16,6 +16,7 @@ export default async function LearningGraphPage({ searchParams }: { searchParams
   const params = await searchParams;
   const { locale, adminLearning } = await getPublicCopy();
   const formatNumber = (value:number) => new Intl.NumberFormat(locale === 'bn' ? 'bn-BD' : 'en-BD').format(value);
+  const gradeBandLabel = (value:string) => value === 'primary' ? adminLearning.primary : value === 'secondary' ? adminLearning.secondary : value === 'higher_secondary' ? adminLearning.higherSecondary : value === 'university' ? adminLearning.university : adminLearning.general;
   const messages: Record<string,string> = { subject: adminLearning.subjectError, concept: adminLearning.conceptError, parent: adminLearning.parentError, prerequisite: adminLearning.prerequisiteError, prerequisite_subject: adminLearning.prerequisiteSubjectError, lesson_map: adminLearning.lessonMapError, lesson_subject: adminLearning.lessonSubjectError, subject_mismatch: adminLearning.lessonSubjectError, cycle: adminLearning.cycleError };
   const savedMessages: Record<string,string> = { subject: adminLearning.subjectSaved, concept: adminLearning.conceptSaved, prerequisite: adminLearning.prerequisiteSaved, lesson_map: adminLearning.lessonMapSaved };
   const db = await createClient();
@@ -130,7 +131,7 @@ export default async function LearningGraphPage({ searchParams }: { searchParams
           <div className="learning-graph-subjects">{subjects.map(subject=><section key={subject.id}>
             <div><b>{subject.name}</b><small>{subject.slug} · {formatNumber(conceptCountBySubject.get(subject.id) ?? 0)} {adminLearning.concepts}</small></div>
             <ul>{concepts.filter(concept=>concept.subject_id===subject.id).map(concept=><li key={concept.id}>
-              <span>{concept.title}</span><small>{concept.grade_band.replace('_',' ')} · {concept.exam_tracks.join(', ') || adminLearning.general} · {formatNumber(concept.estimated_minutes)} {adminLearning.minutes} · {concept.is_published?adminLearning.published:adminLearning.draft}</small>
+              <span>{concept.title}</span><small>{gradeBandLabel(concept.grade_band)} · {concept.exam_tracks.join(', ') || adminLearning.general} · {formatNumber(concept.estimated_minutes)} {adminLearning.minutes} · {concept.is_published?adminLearning.published:adminLearning.draft}</small>
             </li>)}</ul>
           </section>)}</div>}
       </article>
