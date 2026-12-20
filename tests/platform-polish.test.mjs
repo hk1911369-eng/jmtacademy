@@ -156,6 +156,7 @@ test('course learning progress counts only this course published lessons', async
 
 test('exam preparation separates the plan builder from accessible revision history', async () => {
   const page = await read('app/student/exam-war-room/page.tsx');
+  const copy = await read('components/public-copy.ts');
   const styles = await read('app/design-system.css');
   assert.ok(page.includes('aria-labelledby="exam-plan-builder-title"'));
   assert.ok(page.includes('aria-labelledby="exam-plan-history-title"'));
@@ -164,7 +165,8 @@ test('exam preparation separates the plan builder from accessible revision histo
   assert.ok(page.includes('data-status={task.status}'));
   assert.ok(page.includes('target.status===\'active\''));
   assert.ok(page.includes('profile?.role!==\'student\''));
-  assert.ok(page.includes('active paid course'));
+  assert.ok(page.includes('exam.paidCourseRequired'));
+  assert.ok(copy.includes('An active paid course is required'));
   assert.ok(styles.includes('.exam-plan-builder'));
   assert.ok(styles.includes('.exam-plan-task-list'));
   assert.ok(styles.includes('@media (max-width:560px)'));
