@@ -3,10 +3,27 @@
 **Last refreshed:** 20 December 2026 (Asia/Dhaka)  
 **Canonical repository:** https://github.com/hk1911369-eng/jmtacademy  
 **Active redesign branch:** `design/jmt-premium-institution-redesign`  
-**Latest application and test head:** `dee961e10fca0418c83d83f2eb3e0fa4b7f8da8f`  
+**Latest application and test head:** `34faf62e6197c1acbc91eaba16ea29ca1750856b`  
 **Starting main SHA / merge base:** `22955a5e1e21336780f7b6ef0472a490e853eec9`  
 **Task:** `JMT-PREMIUM-REDESIGN-001`  
 **Pull request:** https://github.com/hk1911369-eng/jmtacademy/pull/116 (open, draft, unmerged)
+
+## Latest continuation verification — 20 December 2026
+
+- Exact source/test head inspected and locally verified: `34faf62e6197c1acbc91eaba16ea29ca1750856b` (the active PR branch head at this update).
+- `npm run eirs:preflight`: passed on this exact head.
+- `npm run eirs:evidence:validate`: passed; 29 evidence records valid.
+- `npm run eirs:evidence:verify-github`: passed; 10/10 active CI evidence records verified, 19 archived records retained for audit. This verifier does not inspect test-log contents or authenticate non-CI evidence.
+- `npm run build`: passed (exit 0). Its prebuild ran TypeScript, the full regression suite (255 passed, 0 failed) and ESLint; Next.js production compilation completed and generated all 39 page outputs. The prior Autoprefixer `align-items:end` warning was corrected to `flex-end`.
+- `git diff --check 627581091547dbb6535abe9acc2a32a8ee73523b...HEAD`: passed.
+- Browser smoke: 24/24 combinations passed for `/about`, `/login`, `/terms`, `/privacy`, `/help` and `/forgot-password`, across English/Bengali and desktop (1440px) / mobile (390px). All returned HTTP 200 with no horizontal overflow or browser page/console errors. Bengali headings were verified on About, Login, Help, Forgot Password, Terms and Privacy. About was visually inspected at desktop and mobile; this is not a complete route-by-route visual sign-off.
+- Privacy and Terms now use the selected locale for their full draft content and links. Their wording remains draft material and requires owner/legal review before public launch.
+- A 31-route local HTTP smoke was also attempted. 9 routes returned 200 without backend configuration; 22 routes that invoke Supabase returned 500 because this isolated cloud checkout has no `NEXT_PUBLIC_SUPABASE_URL` or `NEXT_PUBLIC_SUPABASE_ANON_KEY`. These failures establish a missing local runtime configuration, not a production outage. No fake credentials or private student data were used.
+- Requests from the cloud QA runner to `https://jmtacademy-web.onrender.com` returned HTTP 429, so the live Render deployment could not be visually inspected from this runner.
+- Authenticated student, teacher and administrator journeys remain untested: no authorized test accounts/session were available in this isolated checkout. Do not claim role workflows are manually verified.
+- GitHub workflow lookup returned no new `push` or `pull_request` runs for exact head `34faf62...`. Local exact-head checks passed, but fresh hosted CI evidence is still pending. The previous successful hosted workflows remain tied to their recorded earlier commit.
+- The three-direction six-screen comparison remains incomplete; Direction C remains the owner's selected direction. Full bilingual parity across every route is still outstanding.
+- No database/schema/RLS, authentication, payment, environment, dependency, production, merge or deployment changes were made.
 
 ## Repository and scope verification
 
