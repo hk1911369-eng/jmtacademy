@@ -138,3 +138,13 @@ Read and reconcile all 19 PR #64 specifications and map the 424 PR #42 changed f
 - Added the synthetic fixture model and seven critical journeys to inventory section 28: auth/roles, paid entitlement, payment review/reconciliation, exam integrity/autosave, practical evidence ownership, teacher authoring scope, practice/revision/analytics.
 - No real learner data or wallet transactions; use disposable staging and synthetic fixtures, stub external providers, assert browser-visible and persisted state, directly test denied server actions, redact Playwright traces.
 - P0 journeys and RLS/RPC/storage, migration, backup/restore, accessibility, privacy and monitoring evidence remain mandatory before production release review.
+
+
+### 2026-12-20 follow-up — live synthetic QA exposure confirmed
+
+- Fresh read-only TinyFish fetch of production homepage, /courses and /login completed without errors.
+- JMT QA Synthetic Cohort is visibly listed on both public homepage and course catalogue as “[SYNTHETIC QA] Offline Recording Entitlement”, “Synthetic-only QA course. Not a real student offering”, with ৳0 monthly/admission fee and “Not a real schedule”.
+- Homepage and course catalogue metadata are indexable (robots: index, follow). This is a public test-fixture exposure, not merely a local fixture.
+- Added a P0 acceptance gate to the feature inventory: exclude synthetic/demo/QA records from public home, catalogue, search, structured data, SEO, admission/enrolment and direct detail paths using a trusted server-side flag/allowlist; preserve the production record and do not delete/mutate it.
+- Homepage text is Bengali and includes updated tagline/programme/learning-mode copy; text extraction does not establish visual quality. Screenshot/browser visual inspection remains outstanding.
+- /login extraction shows a generic student/staff sign-in, but source audit still found only email/password; Google/Facebook/phone OTP remain missing.
