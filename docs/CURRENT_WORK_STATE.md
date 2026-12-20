@@ -91,17 +91,17 @@ These results apply to exact code/test head `c77291b...`. The documentation-only
 | Route(s) | Implementation | Functional evidence | Visual verification |
 |---|---|---|---|
 | `/` | Shared identity, hero and live-data content implemented | CI regression suite passed | Partial concept screenshot only; browser QA blocked |
-| `/about` | Shared navigation and editorial reading layout; approach section | CI regression assertions passed | Blocked |
-| `/contact`, `/help` | Shared navigation and editorial reading layouts | Route/navigation regression assertions passed | Blocked |
-| `/privacy`, `/terms` | Shared navigation and dedicated legal editorial typography, readable line length and link treatment | Legal-route regression assertions passed | Blocked |
+| `/about` | Shared navigation and editorial reading layout; approach section | CI regression assertions; 4/4 English/Bengali desktop/mobile browser combinations passed | Desktop and mobile visually inspected; full page-by-page sign-off pending |
+| `/contact`, `/help` | Shared navigation and editorial reading layouts | Route/navigation regression assertions; `/help` included in 4/4 locale/viewport smoke combinations | Render smoke passed; full visual inspection pending |
+| `/privacy`, `/terms` | Shared navigation, dedicated legal editorial typography and Bengali/English copy | Legal-route regression assertions; 4/4 locale/viewport browser combinations passed | Render smoke passed; full visual inspection and legal copy approval pending |
 | `/courses`, `/courses/[slug]` | Shared navigation, catalogue/detail styling and real data | Route/data structure regression assertions passed | Blocked |
 | `/apply` | Application presentation refined; existing guarded action preserved | Application action/access assertions passed | Blocked |
-| `/login`, `/register`, `/forgot-password`, `/reset-password`, `/account-disabled`, `/account-pending` | Shared auth foundation and recovery/status styling | Auth action and feedback assertions passed | Blocked |
+| `/login`, `/register`, `/forgot-password`, `/reset-password`, `/account-disabled`, `/account-pending` | Shared auth foundation and recovery/status styling; bilingual public login copy | Auth action and feedback assertions; `/login` and `/forgot-password` included in 8/8 locale/viewport smoke combinations | Render smoke passed for `/login` and `/forgot-password`; protected/recovery journeys not manually tested |
 | `/academic` | Bilingual classes, assignments, question bank, written exams, quizzes, grading, notifications and localized dates/numbers | Academic UI, role/access, action and data-query regression assertions passed in CI | Blocked |
-| `/labs` | Responsive experiment catalogue and workspace hierarchy; existing simulation workflow preserved | Route/access/experiment regression assertions passed | Blocked |
+| `/labs` | Responsive experiment catalogue, bilingual controls and workspace hierarchy; existing simulation workflow preserved | Route/access/experiment regression assertions; temporary local fixture QA exercised both languages, desktop/mobile, subject switching, controls and completion state | Component-level visual/interaction QA completed in temporary fixture; authenticated production route remains blocked by missing Supabase runtime credentials |
 | `/student` | Next action, assessment links, course access, profile/operations hierarchy | Regression assertions passed | Blocked |
 | `/student/exam-war-room` | Plan builder/history and responsive status hierarchy | Regression assertions passed | Blocked |
-| `/student/receipt/[id]` | Printable receipt and access-preserving layout | Regression assertions passed | Blocked |
+| `/student/receipt/[id]` | Printable receipt, bilingual labels/formatting and access-preserving layout | Regression assertions cover auth, approved-payment restriction, localized amounts, print action and bilingual copy | Authenticated receipt rendering and print layout not visually inspected |
 | `/learn/[courseId]` | Course progress, bilingual interface, outline, player/resources/discussion hierarchy | Classroom localization and action/access regression assertions passed in CI/LMS quality | Blocked |
 | `/portal` | Existing role router unchanged | Not separately tested in this redesign | Blocked |
 | `/teacher` | Bilingual course/chapter/lesson authoring, lesson resources and chapter publication states | Teacher authoring, assignment boundaries and upload security regression assertions passed in CI | Blocked |
