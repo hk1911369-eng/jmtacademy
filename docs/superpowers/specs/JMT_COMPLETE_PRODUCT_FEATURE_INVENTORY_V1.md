@@ -478,3 +478,27 @@ Source: `docs/JMT_PRACTICE_STUDIO_EVIDENCE_BASED_DESIGN_2026-11-14.md` on PR #42
 - If no approved questions exist, the Practice Studio must show an honest empty state and teacher/content-authoring next step; never create fake question sets to fill the UI.
 - HSC 2028 ICT anchor file in PR #42 contains six chapter headings extracted from the official NCTB 2026–27 syllabus PDF only. No subtopics, learning outcomes or marks distribution may be invented from those headings; detailed concepts remain teacher-review candidates.
 - Research evidence (retrieval practice, spacing, interleaving, concept mapping) includes non-Bangladesh populations. Treat it as design support, not proof of identical local effects; validate with Bangladesh learners and subject teachers.
+
+
+## 28. Critical E2E acceptance plan and synthetic fixtures
+
+Source: `docs/JMT_CRITICAL_JOURNEY_E2E_TEST_PLAN.md` on PR #42. **Status: specification only, not executed.**
+
+- Use a disposable non-production Supabase project and synthetic-only fixtures. Never use real learner records or wallet transactions; stub/sandbox external payments, email and SMS; keep service-role credentials server-only.
+- Fixture matrix: student_paid (active/enrolled/current paid-through), student_unpaid, student_expired, student_inactive, teacher_assigned, teacher_unassigned, admin_active, admin_inactive, Course A (published lessons/quiz/written exam/subject/labs), Course B (separate teacher scope), assessment (open/future/closed schedule and known answer key), lab notebook (draft/returned/submitted).
+- Every run uses unique IDs and cleans up only records it created. Assert browser-visible outcomes and persisted state; a toast alone is insufficient. Directly invoke protected actions/endpoints to test authorization. Capture Playwright trace on first retry and redact cookies/tokens/student/payment details.
+
+Critical E2E IDs:
+- JMT-E2E-001 Authentication and role boundaries: anonymous/inactive/stale-session denial; direct admin action by student; unassigned teacher cross-course denial; logout invalidates session; denied calls create no writes.
+- JMT-E2E-002 Paid-course entitlement and expiry: paid student opens lesson/quiz; unpaid/expired/forged identity or entitlement gets no lesson body/answer key/progress; repeated completion is idempotent.
+- JMT-E2E-003 Payment submission/reconciliation/approval: synthetic manual proof; CSV exact-match/mismatch/duplicate review; only active admin approves; fee/student/course metadata cannot be client-altered; replay cannot double-grant access.
+- JMT-E2E-004 Assessment integrity/written-exam recovery: schedule gates, acknowledged autosave, refresh/reconnect recovery, stale-version conflict, final submission immutability and answer-key protection.
+- JMT-E2E-005 Practical assignment/evidence ownership: MIME/size/count limits, server-generated private storage paths, signed short-lived URLs, owner/assigned-teacher checks, rubric/review attribution and locked-state protection.
+- JMT-E2E-006 Teacher authoring/review scope: assigned course only, draft/publish workflow, published-content locks, grading-state authorization and cross-course isolation.
+- JMT-E2E-007 Practice/revision/learning analytics: attempt ownership, server scoring, idempotent submission, paid entitlement, evidence-backed revision and assignment/privacy-scoped analytics.
+
+P2 checks: keyboard-only sign-in/navigation/exams/uploads/review; visible focus, accessible names/errors/live announcements; 320px, common Android, tablet and desktop; Bangla/English wrapping and Unicode input; zoom/reflow/contrast/reduced motion/touch targets; no horizontal overflow in exams/tables/labs/payment reconciliation; lab controls usable without mouse and graph values available as text.
+
+Automation order: disposable staging + deterministic seed/cleanup → pinned Playwright/CI integration → E2E-001/002 → E2E-003/004 → private-storage/teacher evidence → P0 release gate. Record commit SHA, workflow URL, browser/device/viewport, staging ID, fixture manifest, test ID/outcome, trace/screenshot, redaction, persisted-state reference and defect/retest.
+
+Release gate in source plan is **NOT EXECUTED**. Do not mark any journey Passed until current-candidate browser and persisted-state evidence exists. P0 journeys, RLS/RPC/storage staging tests, migration reconciliation, backup restore/rollback, accessibility, privacy and monitoring must pass before production release review.
