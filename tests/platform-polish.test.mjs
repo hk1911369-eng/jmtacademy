@@ -432,3 +432,12 @@ test('institutional interaction layer provides tactile feedback, restrained moti
   assert.ok(styles.includes('animation-duration: 0.01ms !important'));
   assert.ok(styles.includes('transition-duration: 0.01ms !important'));
 });
+
+
+test('course discovery exposes accessible labels and announces live search result changes', async () => {
+  const catalogue = await read('components/course-catalogue.tsx');
+  assert.ok(catalogue.includes('aria-label="Search courses, subjects and topics"'));
+  assert.ok(catalogue.includes('aria-label="Filter courses by programme"'));
+  assert.ok(catalogue.includes('aria-label="Filter courses by learning format"'));
+  assert.ok(catalogue.includes('aria-live="polite" aria-atomic="true"'));
+});
