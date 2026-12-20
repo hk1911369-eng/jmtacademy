@@ -1,3 +1,4 @@
+import { AuthBrandMark } from '@/components/auth-brand-mark';
 import Link from 'next/link';
 import { signOut } from '@/app/actions/auth';
 
@@ -6,7 +7,7 @@ export const metadata = { title: 'Account inactive', robots: { index: false, fol
 export default function AccountDisabled() {
   return <main className="auth-shell">
     <section className="auth-card account-status-page">
-      <span className="auth-kicker">JMT ACADEMY · ACCOUNT STATUS</span>
+      <AuthBrandMark /><span className="auth-kicker">ACCOUNT STATUS</span>
       <h1>This account is inactive</h1>
       <p className="muted">Workspace access has been paused by the academy administrator. Your enrolment, payment and academic history have not been deleted.</p>
       <p className="muted">Please contact JMT Academy to request reactivation.</p>
