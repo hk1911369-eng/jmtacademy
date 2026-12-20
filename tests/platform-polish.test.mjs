@@ -356,3 +356,25 @@ test('account recovery and status routes retain secure actions with accessible f
   assert.ok(styles.includes('.auth-card.auth-recovery-page'));
   assert.ok(styles.includes('.auth-card.account-status-page'));
 });
+
+
+test('public language switcher preserves the current public route and query context', async () => {
+  const navigation = await read('components/public-navigation.tsx');
+  assert.ok(navigation.includes("import { LocaleSwitcher } from '@/components/locale-switcher'"));
+  assert.ok(navigation.includes('returnTo: string'));
+  assert.ok(navigation.includes('<LocaleSwitcher returnTo={returnTo} />'));
+  for (const [path,route] of [
+    ['app/page.tsx', "'/'"],
+    ['app/about/page.tsx', "'/about'"],
+    ['app/contact/page.tsx', "'/contact'"],
+    ['app/help/page.tsx', "'/help'"],
+    ['app/privacy/page.tsx', "'/privacy'"],
+    ['app/terms/page.tsx', "'/terms'"],
+    ['app/courses/page.tsx', "'/courses'"],
+  ]) {
+    const page = await read(path);
+    assert.ok(page.includes('returnTo=' + route), path);
+  }
+  const detail = await read('app/courses/[slug]/page.tsx');
+  assert.ok(detail.includes('returnTo={"/courses/" + c.slug}'));
+});
