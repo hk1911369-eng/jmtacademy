@@ -113,3 +113,15 @@
 - This baseline was reconstructed from available project handoff, prior-conversation summaries and retrieved context on 1 December 2026.
 - It is not a verbatim export of every conversation. Earlier lectures may exist in inaccessible chats. When the owner refers to a specific missing lecture, search prior context before asking them to repeat it; if still unavailable, mark it as unrecovered.
 - Future meaningful lectures must be appended here, with their exact date, wording/rationale, classification and operational consequences.
+
+
+---
+
+## FL-015 — Complete product redesign means the whole future product, not cosmetic revision
+**Date recorded:** 20 December 2026  
+**Class:** Permanent product-scope and quality rule / explicit owner correction  
+**Owner's wording, preserved from the current handoff:** “We are not improving the old JMT Academy website with a new colour palette, refreshed cards, filters, typography or minor component changes. We are creating an entirely new, premium, internationally credible, feature-rich educational technology platform.” The owner further states that “the future website must make the complete intended product visible, navigable and demonstrable, including features whose backend engineering has not yet been completed. Backend limitations must not dictate the boundaries of the frontend vision.”  
+**Owner's correction:** The merged PR #116 is not accepted as the completed redesign. The owner specifically called out missing complete authentication (Google, Facebook, phone-number login, OTP and automatic/session login), student profile and attendance/absence workflows, AI personalised learning and question prediction, complete finance/payment receiving, and the absence of the wider product feature set.  
+**Operating interpretation:** Treat PR #116 as an incomplete first pass and selectively reuse only verified valuable work. Recover the entire feature inventory from prior records, repository history, specs and open PRs. Build the complete future frontend with meaningful navigable journeys, not decorative cards. Where backend engineering is pending, implement clearly labelled prototype interactions and state transitions; never fake real authentication, AI results, payments, attendance or grades. Include every recovered feature, map each to screens/workflows, and report unresolved gaps explicitly. The scope includes the original Learning Experience OS, Intelligence Engine, Complete Learning Ecosystem and Top 10 pillars, plus newly recovered owner requirements.  
+**Operational consequence:** No new cosmetic-only redesign may be presented as completion. Acceptance requires a complete feature-to-screen map, three comparable coded design directions on the same six screens, a coherent chosen system, full role-based experiences, bilingual/responsive coverage and route-by-route evidence. Keep implementation isolated; do not merge or deploy without fresh task-specific owner authorization.  
+**Related records:** PR #117; docs/JMT_ACADEMY_COMPLETE_PRODUCT_DESIGN_PROMPT.md; docs/JMT_ACADEMY_COMPLETE_PRODUCT_REDESIGN_HANDOFF.md; docs/superpowers/specs/JMT_COMPLETE_PRODUCT_FEATURE_INVENTORY_V1.md.
