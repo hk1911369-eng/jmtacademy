@@ -58,13 +58,13 @@
 
 ## Exact-head automated verification
 
-All three workflows completed successfully on code/test head `5c7a0e2bc7ec4ef610b04f3eacb5d4e3ff50495d`:
+All three workflows completed successfully on code/test head `b323c855d9bdaf3a80190a95cb872e9005be76a6`:
 
-- CI run `50601132872`: **success** — dependency installation, TypeScript, regression tests and ESLint.
-- Quality run `50601132874`: **success** — guardrail tests, ESLint, TypeScript, production build and production dependency audit.
-- LMS quality run `50601132876`: **success** — EIRS continuity preflight, evidence-ledger validation, live GitHub evidence verification, ESLint, guardrail tests, TypeScript, production build and production dependency audit.
+- CI run `50604276101`: **success** — dependency installation, TypeScript, regression tests and ESLint.
+- Quality run `50604276086`: **success** — guardrail tests, ESLint, TypeScript, production build and production dependency audit.
+- LMS quality run `50604276110`: **success** — EIRS continuity preflight, evidence-ledger validation, live GitHub evidence verification, ESLint, guardrail tests, TypeScript, production build and production dependency audit.
 
-These results apply to exact code/test head `5c7a0e2...`. The documentation-only handoff update below creates a newer commit and is not represented as having these exact-head checks.
+These results apply to exact code/test head `b323c855...`. The documentation-only handoff update below creates a newer commit and is not represented as having these exact-head checks.
 
 ## Route-by-route completion status
 
@@ -87,7 +87,7 @@ These results apply to exact code/test head `5c7a0e2...`. The documentation-only
 | `/learn/[courseId]` | Course progress, bilingual interface, outline, player/resources/discussion hierarchy | Classroom localization and action/access regression assertions passed in CI/LMS quality | Blocked |
 | `/portal` | Existing role router unchanged | Not separately tested in this redesign | Blocked |
 | `/teacher` | Bilingual course/chapter/lesson authoring, lesson resources and chapter publication states | Teacher authoring, assignment boundaries and upload security regression assertions passed in CI | Blocked |
-| `/teacher/learning` | Learning evidence and revision-intervention hierarchy | Regression assertions passed | Blocked |
+| `/teacher/learning` | Bilingual mastery insights, learner support signals, study goals and revision interventions | Localization and assigned-student access regression assertions passed in CI/LMS quality | Blocked |
 | `/admin` | Operational dashboard hierarchy | Regression assertions passed | Blocked |
 | `/admin/applications` | Bilingual application review, localized statuses, delivery modes, feedback and Bangladesh-time dates | Role/action/data-query regression assertions passed in CI and LMS quality | Blocked |
 | `/admin/courses` | Bilingual course studio for programme, subjects, formats, pricing, teacher assignments, publication, archive and restore | Admin role/action/data, archive and price-history regression assertions passed in CI/LMS quality | Blocked |
@@ -219,3 +219,15 @@ Exact-head checks for `7a27f69ad34954b688ef80407ab35abfc3a4c1c3` all passed: CI 
 - Exact code/test head `b323c855d9bdaf3a80190a95cb872e9005be76a6` passed CI `50604276101`, Quality `50604276086` and LMS Quality `50604276110`. All three succeeded, including regression/guardrail tests, ESLint, TypeScript, production build, dependency audit and EIRS continuity/evidence checks.
 - `/admin/courses` remains visually unverified; this is automated implementation and regression evidence, not an authenticated admin browser journey.
 - Next implementation targets: `/admin/finance` and `/admin/settings`, then full responsive and bilingual verification across all role workspaces. Do not merge or deploy.
+
+## Continuation update — teacher analytics and admin course studio
+
+- `/teacher/learning` now consumes the shared nested `teacher.learning` English/Bengali copy. Localized mastery analytics, course-level topic heatmap, active learner counts, revision tasks, low-mastery signals, learner study goals, weak concepts, repeated mistake patterns, priority labels, review date and privacy note. Counts and percentages follow the selected locale.
+- Preserved teacher/staff/admin role gates, login redirect, assigned-course and active-enrolment scope, `get_assigned_student_enrollments` RPC, paginated evidence reads, concept/evidence thresholds and `assignTeacherRevisionTask` action. No student scope or academic intervention rule was broadened.
+- `/admin/courses` now uses shared `admin.courses` English/Bengali copy for course authoring, programme/cohort, subjects, delivery formats, prices, schedule, teacher team, publication/enrolment states, course listing, archive/restore feedback and Bangladesh-time archive dates. Numeric prices/counts use locale-aware formatting.
+- Preserved the admin-only guard, course/profile/assignment reads, `saveAcademyCourse`, `setCourseArchived`, existing price fields, public course URLs, teacher assignment selection and archive semantics. Existing financial history remains unchanged; no payment logic, database, schema, RLS, auth or dependency changes were made.
+- The lesson-resource uploader uses a narrow `ResourceUploadCopy` type so nested analytics copy does not widen its props. Upload file-type restrictions, 100 MB limit, storage bucket and resource insertion behavior remain unchanged.
+- Existing `/admin/applications` and `/admin/learning` bilingual work remains covered by the same regression run. Admin admissions review still only changes the application review action; it does not activate payment or enrollment.
+- Exact code/test head `b323c855...` passed CI `50604276101`, Quality `50604276086` and LMS Quality `50604276110`. All three passed, including regression/guardrail tests, ESLint, TypeScript, production builds and dependency audits; LMS also passed EIRS continuity preflight, evidence-ledger validation and live GitHub evidence verification.
+- These are automated source-level checks, not live authenticated workflows or visual sign-off. `/teacher/learning`, `/admin/courses`, `/admin/applications` and `/admin/learning` remain visually unverified. Desktop/tablet/mobile browser QA remains blocked.
+- Next implementation target: `/students/manage` student records, attendance and follow-up presentation, preserving its strict assigned-course visibility and leaving financial/payment operations unchanged. The main admin dashboard's payment review/settings area remains outside the current UI-only scope.
