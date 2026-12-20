@@ -726,6 +726,31 @@ test('teacher course studio uses bilingual copy while preserving assigned-course
 });
 
 
+
+test('admin application review uses bilingual copy while preserving review permissions and data', async () => {
+  const page = await read('app/admin/applications/page.tsx');
+  const copy = await read('components/public-copy.ts');
+  assert.ok(page.includes("import { getPublicCopy } from '@/components/public-copy'"));
+  assert.ok(page.includes('const { locale, admin } = await getPublicCopy()'));
+  assert.ok(page.includes('const t = admin.applications'));
+  for (const key of [
+    'kicker','title','intro','backDashboard','saved','error','empty','status','submitted',
+    'reviewing','accepted','rejected','phone','studentAccount','guardian','college','location',
+    'studentNote','submittedAt','adminNote','saveReview','courseFallback','liveRecorded',
+    'recordedOnly','offline','applicationStatus'
+  ]) {
+    assert.ok(page.includes(`t.${key}`), `admin applications page must use t.${key}`);
+    assert.ok(copy.includes(`${key}:`), `shared admin copy must define ${key}`);
+  }
+  for (const label of ['আবেদন পর্যালোচনা','কোর্সের আবেদন','শিক্ষার্থীর অ্যাকাউন্ট','অভিভাবক','পর্যালোচনা সংরক্ষণ করুন']) assert.ok(copy.includes(label), label);
+  assert.ok(page.includes("if(me?.role!=='admin')redirect('/portal')"));
+  assert.ok(page.includes('action={reviewCourseApplication}'));
+  assert.ok(page.includes("db.from('course_applications')"));
+  assert.ok(page.includes("db.from('profiles')"));
+  assert.ok(page.includes("db.from('courses')"));
+  assert.ok(page.includes('toLocaleString(locale'));
+});
+
 test('teacher learning insights use bilingual copy without widening assigned-student evidence access', async () => {
   const page = await read('app/teacher/learning/page.tsx');
   const copy = await read('components/public-copy.ts');
