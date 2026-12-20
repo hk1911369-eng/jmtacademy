@@ -321,6 +321,39 @@ test('administrative applications and finance pages retain guarded review and le
   assert.ok(styles.includes('@media (max-width: 680px)'));
 });
 
+test('admin finance centre uses bilingual copy without changing ledger semantics', async () => {
+  const page = await read('app/admin/finance/page.tsx');
+  const copy = await read('components/public-copy.ts');
+  assert.ok(page.includes("import { getPublicCopy } from '@/components/public-copy'"));
+  assert.ok(page.includes('const { locale, admin } = await getPublicCopy()'));
+  assert.ok(page.includes('const t = admin.finance'));
+  for (const key of [
+    'title','kicker','intro','backDashboard','saved','invalidEntry','saveError','reportMonth','viewReport',
+    'reportDescription','verifiedWalletIncome','cashBankIncome','recordedExpenses','netCashflow',
+    'approvedWalletPayments','recordedRefunds','paymentsAwaitingReview','studentsNotPaidThrough',
+    'recordCashBankExpenseRefund','automaticWalletNote','entryType','expense','cashIncome','refund',
+    'category','categoryPlaceholder','description','descriptionPlaceholder','amount','paymentMethod',
+    'cash','bankTransfer','bkash','nagad','rocket','other','entryDate','reference','referencePlaceholder',
+    'relatedCourse','notLinkedCourse','relatedStudent','notLinkedStudent','ledgerAppendOnly','saveEntry',
+    'courseNetCollections','noCourseIncome','entries','netCollections','cashBankLedger','noLedgerEntries',
+    'date','type','method','course','student','verifiedWalletLedger','noVerifiedWalletIncome',
+    'verifiedDate','studentId','paymentType','learningFormat','wallet','transaction','admissionFirstMonth',
+    'monthlyTuition','legacy','liveRecorded','recordedOnly','offline','netCashflowExplanation',
+    'exportFinance','exportStudents','archivedUnknownCourse'
+  ]) {
+    assert.ok(page.includes(`t.${key}`), `finance page must use t.${key}`);
+    assert.ok(copy.includes(`${key}:`), `admin finance copy must define ${key}`);
+  }
+  assert.ok(page.includes("actor?.role !== 'admin'"));
+  assert.ok(page.includes('action={saveFinanceEntry}'));
+  assert.ok(page.includes("from('manual_payment_submissions')"));
+  assert.ok(page.includes("from('finance_entries')"));
+  assert.ok(page.includes("eq('status', 'approved')"));
+  assert.ok(page.includes('const netCashflow = totalIncome + cashIncome - refunds - expenses'));
+  assert.ok(page.includes('/api/admin/finance-export?month='));
+  assert.ok(page.includes('/api/admin/student-export'));
+  assert.ok(page.includes('type="month"'));
+});
 test('academy settings and student records retain their existing guarded actions', async () => {
   const settings = await read('app/admin/settings/page.tsx');
   const students = await read('app/students/manage/page.tsx');
