@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { PortalLayout } from '@/components/portal-layout';
+import { getPublicCopy } from '@/components/public-copy';
 import { createClient } from '@/lib/supabase/server';
 import { saveFinanceEntry } from '@/app/actions/finance';
 
@@ -12,8 +13,7 @@ function monthStart(value?: string) {
   const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dhaka', year: 'numeric', month: '2-digit' }).format(new Date()).split('-').map(Number);
   return new Date(Date.UTC(parts[0], parts[1] - 1, 1));
 }
-function money(value: number) { return '৳' + Math.round(value).toLocaleString('en-BD'); }
-function labelMonth(date: Date) { return date.toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }); }
+function labelMonth(date: Date, locale: 'en' | 'bn') { return date.toLocaleDateString(locale === 'bn' ? 'bn-BD' : 'en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }); }
 function todayDhaka() {
   const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dhaka', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
   return parts.filter(x => ['year','month','day'].includes(x.type)).map(x => x.value).join('-');
@@ -21,6 +21,13 @@ function todayDhaka() {
 
 export default async function FinanceCentre({ searchParams }: { searchParams: Promise<{ month?: string; saved?: string; error?: string }> }) {
   const params = await searchParams;
+  const { locale, admin } = await getPublicCopy();
+  const t = admin.finance;
+  const formatNumber = (value:number) => new Intl.NumberFormat(locale === 'bn' ? 'bn-BD' : 'en-BD').format(value);
+  const money = (value:number) => '৳' + formatNumber(Math.round(value));
+  const formatDate = (value:string | null | undefined) => value ? new Date(value).toLocaleDateString(locale === 'bn' ? 'bn-BD' : 'en-GB', { timeZone:'Asia/Dhaka' }) : '—';
+  const entryTypeLabel = (value:string) => value === 'expense' ? t.expense : value === 'cash_income' ? t.cashIncome : value === 'refund' ? t.refund : value;
+  const paymentMethodLabel = (value:string) => value === 'cash' ? t.cash : value === 'bank' ? t.bankTransfer : value === 'bkash' ? t.bkash : value === 'nagad' ? t.nagad : value === 'rocket' ? t.rocket : t.other;
   const start = monthStart(params.month);
   const end = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth() + 1, 1));
   const monthKey = start.toISOString().slice(0, 7);
@@ -62,7 +69,7 @@ export default async function FinanceCentre({ searchParams }: { searchParams: Pr
   const addCourseAmount = (courseId:string, amount:number) => {
     if (!courseId) return;
     const course = courseMap.get(courseId);
-    const current = byCourse.get(courseId) ?? { title: course?.title ?? 'Archived / unknown course', count: 0, total: 0 };
+    const current = byCourse.get(courseId) ?? { title: course?.title ?? t.archivedUnknownCourse, count: 0, total: 0 };
     current.count += 1; current.total += amount; byCourse.set(courseId,current);
   };
   for (const row of received) addCourseAmount(row.course_id,Number(row.amount_bdt||0));
@@ -78,47 +85,47 @@ export default async function FinanceCentre({ searchParams }: { searchParams: Pr
   const studentMap = new Map([...(students??[]),...(paymentStudents??[])].map(row => [row.id,row]));
   const paymentCourseMap = new Map((paymentCourses ?? []).map(row => [row.id, row.title]));
 
-  return <PortalLayout role="admin" active="finance" title="Finance & accounts" returnTo="/admin/finance">
+  return <PortalLayout role="admin" active="finance" title={t.title} returnTo="/admin/finance">
     <section className="portal-content finance-centre">
-      <div className="studio-heading"><div><span className="auth-kicker">JMT ACADEMY · ACCOUNTS</span><h1>Finance & accounts centre</h1><p className="muted">Track verified wallet payments, cash receipts, expenses, refunds and course-wise collections.</p></div><Link className="quiet-button" href="/admin">Back to admin</Link></div>
-      {params.saved&&<p role="status" className="form-success">Finance entry saved to the ledger.</p>}
-      {params.error&&<p role="alert" className="form-error">{params.error==='invalid'?'Check the entry type, category, description, amount and date.':'The finance entry could not be saved. Confirm that migration 0017 has been applied.'}</p>}
+      <div className="studio-heading"><div><span className="auth-kicker">{t.kicker}</span><h1>{t.title}</h1><p className="muted">{t.intro}</p></div><Link className="quiet-button" href="/admin">{t.backDashboard}</Link></div>
+      {params.saved&&<p role="status" className="form-success">{t.saved}</p>}
+      {params.error&&<p role="alert" className="form-error">{params.error==='invalid'?t.invalidEntry:t.saveError}</p>}
       <form method="get" className="auth-form portal-card" style={{ gridTemplateColumns: '1fr auto', alignItems: 'end', maxWidth: 520 }}>
-        <label>Report month<input type="month" name="month" defaultValue={monthKey}/></label>
-        <button className="auth-submit">View report</button>
+        <label>{t.reportMonth}<input type="month" name="month" defaultValue={monthKey}/></label>
+        <button className="auth-submit" >{t.viewReport}</button>
       </form>
-      <p className="muted">Showing approved wallet payments reviewed and cash/bank ledger entries dated in {labelMonth(start)}.</p>
+      <p className="muted">{t.reportDescription} {labelMonth(start,locale)}.</p>
       <div className="portal-stats">
-        <article><b>{money(totalIncome)}</b><span>Verified wallet income</span></article>
-        <article><b>{money(cashIncome)}</b><span>Cash / bank income</span></article>
-        <article><b>{money(expenses)}</b><span>Recorded expenses</span></article>
-        <article><b>{money(netCashflow)}</b><span>Net recorded cashflow</span></article>
+        <article><b>{money(totalIncome)}</b><span>{t.verifiedWalletIncome}</span></article>
+        <article><b>{money(cashIncome)}</b><span>{t.cashBankIncome}</span></article>
+        <article><b>{money(expenses)}</b><span>{t.recordedExpenses}</span></article>
+        <article><b>{money(netCashflow)}</b><span>{t.netCashflow}</span></article>
       </div>
       <div className="portal-stats">
-        <article><b>{received.length}</b><span>Approved wallet payments</span></article>
-        <article><b>{refunds?money(refunds):'৳0'}</b><span>Recorded refunds</span></article>
-        <article><b>{pendingCount ?? 0}</b><span>Payments awaiting review</span></article>
-        <article><b>{dueStudents}</b><span>Active students not paid through this month</span></article>
+        <article><b>{formatNumber(received.length)}</b><span>{t.approvedWalletPayments}</span></article>
+        <article><b>{money(refunds)}</b><span>{t.recordedRefunds}</span></article>
+        <article><b>{formatNumber(pendingCount ?? 0)}</b><span>{t.paymentsAwaitingReview}</span></article>
+        <article><b>{formatNumber(dueStudents)}</b><span>{t.studentsNotPaidThrough}</span></article>
       </div>
-      <h2>Record cash, bank, expense or refund</h2><p className="muted small-note">Approved bKash, Nagad and Rocket student payments are counted automatically above. Do not enter those receipts again here; use this form for cash/bank receipts, expenses and refunds.</p>
+      <h2>{t.recordCashBankExpenseRefund}</h2><p className="muted small-note">{t.automaticWalletNote}</p>
       <form action={saveFinanceEntry} className="auth-form portal-card">
         <input type="hidden" name="month" value={monthKey}/>
-        <div className="studio-two"><label>Entry type<select name="entry_type" defaultValue="expense"><option value="expense">Expense</option><option value="cash_income">Cash / bank income</option><option value="refund">Refund</option></select></label><label>Category<input name="category" required minLength={2} maxLength={80} placeholder="Rent, salary, electricity, books…"/></label></div>
-        <label>Description<textarea name="description" rows={2} required minLength={2} maxLength={500} placeholder="What was received, paid or refunded?"/></label>
-        <div className="studio-two"><label>Amount (৳)<input name="amount_bdt" type="number" min="1" max="100000000" step="1" required/></label><label>Payment method<select name="payment_method" defaultValue="cash"><option value="cash">Cash</option><option value="bank">Bank transfer</option><option value="bkash">bKash</option><option value="nagad">Nagad</option><option value="rocket">Rocket</option><option value="other">Other</option></select></label></div>
-        <div className="studio-two"><label>Entry date<input name="entry_date" type="date" required defaultValue={todayDhaka()}/></label><label>Reference / voucher number<input name="reference" maxLength={120} placeholder="Optional reference"/></label></div>
-        <div className="studio-two"><label>Related course (optional)<select name="course_id" defaultValue=""><option value="">Not linked to a course</option>{(courses??[]).map(course=><option key={course.id} value={course.id}>{course.title}</option>)}</select></label><label>Related student (optional)<select name="student_id" defaultValue=""><option value="">Not linked to a student</option>{(students??[]).map(student=><option key={student.id} value={student.id}>{student.full_name||'Student'}{student.student_code?' · '+student.student_code:''}</option>)}</select></label></div>
-        <p className="muted small-note">This ledger is append-only. To correct a mistake, record a reversing entry instead of deleting an old financial record.</p>
-        <button className="auth-submit">Save finance entry</button>
+        <div className="studio-two"><label>{t.entryType}<select name="entry_type" defaultValue="expense"><option value="expense">{t.expense}</option><option value="cash_income">{t.cashIncome}</option><option value="refund">{t.refund}</option></select></label><label>{t.category}<input name="category" required minLength={2} maxLength={80} placeholder={t.categoryPlaceholder}/></label></div>
+        <label>{t.description}<textarea name="description" rows={2} required minLength={2} maxLength={500} placeholder={t.descriptionPlaceholder}/></label>
+        <div className="studio-two"><label>{t.amount}<input name="amount_bdt" type="number" min="1" max="100000000" step="1" required/></label><label>{t.paymentMethod}<select name="payment_method" defaultValue="cash"><option value="cash">{t.cash}</option><option value="bank">{t.bankTransfer}</option><option value="bkash">{t.bkash}</option><option value="nagad">{t.nagad}</option><option value="rocket">{t.rocket}</option><option value="other">{t.other}</option></select></label></div>
+        <div className="studio-two"><label>{t.entryDate}<input name="entry_date" type="date" required defaultValue={todayDhaka()}/></label><label>{t.reference}<input name="reference" maxLength={120} placeholder={t.referencePlaceholder}/></label></div>
+        <div className="studio-two"><label>{t.relatedCourse}<select name="course_id" defaultValue=""><option value="">{t.notLinkedCourse}</option>{(courses??[]).map(course=><option key={course.id} value={course.id}>{course.title}</option>)}</select></label><label>{t.relatedStudent}<select name="student_id" defaultValue=""><option value="">{t.notLinkedStudent}</option>{(students??[]).map(student=><option key={student.id} value={student.id}>{student.full_name||t.student}{student.student_code?' · '+student.student_code:''}</option>)}</select></label></div>
+        <p className="muted small-note">{t.ledgerAppendOnly}</p>
+        <button className="auth-submit">{t.saveEntry}</button>
       </form>
-      <h2>Course-wise net collections</h2>
-      {byCourse.size === 0 ? <p className="muted">No course-linked income was recorded for this month.</p> : <div className="table-scroll"><table><thead><tr><th>Course</th><th>Entries</th><th>Net collections</th></tr></thead><tbody>{[...byCourse.values()].sort((a,b)=>b.total-a.total).map((item,index)=><tr key={index}><td>{item.title}</td><td>{item.count}</td><td><b>{money(item.total)}</b></td></tr>)}</tbody></table></div>}
-      <h2>Cash / bank / expense ledger</h2>
-      {manualEntries.length === 0 ? <p className="muted">No cash, bank, expense or refund entries in this month.</p> : <div className="table-scroll"><table><thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Description</th><th>Method</th><th>Course</th><th>Student</th><th>Amount</th><th>Reference</th></tr></thead><tbody>{manualEntries.map(row=><tr key={row.id}><td>{row.entry_date}</td><td>{row.entry_type.replace('_',' ')}</td><td>{row.category}</td><td>{row.description}</td><td>{row.payment_method.toUpperCase()}</td><td>{row.course_id?paymentCourseMap.get(row.course_id)??'Course':'—'}</td><td>{row.student_id?studentMap.get(row.student_id)?.full_name??'Student':'—'}</td><td>{row.entry_type==='expense'||row.entry_type==='refund'?'−':'+'}{money(Number(row.amount_bdt))}</td><td>{row.reference||'—'}</td></tr>)}</tbody></table></div>}
-      <h2>Verified wallet payment ledger</h2>
-      {received.length === 0 ? <p className="muted">No verified wallet income in this reporting month.</p> : <div className="table-scroll"><table><thead><tr><th>Verified date</th><th>Student</th><th>Student ID</th><th>Course</th><th>Payment type</th><th>Learning format</th><th>Wallet</th><th>Amount</th><th>Transaction</th></tr></thead><tbody>{received.map(row=>{const student=studentMap.get(row.student_id);return <tr key={row.id}><td>{row.reviewed_at ? new Date(row.reviewed_at).toLocaleDateString('en-GB',{timeZone:'Asia/Dhaka'}) : '—'}</td><td>{student?.full_name ?? 'Student'}</td><td>{student?.student_code ?? '—'}</td><td>{paymentCourseMap.get(row.course_id) ?? 'Course'}</td><td>{row.payment_kind === 'initial' ? 'Admission + first month' : row.payment_kind === 'monthly' ? 'Monthly tuition' : 'Legacy'}</td><td>{row.delivery_mode==='live_recorded'?'Live + recorded':row.delivery_mode==='recorded_only'?'Recorded only':row.delivery_mode==='offline'?'Offline':'Legacy'}</td><td>{row.provider.toUpperCase()}</td><td>{money(Number(row.amount_bdt))}</td><td><code>{row.transaction_id}</code></td></tr>})}</tbody></table></div>}
-      <p className="muted small-note">Net recorded cashflow = approved wallet income + cash/bank income − expenses − refunds. This does not yet include automatic bank reconciliation, payroll deductions or unpaid liabilities. The outstanding student count remains an operational estimate, not an audited debt balance.</p>
-      <p><Link className="quiet-button" href={"/api/admin/finance-export?month="+monthKey}>Download this month’s finance ledger (CSV)</Link> <Link className="quiet-button" href="/api/admin/student-export">Download student register (CSV)</Link></p>
+      <h2>{t.courseNetCollections}</h2>
+      {byCourse.size === 0 ? <p className="muted">{t.noCourseIncome}</p> : <div className="table-scroll"><table><thead><tr><th>{t.course}</th><th>{t.entries}</th><th>{t.netCollections}</th></tr></thead><tbody>{[...byCourse.values()].sort((a,b)=>b.total-a.total).map((item,index)=><tr key={index}><td>{item.title}</td><td>{item.count}</td><td><b>{money(item.total)}</b></td></tr>)}</tbody></table></div>}
+      <h2>{t.cashBankLedger}</h2>
+      {manualEntries.length === 0 ? <p className="muted">{t.noLedgerEntries}</p> : <div className="table-scroll"><table><thead><tr><th>{t.date}</th><th>{t.type}</th><th>{t.category}</th><th>{t.description}</th><th>{t.method}</th><th>{t.course}</th><th>{t.student}</th><th>{t.amount}</th><th>{t.reference}</th></tr></thead><tbody>{manualEntries.map(row=><tr key={row.id}><td>{formatDate(row.entry_date)}</td><td>{entryTypeLabel(row.entry_type)}</td><td>{row.category}</td><td>{row.description}</td><td>{paymentMethodLabel(row.payment_method)}</td><td>{row.course_id?paymentCourseMap.get(row.course_id)??t.course:'—'}</td><td>{row.student_id?studentMap.get(row.student_id)?.full_name??t.student:'—'}</td><td>{row.entry_type==='expense'||row.entry_type==='refund'?'−':'+'}{money(Number(row.amount_bdt))}</td><td>{row.reference||'—'}</td></tr>)}</tbody></table></div>}
+      <h2>{t.verifiedWalletLedger}</h2>
+      {received.length === 0 ? <p className="muted">{t.noVerifiedWalletIncome}</p> : <div className="table-scroll"><table><thead><tr><th>{t.verifiedDate}</th><th>{t.student}</th><th>{t.studentId}</th><th>{t.course}</th><th>{t.paymentType}</th><th>{t.learningFormat}</th><th>{t.wallet}</th><th>{t.amount}</th><th>{t.transaction}</th></tr></thead><tbody>{received.map(row=>{const student=studentMap.get(row.student_id);return <tr key={row.id}><td>{row.reviewed_at ? new Date(row.reviewed_at).toLocaleDateString(locale==='bn'?'bn-BD':'en-GB',{timeZone:'Asia/Dhaka'}) : '—'}</td><td>{student?.full_name ?? t.student}</td><td>{student?.student_code ?? '—'}</td><td>{paymentCourseMap.get(row.course_id) ?? t.course}</td><td>{row.payment_kind === 'initial' ? t.admissionFirstMonth : row.payment_kind === 'monthly' ? t.monthlyTuition : t.legacy}</td><td>{row.delivery_mode==='live_recorded'?t.liveRecorded:row.delivery_mode==='recorded_only'?t.recordedOnly:row.delivery_mode==='offline'?t.offline:t.legacy}</td><td>{row.provider.toUpperCase()}</td><td>{money(Number(row.amount_bdt))}</td><td><code>{row.transaction_id}</code></td></tr>})}</tbody></table></div>}
+      <p className="muted small-note">{t.netCashflowExplanation}</p>
+      <p><Link className="quiet-button" href={"/api/admin/finance-export?month="+monthKey} >{t.exportFinance}</Link> <Link className="quiet-button" href="/api/admin/student-export" >{t.exportStudents}</Link></p>
     </section>
   </PortalLayout>;
 }
