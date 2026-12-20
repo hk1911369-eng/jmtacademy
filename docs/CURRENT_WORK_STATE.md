@@ -4,7 +4,7 @@
 **Repository:** https://github.com/hk1911369-eng/jmtacademy  
 **Canonical base:** `main` at `f92f28d0d80226690896a5b85710728564971865`  
 **Execution branch:** `redesign/jmt-complete-product-experience-001`  
-**Latest branch commit at this checkpoint:** `e9f366271c95a7f811ff66a74588f5031fe110df`
+**Latest preceding documentation commit:** `0689f1566b00237b21ab6720d784426ec61952e9`
 
 ## Current status
 
@@ -18,7 +18,8 @@ Product recovery and architecture are in progress. PR #116 remains an incomplete
 - Local route-file inventory contains 31 page files. This is not visual or end-to-end verification.
 - Login/register source inspection shows email/password. The registration phone field is contact information, not phone OTP. The inspected routes do not establish Google/Facebook OAuth or OTP.
 - Open PR changed-file inventories were retrieved for #42, #44, #45, #64–#68, #73, #81, #83, #96, #102, #114, #115 and #117. No PR was merged or modified.
-- Added `docs/JMT_ACADEMY_PRODUCT_ARCHITECTURE_AND_BENCHMARK_V1.md` with proposed sitemap, role navigation, journey contracts, route audit, PR reuse map, initial sourced benchmark matrix, licence cautions and remaining discovery gates.
+- Added `docs/JMT_ACADEMY_PRODUCT_ARCHITECTURE_AND_BENCHMARK_V1.md` with proposed sitemap, role navigation, journey contracts, route audit, PR reuse map, initial sourced benchmark matrix, licence cautions and remaining discovery gates; read back from GitHub (13,639 characters).
+- Updated this handoff to link the architecture checkpoint and clearly distinguish initial research from completed discovery.
 - Product Design context-preflight script is not present in this repository workspace; no saved design context was claimed.
 
 ## Not complete
