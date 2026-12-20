@@ -677,6 +677,12 @@ test('academic centre uses bilingual interface copy while preserving student and
   for (const key of ['examBuilderTitle','course','examTitle','instructions','opensAt','closesAt','questionNumber','questionType','shortAnswer','longAnswer','questionText','optionLabel','correctOption','marks','modelAnswerGuide','removeQuestion','addAnotherQuestion','publishExamImmediately','saveWrittenExam']) { assert.ok(builder.includes(`copy.${key}`), key); assert.match(copy, new RegExp(`${key}:\\s*['\"]`), `shared copy must define ${key}`); }
   assert.ok(builder.includes('name="questions_json"'));
   assert.ok(builder.includes("action={createWrittenExam}") || builder.includes('action={createWrittenExam}'));
+  const builder = await read('components/written-exam-builder.tsx');
+  assert.ok(page.includes('<WrittenExamBuilder courses={courses} copy={academic} locale={locale}/>'));
+  assert.ok(builder.includes('copy.saveWrittenExam'));
+  assert.ok(builder.includes('copy.addAnotherQuestion'));
+  assert.ok(builder.includes('action={createWrittenExam}') || builder.includes('action={createWrittenExam}'));
+  assert.ok(builder.includes('name="questions_json"'));
   assert.ok(page.includes("if(!profile||!['student','admin','teacher','staff'].includes(profile.role)) redirect('/portal')"));
   for (const action of ['createLiveClass','createAssignment','submitAssignment','gradeAssignment','createQuiz','startQuiz','submitQuiz','createBankQuestion','createQuizFromBank','submitWrittenExam','gradeWrittenExam','markNotificationRead']) assert.ok(page.includes(`action={${action}}`) || page.includes(action), action);
   for (const table of ['live_classes','assignments','quizzes','quiz_attempts','assignment_submissions','notifications','question_bank','written_exams','written_exam_submissions']) assert.ok(page.includes(`supabase.from('${table}')`), table);
