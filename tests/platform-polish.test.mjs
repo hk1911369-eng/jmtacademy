@@ -337,3 +337,22 @@ test('application and authentication forms keep server actions and accessible fe
   assert.ok(register.includes('role="alert" className="form-error"'));
   assert.ok(register.includes('role="status" className="form-success"'));
 });
+
+
+test('account recovery and status routes retain secure actions with accessible feedback', async () => {
+  const forgot = await read('app/forgot-password/page.tsx');
+  const reset = await read('app/reset-password/page.tsx');
+  const disabled = await read('app/account-disabled/page.tsx');
+  const pending = await read('app/account-pending/page.tsx');
+  const styles = await read('app/design-system.css');
+  assert.ok(forgot.includes('action={requestPasswordReset}'));
+  assert.ok(forgot.includes('role="status" className="form-success"'));
+  assert.ok(forgot.includes('role="alert" className="form-error"'));
+  assert.ok(reset.includes('action={updatePassword}'));
+  assert.ok(reset.includes('role="alert" className="form-error"'));
+  assert.ok(disabled.includes('action={signOut}'));
+  assert.ok(pending.includes("if (!user) redirect('/login')"));
+  assert.ok(pending.includes('action={signOut}'));
+  assert.ok(styles.includes('.auth-card.auth-recovery-page'));
+  assert.ok(styles.includes('.auth-card.account-status-page'));
+});
