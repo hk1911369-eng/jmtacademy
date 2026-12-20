@@ -85,7 +85,7 @@ test('student learning dashboard uses the selected locale without replacing lear
   assert.ok(student.includes('<LearningOSDashboard locale={locale}'));
   assert.ok(dashboard.includes("type Locale = 'en' | 'bn'"));
   assert.ok(dashboard.includes('const bnCopy'));
-  assert.equal((dashboard.match(/'Course'\\s*:/g) ?? []).length, 1, 'translation dictionary keys stay unique');
+  assert.equal((dashboard.match(/'Course'\s*:/g) ?? []).length, 1, 'translation dictionary keys stay unique');
   assert.ok(dashboard.includes("locale === 'bn'"));
   for (const label of ['আজকের ড্যাশবোর্ড','পুনরাবৃত্তির তালিকা','আসন্ন পরীক্ষা','বিষয়ভিত্তিক দক্ষতার মানচিত্র']) assert.ok(dashboard.includes(label), label);
   assert.ok(dashboard.includes('action={completeRevisionTask}'));
