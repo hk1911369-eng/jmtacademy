@@ -336,3 +336,12 @@ Complete the deduplicated, source-linked atomic feature inventory and feature-to
 - Inventory v0.1 captures the original Top 3, Top 10, Learning OS roadmap, atomic acceptance categories, role-specific screen specs, payment/auth owner requirements, offline and social-learning features, open-source reuse register and interaction patterns (Liquid Copy, Hold to Delete, Slide to Pay, Voice Note, Elastic Volume, Share Bloom, Live Search, Cart Stepper, Theme Switch).
 - The inventory is a recovery baseline, not yet the final exhaustive atomic list. Remaining work: reconcile the entire PR #42 file set and atomic backlog, all PR #64 screen specs, remaining stacked PRs and accessible project conversation records; then finalize the feature-to-screen acceptance matrix and role-based sitemap.
 - No product UI code or backend changes have been made on this task branch. No production data, database, RLS, environment, payment provider or deployment changes.
+
+
+### 2026-12-20 follow-up — founder continuity restored
+
+- Recovered the Founder Project Constitution and Founder Lecture Archive from governance PR #83, branch governance/founder-continuity-v2-clean.
+- Appended FL-015 to the append-only archive, preserving the owner's exact correction that JMT must expose the complete future product rather than cosmetically revise the old website. Related archive commit: df254e92aef689653af5cc58b67ee7fab4dde0d7.
+- Added the founder-governance rules to the complete redesign handoff and canonical execution prompt: feature-by-feature benchmark-before-build; strategic priority order; JMT founder identity/equal dignity; multi-subject purpose; HSC cohort definitions; physical offline-batch entitlement; honest payment status; production/test separation; evidence honesty; one live handoff and owner continuity.
+- The canonical prompt now includes the original Top 3 and Top 10, full product scope, benchmark-before-build, three coded directions on six matched screens, truth-state model, security boundaries, seven execution phases and acceptance criteria.
+- Current handoff and prompt are in draft PR #117. The separate founder archive update remains on its original governance branch/PR; neither PR is merged or deployed.
