@@ -7,7 +7,8 @@ const read = path => readFile(new URL('../' + path, import.meta.url), 'utf8');
 test('student deactivation is reversible, audited and enforced at database level', async () => {
   const migration = await read('supabase/migrations/0047_course_archive_student_deactivation.sql');
   const middleware = await read('lib/supabase/middleware.ts');
-  const disabled = await read('app/account-disabled/page.tsx');\n  const publicCopy = await read('components/public-copy.ts');
+  const disabled = await read('app/account-disabled/page.tsx');
+  const publicCopy = await read('components/public-copy.ts');
   const management = await read('app/students/manage/page.tsx');
   assert.ok(migration.includes('is_active boolean not null default true'));
   assert.ok(migration.includes('p_student_id'));
@@ -21,7 +22,9 @@ test('student deactivation is reversible, audited and enforced at database level
   assert.ok(middleware.includes('status: 503'));
   assert.ok(middleware.includes('profile?.is_active !== true'));
   assert.ok(middleware.includes('/account-disabled'));
-  assert.ok(disabled.includes('t.disabledIntro'));\n  assert.ok(publicCopy.includes('Your enrolment, payment and academic history have not been deleted'));\n  assert.ok(publicCopy.includes('আপনার ভর্তি, পেমেন্ট ও শিক্ষাগত ইতিহাস মুছে ফেলা হয়নি'));
+  assert.ok(disabled.includes('t.disabledIntro'));
+  assert.ok(publicCopy.includes('Your enrolment, payment and academic history have not been deleted'));
+  assert.ok(publicCopy.includes('আপনার ভর্তি, পেমেন্ট ও শিক্ষাগত ইতিহাস মুছে ফেলা হয়নি'));
   assert.ok(management.includes('setStudentAccountActive'));
   assert.ok(management.includes('Reactivate student account'));
 });
