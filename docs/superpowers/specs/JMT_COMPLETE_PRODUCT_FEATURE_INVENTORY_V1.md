@@ -638,3 +638,27 @@ No dedicated page route was found for guardian relationship/overview, AI Teacher
 ### Decision
 
 PR #64 is a rich design/specification source, not a merge-ready implementation baseline. Its docs were written against earlier main commit `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`; all code assertions must be reconciled against current canonical main before reuse. No PR #64 code was merged, no branches were modified, and no route was added in this pass.
+
+
+## 34. Current-main component and workflow spot audit — 20 December 2026
+
+**Scope:** representative source inspection on canonical `main` at `f92f28d0d80226690896a5b85710728564971865`. This is a spot audit, not an exhaustive component or runtime audit.
+
+| Component | Observed implementation | Product implication / gap |
+|---|---|---|
+| `components/course-catalogue.tsx` | Client-side course filtering/search and programme/delivery/price-oriented copy; course model includes live, recorded and offline prices and enrolment flag | Useful reusable catalogue foundation. Still needs the new institutional discovery journey, robust empty/filter reset states, programme/subject hierarchy and equivalent six-direction design coverage. |
+| `components/learning-os-dashboard.tsx` | Server-rendered data-backed Learning OS surface; imports `createStudyGoal` and `completeRevisionTask`; bilingual copy; describes subject-independent goals, revision and topic mastery; next-step fallback when no evidence-backed action exists | Preserve its explainable/evidence-aware foundations. It is not yet proof of full Student Today: unified timetable, deadlines, live class continuity, planner repair, offline states, notifications and full mastery semantics still require route/workflow review. |
+| `components/portal-layout.tsx` | Role navigation is explicitly typed for student, teacher, staff and admin; student links include Learning OS, labs and Exam War Room | Guardian is not represented as a first-class portal role here. Role-specific navigation and permissions need a broader model; presence of a link does not prove the target journey works. |
+| `components/public-navigation.tsx` | Public nav links courses, approach/about, contact, login; locale switcher included; mobile menu uses native `details/summary` | Functional starting point, but public IA does not expose admissions, faculty, events/news, facilities or support as distinct journeys in this navigation component. Verify mobile keyboard/screen-reader behaviour in browser tests. |
+| `components/virtual-lab-studio.tsx` | Five basic interactive lab examples across Physics, Chemistry, Biology, Mathematics and ICT; invokes a server action to record simulation completion | A cross-subject lab foundation exists, but it is far short of the requested curriculum-mapped network, experiment notebook, variables/controls, evidence/report, saved runs and teacher feedback. Do not label the five examples as a complete lab network. |
+| `components/payment-review-form.tsx` | Admin review form submits to `reviewManualPayment`; approve/reject actions and confirmation prompt | Existing manual-payment review workflow. Does not establish provider integration, signed callbacks, idempotency, reconciliation, refund/correction, role separation across all finance actions or Google Pay/bKash merchant readiness. |
+| `components/locale-switcher.tsx` | Server component reads locale cookie and submits `setLanguage` with `return_to` | Route-preserving language mechanism exists at component level. It does not prove complete bilingual content or translated dynamic data on every route. |
+| `components/written-exam-builder.tsx` | Client form constructs MCQ/short/long questions and submits to `createWrittenExam` | Useful authoring primitive. Full question bank, moderation/review, rubric marking, feedback lifecycle, scheduled delivery, grade release and audit still need verification. |
+
+### Production-visible synthetic/test-data status
+
+No authenticated production session, live database inspection or production data export was performed in this pass. The public route tree and component source cannot establish whether synthetic/test records are visible in production. Record this item as **unknown / not inspected**, not as clean or contaminated. A safe next check requires read-only public-page inspection and, for authenticated surfaces, an explicitly authorised test account or an existing redacted production-observation artifact.
+
+### Verification runner status
+
+The active branch head was rechecked as `351a541728a3315429a58742276a5888443b2acb`. GitHub Actions workflow-run lookup for that exact push head returned no runs; combined commit status returned no statuses. This means there is no fresh CI evidence attached to this exact head through those endpoints. The three workflow definitions present on main are `.github/workflows/ci.yml`, `lms-quality-checks.yml` and `quality-checks.yml`; they are outside the task capsule's allowed write paths. No workflow was dispatched and no test command was executed.
