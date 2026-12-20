@@ -6,7 +6,7 @@ import {createClient} from '@/lib/supabase/server';
 import {saveAcademyProfile} from '@/app/actions/academy-settings';
 
 export default async function AcademySettings({searchParams}:{searchParams:Promise<{saved?:string;error?:string}>}){
- const params=await searchParams;const {admin}=await getPublicCopy();const t=admin.settings;const db=await createClient();const {data:{user}}=await db.auth.getUser();if(!user)redirect('/login');
+ const params=await searchParams;const { admin } = await getPublicCopy(); const t = admin.settings;const db=await createClient();const {data:{user}}=await db.auth.getUser();if(!user)redirect('/login');
  const {data:actor}=await db.from('profiles').select('role').eq('id',user.id).single();if(actor?.role!=='admin')redirect('/portal');
  const {data:settings}=await db.from('academy_settings').select('academy_name,tagline,contact_phone,whatsapp_phone,contact_email,physical_address,google_maps_url,facebook_url,support_hours').eq('id',1).maybeSingle();
  return <PortalLayout role="admin" active="academy-settings" title={t.title} returnTo="/admin/settings"><section className="portal-content academy-settings-page">
