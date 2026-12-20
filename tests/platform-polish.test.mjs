@@ -820,6 +820,9 @@ test('student records workspace uses bilingual copy while preserving role and fi
   for (const key of [
     'kickerAdmin','kickerStaff','title','heading','intro','followupSaved','attendanceSaved','roleSaved',
     'accountSaved','error','searchLabel','searchPlaceholder','searchButton','enterSearch','noMatches',
+    'studentFallback','student','teacher','staff','active','inactive','notSupplied','courseFallback','paid','rejected',
+    'recordedAsPaid','admissionPayment','monthlyPayment','enrolledCourses','learningConceptFallback','learningSignalsNote',
+    'enrollmentActive','enrollmentPending','enrollmentCompleted','enrollmentCancelled','followupStatus','reason',
     'studentProfile','idPending','accountType','accountStatus','admitted','notRecorded','collegeNotAdded',
     'studentMobile','guardian','guardianMobile','location','birthGender','bloodGroup','emergencyContact',
     'accountCreated','coursesAndPaymentCalendar','noEnrollment','admissionFeePaid','notRecordedAsPaid',
