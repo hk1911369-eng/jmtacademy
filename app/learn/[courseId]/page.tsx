@@ -82,6 +82,7 @@ export default async function LearningPage({
   });
   const discussionError = query.discussion_error || query.reaction_error || query.bookmark_error;
   const formatCount = (value: number) => new Intl.NumberFormat(locale === 'bn' ? 'bn-BD' : 'en-BD').format(value);
+  const formatFileSize = (bytes: number) => new Intl.NumberFormat(locale === 'bn' ? 'bn-BD' : 'en-BD', { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(bytes / 1024 / 1024);
   const formatDiscussionDate = (value: string) => new Date(value).toLocaleString(locale === 'bn' ? 'bn-BD' : 'en-BD', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Dhaka' });
 
   return (
@@ -92,11 +93,11 @@ export default async function LearningPage({
         <p className="muted">{course.description}</p>
         {query.progress_saved && <p className="form-success">{learning.progressSaved}</p>}
         {query.progress_error && <p className="form-error">{learning.progressError}</p>}
-        {discussionError && <p className="form-error">{discussionError === 'rate_limit' ? '{learning.rateLimit}' : learning.actionFailed}</p>}
+        {discussionError && <p className="form-error">{discussionError === 'rate_limit' ? learning.rateLimit : learning.actionFailed}</p>}
         <section className="course-learning-progress" aria-label={learning.courseProgress}>
           <div className="course-learning-progress-copy">
             <div><span className="auth-kicker">{learning.yourProgress}</span><h2>{learning.progressTitle}</h2></div>
-            <strong>{courseProgress}%</strong>
+            <strong>{formatCount(courseProgress)}%</strong>
           </div>
           <div className="course-progress-track" role="progressbar" aria-label={learning.publishedLessonCompletion} aria-valuemin={0} aria-valuemax={100} aria-valuenow={courseProgress}>
             <span style={{ width: courseProgress + '%' }}/>
@@ -117,7 +118,7 @@ export default async function LearningPage({
         {!!filteredLessons.length && <nav className="lesson-outline" aria-labelledby="course-outline-title">
           <div className="lesson-outline-heading">
             <div><span className="auth-kicker">{learning.courseMap}</span><h2 id="course-outline-title">{learning.courseOutline}</h2></div>
-            <span className="lesson-outline-count">{filteredLessons.length} {formatCount(filteredLessons.length)} {filteredLessons.length === 1 ? learning.lesson : learning.lessons}</span>
+            <span className="lesson-outline-count">{formatCount(filteredLessons.length)} {filteredLessons.length === 1 ? learning.lesson : learning.lessons}</span>
           </div>
           <ol>
             {filteredLessons.map(l => <li key={l.id}>
@@ -136,7 +137,7 @@ export default async function LearningPage({
             const roots = lessonDiscussions.filter(d => !d.parent_id);
             return (
               <article className="portal-card learning-lesson" id={'lesson-' + l.id} key={l.id}>
-                <span className="auth-kicker">{l.chapter_id ? chapterNames.get(l.chapter_id) ?? learning.lesson.toUpperCase() : learning.lesson.toUpperCase()} · {l.position}</span>
+                <span className="auth-kicker">{l.chapter_id ? chapterNames.get(l.chapter_id) ?? learning.lesson.toUpperCase() : learning.lesson.toUpperCase()} · {formatCount(l.position)}</span>
                 <h2>{l.title}</h2>
                 {l.description && <p>{l.description}</p>}
                 {l.content && <div className="lesson-content">{l.content.split('\n').map((line: string, i: number) => <p key={i}>{line}</p>)}</div>}
@@ -147,7 +148,7 @@ export default async function LearningPage({
                   {lessonResources.map(r => <div className="resource-card" key={r.id}>
                     <div className="resource-meta">
                       <b>{r.file_name}</b>
-                      <span>{r.resource_type.toUpperCase()} · {(Number(r.file_size) / 1024 / 1024).toFixed(1)} MB</span>
+                      <span>{r.resource_type.toUpperCase()} · {formatFileSize(Number(r.file_size))} MB</span>
                       {r.caption && <small>{r.caption}</small>}
                     </div>
                     <LessonResourceAccess resource={{ id: r.id, file_name: r.file_name, resource_type: r.resource_type, downloadable: r.downloadable }}/>
@@ -186,12 +187,12 @@ export default async function LearningPage({
                           return <form action={toggleLessonReaction} key={kind}>
                             <input type="hidden" name="discussion_id" value={d.id}/>
                             <input type="hidden" name="reaction" value={kind}/>
-                            <button className={item.mine ? 'reaction-active' : 'reaction-button'}>{label} · {item.count}</button>
+                            <button className={item.mine ? 'reaction-active' : 'reaction-button'}>{label} · {formatCount(item.count)}</button>
                           </form>;
                         })}
                       </div>
                       {replies.map(reply => <div className="discussion-reply" key={reply.id}>
-                        <b>{reply.author_name || 'Member'}</b>{['teacher','staff'].includes(authorRoles.get(reply.author_id) ?? '') && <span className="status-approved">{learning.teacher}</span>}<p>{reply.body}</p>
+                        <b>{reply.author_name || learning.member}</b>{['teacher','staff'].includes(authorRoles.get(reply.author_id) ?? '') && <span className="status-approved">{learning.teacher}</span>}<p>{reply.body}</p>
                       </div>)}
                       <details className="reply-details"><summary>{learning.replyToComment}</summary>
                         <form action={postLessonDiscussion} className="discussion-form">
