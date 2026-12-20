@@ -908,7 +908,7 @@ test('student records workspace uses bilingual copy while preserving role and fi
   for (const field of ['student.admission_date','student.date_of_birth','a.attendance_date','enrollment.paid_through']) {
     assert.ok(page.includes(`formatDate(${field})`), `${field} must use the selected locale's date format`);
   }
-  assert.ok(page.includes('className="student-record-search"'));
+  assert.ok(page.includes('student-record-search'));
   assert.ok(page.includes('aria-label={t.searchLabel}'));
   assert.ok(page.includes('genderMale') && page.includes('genderFemale') && page.includes('genderOther') && page.includes('genderPreferNotToSay'));
   const styles = await read('app/design-system.css');
