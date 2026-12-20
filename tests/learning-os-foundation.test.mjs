@@ -215,11 +215,13 @@ test('programme groups are universal and no longer restricted to chemistry-era c
   assert.ok(migration.includes('char_length(btrim(programme_group)) BETWEEN 1 AND 80'));
   assert.ok(action.includes('group.length>80'));
   assert.ok(action.includes("? 'SSC'" ) || action.includes("?'SSC'"));
-  assert.ok(adminPage.includes('Programme / cohort'));
+  assert.ok(adminPage.includes('t.programme'));
+  const publicCopy = await readFile(new URL('../components/public-copy.ts', import.meta.url), 'utf8');
+  assert.ok(publicCopy.includes('programme: "Programme / cohort"'));
+  assert.ok(publicCopy.includes('programme: "প্রোগ্রাম / ব্যাচ"'));
   assert.ok(adminPage.includes('Vocational & Skills'));
   assert.ok(catalogue.includes('courses.map(course=>programmeLabel(course,copy.otherCourses))'));
   assert.ok(catalogue.includes('course.programme_group?.trim() || otherCourses'));
-  const publicCopy = await readFile(new URL('../components/public-copy.ts', import.meta.url), 'utf8');
   assert.ok(publicCopy.includes("otherCourses: 'Other courses'"));
   assert.ok(publicCopy.includes("otherCourses: 'অন্যান্য কোর্স'"));
   assert.equal(catalogue.includes("const groups=['HSC 2027','HSC 2028','Admission Batch']"), false);
