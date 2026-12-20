@@ -183,3 +183,8 @@ This register distinguishes changed-file evidence from current branch freshness,
 The original atomic acceptance backlog is `docs/JMT_ATOMIC_ACCEPTANCE_BACKLOG_2026-11-11.md` on the unmerged expanded-scope branch. Its P0/P1/LAB/LI/AI/COM/PAR/INS/OPS acceptance IDs and required proofs are summarized in section 25 of the feature inventory. Preserve the original evidence vocabulary: static evidence is not runtime proof; partially evidenced, not evidenced and blocked are not passes; Passed requires reproducible evidence on the current release candidate.
 
 The backlog's historical 36% whole-project estimate was explicitly low-confidence and provisional. Do not repeat it as current progress or a completion percentage. Re-score only after weighted atomic criteria are mapped to current evidence.
+
+
+## 22. North-Star product and engineering standard
+
+The full North-Star standard from PR #42 is incorporated into section 26 of the feature inventory: configurable academic knowledge graph; evidence-backed learner model; explainable recommendations; grounded bilingual AI tutor and teacher copilot; secure assessment/paper assembly/item analysis; teacher and guardian operating systems; reviewed virtual-lab safety; moderated social learning; three explicit online/offline course models; dynamic academy operations; future-only multi-tenant architecture; security/privacy/reliability; and measurable learning/trust/performance quality gates. These are acceptance requirements, not shipped-feature claims.
