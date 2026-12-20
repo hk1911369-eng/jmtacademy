@@ -143,12 +143,12 @@ Feature-by-feature benchmark and open-source reuse register: `docs/superpowers/s
 The current target sitemap, role-navigation model, end-to-end journey contracts, current-main route inventory, PR preservation map, initial sourced benchmark matrix, licence cautions and remaining discovery gates are recorded in [`docs/JMT_ACADEMY_PRODUCT_ARCHITECTURE_AND_BENCHMARK_V1.md`](JMT_ACADEMY_PRODUCT_ARCHITECTURE_AND_BENCHMARK_V1.md). This is a recovery checkpoint, not a claim that Phase 1/2 research or the complete benchmark is finished. Continue reconciling PR #64's 19 specifications and PR #42's 424 changed files before locking architecture or selecting a visual direction.
 
 
-## 15. Product sitemap and journey architecture
+## 16. Product sitemap and journey architecture
 
 The proposed sitemap, role-specific navigation and 14 end-to-end critical journeys are documented in `docs/superpowers/specs/JMT_PRODUCT_SITEMAP_AND_ROLE_NAVIGATION_V1.md`. It includes the Student Today scope boundary, teacher/admin/guardian navigation, public admissions, AI, learning, assessment, labs, finance, offline and moderation flows. Route names remain proposed until reconciled with the full feature inventory and source contracts.
 
 
-## 16. Consolidated architecture and benchmark register
+## 17. Consolidated architecture and benchmark register
 
 The branch also contains `docs/JMT_ACADEMY_PRODUCT_ARCHITECTURE_AND_BENCHMARK_V1.md`, a concise architecture register with target route table, role navigation, end-to-end journey contracts, current-main audit, PR preservation map, benchmark matrix and remaining discovery gates. Treat it as the architecture overview; the detailed sitemap/14 journeys, feature inventory and benchmark matrix provide the expanded records.
 
@@ -157,7 +157,7 @@ Student Today has a separate focused v1 specification and gap audit on PR #102. 
 Important licence correction: PhET's regular HTML simulations are recorded as CC BY-NC 4.0 in the architecture research. Do not embed/adapt them in a paid/commercial JMT product without the required commercial licence. Moodle (GPL-3.0), Open edX (AGPLv3 core plus Apache components), H5P (per-library caveats) and JupyterLite (BSD-3-Clause) are candidates requiring exact integration/licence review, not automatic adoption.
 
 
-## 17. PR #42 subsystem audit
+## 18. PR #42 subsystem audit
 
 The 424-file PR #42 inventory is now grouped in the feature inventory. It contains 54 app files, 26 components, 13 library modules, 133 migrations/SQL files, 125 tests, 54 docs, 4 data/research files and 3 workflows plus deployment/security records. Its subsystems include Student Today/Learning OS, adaptive practice, teacher/admin practice analytics, written exams/autosave, assignments/version history, virtual labs, lab notebooks/practical assessment, finance reconciliation, curriculum/book provenance, role/payment/security integrity and operational exports/recovery.
 
