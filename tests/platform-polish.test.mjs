@@ -725,6 +725,36 @@ test('teacher course studio uses bilingual copy while preserving assigned-course
   assert.ok(copy.includes("পেমেন্ট অনুমোদন"));
 });
 
+
+test('teacher learning insights use bilingual copy without widening assigned-student evidence access', async () => {
+  const page = await read('app/teacher/learning/page.tsx');
+  const copy = await read('components/public-copy.ts');
+  assert.ok(page.includes("import { getPublicCopy } from '@/components/public-copy'"));
+  assert.ok(page.includes('const { locale, teacher } = await getPublicCopy()'));
+  assert.ok(page.includes('const learning = teacher.learning'));
+  for (const key of [
+    'title','kicker','intro','studentRecords','revisionAssigned','revisionAssignError',
+    'assignedCourses','activeLearners','revisionTasksDue','lowMasterySignals','topicHeatmap',
+    'heatmapDescription','heatmapEmpty','averageMastery','learnersTracked','belowFifty',
+    'dataLoadError','noActiveLearners','noActiveLearnersDescription','courseFallback',
+    'studentFallback','studentCodeFallback','activeGoals','revisionDue','weakConcepts',
+    'repeatedErrors','studyTargets','revisionOverdue','conceptsNeedingSupport','revisionAlreadyPending',
+    'assignTargetedRevision','reviewDate','priority','urgent','high','normal','low','optional',
+    'assignRevision','repeatedMistakePatterns','noInterventionSignal','privacyNote',
+    'learningConceptFallback','subjectFallback','evidence','goalLessonCompletions'
+  ]) {
+    assert.ok(page.includes(`learning.${key}`), `teacher learning page must use learning.${key}`);
+  }
+  for (const label of ['শিক্ষার্থীর শেখার অগ্রগতি','শ্রেণির বিষয়ভিত্তিক দক্ষতার মানচিত্র','সক্রিয় শিক্ষার্থী','পুনরাবৃত্তির কাজ বাকি','সহায়তা প্রয়োজন এমন ধারণা','নির্ধারিত পুনরাবৃত্তি','শিক্ষার্থীর গোপনীয়তা']) assert.ok(copy.includes(label), label);
+  assert.ok(page.includes("if (!user) redirect('/login')"));
+  assert.ok(page.includes("if (!['admin','teacher','staff'].includes(role)) redirect('/portal')"));
+  assert.ok(page.includes('fetchAllPages'));
+  assert.ok(page.includes("rpc('get_assigned_student_enrollments'"));
+  assert.ok(page.includes('assignTeacherRevisionTask'));
+  for (const table of ['enrollments','profiles','learner_study_goals','learner_concept_mastery','revision_tasks','learner_mistake_memory','course_subjects']) assert.ok(page.includes(`db.from('${table}')`), table);
+  assert.ok(page.includes("row.status === 'active' && courseIds.includes(row.course_id)"));
+});
+
 test('course learning workspace uses bilingual interface copy without changing lesson access or actions', async () => {
   const page = await read('app/learn/[courseId]/page.tsx');
   const copy = await read('components/public-copy.ts');
