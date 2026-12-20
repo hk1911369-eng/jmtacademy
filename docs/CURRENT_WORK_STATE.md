@@ -3,7 +3,7 @@
 **Last refreshed:** 20 December 2026 (Asia/Dhaka)  
 **Canonical repository:** https://github.com/hk1911369-eng/jmtacademy  
 **Active redesign branch:** `design/jmt-premium-institution-redesign`  
-**Latest application and test head:** `918fba885c091f82149d75aff053792f0fb47320`  
+**Latest application and test head:** `5c7a0e2bc7ec4ef610b04f3eacb5d4e3ff50495d`  
 **Starting main SHA / merge base:** `22955a5e1e21336780f7b6ef0472a490e853eec9`  
 **Task:** `JMT-PREMIUM-REDESIGN-001`  
 **Pull request:** https://github.com/hk1911369-eng/jmtacademy/pull/116 (open, draft, unmerged)
@@ -37,7 +37,7 @@
 - `/student`: evidence-backed next action derived from existing revision tasks, exams, assignments and lesson recommendations; direct links to the selected quiz/written exam; course access states; responsive course catalogue; profile, attendance, announcements and payment section hierarchy. Existing data, payment forms and profile action preserved.
 - `/student/exam-war-room`: plan builder and revision history hierarchy, status summaries, dated priority tasks and responsive/empty/access states. Existing role guard, paid-course eligibility and plan actions retained.
 - `/student/receipt/[id]`: printable approved-payment receipt with transaction reference, payment/course breakdown and configured academy details. Existing ownership/admin checks and real payment queries retained.
-- `/learn/[courseId]`: course-scoped progress, accessible progress display, outline linked to actual lesson anchors, and improved player/resource/discussion hierarchy. Existing lesson playback, resources, completion, bookmark and discussion actions retained.
+- `/learn/[courseId]`: course-scoped progress, accessible progress display, outline linked to actual lesson anchors, and improved player/resource/discussion hierarchy. The classroom's interface copy, search, progress/empty states, resource labels, bookmarks, completion states, discussion/reaction/pin labels, dates and numeric formatting now use the selected English/Bengali locale. Existing lesson playback, resource access, completion, bookmark and discussion actions retained.
 - `/academic`: responsive hierarchy for notifications, live classes, assignments, grading, question bank, written exams, quizzes and results. Existing server actions, course filtering and role checks retained.
 - `/labs`: dedicated responsive experiment catalogue, control/result panels, keyboard focus styling and accessible success/error feedback. Existing active paid-enrolment gate, subject matching, simulation calculations and completion action retained.
 
@@ -58,13 +58,13 @@
 
 ## Exact-head automated verification
 
-All three workflows completed successfully on code/test head `fa9948476b2d1c8d9f1877f1e4c68017e0416037`:
+All three workflows completed successfully on code/test head `5c7a0e2bc7ec4ef610b04f3eacb5d4e3ff50495d`:
 
-- CI run `50587038534`: **success** — dependency installation, TypeScript, regression tests and ESLint.
-- Quality run `50587038531`: **success** — guardrail tests, ESLint, TypeScript, production build and production dependency audit.
-- LMS quality run `50587038542`: **success** — EIRS continuity preflight, evidence-ledger validation, live GitHub evidence verification, ESLint, guardrail tests, TypeScript, production build and production dependency audit.
+- CI run `50601132872`: **success** — dependency installation, TypeScript, regression tests and ESLint.
+- Quality run `50601132874`: **success** — guardrail tests, ESLint, TypeScript, production build and production dependency audit.
+- LMS quality run `50601132876`: **success** — EIRS continuity preflight, evidence-ledger validation, live GitHub evidence verification, ESLint, guardrail tests, TypeScript, production build and production dependency audit.
 
-These results apply to `fa994847...`. This documentation update creates a newer commit and must receive its own exact-head checks before the updated handoff can be called verified.
+These results apply to exact code/test head `5c7a0e2...`. The documentation-only handoff update below creates a newer commit and is not represented as having these exact-head checks.
 
 ## Route-by-route completion status
 
@@ -84,7 +84,7 @@ These results apply to `fa994847...`. This documentation update creates a newer 
 | `/student` | Next action, assessment links, course access, profile/operations hierarchy | Regression assertions passed | Blocked |
 | `/student/exam-war-room` | Plan builder/history and responsive status hierarchy | Regression assertions passed | Blocked |
 | `/student/receipt/[id]` | Printable receipt and access-preserving layout | Regression assertions passed | Blocked |
-| `/learn/[courseId]` | Course progress, outline, player/resources/discussion hierarchy | Regression assertions passed | Blocked |
+| `/learn/[courseId]` | Course progress, bilingual interface, outline, player/resources/discussion hierarchy | Classroom localization and action/access regression assertions passed in CI/LMS quality | Blocked |
 | `/portal` | Existing role router unchanged | Not separately tested in this redesign | Blocked |
 | `/teacher` | Course/chapter/lesson authoring hierarchy | Regression assertions passed | Blocked |
 | `/teacher/learning` | Learning evidence and revision-intervention hierarchy | Regression assertions passed | Blocked |
@@ -177,3 +177,15 @@ Exact-head checks for `7a27f69ad34954b688ef80407ab35abfc3a4c1c3` all passed: CI 
 - This verifies automated checks and source-level regression assertions only. It does not establish a live authenticated student journey or browser/device visual verification.
 - The route matrix above should now be read with the following refinement: `/student/exam-war-room` has bilingual page copy and locale-aware number/date formatting implemented; full route QA remains blocked.
 - Remaining acceptance gaps are unchanged: complete Bengali parity across the product, six-screen A/B/C comparative visual review, actual desktop/tablet/mobile browser inspection, and authenticated end-to-end verification across student, teacher and admin roles.
+
+## Continuation update — bilingual course learning classroom
+
+- Inspected the actual `/learn/[courseId]` implementation and confirmed it already uses live course-scoped Supabase queries, published lesson filtering, progress, video playback, resource access, bookmarks, completion actions, discussions, reactions and staff pinning.
+- Added shared English and Bengali `learning` copy in `components/public-copy.ts` and wired the classroom to `getPublicCopy()`.
+- Localized the classroom kicker, progress feedback and accessible labels, progress summary, course outline, search, empty states, resource heading, player fallback, bookmarks, completion states, discussion prompts, author-role badges, moderation actions, reactions, replies and empty discussion state.
+- Discussion timestamps now follow the selected locale in Bangladesh time. Counts, progress percentage, lesson positions, reaction counts and file-size values use locale-aware number formatting.
+- Preserved the existing login redirect, staff role recognition, active-enrolment and paid-through gates, course/lesson/resource/discussion/reaction/bookmark/progress queries, `LessonResourceAccess`, video element and all existing learning server actions. No database, RLS, authentication, payment or enrolment rules were changed.
+- Added test-first regression coverage; the initial test failed because the learning page had no locale copy. Updated existing assertions to verify the localized labels while retaining the database/role privilege assertions. The final exact-head CI and LMS regression suites passed.
+- This is source implementation plus automated regression evidence, not a live authenticated journey or visual sign-off. `/learn/[courseId]` remains **visually unverified**. Browser/device QA remains blocked.
+- Latest code/test head: `5c7a0e2bc7ec4ef610b04f3eacb5d4e3ff50495d`. CI `50601132872`, Quality `50601132874` and LMS Quality `50601132876` all passed on this exact head.
+- Next action: continue bilingual parity in the remaining authenticated academic and teacher/admin routes, starting with the next highest-traffic student-facing workflow. Do not merge or deploy.
