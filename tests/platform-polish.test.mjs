@@ -716,7 +716,9 @@ test('teacher course studio uses bilingual copy while preserving assigned-course
   assert.ok(page.includes("supabase.from('lessons')"));
   assert.ok(page.includes("supabase.from('chapters')"));
   assert.ok(page.includes("supabase.from('lesson_progress')"));
-  assert.ok(page.includes("cannot approve payments"));
+  assert.ok(page.includes("teacher.staffCannotChangePayments"));
+  assert.ok(copy.includes("cannot approve payments"));
+  assert.ok(copy.includes("পেমেন্ট অনুমোদন"));
 });
 
 test('course learning workspace uses bilingual interface copy without changing lesson access or actions', async () => {
