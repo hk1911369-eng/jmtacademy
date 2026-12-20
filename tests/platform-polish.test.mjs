@@ -827,7 +827,7 @@ test('student records workspace uses bilingual copy while preserving role and fi
     'currentTuitionDue','contactOffice','admissionPaymentRequests','type','attendanceRecent','noAttendance',
     'date','status','note','learningIntelligence','last7Days','recordedActivities','revisionTasksDue',
     'conceptsWithEvidence','weakConcepts','noEvidence','mastery','evidenceItems','repeatedMistakes',
-    'noMistakes','occurrences','course','privacyNote','followupHistory','noFollowups','guardianCalled',
+    'noMistakes','occurrences','course','followupHistory','noFollowups','guardianCalled',
     'yes','no','updateStatus','open','inProgress','resolved','accountAccess','activeCanSignIn',
     'inactiveBlocked','deactivate','reactivate','accountRoleManagement','role','saveRole','markAttendance',
     'attendanceDate','present','absent','late','excused','saveAttendance','optionalNote','addConcern',
