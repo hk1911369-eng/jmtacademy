@@ -11,8 +11,11 @@ test('Learning OS catalogue management is admin-only and supports all subjects',
   assert.ok(actions.includes("from('academic_subjects').insert"));
   assert.ok(actions.includes("from('learning_concepts').insert"));
   assert.ok(actions.includes("from('lesson_concepts').upsert"));
-  assert.ok(page.includes('Subjects & concept graph'));
-  assert.ok(page.includes('Map a lesson to a concept'));
+  assert.ok(page.includes('adminLearning.title'));
+  const copy = await read('components/public-copy.ts');
+  assert.ok(copy.includes('title: "Subjects & concept graph"'));
+  assert.ok(copy.includes('title: "বিষয় ও ধারণার মানচিত্র"'));
+  assert.ok(page.includes('adminLearning.mapLessonToConcept'));
 });
 
 test('knowledge graph prerequisite insertion rejects cycles', async () => {
