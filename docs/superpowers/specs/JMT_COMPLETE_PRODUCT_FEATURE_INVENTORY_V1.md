@@ -373,3 +373,10 @@ The source is `docs/JMT_SCREEN_DATA_PERMISSION_DESIGN_MATRIX_V1.md` on the open 
 Every data-backed screen must design distinct loading, true-empty, unavailable, permission-denied, expired/revoked, partial-data, offline/slow-network, success and destructive/high-impact action states. A generic spinner/error panel is insufficient where independent sections can fail separately. High-impact actions preview scope, require explicit confirmation, collect a reason where needed and show the audit outcome.
 
 Design QA baseline from PR #64: mobile 360×800 and 390×844; tablet 768×1024; desktop 1440×900; reflow rather than crop; 44px touch targets; keyboard focus, accessible labels, screen-reader announcements and WCAG AA contrast; Bangla text expansion, BDT formatting, cohort labels and Asia/Dhaka date/time. Sample values are design-only and must be labelled/removed before real-data screenshots.
+
+
+## 24. Precise PR #42 / PR #64 changed-file evidence
+
+The dedicated recovery register is `docs/superpowers/specs/JMT_PR42_PR64_RECOVERY_MATRIX_V1.md`. Its more precise PR #42 breakdown is: 424 total paths; 133 database/Supabase; 125 tests; 54 research/specification/docs; 35 app pages/routes; 26 UI components; 16 server actions; 13 domain libraries; 3 API routes; 3 scripts/operations; 3 CI workflows; 4 curriculum/benchmark data; 1 deployment config; 8 other. The earlier “54 app files” grouping is a top-level directory count, not 54 page routes.
+
+PR #64 has 19 changed paths: 15 substantive design specifications individually inspected, plus the North Star, and continuity/design-system/catalogue/benchmark material. See the recovery register for the exact file-to-contract map. Changed-file evidence does not prove current branch freshness, CI, production deployment or runtime behavior.
