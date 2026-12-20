@@ -674,7 +674,7 @@ test('academic centre uses bilingual interface copy while preserving student and
   assert.ok(builder.includes('createWrittenExam'));
   assert.ok(builder.includes('copy:Record<string,string>'));
   assert.ok(builder.includes("locale==='bn'?'bn-BD':'en-BD'"));
-  for (const key of ['examBuilderTitle','course','examTitle','instructions','opensAt','closesAt','questionNumber','questionType','shortAnswer','longAnswer','questionText','optionLabel','correctOption','marks','modelAnswerGuide','removeQuestion','addAnotherQuestion','publishExamImmediately','saveWrittenExam']) assert.ok(builder.includes(`copy.${key}`), key);
+  for (const key of ['examBuilderTitle','course','examTitle','instructions','opensAt','closesAt','questionNumber','questionType','shortAnswer','longAnswer','questionText','optionLabel','correctOption','marks','modelAnswerGuide','removeQuestion','addAnotherQuestion','publishExamImmediately','saveWrittenExam']) { assert.ok(builder.includes(`copy.${key}`), key); assert.match(copy, new RegExp(`${key}:\\s*['\"]`), `shared copy must define ${key}`); }
   assert.ok(builder.includes('name="questions_json"'));
   assert.ok(builder.includes("action={createWrittenExam}") || builder.includes('action={createWrittenExam}'));
   assert.ok(page.includes("if(!profile||!['student','admin','teacher','staff'].includes(profile.role)) redirect('/portal')"));
