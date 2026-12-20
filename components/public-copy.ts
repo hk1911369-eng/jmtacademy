@@ -231,8 +231,7 @@ const copy = {
 
       },
     },
-    management: {
-      students: {
+    studentManagement: {
         kickerAdmin: "ADMINISTRATION",
         kickerStaff: "TEACHER & STAFF WORKSPACE",
         title: "Student records & search",
@@ -365,7 +364,28 @@ const copy = {
         enrollmentCompleted: "Completed",
         enrollmentCancelled: "Cancelled",
         notSupplied: "Not supplied",
-      },
+      heading: "Student records & search",
+      enterSearch: "Enter a Student ID, mobile number or name to find a student.",
+      birthGender: "Date of birth / gender",
+      noEnrollment: "No course enrollment yet.",
+      admissionFeePaid: "Admission fee",
+      recordedActivities: "Recorded learning activities",
+      weakConcepts: "Evidence-based weak concepts",
+      mastery: "mastery",
+      evidenceItems: "evidence items",
+      repeatedMistakes: "Repeated mistake patterns",
+      noMistakes: "No repeated mistake pattern has been recorded yet.",
+      activeCanSignIn: "This student can sign in and use their permitted workspace.",
+      deactivate: "Deactivate student account",
+      reactivate: "Reactivate student account",
+      accountRoleManagement: "Admin account management",
+      role: "Account role",
+      saveRole: "Save account role",
+      guardianCall: "Guardian phone call",
+      showNoteToStudent: "Show this note to student",
+      financialPrivacyNote: "Private student records are restricted by database policies. Teachers and staff only see students enrolled in courses assigned to their account. Financial details and payment calendars are available to admins only.",
+      type: "Type",
+
     },
     adminLearning: {
       title: "Subjects & concept graph",
@@ -956,8 +976,7 @@ const copy = {
 
       },
     },
-    management: {
-      students: {
+    studentManagement: {
         kickerAdmin: "প্রশাসন",
         kickerStaff: "শিক্ষক ও কর্মী কর্মক্ষেত্র",
         title: "শিক্ষার্থীর তথ্য ও অনুসন্ধান",
@@ -1090,7 +1109,28 @@ const copy = {
         enrollmentCompleted: "সম্পন্ন",
         enrollmentCancelled: "বাতিল",
         notSupplied: "তথ্য দেওয়া হয়নি",
-      },
+      heading: "শিক্ষার্থীর তথ্য ও অনুসন্ধান",
+      enterSearch: "শিক্ষার্থী খুঁজতে আইডি, মোবাইল নম্বর অথবা নাম লিখুন।",
+      birthGender: "জন্মতারিখ / লিঙ্গ",
+      noEnrollment: "এখনো কোনো কোর্সে ভর্তি নেই।",
+      admissionFeePaid: "ভর্তি ফি",
+      recordedActivities: "নথিভুক্ত শেখার কার্যক্রম",
+      weakConcepts: "প্রমাণভিত্তিক দুর্বল ধারণা",
+      mastery: "দক্ষতা",
+      evidenceItems: "টি প্রমাণ",
+      repeatedMistakes: "বারবার হওয়া ভুলের ধরন",
+      noMistakes: "বারবার হওয়া কোনো ভুলের ধরন এখনো নথিভুক্ত হয়নি।",
+      activeCanSignIn: "শিক্ষার্থী লগইন করে অনুমোদিত কর্মক্ষেত্র ব্যবহার করতে পারবেন।",
+      deactivate: "শিক্ষার্থীর অ্যাকাউন্ট নিষ্ক্রিয় করুন",
+      reactivate: "শিক্ষার্থীর অ্যাকাউন্ট পুনরায় সক্রিয় করুন",
+      accountRoleManagement: "অ্যাডমিন অ্যাকাউন্ট ব্যবস্থাপনা",
+      role: "অ্যাকাউন্টের ভূমিকা",
+      saveRole: "অ্যাকাউন্টের ভূমিকা সংরক্ষণ করুন",
+      guardianCall: "অভিভাবকের সঙ্গে ফোনে কথা",
+      showNoteToStudent: "এই মন্তব্য শিক্ষার্থীকে দেখান",
+      financialPrivacyNote: "শিক্ষার্থীর ব্যক্তিগত তথ্য ডেটাবেস নীতিমালা দ্বারা সুরক্ষিত। শিক্ষক ও কর্মীরা শুধু তাদের নির্ধারিত কোর্সে ভর্তি শিক্ষার্থীদের তথ্য দেখতে পান। আর্থিক তথ্য ও পেমেন্ট ক্যালেন্ডার শুধু অ্যাডমিনদের জন্য।",
+      type: "ধরন",
+
     },
     adminLearning: {
       title: "বিষয় ও ধারণার মানচিত্র",
