@@ -16,8 +16,11 @@ test('academy profile accepts only HTTPS Facebook links and saves the public pag
 
 test('public contact page displays Facebook and formats Bangladesh WhatsApp links internationally', async () => {
   const page = await read('app/contact/page.tsx');
+  const copy = await read('components/public-copy.ts');
   assert.match(page, /facebook_url/);
-  assert.match(page, /Visit our Facebook page/);
+  assert.ok(page.includes('copy.facebookAction'));
+  assert.ok(copy.includes("facebookAction: 'Visit our Facebook page'"));
+  assert.ok(copy.includes("facebookAction: 'আমাদের ফেসবুক পেজ দেখুন'"));
   assert.ok(page.includes(".replace(/^0/,'880')"));
   assert.match(page, /https:\/\/wa\.me\//);
 });
