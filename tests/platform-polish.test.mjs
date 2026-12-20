@@ -520,3 +520,28 @@ test('public experience renders real Bengali copy from the selected locale, not 
   assert.ok(home.includes('c.title'));
   assert.ok(detail.includes('c.title'));
 });
+
+test('account and application journeys render bilingual copy without changing server actions or access guards', async () => {
+  const routes = [
+    ['app/login/page.tsx', 'signIn'],
+    ['app/register/page.tsx', 'signUp'],
+    ['app/forgot-password/page.tsx', 'requestPasswordReset'],
+    ['app/reset-password/page.tsx', 'updatePassword'],
+    ['app/account-pending/page.tsx', 'signOut'],
+    ['app/account-disabled/page.tsx', 'signOut'],
+    ['app/apply/page.tsx', 'submitCourseApplication'],
+  ];
+  for (const [path, action] of routes) {
+    const page = await read(path);
+    assert.ok(page.includes("import { getPublicCopy } from '@/components/public-copy'"), path);
+    assert.ok(page.includes('const copy = await getPublicCopy()'), path);
+    assert.ok(page.includes('copy.auth'), path);
+    assert.ok(page.includes(`action={${action}}`) || page.includes(`action={${action}}`), path);
+  }
+  const pending = await read('app/account-pending/page.tsx');
+  assert.ok(pending.includes("if (!user) redirect('/login')"));
+  const apply = await read('app/apply/page.tsx');
+  assert.ok(apply.includes("if(!user)redirect('/login?next=/courses')"));
+  assert.ok(apply.includes('!course?.is_published'));
+  assert.ok(apply.includes('!course.delivery_modes?.includes(p.mode)'));
+});
