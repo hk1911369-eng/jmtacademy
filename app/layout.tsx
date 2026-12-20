@@ -4,6 +4,7 @@ import './responsive.css';
 import './design-system.css';
 import { LocaleDocumentLanguage } from '@/components/locale-document-language';
 import { DM_Sans, Playfair_Display, Noto_Sans_Bengali } from 'next/font/google';
+import { cookies } from 'next/headers';
 
 const dmSans = DM_Sans({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
 const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-display', display: 'swap' });
@@ -19,7 +20,9 @@ export const metadata: Metadata = {
   twitter: { card: 'summary', title: 'JMT Academy | Multi-Subject Learning', description: 'Online and offline courses across school, admission, university and vocational programmes.' },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 } },
 };
-export default function RootLayout({children}:{children:React.ReactNode}){
+export default async function RootLayout({children}:{children:React.ReactNode}){
+ const jar=await cookies();
+ const locale=(jar.get('jmt_locale')?.value??jar.get('skc_locale')?.value)==='en'?'en':'bn';
  const structuredData={ '@context':'https://schema.org','@type':'EducationalOrganization',name:'JMT Academy',url:siteUrl,description:'A multi-subject online and offline learning platform in Bangladesh for school, higher-secondary, admission, university, vocational and skills education.',areaServed:{'@type':'Country',name:'Bangladesh'},knowsAbout:['Physics','Chemistry','Biology','Mathematics','Bangla','English','ICT','Business studies','Humanities','University preparation','Vocational education','Skills training','Online learning','Offline learning'],hasOfferCatalog:{'@type':'OfferCatalog',name:'JMT Academy Courses',url:siteUrl+'/courses'}};
- return <html lang="bn"><head><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(structuredData).replace(/</g,'\\u003c')}} /></head><body className={`${dmSans.variable} ${playfair.variable} ${bengali.variable}`}><LocaleDocumentLanguage />{children}</body></html>;
+ return <html lang={locale}><head><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(structuredData).replace(/</g,'\\u003c')}} /></head><body className={`${dmSans.variable} ${playfair.variable} ${bengali.variable}`}><LocaleDocumentLanguage />{children}</body></html>;
 }
