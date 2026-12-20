@@ -705,7 +705,7 @@ test('teacher course studio uses bilingual copy while preserving assigned-course
     'completions','updateLesson','staffCannotChangePayments'
   ]) {
     assert.ok(page.includes(`teacher.${key}`), `teacher page must use teacher.${key}`);
-    assert.match(copy, new RegExp(`${key}:\\\\s*['"]`), `shared copy must define ${key}`);
+    assert.match(copy, new RegExp(`${key}:\\s*['"]`), `shared copy must define ${key}`);
   }
   for (const label of ['শিক্ষক কর্মক্ষেত্র','নির্ধারিত কোর্সসমূহ','কোর্সের অধ্যায়','নতুন পাঠ তৈরি করুন','বিদ্যমান পাঠসমূহ','প্রকাশিত','খসড়া']) assert.ok(copy.includes(label), label);
   assert.ok(page.includes("if(profile?.role!=='teacher'&&profile?.role!=='staff'&&profile?.role!=='admin') redirect('/portal')"));
