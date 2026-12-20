@@ -7,22 +7,18 @@ import { submitManualPayment } from '@/app/actions/payments';
 import { LearningOSDashboard } from '@/components/learning-os-dashboard';
 import { updateStudentDetails } from '@/app/actions/student-management';
 import { MONTHLY_FEE_BDT, currentBangladeshBillingPeriod, billingMonthEnd } from '@/lib/pricing';
-
-const paymentErrors: Record<string, string> = {
-  invalid: 'তথ্যগুলো যাচাই করুন। Transaction ID কমপক্ষে ৫ অক্ষরের হতে হবে।',
-  unavailable: 'এই কোর্স বা পেমেন্ট পদ্ধতি বর্তমানে চালু নেই।',
-  enrolled: 'আপনি ইতিমধ্যে এই কোর্সে Enrolled আছেন।',
-  already_admitted: 'Admission fee and first month payment are already recorded.',
-  admission_required: 'Complete the admission payment before monthly tuition.',
-  duplicate: 'এই Transaction ID আগে জমা দেওয়া হয়েছে।',
-  submit_failed: 'Payment reference জমা দেওয়া যায়নি। আবার চেষ্টা করুন।',
-  proof_upload_failed: 'Payment screenshot could not be uploaded. Please try again with a JPG, PNG or WebP image.',
-  application_required: 'Your application must be accepted before you can submit the admission payment.',
-  migration_required: 'The academy is preparing the new learning-format payment system. Please try again after the database update is complete.',
-};
+import { getPublicCopy } from '@/components/public-copy';
 
 export default async function StudentDashboard({ searchParams }: { searchParams: Promise<{ payment_error?: string; payment_success?: string; profile_error?: string; profile_success?: string; learning_error?: string; application_submitted?: string }> }) {
   const params = await searchParams;
+  const { locale, student } = await getPublicCopy();
+  const paymentErrors: Record<string, string> = {
+    invalid: student.paymentErrorInvalid, unavailable: student.paymentErrorUnavailable, enrolled: student.paymentErrorEnrolled,
+    already_admitted: student.paymentErrorAlreadyAdmitted, admission_required: student.paymentErrorAdmissionRequired,
+    duplicate: student.paymentErrorDuplicate, submit_failed: student.paymentErrorSubmitFailed,
+    proof_upload_failed: student.paymentErrorProofUploadFailed, application_required: student.paymentErrorApplicationRequired,
+    migration_required: student.paymentErrorMigrationRequired,
+  };
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect('/login');
@@ -185,48 +181,53 @@ export default async function StudentDashboard({ searchParams }: { searchParams:
     return <form action={submitManualPayment} className="auth-form payment-form">
       <input type="hidden" name="course_id" value={courseId}/>
       <input type="hidden" name="payment_kind" value={kind}/>{deliveryMode&&<input type="hidden" name="delivery_mode" value={deliveryMode}/>} 
-      <p><b>Amount to send: ৳{amount.toLocaleString('en-BD')}</b></p>
-      <label>Payment method<select name="provider" required defaultValue=""><option value="" disabled>Select method</option>{(['bkash', 'nagad', 'rocket'] as const).map(p => <option key={p} value={p} disabled={!receiving.get(p)?.is_enabled}>{p.toUpperCase()}</option>)}</select></label>
-      <label>Transaction ID<input name="transaction_id" minLength={5} maxLength={100} required placeholder="Enter transaction ID" autoComplete="off"/></label>
-      <label>Sender mobile number<input name="sender_phone" inputMode="tel" pattern="(?:\\+?88)?01[3-9][0-9]{8}" maxLength={14} required placeholder="01XXXXXXXXX" autoComplete="tel"/></label>
-      <label>Payment screenshot (JPG, PNG or WebP · max 3 MB)<input name="payment_proof" type="file" accept="image/jpeg,image/png,image/webp" required/></label>
-      <p className="small-note">Upload the payment confirmation screenshot. It is stored privately and visible only to authorised academy administrators.</p>
-      <button className="auth-submit" type="submit">Submit for admin verification</button>
+      <p><b>{student.amountToSend}: ৳{amount.toLocaleString('en-BD')}</b></p>
+      <label>{student.paymentMethod}<select name="provider" required defaultValue=""><option value="" disabled>{student.selectMethod}</option>{(['bkash', 'nagad', 'rocket'] as const).map(p => <option key={p} value={p} disabled={!receiving.get(p)?.is_enabled}>{p.toUpperCase()}</option>)}</select></label>
+      <label>{student.transactionId}<input name="transaction_id" minLength={5} maxLength={100} required placeholder={student.enterTransactionId} autoComplete="off"/></label>
+      <label>{student.senderMobile}<input name="sender_phone" inputMode="tel" pattern="(?:\\+?88)?01[3-9][0-9]{8}" maxLength={14} required placeholder="01XXXXXXXXX" autoComplete="tel"/></label>
+      <label>{student.paymentScreenshot}<input name="payment_proof" type="file" accept="image/jpeg,image/png,image/webp" required/></label>
+      <p className="small-note">{student.paymentProofNote}</p>
+      <button className="auth-submit" type="submit">{student.submitForVerification}</button>
     </form>;
   }
 
-  return <PortalLayout role="student" active="overview" title="Student dashboard" returnTo="/student">
-    <section className="portal-content">
-      <span className="auth-kicker">STUDENT PORTAL</span><h1>Welcome, {profile?.full_name || user.email}</h1>
-      <p className="muted">Your courses, enrollment and payment status in one place.</p>
-      <p><b>Permanent Student ID:</b> <code>{profile?.student_code ?? 'Being assigned'}</code> · Keep this ID safe. If forgotten, the office can find your profile using your or your guardian’s mobile number.</p>
-      {params.payment_success && <p className="form-success">Payment reference জমা হয়েছে। Admin যাচাই করার পর Enrollment সক্রিয় হবে।</p>}{params.application_submitted && <p className="form-success">Your course application has been submitted. You can follow its status below.</p>}
-      {params.payment_error && <p className="form-error">{paymentErrors[params.payment_error] ?? 'অনুরোধটি সম্পন্ন করা যায়নি।'}</p>}
-      {params.learning_error && <p className="form-error">{params.learning_error==='payment_due'?'Your current month tuition must be approved before opening lessons. Offline students receive the recorded library as part of their paid offline course.':'Course access is available only after payment approval.'}</p>}
-      {params.profile_success && <p className="form-success">Profile updated.</p>}{params.profile_error && <p className="form-error">Profile could not be updated. Check your name and Bangladesh mobile number.</p>}
-      <div className="portal-stats"><article><b>{activeCount}</b><span>Active courses</span></article><article><b>{pendingCount}</b><span>Payments under review</span></article><article><b>{applications?.length ?? 0}</b><span>Course applications</span></article></div>
-      <LearningOSDashboard goals={learningGoals} revisionTasks={revisionTasks} mastery={conceptMastery} mistakes={mistakeMemory} recommendations={learningRecommendations} courseNames={courseNames} upcomingExams={upcomingExams} upcomingAssignments={upcomingAssignments} />
-      <h2 id="profile">Student profile</h2>
-      {avatarUrl&&<p><Image src={avatarUrl} alt="Your profile" width={100} height={100} unoptimized style={{width:100,height:100,objectFit:'cover',borderRadius:16}}/></p>}
-      <form action={updateStudentDetails} className="auth-form portal-card" encType="multipart/form-data">
-        <label>Full name<input name="full_name" defaultValue={profile?.full_name ?? ''} required minLength={2} maxLength={100}/></label>
-        <label>Student mobile number<input name="phone" defaultValue={profile?.phone ?? ''} placeholder="01XXXXXXXXX" inputMode="tel" pattern="(?:\\+?88)?01[3-9][0-9]{8}" maxLength={14}/></label>
-        <label>Guardian name<input name="guardian_name" defaultValue={profile?.guardian_name??''} maxLength={100}/></label>
-        <label>Guardian mobile number<input name="guardian_phone" defaultValue={profile?.guardian_phone??''} placeholder="01XXXXXXXXX" inputMode="tel" pattern="(?:\\+?88)?01[3-9][0-9]{8}" maxLength={14}/></label>
-        <label>College / institution name<input name="college_name" defaultValue={profile?.college_name??''} maxLength={180}/></label>
-        <label>Village / area / district<input name="location" defaultValue={profile?.location??''} maxLength={180}/></label>
-        <label>Date of birth<input name="date_of_birth" type="date" defaultValue={profile?.date_of_birth??''}/></label>
-        <label>Gender<select name="gender" defaultValue={profile?.gender??''}><option value="">Prefer not to say</option><option value="male">Male</option><option value="female">Female</option><option value="other">Other</option><option value="prefer_not_to_say">Prefer not to say</option></select></label>
-        <label>Blood group<select name="blood_group" defaultValue={profile?.blood_group??''}><option value="">Not provided</option>{['A+','A-','B+','B-','AB+','AB-','O+','O-'].map(v=><option key={v}>{v}</option>)}</select></label>
-        <label>Emergency contact number<input name="emergency_contact" defaultValue={profile?.emergency_contact??''} placeholder="01XXXXXXXXX" inputMode="tel" pattern="(?:\\+?88)?01[3-9][0-9]{8}" maxLength={14}/></label>
-        <label>Profile picture (JPG, PNG or WebP; max 3 MB)<input name="profile_photo" type="file" accept="image/jpeg,image/png,image/webp"/></label>
-        <p className="muted small-note">Your Student ID and admission date are permanent and cannot be changed from this form.</p>
-        <button className="auth-submit">Save complete profile</button>
+  return <PortalLayout role="student" active="overview" title={student.dashboardTitle} returnTo="/student">
+    <section className="portal-content student-dashboard-content">
+      <span className="auth-kicker">{student.portalLabel}</span><h1>{student.welcome},  {profile?.full_name || user.email}</h1>
+      <p className="muted">{student.dashboardIntro}</p>
+      <p><b>{student.permanentStudentId}:</b> <code>{profile?.student_code ?? student.beingAssigned}</code> · {student.studentIdHelp}</p>
+      {params.payment_success && <p className="form-success">{student.paymentSubmittedAwaitingReview}</p>}{params.application_submitted && <p className="form-success">{student.applicationSubmitted}</p>}
+      {params.payment_error && <p className="form-error">{paymentErrors[params.payment_error] ?? student.requestFailed}</p>}
+      {params.learning_error && <p className="form-error">{params.learning_error==='payment_due'?student.tuitionApprovalRequired:student.courseAccessAfterPayment}</p>}
+      {params.profile_success && <p className="form-success">{student.profileUpdated}</p>}{params.profile_error && <p className="form-error">{student.profileUpdateFailed}</p>}
+      <div className="portal-stats"><article><b>{activeCount}</b><span>{student.activeCourses}</span></article><article><b>{pendingCount}</b><span>{student.paymentsUnderReview}</span></article><article><b>{applications?.length ?? 0}</b><span>{student.courseApplications}</span></article></div>
+      <LearningOSDashboard locale={locale} goals={learningGoals} revisionTasks={revisionTasks} mastery={conceptMastery} mistakes={mistakeMemory} recommendations={learningRecommendations} courseNames={courseNames} upcomingExams={upcomingExams} upcomingAssignments={upcomingAssignments} />
+      <h2 id="profile">{student.profileTitle}</h2>
+      {avatarUrl&&<p><Image src={avatarUrl} alt={student.profilePicture} width={100} height={100} unoptimized style={{width:100,height:100,objectFit:'cover',borderRadius:16}}/></p>}
+      <form action={updateStudentDetails} className="auth-form portal-card student-profile-form" encType="multipart/form-data">
+        <label>{student.fullName}<input name="full_name" defaultValue={profile?.full_name ?? ''} required minLength={2} maxLength={100}/></label>
+        <label>{student.studentMobile}<input name="phone" defaultValue={profile?.phone ?? ''} placeholder="01XXXXXXXXX" inputMode="tel" pattern="(?:\\+?88)?01[3-9][0-9]{8}" maxLength={14}/></label>
+        <label>{student.guardianName}<input name="guardian_name" defaultValue={profile?.guardian_name??''} maxLength={100}/></label>
+        <label>{student.guardianMobile}<input name="guardian_phone" defaultValue={profile?.guardian_phone??''} placeholder="01XXXXXXXXX" inputMode="tel" pattern="(?:\\+?88)?01[3-9][0-9]{8}" maxLength={14}/></label>
+        <label>{student.institutionName}<input name="college_name" defaultValue={profile?.college_name??''} maxLength={180}/></label>
+        <label>{student.location}<input name="location" defaultValue={profile?.location??''} maxLength={180}/></label>
+        <label>{student.dateOfBirth}<input name="date_of_birth" type="date" defaultValue={profile?.date_of_birth??''}/></label>
+        <label>{student.gender}<select name="gender" defaultValue={profile?.gender??''}><option value="">{student.preferNotToSay}</option><option value="male">{student.male}</option><option value="female">{student.female}</option><option value="other">{student.other}</option><option value="prefer_not_to_say">{student.preferNotToSay}</option></select></label>
+        <label>{student.bloodGroup}<select name="blood_group" defaultValue={profile?.blood_group??''}><option value="">{student.notProvided}</option>{['A+','A-','B+','B-','AB+','AB-','O+','O-'].map(v=><option key={v}>{v}</option>)}</select></label>
+        <label>{student.emergencyContact}<input name="emergency_contact" defaultValue={profile?.emergency_contact??''} placeholder="01XXXXXXXXX" inputMode="tel" pattern="(?:\\+?88)?01[3-9][0-9]{8}" maxLength={14}/></label>
+        <label>{student.profilePictureUpload}<input name="profile_photo" type="file" accept="image/jpeg,image/png,image/webp"/></label>
+        <p className="muted small-note">{student.profileImmutableNote}</p>
+        <button className="auth-submit">{student.saveProfile}</button>
       </form>
-      <h2 id="announcements">Announcements</h2>{(notices??[]).length===0?<p className="muted">No announcements.</p>:<div className="portal-grid">{notices!.map(n=><article className="portal-card" key={n.id}><h3>{n.title}</h3><p>{n.body}</p></article>)}</div>}
-      <h2 id="feedback">Teacher feedback</h2>{(studentNotes??[]).length===0?<p className="muted">No teacher feedback has been shared with you.</p>:<div className="portal-grid">{studentNotes!.map(note=><article className="portal-card" key={note.id}><b>{note.category.replace('_',' ').toUpperCase()} · {note.severity.toUpperCase()}</b><p>{note.details}</p><p className="muted">Status: {note.follow_up_status} · {new Date(note.created_at).toLocaleDateString('en-GB',{timeZone:'Asia/Dhaka'})}</p></article>)}</div>}
-      <h2 id="courses">Available courses</h2>
-      <div className="portal-grid">{(courses ?? []).map(c => {
+      <h2 id="announcements">{student.announcements}</h2>{(notices??[]).length===0?<p className="muted">{student.noAnnouncements}</p>:<div className="portal-grid">{notices!.map(n=><article className="portal-card" key={n.id}><h3>{n.title}</h3><p>{n.body}</p></article>)}</div>}
+      <h2 id="feedback">{student.teacherFeedback}</h2>{(studentNotes??[]).length===0?<p className="muted">{student.noTeacherFeedback}</p>:<div className="portal-grid">{studentNotes!.map(note=><article className="portal-card" key={note.id}><b>{note.category.replace('_',' ').toUpperCase()} · {note.severity.toUpperCase()}</b><p>{note.details}</p><p className="muted">{student.followUpStatus}: {note.follow_up_status} · {new Date(note.created_at).toLocaleDateString(locale==='bn'?'bn-BD':'en-GB',{timeZone:'Asia/Dhaka'})}</p></article>)}</div>}
+      <section className="student-course-section" aria-label={student.availableCoursesAndStatus}>
+        <div className="student-course-heading">
+          <div><span className="auth-kicker">{student.academicPath}</span><h2 id="courses">{student.availableCourses}</h2>
+            <p className="muted">{student.courseAccessIntro}</p></div>
+          <span className="student-course-count">{(courses ?? []).length} {student.courses}</span>
+        </div>
+        <div className="portal-grid">{(courses ?? []).map(c => {
         const enrollment = enrollmentByCourse.get(c.id);
         const isActive = enrollment?.status === 'active';
         const initialPending = pending.has(`${c.id}:initial:${period}`);
@@ -235,23 +236,26 @@ export default async function StudentDashboard({ searchParams }: { searchParams:
         const activeMode = enrollment?.delivery_mode ?? null;
         const monthlyFee = Number(enrollment?.monthly_fee_bdt ?? (activeMode==='live_recorded'?c.live_price_bdt:activeMode==='recorded_only'?c.recorded_price_bdt:activeMode==='offline'?c.offline_price_bdt:c.monthly_fee_bdt) ?? MONTHLY_FEE_BDT);
         const application = latestApplicationByCourse.get(c.id);
+        const applicationStatusLabel = application?.status === 'accepted' ? student.accepted : application?.status === 'pending' ? student.pending : application?.status === 'rejected' ? student.rejected : application?.status?.replace('_',' ') ?? '';
         const modePrice = (mode:string) => mode==='live_recorded'?c.live_price_bdt:mode==='recorded_only'?c.recorded_price_bdt:c.offline_price_bdt;
-        return <article className="portal-card" key={c.id}>
-          <span className="auth-kicker">JMT ACADEMY COURSE</span><h3>{c.title}</h3><p className="muted">{c.description}</p>
-          {isActive && <p><b>{activeMode==='offline'?'Offline':activeMode==='recorded_only'?'Recorded-only':activeMode==='live_recorded'?'Live + recorded':'Legacy'} monthly fee: ৳{monthlyFee.toLocaleString('en-BD')}</b></p>}
-          {!isActive && <p className="muted">Available formats: {(c.delivery_modes??[]).map((mode:string)=>{const label=mode==='live_recorded'?'Live + recorded':mode==='recorded_only'?'Recorded only':'Offline';const price=modePrice(mode);return label+' · '+(price===null||price===undefined?'Contact academy':'৳'+Number(price).toLocaleString('en-BD')+'/month');}).join(' | ')}</p>}
-          <p>{isActive ? <span className="status-approved">Enrolled</span> : initialPending ? <span className="status-pending">Initial payment under review</span> : <span className="muted">Not enrolled</span>}</p>
-          {isActive && monthPaid && <><p className="status-approved">Tuition paid through {enrollment?.paid_through}</p><p><Link className="btn" href={`/learn/${c.id}`}>Open course lessons →</Link></p></>}
-          {isActive && !monthPaid && (monthlyPending ? <p className="status-pending">This month&apos;s tuition payment is under review.</p> : <details className="payment-details"><summary>Pay this month&apos;s tuition · ৳{monthlyFee}</summary><div className="payment-instructions"><b>Monthly tuition: ৳{monthlyFee}</b><p>Pay for the current Bangladesh billing month.</p>{(['bkash','nagad','rocket'] as const).map(provider => { const item=receiving.get(provider); return <p key={provider}><b>{provider.toUpperCase()}:</b> {item?.is_enabled ? item.receiving_number : 'Currently unavailable'}</p>; })}<p className="small-note">Never share your PIN, OTP or wallet password.</p></div><PaymentForm courseId={c.id} kind="monthly" amount={monthlyFee} deliveryMode={activeMode??undefined}/></details>)}
-          {!isActive && !initialPending && <><p>{application ? <span className={application.status==='accepted'?'status-approved':'status-pending'}>Application: {application.status.replace('_',' ')}</span> : <span className="muted">Application not submitted yet.</span>}</p>{application?.admin_note&&<p className="muted">Academy note: {application.admin_note}</p>}{application?.status==='accepted'&&<>{modePrice(application.delivery_mode)!==null&&modePrice(application.delivery_mode)!==undefined&&Number(modePrice(application.delivery_mode))+Number(c.admission_fee_bdt??0)>0?<details className="payment-details" open><summary>Complete admission payment · ৳{(Number(modePrice(application.delivery_mode))+Number(c.admission_fee_bdt??0)).toLocaleString('en-BD')}</summary><div className="payment-instructions"><b>Monthly course fee: ৳{Number(modePrice(application.delivery_mode)).toLocaleString('en-BD')}</b><br/><b>One-time admission fee: ৳{Number(c.admission_fee_bdt??0).toLocaleString('en-BD')}</b>{(['bkash','nagad','rocket'] as const).map(provider=>{const item=receiving.get(provider);return <p key={provider}><b>{provider.toUpperCase()}:</b> {item?.is_enabled?item.receiving_number:'Currently unavailable'}</p>;})}<p className="small-note">Your lessons will activate after the academy verifies your payment.</p></div><PaymentForm courseId={c.id} kind="initial" amount={Number(modePrice(application.delivery_mode))+Number(c.admission_fee_bdt??0)} deliveryMode={application.delivery_mode}/></details>:<p className="muted">Please contact JMT Academy to confirm the admission fee before paying.</p>}</>}{application?.status!=='accepted'&&<p><Link className="btn" href={'/courses/'+c.slug}>{application?'View application details':'View course & apply →'}</Link></p>}</>}
+        return <article className={`portal-card student-course-card ${isActive ? 'is-enrolled' : application?.status === 'accepted' ? 'is-approved' : initialPending ? 'is-review' : 'is-available'}`} key={c.id}>
+          <div className="student-course-card-top"><span className="auth-kicker">{student.courseLabel}</span><span className="student-course-state">{isActive ? student.courseEnrolled : initialPending ? student.paymentReview : application?.status === 'accepted' ? student.accepted : application ? applicationStatusLabel : student.openForApplication}</span></div>
+          <h3>{c.title}</h3><p className="muted">{c.description}</p>
+          {isActive && <p><b>{activeMode==='offline'?student.offline:activeMode==='recorded_only'?student.recordedOnly:activeMode==='live_recorded'?student.liveRecorded:student.legacy} {student.monthlyFeeLabel}: ৳{monthlyFee.toLocaleString('en-BD')}</b></p>}
+          {!isActive && <p className="muted">{student.availableFormats}: {(c.delivery_modes??[]).map((mode:string)=>{const label=mode==='live_recorded'?student.liveRecorded:mode==='recorded_only'?student.recordedOnly:student.offline;const price=modePrice(mode);return label+' · '+(price===null||price===undefined?student.contactAcademy:'৳'+Number(price).toLocaleString('en-BD')+'/'+student.perMonth);}).join(' | ')}</p>}
+          <p>{isActive ? <span className="status-approved">{student.courseEnrolled}</span> : initialPending ? <span className="status-pending">{student.initialPaymentReview}</span> : <span className="muted">{student.notEnrolled}</span>}</p>
+          {isActive && monthPaid && <><p className="status-approved">{student.tuitionPaidThrough} {enrollment?.paid_through}</p><p><Link className="btn" href={`/learn/${c.id}`}>{student.openLessons} →</Link></p></>}
+          {isActive && !monthPaid && (monthlyPending ? <p className="status-pending">{student.monthlyTuitionReview}</p> : <details className="payment-details"><summary>{student.payMonthlyTuition} · ৳{monthlyFee}</summary><div className="payment-instructions"><b>{student.monthlyTuition}: ৳{monthlyFee}</b><p>{student.currentBillingMonth}</p>{(['bkash','nagad','rocket'] as const).map(provider => { const item=receiving.get(provider); return <p key={provider}><b>{provider.toUpperCase()}:</b> {item?.is_enabled ? item.receiving_number : student.currentlyUnavailable}</p>; })}<p className="small-note">{student.walletSafety}</p></div><PaymentForm courseId={c.id} kind="monthly" amount={monthlyFee} deliveryMode={activeMode??undefined}/></details>)}
+          {!isActive && !initialPending && <><p>{application ? <span className={application.status==='accepted'?'status-approved':'status-pending'}>{student.applicationStatus}: {applicationStatusLabel}</span> : <span className="muted">{student.applicationNotSubmitted}</span>}</p>{application?.admin_note&&<p className="muted">{student.academyNote}: {application.admin_note}</p>}{application?.status==='accepted'&&<>{modePrice(application.delivery_mode)!==null&&modePrice(application.delivery_mode)!==undefined&&Number(modePrice(application.delivery_mode))+Number(c.admission_fee_bdt??0)>0?<details className="payment-details" open><summary>{student.completeAdmissionPayment} · ৳{(Number(modePrice(application.delivery_mode))+Number(c.admission_fee_bdt??0)).toLocaleString('en-BD')}</summary><div className="payment-instructions"><b>{student.monthlyCourseFee}: ৳{Number(modePrice(application.delivery_mode)).toLocaleString('en-BD')}</b><br/><b>{student.oneTimeAdmissionFee}: ৳{Number(c.admission_fee_bdt??0).toLocaleString('en-BD')}</b>{(['bkash','nagad','rocket'] as const).map(provider=>{const item=receiving.get(provider);return <p key={provider}><b>{provider.toUpperCase()}:</b> {item?.is_enabled?item.receiving_number:student.currentlyUnavailable}</p>;})}<p className="small-note">{student.lessonsActivateAfterPayment}</p></div><PaymentForm courseId={c.id} kind="initial" amount={Number(modePrice(application.delivery_mode))+Number(c.admission_fee_bdt??0)} deliveryMode={application.delivery_mode}/></details>:<p className="muted">{student.contactToConfirmFee}</p>}</>}{application?.status!=='accepted'&&<p><Link className="btn" href={'/courses/'+c.slug}>{application?student.viewApplication:student.viewCourseApply}</Link></p>}</>}
         </article>;
       })}</div>
-      <h2 id="attendance">My attendance</h2>
-      <div className="portal-stats"><article><b>{attendanceSummary.present}</b><span>Present</span></article><article><b>{attendanceSummary.absent}</b><span>Absent</span></article><article><b>{attendanceSummary.late}</b><span>Late</span></article><article><b>{attendanceSummary.excused}</b><span>Excused</span></article></div>
-      {attendanceRows.length===0?<p className="muted">Your attendance records will appear here after a teacher or staff member marks a class.</p>:<div className="table-scroll"><table><thead><tr><th>Date</th><th>Course</th><th>Status</th><th>Note</th></tr></thead><tbody>{attendanceRows.slice(0,40).map(row=><tr key={row.id}><td>{row.attendance_date}</td><td>{courses?.find(course=>course.id===row.course_id)?.title??'Course'}</td><td><span className={row.status==='present'?'status-approved':row.status==='absent'?'status-pending':'muted'}>{row.status.toUpperCase()}</span></td><td>{row.note||'—'}</td></tr>)}</tbody></table></div>}
-      <h2 id="payments">Payment history</h2>
-      {(payments ?? []).length === 0 ? <p className="muted">No payment submissions yet.</p> : <div className="table-scroll"><table><thead><tr><th>Type</th><th>Learning format</th><th>Period</th><th>Transaction ID</th><th>Method</th><th>Amount</th><th>Status</th><th>Submitted</th><th>Review note</th><th>Proof</th><th>Receipt</th></tr></thead><tbody>{payments!.map(p => <tr key={p.id}><td>{p.payment_kind === 'initial' ? 'Admission + first month' : p.payment_kind === 'monthly' ? 'Monthly tuition' : 'Previous payment'}</td><td>{p.delivery_mode==='live_recorded'?'Live + recorded':p.delivery_mode==='recorded_only'?'Recorded only':p.delivery_mode==='offline'?'Offline':'Legacy'}</td><td>{p.billing_period}</td><td>{p.transaction_id}</td><td>{p.provider}</td><td>৳{p.amount_bdt}</td><td>{p.status}</td><td>{new Date(p.created_at).toLocaleDateString('en-GB',{timeZone:'Asia/Dhaka'})}</td><td>{p.status === 'rejected' ? p.admin_note : '—'}</td><td>{p.proof_storage_path?'Attached':'Legacy / unavailable'}</td><td>{p.status==='approved'?<Link href={'/student/receipt/'+p.id}>View receipt →</Link>:'—'}</td></tr>)}</tbody></table></div>}
-      <p className="muted small-note">New students should apply for a course and select a learning format first. The academy will confirm the correct fee and admission steps. Existing active students can continue to submit monthly payment references here.</p>
+      </section>
+      <h2 id="attendance">{student.myAttendance}</h2>
+      <div className="portal-stats"><article><b>{attendanceSummary.present}</b><span>{student.present}</span></article><article><b>{attendanceSummary.absent}</b><span>{student.absent}</span></article><article><b>{attendanceSummary.late}</b><span>{student.late}</span></article><article><b>{attendanceSummary.excused}</b><span>{student.excused}</span></article></div>
+      {attendanceRows.length===0?<p className="muted">{student.attendanceEmpty}</p>:<div className="table-scroll"><table><thead><tr><th>{student.date}</th><th>{student.course}</th><th>{student.statusLabel}</th><th>{student.note}</th></tr></thead><tbody>{attendanceRows.slice(0,40).map(row=><tr key={row.id}><td>{row.attendance_date}</td><td>{courses?.find(course=>course.id===row.course_id)?.title??'Course'}</td><td><span className={row.status==='present'?'status-approved':row.status==='absent'?'status-pending':'muted'}>{row.status==='present'?student.presentStatus:row.status==='absent'?student.absentStatus:row.status==='late'?student.lateStatus:row.status==='excused'?student.excusedStatus:row.status.toUpperCase()}</span></td><td>{row.note||'—'}</td></tr>)}</tbody></table></div>}
+      <h2 id="payments">{student.paymentHistory}</h2>
+      {(payments ?? []).length === 0 ? <p className="muted">{student.noPayments}</p> : <div className="table-scroll"><table><thead><tr><th>{student.type}</th><th>{student.learningFormat}</th><th>{student.period}</th><th>{student.transactionId}</th><th>{student.method}</th><th>{student.amount}</th><th>{student.status}</th><th>{student.submitted}</th><th>{student.reviewNote}</th><th>{student.proof}</th><th>{student.receipt}</th></tr></thead><tbody>{payments!.map(p => <tr key={p.id}><td>{p.payment_kind === 'initial' ? student.admissionAndFirstMonth : p.payment_kind === 'monthly' ? student.monthlyTuition : student.previousPayment}</td><td>{p.delivery_mode==='live_recorded'?student.liveRecorded:p.delivery_mode==='recorded_only'?student.recordedOnly:p.delivery_mode==='offline'?student.offline:student.legacy}</td><td>{p.billing_period}</td><td>{p.transaction_id}</td><td>{p.provider}</td><td>৳{p.amount_bdt}</td><td>{p.status==='approved'?student.approved:p.status==='rejected'?student.rejected:p.status==='pending_review'?student.paymentReview:p.status}</td><td>{new Date(p.created_at).toLocaleDateString(locale==='bn'?'bn-BD':'en-GB',{timeZone:'Asia/Dhaka'})}</td><td>{p.status === 'rejected' ? p.admin_note : '—'}</td><td>{p.proof_storage_path?student.attached:student.legacyUnavailable}</td><td>{p.status==='approved'?<Link href={'/student/receipt/'+p.id}>{student.viewReceipt}</Link>:'—'}</td></tr>)}</tbody></table></div>}
+      <p className="muted small-note">{student.paymentHistoryNote}</p>
     </section>
   </PortalLayout>;
 }

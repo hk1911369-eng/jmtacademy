@@ -215,9 +215,15 @@ test('programme groups are universal and no longer restricted to chemistry-era c
   assert.ok(migration.includes('char_length(btrim(programme_group)) BETWEEN 1 AND 80'));
   assert.ok(action.includes('group.length>80'));
   assert.ok(action.includes("? 'SSC'" ) || action.includes("?'SSC'"));
-  assert.ok(adminPage.includes('Programme / cohort'));
+  assert.ok(adminPage.includes('t.programme'));
+  const publicCopy = await readFile(new URL('../components/public-copy.ts', import.meta.url), 'utf8');
+  assert.ok(publicCopy.includes('programme: "Programme / cohort"'));
+  assert.ok(publicCopy.includes('programme: "প্রোগ্রাম / ব্যাচ"'));
   assert.ok(adminPage.includes('Vocational & Skills'));
-  assert.ok(catalogue.includes('courses.map(c=>c.programme_group)'));
+  assert.ok(catalogue.includes('courses.map(course=>programmeLabel(course,copy.otherCourses))'));
+  assert.ok(catalogue.includes('course.programme_group?.trim() || otherCourses'));
+  assert.ok(publicCopy.includes("otherCourses: 'Other courses'"));
+  assert.ok(publicCopy.includes("otherCourses: 'অন্যান্য কোর্স'"));
   assert.equal(catalogue.includes("const groups=['HSC 2027','HSC 2028','Admission Batch']"), false);
 });
 
@@ -265,7 +271,10 @@ test('quiz question concepts feed trusted mastery and mistake memory evidence', 
   assert.ok(action.includes('question_bank_id:q.id'));
   assert.ok(action.includes("concept_id:conceptId"));
   assert.ok(action.includes("concept_id:q.concept_id"));
-  assert.ok(page.includes('Knowledge graph concept (optional)'));
+  assert.ok(page.includes('academic.concept'));
+  const copy = await readFile(new URL('../components/public-copy.ts', import.meta.url), 'utf8');
+  assert.ok(copy.includes('Knowledge graph concept (optional)'));
+  assert.ok(copy.includes('জ্ঞান-মানচিত্রের ধারণা (ঐচ্ছিক)'));
   assert.ok(page.includes('questionConcepts'));
 });
 
@@ -276,8 +285,11 @@ test('quiz windows are available to teachers and start actions enforce the confi
   assert.ok(action.includes("select('id,starts_at,ends_at')"));
   assert.ok(action.includes('quiz.starts_at'));
   assert.ok(action.includes('quiz.ends_at'));
-  assert.ok(page.includes('Starts at (Bangladesh time, optional)'));
-  assert.ok(page.includes('Ends at (Bangladesh time, optional)'));
+  assert.ok(page.includes('academic.startsAt'));
+  assert.ok(page.includes('academic.endsAt'));
+  const copy = await readFile(new URL('../components/public-copy.ts', import.meta.url), 'utf8');
+  assert.ok(copy.includes('Starts at (Bangladesh time, optional)'));
+  assert.ok(copy.includes('শুরুর সময় (বাংলাদেশ সময়, ঐচ্ছিক)'));
 });
 
 test('quizzes enforce scheduled start/end windows and reject invalid answer references', async () => {
@@ -295,8 +307,11 @@ test('quizzes enforce scheduled start/end windows and reject invalid answer refe
   assert.ok(action.includes("select('id,starts_at,ends_at')"));
   assert.ok(action.includes('quiz.starts_at'));
   assert.ok(action.includes('quiz.ends_at'));
-  assert.ok(page.includes('Starts at (Bangladesh time, optional)'));
-  assert.ok(page.includes('Ends at (Bangladesh time, optional)'));
+  assert.ok(page.includes('academic.startsAt'));
+  assert.ok(page.includes('academic.endsAt'));
+  const copy = await readFile(new URL('../components/public-copy.ts', import.meta.url), 'utf8');
+  assert.ok(copy.includes('Starts at (Bangladesh time, optional)'));
+  assert.ok(copy.includes('শুরুর সময় (বাংলাদেশ সময়, ঐচ্ছিক)'));
 });
 
 test('Learning OS roadmap covers the full subject-agnostic product vision', async () => {

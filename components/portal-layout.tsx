@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { signOut } from '@/app/actions/auth';
 import { LocaleSwitcher } from '@/components/locale-switcher';
 import { PortalIcon, type PortalIconName } from '@/components/portal-icon';
+import { getPublicCopy } from '@/components/public-copy';
 
 export type PortalRole = 'student' | 'teacher' | 'staff' | 'admin';
 
@@ -71,14 +72,23 @@ const navigation: Record<PortalRole, NavGroup[]> = {
   ],
 };
 
-const roleNames: Record<PortalRole, string> = {
-  student: 'Student workspace',
-  teacher: 'Teacher workspace',
-  staff: 'Staff workspace',
-  admin: 'Administration',
-};
 
-export function PortalLayout({
+const portalLabels = {
+  en: {
+    role: { student: 'Student workspace', teacher: 'Teacher workspace', staff: 'Staff workspace', admin: 'Administration' },
+    group: { student: ['MY LEARNING','MY ACCOUNT'], teacher: ['TEACHING'], staff: ['ACADEMIC OPERATIONS'], admin: ['MANAGEMENT'] },
+    nav: { overview: 'My dashboard', learning: 'Learning room', labs: 'Virtual labs', 'exam-war-room': 'Exam War Room', courses: 'Explore courses', announcements: 'Announcements', feedback: 'Teacher feedback', academic: 'Classes & exams', notifications: 'Notifications inbox', profile: 'My profile', payments: 'Fees & payments', help: 'Help centre', classes: 'Assigned courses', chapters: 'Chapter manager', lessons: 'Lesson studio', library: 'Lesson library', 'learning-insights': 'Learning insights', students: 'Students & attendance', finance: 'Finance & accounts', settings: 'Payment settings', 'academy-settings': 'Academy profile & location', teachers: 'Teacher assignments', 'learning-graph': 'Subjects & concept graph' },
+    public: 'Visit public website', tagline: '{labels.tagline}', workspace: 'YOUR WORKSPACE', menu: 'Menu', signOut: 'Sign out', quick: ['Home','Courses','Learn','Fees','Profile']
+  },
+  bn: {
+    role: { student: 'শিক্ষার্থী কর্মক্ষেত্র', teacher: 'শিক্ষক কর্মক্ষেত্র', staff: 'একাডেমিক কর্মক্ষেত্র', admin: 'প্রশাসন' },
+    group: { student: ['আমার পড়াশোনা','আমার অ্যাকাউন্ট'], teacher: ['শিক্ষাদান'], staff: ['একাডেমিক কার্যক্রম'], admin: ['ব্যবস্থাপনা'] },
+    nav: { overview: 'আমার ড্যাশবোর্ড', learning: 'শেখার কক্ষ', labs: 'ভার্চুয়াল ল্যাব', 'exam-war-room': 'পরীক্ষার প্রস্তুতি', courses: 'কোর্স দেখুন', announcements: 'ঘোষণা', feedback: 'শিক্ষকের মতামত', academic: 'ক্লাস ও পরীক্ষা', notifications: 'নোটিফিকেশন', profile: 'আমার প্রোফাইল', payments: 'ফি ও পেমেন্ট', help: 'সহায়তা কেন্দ্র', classes: 'নির্ধারিত কোর্স', chapters: 'অধ্যায় ব্যবস্থাপনা', lessons: 'পাঠ তৈরি', library: 'পাঠের লাইব্রেরি', 'learning-insights': 'শেখার অগ্রগতি', students: 'শিক্ষার্থী ও উপস্থিতি', finance: 'অর্থ ও হিসাব', settings: 'পেমেন্ট সেটিংস', 'academy-settings': 'একাডেমির তথ্য ও অবস্থান', teachers: 'শিক্ষক বরাদ্দ', 'learning-graph': 'বিষয় ও ধারণার মানচিত্র' },
+    public: 'ওয়েবসাইট দেখুন', tagline: 'সুশৃঙ্খল শিক্ষা। স্পষ্ট অগ্রগতি।', workspace: 'আপনার কর্মক্ষেত্র', menu: 'মেনু', signOut: 'সাইন আউট', quick: ['হোম','কোর্স','শিখুন','ফি','প্রোফাইল']
+  },
+} as const;
+
+export async function PortalLayout({
   role,
   active,
   title,
@@ -91,16 +101,19 @@ export function PortalLayout({
   returnTo: string;
   children: ReactNode;
 }) {
+  const { locale } = await getPublicCopy();
+  const labels = portalLabels[locale];
+  const groups = navigation[role].map((group, index) => ({ ...group, label: labels.group[role][index], items: group.items.map(item => ({ ...item, label: labels.nav[item.key as keyof typeof labels.nav] ?? item.label })) }));
   return (
     <main className={`portal-shell portal-layout portal-role-${role}`}>
       <aside className="portal-sidebar">
-        <Link className="portal-brand" href="/" aria-label="JMT Academy home">
-          <span className="portal-brand-symbol"><PortalIcon name="flask" size={22}/></span>
+        <Link className="portal-brand" href="/" aria-label={locale === "bn" ? "জেএমটি একাডেমির মূল পৃষ্ঠা" : "JMT Academy home"}>
+          <span className="portal-brand-symbol"><PortalIcon name="book-open" size={22}/></span>
           <span className="portal-brand-copy">JMT Academy<small>ONLINE & OFFLINE LEARNING</small></span>
         </Link>
-        <div className="portal-role-label">{roleNames[role]}</div>
-        <nav className="portal-navigation" aria-label="Workspace navigation">
-          {navigation[role].map((group) => (
+        <div className="portal-role-label">{labels.role[role]}</div>
+        <nav className="portal-navigation" aria-label={locale === "bn" ? "কর্মক্ষেত্রের নেভিগেশন" : "Workspace navigation"}>
+          {groups.map((group) => (
             <div className="portal-nav-group" key={group.label}>
               <span className="portal-nav-heading">{group.label}</span>
               {group.items.map((item) => (
@@ -118,20 +131,20 @@ export function PortalLayout({
           ))}
         </nav>
         <div className="portal-sidebar-footer">
-          <Link href="/"><PortalIcon name="arrow-left" size={15}/> Visit public website</Link>
-          <span>Organised learning. Clear progress.</span>
+          <Link href="/"><PortalIcon name="arrow-left" size={15}/> {labels.public}</Link>
+          <span>{labels.tagline}</span>
         </div>
       </aside>
       <div className="portal-workspace">
         <header className="portal-header portal-topbar">
           <div className="portal-topbar-title">
-            <span>YOUR WORKSPACE</span>
-            <strong>{title}</strong>
+            <span>{labels.workspace}</span>
+            <strong>{locale === 'bn' ? labels.role[role] : title}</strong>
           </div>
           {role !== 'student' && <details className="portal-mobile-drawer">
-            <summary><PortalIcon name="menu" size={17}/> Menu</summary>
+            <summary><PortalIcon name="menu" size={17}/> {labels.menu}</summary>
             <div className="portal-mobile-drawer-panel">
-              {navigation[role].flatMap(group => group.items).map(item => (
+              {groups.flatMap(group => group.items).map(item => (
                 <Link className={active === item.key ? 'is-active' : ''} href={item.href} key={item.key}>
                   <PortalIcon name={item.icon} size={17}/><span>{item.label}</span>
                 </Link>
@@ -140,18 +153,18 @@ export function PortalLayout({
           </details>}
           <div className="portal-topbar-actions">
             <LocaleSwitcher returnTo={returnTo} />
-            <form action={signOut}><button className="quiet-button" type="submit">Sign out</button></form>
+            <form action={signOut}><button className="quiet-button" type="submit" >{labels.signOut}</button></form>
           </div>
         </header>
         {children}
       </div>
-      {role === 'student' && <nav className="student-bottom-nav" aria-label="Student quick navigation">
+      {role === 'student' && <nav className="student-bottom-nav" aria-label={locale === "bn" ? "শিক্ষার্থীর দ্রুত নেভিগেশন" : "Student quick navigation"}>
         {[
-          {key:'overview',label:'Home',href:'/student',icon:'home' as const},
-          {key:'courses',label:'Courses',href:'/courses',icon:'book-open' as const},
-          {key:'learning',label:'Learn',href:'/student#courses',icon:'graduation-cap' as const},
-          {key:'payments',label:'Fees',href:'/student#payments',icon:'wallet' as const},
-          {key:'profile',label:'Profile',href:'/student#profile',icon:'user' as const},
+          {key:'overview',label:labels.quick[0],href:'/student',icon:'home' as const},
+          {key:'courses',label:labels.quick[1],href:'/courses',icon:'book-open' as const},
+          {key:'learning',label:labels.quick[2],href:'/student#courses',icon:'graduation-cap' as const},
+          {key:'payments',label:labels.quick[3],href:'/student#payments',icon:'wallet' as const},
+          {key:'profile',label:labels.quick[4],href:'/student#profile',icon:'user' as const},
         ].map(item => <Link key={item.key} href={item.href} className={active===item.key?'is-active':''} aria-current={active===item.key?'page':undefined}>
           <PortalIcon name={item.icon} size={19}/><span>{item.label}</span>
         </Link>)}

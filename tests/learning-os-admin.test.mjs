@@ -11,8 +11,11 @@ test('Learning OS catalogue management is admin-only and supports all subjects',
   assert.ok(actions.includes("from('academic_subjects').insert"));
   assert.ok(actions.includes("from('learning_concepts').insert"));
   assert.ok(actions.includes("from('lesson_concepts').upsert"));
-  assert.ok(page.includes('Subjects & concept graph'));
-  assert.ok(page.includes('Map a lesson to a concept'));
+  assert.ok(page.includes('adminLearning.title'));
+  const copy = await read('components/public-copy.ts');
+  assert.ok(copy.includes('title: "Subjects & concept graph"'));
+  assert.ok(copy.includes('title: "বিষয় ও ধারণার মানচিত্র"'));
+  assert.ok(page.includes('adminLearning.mapLessonToConcept'));
 });
 
 test('knowledge graph prerequisite insertion rejects cycles', async () => {
@@ -36,5 +39,5 @@ test('teacher workspace surfaces evidence-based learning signals within RLS scop
   assert.ok(page.includes("from('revision_tasks')"));
   assert.ok(page.includes('Number(item.evidence_count)>=3'));
   assert.ok(page.includes('Number(item.mastery_score)<0.55'));
-  assert.ok(page.includes('These are learning signals, not exam-result predictions'));
+  assert.ok(page.includes('t.learningSignalsNote'));
 });

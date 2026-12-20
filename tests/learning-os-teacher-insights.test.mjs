@@ -25,10 +25,13 @@ test('teacher analytics is role-gated and reads only assigned course/student sig
   const compactPage = page.replace(/\s+/g, '');
   assert.ok(compactPage.includes(".in('course_id',courseIds)"));
   assert.ok(compactPage.includes(".gte('occurrence_count',2)"));
-  assert.ok(page.includes('Class topic heatmap'));
+  assert.ok(page.includes('learning.topicHeatmap'));
   assert.ok(page.includes('Number(item.evidence_count) < 2'));
   assert.ok(page.includes('averageMastery'));
-  assert.ok(page.includes('Learner-wide preferences and global goals are not shown'));
+  assert.ok(page.includes('learning.privacyNote'));
+  const copy = await readFile(new URL('../components/public-copy.ts', import.meta.url), 'utf8');
+  assert.ok(copy.includes('topicHeatmap: "Class topic heatmap"'));
+  assert.ok(copy.includes('topicHeatmap: "শ্রেণির বিষয়ভিত্তিক দক্ষতার মানচিত্র"'));
   const navigation = await readFile(new URL('../components/portal-layout.tsx', import.meta.url), 'utf8');
   assert.equal((navigation.match(/key: 'learning-insights'/g) ?? []).length, 3);
 });
