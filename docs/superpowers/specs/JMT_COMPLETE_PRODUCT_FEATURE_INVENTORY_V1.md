@@ -542,3 +542,45 @@ Main public homepage/catalogue queries select published courses and exclude arch
 **Important interpretation:** direct role checks are only one layer. Some actions delegate to RPCs or rely on Supabase row-level policies; this source read does not establish those controls. No vulnerability finding or security-pass claim is made. The task capsule prohibits changes to lib/** and supabase/**, so this reconnaissance is a design contract only.
 
 **Next audit step:** inspect each exported function in academic.ts and learning.ts, then trace its exact RPC/table/storage policy and relevant PR #42 regression test. Classify every action as self-owned, assigned-course/cohort, admin-only, public or pending/blocked. Never infer permissions from navigation visibility.
+
+
+## 31. Export-level review — academic.ts and learning.ts (source-only)
+
+The following is a direct source read of the 20 Dec 2026 canonical-main snapshot. It records explicit checks visible in the action code. Where the action does not perform an explicit role/ownership check, that is marked **RLS / database policy proof required**, not automatically a vulnerability.
+
+### app/actions/academic.ts
+
+| Export | Explicit application-layer boundary observed | Required frontend treatment / unresolved proof |
+|---|---|---|
+| createLiveClass | Admin, or teacher/staff assigned to the course via course_assignments | Show only assigned courses; verify DB write policy and schedule validation |
+| createAssignment | Admin, or assigned teacher/staff | Separate draft/published and due-date states; verify policy and immutable teacher deadline behavior |
+| submitAssignment | Student role; submission selected by assignment + current user | Own-submission workflow only; verify active enrolment, duplicate/version history and attachment storage policy |
+| gradeAssignment | Admin/teacher/staff plus assigned-course check; score bounded by assignment max marks | Assigned-cohort marking only; verify grade-release/privacy and audit semantics |
+| createQuiz | Admin or assigned teacher/staff; validates question payload and creates answer keys | Teacher authoring/review/publish lifecycle; verify atomicity, publication locks and key privacy |
+| startQuiz | Student role; published and schedule window checked; creates own attempt | Distinguish not-open/open/closed/already-started; verify course entitlement and server-authoritative attempt uniqueness |
+| submitQuiz | Student role; bounded answer payload delegated to submit_quiz_attempt RPC | Never show final result until RPC confirms; inspect RPC identity, timing, answer-key isolation and idempotency |
+| createBankQuestion | Admin or assigned teacher/staff; validates fields | Treat as unpublished/reviewable content unless publication policy says otherwise; verify provenance/rights/reviewer controls |
+| createQuizFromBank | Admin or assigned teacher/staff; bank questions restricted to same course in source query | Verify copied question snapshot, answer-key privacy and publish/review state |
+| createWrittenExam | Admin or assigned teacher/staff; validates question structure | Distinguish draft/published and MCQ/subjective marking; verify answer-key and publication protections |
+| submitWrittenExam | Student role; published schedule checked; answers inserted under current user | Immutable server-confirmed submission; verify entitlement, time authority, autosave/reconnect and duplicate protection |
+| gradeWrittenExam | Admin/teacher/staff plus assigned-course check; score bounded by total marks | Teacher-only assigned scope and explicit grade release; verify audit/version history and private feedback |
+
+### app/actions/learning.ts
+
+| Export | Explicit application-layer boundary observed | Required frontend treatment / unresolved proof |
+|---|---|---|
+| createStudyGoal | Student role; optional course requires active enrolment | Student-owned plan; show current period and real enrolment state |
+| completeRevisionTask | Student role; completion delegated to RPC | Show pending/confirmed/error distinctly; verify task ownership, due gating and idempotency in RPC |
+| saveLesson | Admin/teacher/staff; non-admin must be assigned to course | Teacher studio scoped to assigned course; verify update ownership and published-content lock |
+| markLessonComplete | Authenticated user; published lesson checked; progress row uses current user ID | Do not equate click with mastery; verify student role, paid entitlement and lesson/course ownership in RLS |
+| assignTeacher | Admin role; validates course and teacher/staff profile | Admin-only assignment workflow; verify audit and assignment uniqueness |
+| publishAnnouncement | Admin role | Draft/publish states; verify audience, schedule and audit policy |
+| setCoursePublication | Admin role; verifies course exists | Admin-only publication; verify readiness/approval and synthetic-fixture exclusion |
+| saveChapter | Admin/teacher/staff; non-admin must be assigned to course | Assigned-course curriculum authoring; verify update/publish lifecycle and course ownership |
+| getLessonResourceUrl | Authenticated user; checks resource existence and download flag, then issues short-lived signed URL | UI must handle unavailable/expired; verify RLS enforces entitlement, course access, private storage and ownership before signed URL issuance |
+| postLessonDiscussion | Authenticated user; validates lesson/course pair and rate limit | Discussion requires safe community states; verify course entitlement, moderation and parent-thread ownership |
+| pinLessonDiscussion | Admin or assigned teacher/staff | Teacher moderation scoped to assigned course; verify audit and moderation policy |
+| toggleLessonReaction | Authenticated user; checks discussion exists; current user owns reaction row | Own-reaction interaction; verify visibility, rate limits and moderation constraints |
+| toggleLessonBookmark | Authenticated user; bookmark uses current user ID | Private bookmark interaction; verify published/entitled lesson access and row ownership |
+
+**Boundary:** these tables are not a substitute for RLS/RPC review. The task's prohibited paths prevent backend modifications, not read-only inspection, but no claim is made here that database policies have been fully traced or exercised. The UI must preserve server-authoritative outcomes and must not convert redirects, optimistic local state or button presence into proof of a successful academic record.
