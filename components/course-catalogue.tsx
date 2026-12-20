@@ -25,7 +25,7 @@ export function CourseCatalogue({courses,copy}:{courses:Course[];copy:CatalogueC
  const filtered=useMemo(()=>courses.filter(c=>{
   const q=search.trim().toLowerCase();const hay=[c.title,c.description,c.programme_group,...(c.subjects??[])].filter(Boolean).join(' ').toLowerCase();
   return (!q||hay.includes(q))&&(group==='all'||programmeLabel(c,copy.otherCourses)===group)&&(mode==='all'||(c.delivery_modes??[]).includes(mode));
- }),[courses,search,group,mode]);
+ }),[courses,search,group,mode,copy.otherCourses]);
  return <div className="course-discovery">
   <div className="course-filter-panel">
    <label>{copy.searchLabel}<input type="search" aria-label={copy.searchLabel} value={search} onChange={e=>setSearch(e.target.value)} placeholder={copy.searchPlaceholder}/></label>
