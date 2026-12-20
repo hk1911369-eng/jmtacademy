@@ -1,4 +1,5 @@
 import { PortalLayout } from '@/components/portal-layout';
+import { getPublicCopy } from '@/components/public-copy';
 import { redirect, notFound } from 'next/navigation';
 import Link from 'next/link';
 import { LessonResourceAccess } from '@/components/lesson-resource-access';
@@ -20,6 +21,7 @@ export default async function LearningPage({
   searchParams: Promise<{ progress_saved?: string; progress_error?: string; q?: string; discussion_error?: string; reaction_error?: string; bookmark_error?: string }>;
 }) {
   const { courseId } = await params;
+  const { locale, learning } = await getPublicCopy();
   const query = await searchParams;
   const search = (query.q ?? '').trim().toLowerCase();
   const supabase = await createClient();
@@ -79,47 +81,49 @@ export default async function LearningPage({
     return (l.title + ' ' + l.description + ' ' + l.content + ' ' + attached).toLowerCase().includes(search);
   });
   const discussionError = query.discussion_error || query.reaction_error || query.bookmark_error;
+  const formatCount = (value: number) => new Intl.NumberFormat(locale === 'bn' ? 'bn-BD' : 'en-BD').format(value);
+  const formatDiscussionDate = (value: string) => new Date(value).toLocaleString(locale === 'bn' ? 'bn-BD' : 'en-BD', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Dhaka' });
 
   return (
     <PortalLayout role={portalRole} active="learning" title={course.title} returnTo={isStaff ? '/teacher' : '/student'}>
       <section className="portal-content">
-        <span className="auth-kicker">JMT ACADEMY · LEARNING SPACE</span>
+        <span className="auth-kicker">{learning.kicker}</span>
         <h1>{course.title}</h1>
         <p className="muted">{course.description}</p>
-        {query.progress_saved && <p className="form-success">Lesson progress saved.</p>}
-        {query.progress_error && <p className="form-error">Progress could not be saved.</p>}
-        {discussionError && <p className="form-error">{discussionError === 'rate_limit' ? 'You have posted too many comments. Please wait a minute and try again.' : 'That action could not be completed. Please try again.'}</p>}
-        <section className="course-learning-progress" aria-label="Course learning progress">
+        {query.progress_saved && <p className="form-success">{learning.progressSaved}</p>}
+        {query.progress_error && <p className="form-error">{learning.progressError}</p>}
+        {discussionError && <p className="form-error">{discussionError === 'rate_limit' ? '{learning.rateLimit}' : learning.actionFailed}</p>}
+        <section className="course-learning-progress" aria-label={learning.courseProgress}>
           <div className="course-learning-progress-copy">
-            <div><span className="auth-kicker">YOUR PROGRESS</span><h2>Learning at your pace</h2></div>
+            <div><span className="auth-kicker">{learning.yourProgress}</span><h2>{learning.progressTitle}</h2></div>
             <strong>{courseProgress}%</strong>
           </div>
-          <div className="course-progress-track" role="progressbar" aria-label="Published lesson completion" aria-valuemin={0} aria-valuemax={100} aria-valuenow={courseProgress}>
+          <div className="course-progress-track" role="progressbar" aria-label={learning.publishedLessonCompletion} aria-valuemin={0} aria-valuemax={100} aria-valuenow={courseProgress}>
             <span style={{ width: courseProgress + '%' }}/>
           </div>
           <div className="course-learning-progress-meta">
-            <span>{done.size} of {lessons?.length ?? 0} published lessons completed</span>
-            <span>{resources.length} study files available</span>
+            <span>{formatCount(done.size)} / {formatCount(lessons?.length ?? 0)} {learning.lessonsCompleted}</span>
+            <span>{formatCount(resources.length)} {learning.studyFilesAvailable}</span>
           </div>
         </section>
 
         <form method="get" className="lesson-search">
-          <input name="q" defaultValue={query.q ?? ''} placeholder="Search lessons, PDFs, slides and class files…" aria-label="Search course materials"/>
-          <button className="auth-submit">Search</button>
-          {search && <Link href={'/learn/' + courseId}>Clear</Link>}
+          <input name="q" defaultValue={query.q ?? ''} placeholder={learning.searchPlaceholder} aria-label={learning.searchMaterials}/>
+          <button className="auth-submit">{learning.search}</button>
+          {search && <Link href={'/learn/' + courseId}>{learning.clear}</Link>}
         </form>
 
-        {!filteredLessons.length && <p className="muted">{search ? 'No lessons or files matched your search.' : 'No lessons have been published for this course yet.'}</p>}
+        {!filteredLessons.length && <p className="muted">{search ? learning.noSearchMatches : learning.noLessonsPublished}</p>}
         {!!filteredLessons.length && <nav className="lesson-outline" aria-labelledby="course-outline-title">
           <div className="lesson-outline-heading">
-            <div><span className="auth-kicker">COURSE MAP</span><h2 id="course-outline-title">Course outline</h2></div>
-            <span className="lesson-outline-count">{filteredLessons.length} {filteredLessons.length === 1 ? 'lesson' : 'lessons'}</span>
+            <div><span className="auth-kicker">{learning.courseMap}</span><h2 id="course-outline-title">{learning.courseOutline}</h2></div>
+            <span className="lesson-outline-count">{filteredLessons.length} {formatCount(filteredLessons.length)} {filteredLessons.length === 1 ? learning.lesson : learning.lessons}</span>
           </div>
           <ol>
             {filteredLessons.map(l => <li key={l.id}>
               <Link href={'#lesson-' + l.id}>
-                <span className="lesson-outline-copy"><span>{l.title}</span><small>{l.chapter_id ? chapterNames.get(l.chapter_id) ?? 'Lesson' : 'Lesson'} · {l.position}</small></span>
-                <span className={done.has(l.id) ? 'lesson-outline-status is-complete' : 'lesson-outline-status'}>{done.has(l.id) ? 'Completed' : 'Not completed'}</span>
+                <span className="lesson-outline-copy"><span>{l.title}</span><small>{l.chapter_id ? chapterNames.get(l.chapter_id) ?? learning.lesson : learning.lesson} · {l.position}</small></span>
+                <span className={done.has(l.id) ? 'lesson-outline-status is-complete' : 'lesson-outline-status'}>{done.has(l.id) ? learning.completed : learning.notCompleted}</span>
               </Link>
             </li>)}
           </ol>
@@ -132,14 +136,14 @@ export default async function LearningPage({
             const roots = lessonDiscussions.filter(d => !d.parent_id);
             return (
               <article className="portal-card learning-lesson" id={'lesson-' + l.id} key={l.id}>
-                <span className="auth-kicker">{l.chapter_id ? chapterNames.get(l.chapter_id) ?? 'LESSON' : 'LESSON'} · {l.position}</span>
+                <span className="auth-kicker">{l.chapter_id ? chapterNames.get(l.chapter_id) ?? learning.lesson.toUpperCase() : learning.lesson.toUpperCase()} · {l.position}</span>
                 <h2>{l.title}</h2>
                 {l.description && <p>{l.description}</p>}
                 {l.content && <div className="lesson-content">{l.content.split('\n').map((line: string, i: number) => <p key={i}>{line}</p>)}</div>}
-                {l.video_url && <div className="lesson-video jmt-video-player"><div className="video-brand"><span>J</span><b>JMT ACADEMY</b><small>OFFICIAL LEARNING PLAYER</small></div><video controls playsInline preload="metadata" src={l.video_url}>Your browser does not support video playback.</video></div>}
+                {l.video_url && <div className="lesson-video jmt-video-player"><div className="video-brand"><span>J</span><b>JMT ACADEMY</b><small>{learning.officialPlayer}</small></div><video controls playsInline preload="metadata" src={l.video_url}>{learning.videoUnsupported}</video></div>}
 
                 {!!lessonResources.length && <section className="lesson-materials">
-                  <h3>Class videos, slides and files</h3>
+                  <h3>{learning.classMaterials}</h3>
                   {lessonResources.map(r => <div className="resource-card" key={r.id}>
                     <div className="resource-meta">
                       <b>{r.file_name}</b>
@@ -154,31 +158,31 @@ export default async function LearningPage({
                   <form action={toggleLessonBookmark}>
                     <input type="hidden" name="lesson_id" value={l.id}/>
                     <input type="hidden" name="course_id" value={courseId}/>
-                    <button className="quiet-button">{saved.has(l.id) ? '★ Saved lesson' : '☆ Save lesson'}</button>
+                    <button className="quiet-button">{saved.has(l.id) ? learning.savedLesson : learning.saveLesson}</button>
                   </form>
-                  <span>{done.has(l.id) ? <span className="status-approved">Completed</span> : <span className="status-pending">Not completed</span>}</span>
+                  <span>{done.has(l.id) ? <span className="status-approved">{learning.completed}</span> : <span className="status-pending">{learning.notCompleted}</span>}</span>
                   {!done.has(l.id) && <form action={markLessonComplete}>
                     <input type="hidden" name="lesson_id" value={l.id}/>
                     <input type="hidden" name="course_id" value={courseId}/>
-                    <button className="auth-submit">Mark as completed</button>
+                    <button className="auth-submit">{learning.markCompleted}</button>
                   </form>}
                 </div>
 
                 <section className="lesson-discussion" id={'discussion-' + l.id}>
-                  <h3>Class discussion & questions</h3>
-                  <p className="muted">Ask a doubt, discuss this lesson or reply to your classmates. Keep comments respectful and related to your course.</p>
+                  <h3>{learning.discussionTitle}</h3>
+                  <p className="muted">{learning.discussionIntro}</p>
                   {roots.map(d => {
                     const replies = lessonDiscussions.filter(reply => reply.parent_id === d.id);
                     const like = reactionSummary(d.id, 'like');
                     const love = reactionSummary(d.id, 'love');
                     const helpful = reactionSummary(d.id, 'helpful');
                     return <div className="discussion-post" key={d.id}>
-                      <div className="discussion-author"><b>{d.author_name || 'Member'}</b>{['teacher','staff'].includes(authorRoles.get(d.author_id) ?? '') && <span className="status-approved">Teacher</span>}<small>{new Date(d.created_at).toLocaleString('en-BD', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Dhaka' })}{d.is_pinned ? ' · Pinned' : ''}</small>{isStaff && <form action={pinLessonDiscussion}><input type="hidden" name="discussion_id" value={d.id}/><input type="hidden" name="course_id" value={courseId}/><input type="hidden" name="pinned" value={String(!d.is_pinned)}/><button className="quiet-button">{d.is_pinned ? 'Unpin' : 'Pin comment'}</button></form>}</div>
+                      <div className="discussion-author"><b>{d.author_name || learning.member}</b>{['teacher','staff'].includes(authorRoles.get(d.author_id) ?? '') && <span className="status-approved">{learning.teacher}</span>}<small>{formatDiscussionDate(d.created_at)}{d.is_pinned ? ' · ' + learning.pinned : ''}</small>{isStaff && <form action={pinLessonDiscussion}><input type="hidden" name="discussion_id" value={d.id}/><input type="hidden" name="course_id" value={courseId}/><input type="hidden" name="pinned" value={String(!d.is_pinned)}/><button className="quiet-button">{d.is_pinned ? learning.unpin : learning.pinComment}</button></form>}</div>
                       <p>{d.body}</p>
                       <div className="reaction-row">
                         {(['like','love','helpful'] as const).map(kind => {
                           const item = kind === 'like' ? like : kind === 'love' ? love : helpful;
-                          const label = kind === 'like' ? '👍 Like' : kind === 'love' ? '❤️ Love' : '💡 Helpful';
+                          const label = kind === 'like' ? learning.like : kind === 'love' ? learning.love : learning.helpful;
                           return <form action={toggleLessonReaction} key={kind}>
                             <input type="hidden" name="discussion_id" value={d.id}/>
                             <input type="hidden" name="reaction" value={kind}/>
@@ -187,25 +191,25 @@ export default async function LearningPage({
                         })}
                       </div>
                       {replies.map(reply => <div className="discussion-reply" key={reply.id}>
-                        <b>{reply.author_name || 'Member'}</b>{['teacher','staff'].includes(authorRoles.get(reply.author_id) ?? '') && <span className="status-approved">Teacher</span>}<p>{reply.body}</p>
+                        <b>{reply.author_name || 'Member'}</b>{['teacher','staff'].includes(authorRoles.get(reply.author_id) ?? '') && <span className="status-approved">{learning.teacher}</span>}<p>{reply.body}</p>
                       </div>)}
-                      <details className="reply-details"><summary>Reply to this comment</summary>
+                      <details className="reply-details"><summary>{learning.replyToComment}</summary>
                         <form action={postLessonDiscussion} className="discussion-form">
                           <input type="hidden" name="lesson_id" value={l.id}/>
                           <input type="hidden" name="course_id" value={courseId}/>
                           <input type="hidden" name="parent_id" value={d.id}/>
-                          <textarea name="body" rows={2} minLength={2} maxLength={3000} required placeholder="Write a helpful reply…"/>
-                          <button className="auth-submit">Post reply</button>
+                          <textarea name="body" rows={2} minLength={2} maxLength={3000} required placeholder={learning.replyPlaceholder}/>
+                          <button className="auth-submit">{learning.postReply}</button>
                         </form>
                       </details>
                     </div>;
                   })}
-                  {!roots.length && <p className="muted">No comments yet. Start the discussion with your first question.</p>}
+                  {!roots.length && <p className="muted">{learning.noComments}</p>}
                   <form action={postLessonDiscussion} className="discussion-form">
                     <input type="hidden" name="lesson_id" value={l.id}/>
                     <input type="hidden" name="course_id" value={courseId}/>
-                    <textarea name="body" rows={3} minLength={2} maxLength={3000} required placeholder="Ask a question or share a useful explanation…"/>
-                    <button className="auth-submit">Post comment / question</button>
+                    <textarea name="body" rows={3} minLength={2} maxLength={3000} required placeholder={learning.questionPlaceholder}/>
+                    <button className="auth-submit">{learning.postComment}</button>
                   </form>
                 </section>
               </article>
