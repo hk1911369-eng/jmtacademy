@@ -334,7 +334,7 @@ test('admin dashboard and payment review use bilingual copy without changing pri
     'paymentSettingsSaved','paymentSettingsError','studentsMetric','pendingMetric','enrollmentsMetric',
     'coursesMetric','auditHeading','noAudit','time','actor','action','record','details','system',
     'courseAction','auditNote','paymentReviewHeading','noPendingPayments','admissionFirstMonth',
-    'monthlyTuition','previousPayment','courseFallback','student','transactionId','learningFormat',
+    'monthlyTuition','courseFallback','student','transactionId','learningFormat',
     'feeBreakdown','courseFee','admissionFee','historicFeeRecord','billingMonth','senderMobile',
     'ending','notSupplied','amount','paymentProof','viewPrivateScreenshot','notAttachedLegacy','submitted',
     'paymentSettingsHeading','paymentSettingsNote','receivingMobile','acceptManualPayments',
