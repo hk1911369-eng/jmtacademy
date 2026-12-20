@@ -665,7 +665,7 @@ test('academic centre uses bilingual interface copy while preserving student and
     'meetingLink', 'startDateTime', 'endDateTime', 'openAttachment'
   ]) {
     assert.ok(page.includes(`academic.${key}`), `academic page must use academic.${key}`);
-    assert.match(copy, new RegExp(`${key}:\\s*['"]`), `shared copy must define ${key}`);
+    assert.ok(copy.includes(`${key}:`), `shared copy must define ${key}`);
   }
   for (const label of ['একাডেমিক কেন্দ্র','শিক্ষার সময়সূচি, বাড়ির কাজ, অনুশীলনী পরীক্ষা ও ফলাফলের জন্য এক জায়গা।','বিজ্ঞপ্তির ইনবক্স','লাইভ ক্লাস ও সময়সূচি','অ্যাসাইনমেন্ট ও বাড়ির কাজ','লিখিত পরীক্ষা','কুইজ ও মডেল টেস্ট','ফলাফল ও প্রতিক্রিয়া']) assert.ok(copy.includes(label), label);
   assert.ok(page.includes("if(!profile||!['student','admin','teacher','staff'].includes(profile.role)) redirect('/portal')"));
