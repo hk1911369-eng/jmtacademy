@@ -121,3 +121,12 @@ Read and reconcile all 19 PR #64 specifications and map the 424 PR #42 changed f
 - Read JMT_NORTH_STAR_PRODUCT_STANDARD.md on the PR #42 branch and incorporated its full acceptance scope into feature inventory section 26.
 - Added the academic knowledge graph; evidence-backed adaptive learner model; explainable next action; grounded bilingual AI tutor and teacher copilot; secure assessment/paper assembly/item analysis; teacher/guardian operating systems; reviewed virtual-lab safety; moderated social learning; three course delivery models; dynamic academy operations; future-only tenant isolation; security/privacy/reliability; and outcome-based product scorecard.
 - These are acceptance requirements, not shipped-feature claims. Preserve the rule that a feature is not complete merely because its page renders; it must connect to data, permissions, notifications, analytics and end-to-end user journeys.
+
+
+### 2026-12-20 follow-up — evidence-based Practice Studio
+
+- Read JMT_PRACTICE_STUDIO_EVIDENCE_BASED_DESIGN_2026-11-14.md and added its pedagogical/content gates to inventory section 27.
+- Practice must teach before testing, remain low-stakes, match syllabus formats (MCQ, short answer, worked numerical, diagram, code and written), space retrieval, interleave only after foundations, support optional concept-map recall, measure delayed retention and preserve full syllabus coverage.
+- Questions require origin/source/year, rights classification, syllabus mapping, independent review, review note and versioned publication; editing approved questions returns them to review.
+- Empty approved-question corpus means an honest empty state, never fake question sets. HSC 2028 ICT chapter headings alone do not justify invented subtopics or marks distribution.
+- Published content, research effects and curriculum mappings remain subject to teacher review and Bangladesh-specific validation.
