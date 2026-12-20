@@ -3,7 +3,7 @@
 **Last refreshed:** 20 December 2026 (Asia/Dhaka)  
 **Canonical repository:** https://github.com/hk1911369-eng/jmtacademy  
 **Active redesign branch:** `design/jmt-premium-institution-redesign`  
-**Latest application and test head:** `b323c855d9bdaf3a80190a95cb872e9005be76a6`  
+**Latest application and test head:** `c77291b199695a20f0024fbd67695445718b90c0`  
 **Starting main SHA / merge base:** `22955a5e1e21336780f7b6ef0472a490e853eec9`  
 **Task:** `JMT-PREMIUM-REDESIGN-001`  
 **Pull request:** https://github.com/hk1911369-eng/jmtacademy/pull/116 (open, draft, unmerged)
@@ -58,13 +58,13 @@
 
 ## Exact-head automated verification
 
-All three workflows completed successfully on code/test head `b323c855d9bdaf3a80190a95cb872e9005be76a6`:
+All three workflows completed successfully on code/test head `c77291b199695a20f0024fbd67695445718b90c0`:
 
-- CI run `50604276101`: **success** — dependency installation, TypeScript, regression tests and ESLint.
-- Quality run `50604276086`: **success** — guardrail tests, ESLint, TypeScript, production build and production dependency audit.
-- LMS quality run `50604276110`: **success** — EIRS continuity preflight, evidence-ledger validation, live GitHub evidence verification, ESLint, guardrail tests, TypeScript, production build and production dependency audit.
+- CI run `50605680754`: **success** — dependency installation, TypeScript, regression tests and ESLint.
+- Quality run `50605680796`: **success** — guardrail tests, ESLint, TypeScript, production build and production dependency audit.
+- LMS quality run `50605680770`: **success** — EIRS continuity preflight, evidence-ledger validation, live GitHub evidence verification, ESLint, guardrail tests, TypeScript, production build and production dependency audit.
 
-These results apply to exact code/test head `b323c855...`. The documentation-only handoff update below creates a newer commit and is not represented as having these exact-head checks.
+These results apply to exact code/test head `c77291b...`. The documentation-only handoff update below creates a newer commit and is not represented as having these exact-head checks.
 
 ## Route-by-route completion status
 
@@ -94,7 +94,7 @@ These results apply to exact code/test head `b323c855...`. The documentation-onl
 | `/admin/finance` | Reporting and ledger hierarchy | Regression assertions passed | Blocked |
 | `/admin/learning` | Bilingual subject and concept graph management, prerequisite and lesson mapping feedback | Admin-only/action/curriculum safeguard assertions passed in LMS quality | Blocked |
 | `/admin/settings` | Academy profile form hierarchy | Regression assertions passed | Blocked |
-| `/students/manage` | Student record, attendance and follow-up hierarchy | Regression assertions passed | Blocked |
+| `/students/manage` | Bilingual student search/profile, attendance, learning signals, follow-ups and admin-only payment calendar presentation | Role, RLS, assigned-course, payment-visibility and localization regression assertions passed | Blocked |
 
 The route inventory contains 31 page routes. Shared styling is not counted as completion of unrelated backend or product capabilities.
 
@@ -231,3 +231,13 @@ Exact-head checks for `7a27f69ad34954b688ef80407ab35abfc3a4c1c3` all passed: CI 
 - Exact code/test head `b323c855...` passed CI `50604276101`, Quality `50604276086` and LMS Quality `50604276110`. All three passed, including regression/guardrail tests, ESLint, TypeScript, production builds and dependency audits; LMS also passed EIRS continuity preflight, evidence-ledger validation and live GitHub evidence verification.
 - These are automated source-level checks, not live authenticated workflows or visual sign-off. `/teacher/learning`, `/admin/courses`, `/admin/applications` and `/admin/learning` remain visually unverified. Desktop/tablet/mobile browser QA remains blocked.
 - Next implementation target: `/students/manage` student records, attendance and follow-up presentation, preserving its strict assigned-course visibility and leaving financial/payment operations unchanged. The main admin dashboard's payment review/settings area remains outside the current UI-only scope.
+
+## Continuation update — bilingual student management workspace
+
+- `/students/manage` now uses the shared top-level `studentManagement` English/Bengali dictionary. Localized search, profile labels and fallbacks, account status, enrolled-course summary, attendance history and entry forms, learning-intelligence signals, mastery evidence, repeated mistakes, teacher/staff follow-up history, status/priority controls, account-access messaging and role management.
+- The admin-only payment calendar's headings, billing months, paid-through labels, admission-fee state, monthly tuition due, payment request status/type, amounts and submission dates now follow the selected locale. Bengali and English date/number formatting is used for display.
+- Preserved the `admin`/`teacher`/`staff` route guard, `get_assigned_student_enrollments` RPC, `get_student_payment_calendar` RPC, admin-only payment-calendar visibility, assigned-course student visibility, student-avatar signed URL flow, attendance/follow-up/account-role/account-active server actions, existing billing period and `dueMonths * 700` calculation. No payment processing, historical payment records, database/schema/RLS, authentication or enrollment rules were changed.
+- Updated payment-visibility regression assertions to test the localized admin-only payment calendar and non-admin enrolled-course section rather than hard-coded English labels. Updated related lifecycle and learning-insights tests to assert the shared copy without weakening role/access assertions.
+- Exact code/test head `c77291b...` passed CI `50605680754`, Quality `50605680796` and LMS Quality `50605680770`. All three passed: regression/guardrail tests, ESLint, TypeScript, production build and dependency audit. LMS also passed EIRS continuity preflight, evidence-ledger validation and live GitHub evidence verification.
+- The route is source-implemented and automated-test verified, not visually verified. No authenticated live-role journey, browser console inspection or real desktop/mobile inspection has been completed. The payment-review/settings dashboard remains unchanged.
+- Next work: continue remaining student, teacher and admin route parity, then perform visual QA when an authorized browser/device session is available. Do not merge or deploy.
