@@ -220,3 +220,16 @@ Trace the relevant current-main Supabase policies/RPC definitions and matching P
 ### Current next concrete task
 
 Reconcile the 19 PR #64 design specifications against current-main routes/components and the complete feature inventory, marking each spec requirement as implemented, partial, missing or blocked with exact route evidence. Keep implementation blocked until that reconciliation and an executable preflight path are established.
+
+
+### 2026-12-20 follow-up — PR #64 specification-to-route reconciliation
+
+- Retrieved all 19 changed paths from live PR #64; it remains an open draft against main at head `00bdb3476f057806e3a1ca3ec23c0751c7c25904`.
+- Rechecked the recursive tree for canonical main `f92f28d0d80226690896a5b85710728564971865`: 31 page routes, 102 app paths and 16 component paths in the filtered app/components tree snapshot. Inspected representative public, course, student, learning, teacher, admin, finance, exam-war-room, lab, login and registration page sources.
+- Added section 33 to the feature inventory: all PR #64 product specifications mapped to current route evidence and classified as existing entry point, partial, missing dedicated route family or research/design artifact. Explicitly distinguishes a route existing from a complete workflow or permission proof.
+- Confirmed route gaps in the current page tree for guardian, AI Teacher, standalone Predictor, planner/calendar, notification centre, community, private notes, offline library, assessment/results centre, live-class/recording centre, teacher marking centre and granular admin audit/role operations. Some may be embedded in components; route-tree evidence alone does not prove code absence.
+- PR #64 specs were written against an earlier main SHA (`e6c7fb6c66323f1b4493be3bf0a20134026f0f53`); their implementation assertions must be rechecked against current main. No PR was merged, no application route was changed, and no code/backend/deployment action was taken.
+
+### Current next concrete task
+
+Finish current-main component and representative route-level workflow inspection for the identified gaps, then reconcile the full feature inventory against the six-screen A/B/C coded exploration requirement. Before any code edit, obtain an executable EIRS preflight/test path; no local repository runner is available in this chat.
