@@ -385,3 +385,23 @@ test('document language reads the locale cookie even when it is not the first co
   assert.ok(language.includes("document.cookie.match(/(?:^|;\\s*)jmt_locale=(bn|en)(?:;|$)/)"));
   assert.ok(language.includes("document.documentElement.lang = match?.[1] ?? 'bn'"));
 });
+
+
+test('virtual labs present enrolled-subject experiments in an accessible responsive workspace', async () => {
+  const page = await read('app/labs/page.tsx');
+  const studio = await read('components/virtual-lab-studio.tsx');
+  const styles = await read('app/design-system.css');
+  assert.ok(page.includes('className="portal-content virtual-labs-page"'));
+  assert.ok(page.includes("if (!user) redirect('/login')"));
+  assert.ok(page.includes("profile?.role !== 'student'"));
+  assert.ok(page.includes('if (error || !enrollments?.length) redirect'));
+  assert.ok(page.includes('<VirtualLabStudio courses={courses ?? []} subjects={subjects} />'));
+  assert.ok(page.includes('role="status" className="form-success"'));
+  assert.ok(page.includes('role="alert" className="form-error"'));
+  assert.ok(studio.includes('aria-label="Simulation catalogue"'));
+  assert.ok(studio.includes('No matching simulation yet'));
+  assert.ok(styles.includes('.virtual-labs-page'));
+  assert.ok(styles.includes('.virtual-lab-catalogue'));
+  assert.ok(styles.includes('.virtual-lab-workspace'));
+  assert.ok(styles.includes('@media (max-width: 680px)'));
+});
