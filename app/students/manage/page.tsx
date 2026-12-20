@@ -177,11 +177,11 @@ export default async function StudentManagement({searchParams}:{searchParams:Pro
               {evidenceBasedWeakTopics.length===0?<p className="muted">{t.noEvidence}</p>:
                 <ul>{evidenceBasedWeakTopics.map(item=>{
                   const concept=Array.isArray(item.learning_concepts)?item.learning_concepts[0]:item.learning_concepts;
-                  return <li key={item.concept_id}>{concept?.title??t.learningConceptFallback} · {formatNumber(Math.round(Number(item.mastery_score)*100))}% · {formatNumber(item.evidence_count)} {t.evidence}</li>;
+                  return <li key={item.concept_id}>{concept?.title??t.learningConceptFallback} · {formatNumber(Math.round(Number(item.mastery_score)*100))}% {t.mastery} · {formatNumber(item.evidence_count)} {t.evidenceItems}</li>;
                 })}</ul>}
             </div>
             <div className="payment-instructions">
-              <b>{t.repeatedMistakePatterns}</b>
+              <b>{t.repeatedMistakes}</b>
               {repeatedMistakes.length===0?<p className="muted">{t.noMistakes}</p>:
                 <ul>{repeatedMistakes.map(item=><li key={item.id}>{item.mistake_type.replace('_',' ')} · {formatNumber(item.occurrence_count)} {t.occurrences} · {courseNames.get(item.course_id)??t.courseFallback}</li>)}</ul>}
             </div>
