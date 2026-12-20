@@ -64,6 +64,20 @@ test('portal has a consistent icon set, student bottom navigation and staff menu
   assert.ok(css.includes('env(safe-area-inset-bottom)'));
 });
 
+test('authenticated workspace navigation localizes role menus and student quick navigation', async () => {
+  const layout = await read('components/portal-layout.tsx');
+  assert.ok(layout.includes('getPublicCopy'));
+  assert.ok(layout.includes('portalLabels'));
+  assert.ok(layout.includes("bn: {"));
+  assert.ok(layout.includes("labels.group[role][index]"));
+  assert.ok(layout.includes("labels.nav[item.key as keyof typeof labels.nav]"));
+  assert.ok(layout.includes("locale === 'bn' ? labels.role[role] : title"));
+  assert.ok(layout.includes("label:labels.quick[0]"));
+  assert.ok(layout.includes('labels.signOut'));
+  assert.ok(layout.includes('labels.tagline'));
+  for (const label of ['আমার ড্যাশবোর্ড','শিক্ষার্থী কর্মক্ষেত্র','অর্থ ও হিসাব','শিক্ষার্থী ও উপস্থিতি']) assert.ok(layout.includes(label), label);
+});
+
 test('home hero has original SVG artwork and accessible motion defaults', async () => {
   const home = await read('app/page.tsx');
   const art = await read('components/jmt-hero-graphic.tsx');
