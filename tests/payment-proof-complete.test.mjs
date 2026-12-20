@@ -30,5 +30,5 @@ test('payment proof upload and student history remain wired', async () => {
   assert.match(action, /proof_storage_path/);
   assert.match(student, /proof_upload_failed/);
   assert.match(student, /proof_storage_path/);
-  assert.match(student, /<th>Proof<\/th>/);
+  assert.ok(student.includes('<th>{student.proof}</th>'));
 });
