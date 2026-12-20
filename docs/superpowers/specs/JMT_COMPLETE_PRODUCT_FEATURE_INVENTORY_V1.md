@@ -584,3 +584,23 @@ The following is a direct source read of the 20 Dec 2026 canonical-main snapshot
 | toggleLessonBookmark | Authenticated user; bookmark uses current user ID | Private bookmark interaction; verify published/entitled lesson access and row ownership |
 
 **Boundary:** these tables are not a substitute for RLS/RPC review. The task's prohibited paths prevent backend modifications, not read-only inspection, but no claim is made here that database policies have been fully traced or exercised. The UI must preserve server-authoritative outcomes and must not convert redirects, optimistic local state or button presence into proof of a successful academic record.
+
+
+## 32. Focused database RPC and regression-test trace — 20 December 2026
+
+**Scope and evidence boundary:** read-only source inspection. Canonical `main` was rechecked at `f92f28d0d80226690896a5b85710728564971865`. The PR #42 test branch was inspected separately at `5574013d5ee2e6f02a7a487ca30ecd4e7ca3927a`; its test files are evidence about that branch's proposed regression coverage, not proof that those tests ran or that the same files are in canonical main.
+
+### Canonical-main migration source inspected
+
+- `20261108213452_learning_os_secure_revision_task_completion.sql`: the replacement `complete_revision_task(uuid)` is `SECURITY DEFINER`, fixes `search_path`, rejects null identity/non-student role, selects only a pending task owned by `auth.uid()` under row lock, requires active enrolment, updates only the owned pending task, and writes the revision-completed learning event in the same database operation. Execute is revoked from `PUBLIC` and `anon`, then granted to `authenticated`. The accompanying learning-event insert policy restricts the student to self, a student role, an allowlist of event types, active enrolment, and course-consistent lesson/concept references.
+- `20261108215856_learning_os_enforce_quiz_schedule_and_answer_integrity.sql`: `submit_quiz_attempt(uuid,jsonb)` validates authenticated student role, JSON object shape, numeric option indexes, question membership and option bounds; locks the caller's unsubmitted attempt; requires a published quiz and active paid enrolment; enforces quiz start/end and attempt duration; calculates score against server-side answer keys; and stores the submitted attempt. Execute is revoked from `PUBLIC` and `anon`, then granted to `authenticated`.
+- `20261108221907_audit_and_scope_teacher_revision_assignments.sql`: `assign_teacher_revision_task(...)` checks a signed-in admin/teacher/staff role; non-admins must be assigned to the course; course must be published and unarchived; student must be active and have current paid enrolment; concept must be published and belong to the course; schedule and priority are bounded; duplicate pending tasks are rejected; and a teacher-revision audit event is written. Execute is revoked from `PUBLIC` and `anon`, then granted to `authenticated`.
+
+### PR #42 regression-test source inspected (not executed)
+
+- `tests/atomic-lesson-completion.test.mjs` asserts the atomic lesson-completion RPC contract, fixed search path, authenticated identity/role and paid-enrolment checks, conflict-safe progress writes, execute grants, and that the application action calls the RPC rather than directly inserting/updating progress/event tables.
+- `tests/revision-task-due-gating.test.mjs` asserts due-time gating, published/unarchived course and active paid-enrolment requirements, and published-concept/title constraints in the later revision-task migration.
+
+### What this establishes—and what it does not
+
+This is source-contract evidence for selected database operations and matching regression-test assertions. It is not execution evidence, a complete RLS/policy review, a proof of every table's grants, or a test-environment authorization result. In particular, the due-gating test references a later migration (`20261111150000_enforce_revision_task_due_and_course_access.sql`) that was not included in the three canonical-main migration excerpts above; do not attribute its assertions to the earlier completion migration. Keep UI states server-authoritative and distinguish source-inspected from test-environment-verified.
