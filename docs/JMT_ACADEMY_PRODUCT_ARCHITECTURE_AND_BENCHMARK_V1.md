@@ -129,3 +129,16 @@ Prototype screens need persistent demonstration labels and no production writes.
 ## 9. Conclusion
 
 Product scope exceeds the 31 existing page routes. The recovered inventory v0.1 is not yet a complete atomic acceptance inventory. This sitemap is target architecture; the benchmark is an initial sourced register, not exhaustive evaluation. No UI direction is selected and no product UI implementation is claimed.
+
+
+## 9. Recovery records and current status
+
+- Canonical execution prompt: `docs/JMT_ACADEMY_COMPLETE_PRODUCT_DESIGN_PROMPT.md`.
+- Owner/production handoff: `docs/JMT_ACADEMY_COMPLETE_PRODUCT_REDESIGN_HANDOFF.md`.
+- Atomic feature inventory: `docs/superpowers/specs/JMT_COMPLETE_PRODUCT_FEATURE_INVENTORY_V1.md`.
+- Feature benchmark/licence matrix: `docs/superpowers/specs/JMT_FEATURE_BENCHMARK_MATRIX_V1.md`.
+- Detailed role navigation and journeys: `docs/superpowers/specs/JMT_PRODUCT_SITEMAP_AND_ROLE_NAVIGATION_V1.md`.
+- PR #42/#64 file recovery map: `docs/superpowers/specs/JMT_PR42_PR64_RECOVERY_MATRIX_V1.md`.
+- Founder governance/FL-015 is appended to the archive on PR #83.
+
+This is still a documentation/recovery checkpoint. The full 54-document PR #42 research review, current-main server-action/RLS audit, production synthetic-cohort investigation and hands-on benchmark tasks remain open. No visual direction is selected and no product UI implementation is claimed. PR #117 is a draft documentation/research PR only; it has not merged or deployed.
