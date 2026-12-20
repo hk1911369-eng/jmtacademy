@@ -9,11 +9,31 @@
     "starting_commit": "f92f28d0d80226690896a5b85710728564971865"
   },
   "scope": {
-    "allowed_paths": ["app/**", "components/**", "public/**", "docs/CURRENT_WORK_STATE.md", "docs/JMT_ACADEMY_COMPLETE_PRODUCT_REDESIGN_HANDOFF.md", "docs/superpowers/specs/**", "tests/**", ".jmt/task-capsule.json"],
-    "prohibited_paths": ["supabase/**", "lib/**", "scripts/**", ".env*", "render.yaml", "middleware.ts", "package.json", "package-lock.json", ".jmt/evidence-ledger.json"]
+    "allowed_paths": [
+      "app/**",
+      "components/**",
+      "public/**",
+      "docs/**",
+      "tests/**",
+      ".jmt/task-capsule.json"
+    ],
+    "prohibited_paths": [
+      "supabase/**",
+      "lib/**",
+      "scripts/**",
+      ".env*",
+      "render.yaml",
+      "middleware.ts",
+      "package.json",
+      "package-lock.json",
+      ".jmt/evidence-ledger.json"
+    ]
   },
   "risk_level": "high",
-  "dependencies": ["Recover and reconcile the North Star, Top 10 charter, roadmap, atomic backlog, screen catalog and relevant open PR work before implementation."],
+  "dependencies": [
+    "Recover and reconcile the North Star, Top 10 charter, roadmap, atomic backlog, screen catalog and relevant open PR work before implementation.",
+    "Use docs/JMT_ACADEMY_COMPLETE_PRODUCT_DESIGN_PROMPT.md as the detailed design execution contract."
+  ],
   "acceptance_criteria": [
     "Create a deduplicated, source-linked feature inventory preserving the Top 3 priorities, Top 10 pillars and all additional owner requirements with honest status.",
     "Create a complete sitemap and feature-to-screen/workflow map across public, auth, student, teacher, guardian, admin, AI, academic, community, labs, productivity, offline, communication and finance.",
