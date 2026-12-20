@@ -3,7 +3,7 @@
 **Last refreshed:** 20 December 2026 (Asia/Dhaka)  
 **Canonical repository:** https://github.com/hk1911369-eng/jmtacademy  
 **Active redesign branch:** `design/jmt-premium-institution-redesign`  
-**Latest application and test head:** `c77291b199695a20f0024fbd67695445718b90c0`  
+**Latest application and test head:** `dee961e10fca0418c83d83f2eb3e0fa4b7f8da8f`  
 **Starting main SHA / merge base:** `22955a5e1e21336780f7b6ef0472a490e853eec9`  
 **Task:** `JMT-PREMIUM-REDESIGN-001`  
 **Pull request:** https://github.com/hk1911369-eng/jmtacademy/pull/116 (open, draft, unmerged)
@@ -88,13 +88,13 @@ These results apply to exact code/test head `c77291b...`. The documentation-only
 | `/portal` | Existing role router unchanged | Not separately tested in this redesign | Blocked |
 | `/teacher` | Bilingual course/chapter/lesson authoring, lesson resources and chapter publication states | Teacher authoring, assignment boundaries and upload security regression assertions passed in CI | Blocked |
 | `/teacher/learning` | Bilingual mastery insights, learner support signals, study goals and revision interventions | Localization and assigned-student access regression assertions passed in CI/LMS quality | Blocked |
-| `/admin` | Operational dashboard hierarchy | Regression assertions passed | Blocked |
+| `/admin` | Bilingual operational dashboard, payment-review queue and confirmation UI; payment settings, teacher assignments, announcements, audit log and course publication controls | Admin role, query scope, signed private-proof link, existing actions and bilingual-copy regression assertions passed in CI/LMS Quality/Quality | Blocked |
 | `/admin/applications` | Bilingual application review, localized statuses, delivery modes, feedback and Bangladesh-time dates | Role/action/data-query regression assertions passed in CI and LMS quality | Blocked |
 | `/admin/courses` | Bilingual course studio for programme, subjects, formats, pricing, teacher assignments, publication, archive and restore | Admin role/action/data, archive and price-history regression assertions passed in CI/LMS quality | Blocked |
-| `/admin/finance` | Reporting and ledger hierarchy | Regression assertions passed | Blocked |
+| `/admin/finance` | Bilingual financial reporting, append-only cash/bank/expense/refund entry form, course collections and verified wallet ledger | Admin role, approved-payment query, ledger calculation, save action, export URLs and bilingual-copy regression assertions passed in CI/LMS Quality/Quality | Blocked |
 | `/admin/learning` | Bilingual subject and concept graph management, prerequisite and lesson mapping feedback | Admin-only/action/curriculum safeguard assertions passed in LMS quality | Blocked |
-| `/admin/settings` | Academy profile form hierarchy | Regression assertions passed | Blocked |
-| `/students/manage` | Bilingual student search/profile, attendance, learning signals, follow-ups and admin-only payment calendar presentation | Role, RLS, assigned-course, payment-visibility and localization regression assertions passed | Blocked |
+| `/admin/settings` | Bilingual academy public-profile form, contact details, location and support hours | Admin role, all existing profile fields, save action and validation-copy regression assertions passed in CI/LMS Quality/Quality | Blocked |
+| `/students/manage` | Bilingual student search/profile, locale-aware dates and gender labels, responsive search, attendance, learning signals, follow-ups and admin-only payment calendar | Role, assigned-course RPC, admin-only payment visibility, server actions, date/localization and responsive-search regression assertions passed in CI/LMS Quality/Quality | Blocked |
 
 The route inventory contains 31 page routes. Shared styling is not counted as completion of unrelated backend or product capabilities.
 
@@ -104,7 +104,7 @@ The route inventory contains 31 page routes. Shared styling is not counted as co
 2. English/Bengali font and line-height safeguards exist, and public locale switching preserves route context. Complete translated content and equal Bengali hierarchy are still not verified.
 3. Direction A/B/C six-screen visual comparison was not completed; only an A homepage concept screenshot was inspected. Direction C remains the owner's selected implementation direction.
 4. Authenticated student, teacher and admin end-to-end journeys, live Supabase data states, keyboard navigation, console errors and real-device checks remain unverified.
-5. Route-specific refinement is still needed on legal pages, student calendar/notification/settings and some teacher/admin operational details. Virtual labs now have a dedicated responsive presentation. The route matrix above intentionally separates implemented foundations from unstarted or unverified work.
+5. Route-specific refinement is still needed on legal pages and some student calendar/notification/settings and teacher/admin operational details. Virtual labs now have a dedicated responsive presentation. The route matrix above intentionally separates implemented foundations from unstarted or unverified work.
 6. Continue on `design/jmt-premium-institution-redesign`; preserve all unrelated PRs and branches. Do not merge PR #116, deploy, or change prohibited backend/security paths without explicit task-specific approval.
 
 
@@ -241,3 +241,21 @@ Exact-head checks for `7a27f69ad34954b688ef80407ab35abfc3a4c1c3` all passed: CI 
 - Exact code/test head `c77291b...` passed CI `50605680754`, Quality `50605680796` and LMS Quality `50605680770`. All three passed: regression/guardrail tests, ESLint, TypeScript, production build and dependency audit. LMS also passed EIRS continuity preflight, evidence-ledger validation and live GitHub evidence verification.
 - The route is source-implemented and automated-test verified, not visually verified. No authenticated live-role journey, browser console inspection or real desktop/mobile inspection has been completed. The payment-review/settings dashboard remains unchanged.
 - Next work: continue remaining student, teacher and admin route parity, then perform visual QA when an authorized browser/device session is available. Do not merge or deploy.
+
+## Continuation update — student records, finance, academy settings and admin dashboard
+
+- `/students/manage`: added locale-aware formatting for admission date, date of birth, attendance date and paid-through date; translated gender labels; and a dedicated accessible search form layout that places query and action side-by-side on desktop and stacks them on small screens. Existing profile fields, attendance, follow-up, account-role and account-active actions remain unchanged.
+- Student records access boundaries remain intact: the admin/teacher/staff guard, `get_assigned_student_enrollments` RPC, database RLS-based assigned-course scope, admin-only `get_student_payment_calendar`, admin-only finance details, signed student avatar URLs and all existing Supabase reads are preserved. The existing due-month estimate and fee arithmetic were not changed.
+- `/admin/finance`: added `admin.finance` English/Bengali copy for the reporting period, financial summaries, append-only entry form, course-wise collections, cash/bank/expense/refund ledger and verified wallet payment ledger. Currency, counts, months and dates use locale-aware formatting.
+- Finance semantics are unchanged: the admin-only guard, approved wallet payment query, pending count, active-enrolment due estimate, total-income/cash-income/refund/expense/net-cashflow calculations, `saveFinanceEntry` action, append-only correction guidance and both CSV export URLs remain intact. No payment processor, payment record, schema, RLS, environment or financial action was modified.
+- `/admin/settings`: added shared English/Bengali copy for academy name, tagline, phone/WhatsApp, email, Facebook, physical address, Maps link, support hours, success/error feedback and publishing note. Preserved every existing input name, default value, validation boundary and `saveAcademyProfile` action. No settings schema or public-contact behavior changed.
+- `/admin`: added bilingual copy across the operational dashboard, metrics, audit log, pending payment queue, payment receiving settings, teacher assignments, announcements and course publication controls. The `PaymentReviewForm` now receives translated field labels, button labels and confirmation prompts; its existing `reviewManualPayment` action and confirmation behavior remain intact.
+- Admin payment and operations boundaries remain intact: admin-only guard; existing Supabase table queries and approved/pending filters; signed private payment-proof URLs; payment review, receiving settings, teacher assignment, announcement and course-publication actions; and atomic-approval warning. No payment approval logic, payment settings behavior, authentication, database/schema/RLS or environment changes were made.
+- Regression coverage now asserts bilingual copy while preserving route guards, existing form fields, action names, payment query scope, ledger calculations, export links, private-proof link behavior, assigned-course scope and admin-only financial visibility.
+- Exact code/test head `dee961e...` passed all three workflows: CI run `50607277106` (**success**, TypeScript/regression tests/ESLint); Quality Checks run `50607277120` (**success**, guardrail tests, ESLint, TypeScript, production build and dependency audit); LMS Quality Checks run `50607277111` (**success**, EIRS continuity preflight, evidence-ledger validation, live GitHub evidence verification, ESLint, guardrail tests, TypeScript, production build and dependency audit).
+- These are automated source-level checks. They do not constitute live authenticated user journeys or visual browser/device verification. `/admin`, `/admin/finance`, `/admin/settings` and `/students/manage` remain visually unverified.
+- The PR remains open, draft and unmerged. `main` and the Render production service remain untouched; no deployment was initiated.
+
+## Next execution target
+
+Continue with a fresh route audit of any remaining student, teacher and administrative screens that still contain untranslated interface copy. Then complete the missing six-screen A/B/C concept comparison if the available design workspace supports it, and perform desktop/tablet/mobile visual QA when an authorized browser/device session is available. Do not merge or deploy.
