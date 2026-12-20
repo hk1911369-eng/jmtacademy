@@ -129,7 +129,7 @@ export default async function StudentManagement({searchParams}:{searchParams:Pro
           <div style={{display:'flex',gap:18,alignItems:'center',flexWrap:'wrap'}}>
             {photo?<Image src={photo} alt={t.studentProfile} width={86} height={86} unoptimized style={{width:86,height:86,objectFit:'cover',borderRadius:18,border:'1px solid var(--line)'}}/>:<div style={{width:86,height:86,borderRadius:18,background:'#eaf3ff',display:'grid',placeItems:'center',fontSize:30}}>👤</div>}
             <div style={{flex:1,minWidth:220}}>
-              <span className="auth-kicker">{t.studentProfile}</span><h2 style={{margin:'4px 0'}}>{student.full_name}</h2>
+              <span className="auth-kicker">{t.studentProfile}</span><h2 style={{margin:'4px 0'}}>{student.full_name||t.studentFallback}</h2>
               <b>{student.student_code??t.idPending}</b><p className="muted" style={{margin:'4px 0'}}>{t.accountType}: {student.role==='student'?t.student:student.role==='teacher'?t.teacher:t.staff} · {t.accountStatus}: {student.is_active?t.active:t.inactive} · {t.admitted}: {student.admission_date??t.notRecorded} · {student.college_name??t.collegeNotAdded}</p>
             </div>
           </div>
@@ -161,9 +161,9 @@ export default async function StudentManagement({searchParams}:{searchParams:Pro
           })}
           {studentEnrollments.length===0&&calendar.length>0&&<><h3>Admission / payment requests</h3><div className="table-scroll"><table><thead><tr><th>Course</th><th>Type</th><th>Month</th><th>Amount</th><th>Status</th></tr></thead><tbody>{calendar.map((payment:any,index:number)=><tr key={index}><td>{courseNames.get(payment.course_id)??'Chemistry course'}</td><td>{payment.payment_kind}</td><td>{monthLabel(payment.billing_period)}</td><td>৳{payment.amount_bdt}</td><td>{payment.payment_status}</td></tr>)}</tbody></table></div></>}
           </>}
-          {role !== 'admin' && <><h3>{t.enrolledCourses}</h3>{studentEnrollments.length===0?<p className="muted">{t.noCourseEnrollment}</p>:studentEnrollments.map(enrollment=><p key={enrollment.id}><b>{courseNames.get(enrollment.course_id)??'Course'}</b> · {enrollment.status}</p>)}</>}
+          {role !== 'admin' && <><h3>{t.enrolledCourses}</h3>{studentEnrollments.length===0?<p className="muted">{t.noCourseEnrollment}</p>:studentEnrollments.map(enrollment=><p key={enrollment.id}><b>{courseNames.get(enrollment.course_id)??t.courseFallback}</b> · {enrollment.status}</p>)}</>}
           <h3>{t.attendanceRecent}</h3>
-          {studentAttendance.length===0?<p className="muted">{t.noAttendance}</p>:<div className="table-scroll"><table><thead><tr><th>{t.date}</th><th>{t.course}</th><th>{t.status}</th><th>{t.note}</th></tr></thead><tbody>{studentAttendance.slice(0,10).map(a=><tr key={a.id}><td>{a.attendance_date}</td><td>{courseNames.get(a.course_id)??'Course'}</td><td>{a.status==='present'?t.present:a.status==='absent'?t.absent:a.status==='late'?t.late:t.excused}</td><td>{a.note??'—'}</td></tr>)}</tbody></table></div>}
+          {studentAttendance.length===0?<p className="muted">{t.noAttendance}</p>:<div className="table-scroll"><table><thead><tr><th>{t.date}</th><th>{t.course}</th><th>{t.status}</th><th>{t.note}</th></tr></thead><tbody>{studentAttendance.slice(0,10).map(a=><tr key={a.id}><td>{a.attendance_date}</td><td>{courseNames.get(a.course_id)??t.courseFallback}</td><td>{a.status==='present'?t.present:a.status==='absent'?t.absent:a.status==='late'?t.late:t.excused}</td><td>{a.note??'—'}</td></tr>)}</tbody></table></div>}
           <h3>{t.learningIntelligence} · {t.last7Days}</h3>
           <div className="portal-grid">
             <div className="payment-instructions"><b>{formatNumber(recentLearningEvents.length)}</b><p>{t.recordedLearningActivities}</p></div>
@@ -182,7 +182,7 @@ export default async function StudentManagement({searchParams}:{searchParams:Pro
             <div className="payment-instructions">
               <b>{t.repeatedMistakePatterns}</b>
               {repeatedMistakes.length===0?<p className="muted">{t.noRepeatedMistakes}</p>:
-                <ul>{repeatedMistakes.map(item=><li key={item.id}>{item.mistake_type.replace('_',' ')} · {formatNumber(item.occurrence_count)} {t.occurrences} · {courseNames.get(item.course_id)??'Course'}</li>)}</ul>}
+                <ul>{repeatedMistakes.map(item=><li key={item.id}>{item.mistake_type.replace('_',' ')} · {formatNumber(item.occurrence_count)} {t.occurrences} · {courseNames.get(item.course_id)??t.courseFallback}</li>)}</ul>}
             </div>
           </div>
           <p className="muted small-note">{t.learningSignalsNote}</p>
