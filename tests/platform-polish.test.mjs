@@ -805,6 +805,7 @@ test('admin curriculum graph uses bilingual copy while preserving subject and co
   }
   for (const label of ['বিষয় ও ধারণার মানচিত্র','নতুন বিষয় যোগ করুন','নতুন ধারণা যোগ করুন','পূর্বশর্তের ধারণা যুক্ত করুন','পাঠের সঙ্গে ধারণা যুক্ত করুন','বিষয় তালিকা']) assert.ok(copy.includes(label), label);
   assert.ok(page.includes("if (profile?.role !== 'admin') redirect('/portal')"));
+  assert.ok(page.includes('gradeBandLabel(concept.grade_band)'));
   for (const action of ['saveAcademicSubject','saveLearningConcept','saveConceptPrerequisite','mapLessonToConcept']) assert.ok(page.includes(action), action);
   for (const table of ['academic_subjects','learning_concepts','concept_prerequisites','courses','lessons','lesson_concepts']) assert.ok(page.includes(`db.from('${table}')`), table);
 });
