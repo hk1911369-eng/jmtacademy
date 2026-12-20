@@ -155,3 +155,12 @@ Read and reconcile all 19 PR #64 specifications and map the 424 PR #42 changed f
 - Read-only main source inspection of app/page.tsx and app/courses/page.tsx confirms public catalogue queries filter is_published=true and archived_at IS NULL only; no synthetic/demo exclusion is applied.
 - Inspected course-studio, public-access and archive migrations did not reveal an existing synthetic flag. The QA fixture is therefore treated as an ordinary published course by the public query.
 - No code or production data was changed. Before safe exclusion, inspect the exact row/available metadata through an authorized read-only path and define a trusted fixture/publication contract. An exact verified-slug server-side denylist is only a documented temporary containment option, not a durable model.
+
+
+### Active handoff status — 20 December 2026
+
+- Draft PR #117: https://github.com/hk1911369-eng/jmtacademy/pull/117 — documentation/recovery only, 9 changed files, currently mergeable, not merged and not deployed.
+- Separate founder governance PR #83 remains open; FL-015 was appended to its archive branch. It is not merged.
+- Latest checked branch head before this checkpoint: b0e1a1e09b4a96169ceb0795f36cd2fcccd27e3f. EIRS preflight passed; evidence ledger valid (29 records); git diff --check passed. GitHub evidence API verification is BLOCKED by HTTP 403 and has not been treated as a pass.
+- This task has not changed product UI, backend, database, RLS, production data, provider credentials or deployment. No build/UI regression suite was run for this documentation-only PR.
+- Next gates before coded design exploration: finish review of the remaining PR #42 research/spec docs and full PR #64 screen specs; reconcile current-main server actions/permissions; investigate the production synthetic course row/metadata read-only; visually inspect the live screens; then finalize atomic inventory and begin the three coded directions on the six matched screens.
