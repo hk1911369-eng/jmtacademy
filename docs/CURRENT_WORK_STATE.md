@@ -126,3 +126,13 @@ Exact-head checks for `7a27f69ad34954b688ef80407ab35abfc3a4c1c3` all passed: CI 
 - `/privacy` and `/terms` now use the shared public editorial layout with dedicated title, paragraph, link and narrow-screen typography rules.
 - Existing policy wording and the explicit owner-review caveats were preserved. This is a presentation refinement, not legal approval.
 - Regression coverage first failed because the pages did not use the editorial wrapper; the route wrapper and dedicated title/paragraph styles were then implemented. The exact code/test head `7a27f69ad34954b688ef80407ab35abfc3a4c1c3` passed CI `50589214781`, Quality `50589214767` and LMS quality `50589214718`.
+
+
+## Continuation update — canonical metadata and catalogue completeness
+
+- Render service inspection confirmed that `jmtacademy-web` is connected to the canonical repository and the `main` branch, with the service URL `https://jmtacademy-web.onrender.com`. The root metadata fallback previously pointed to a different chemistry LMS host; `app/layout.tsx` now uses the verified JMT Academy Render host when the configured public-site environment URL is absent. Configured `NEXT_PUBLIC_SITE_URL` and `RENDER_EXTERNAL_URL` still take precedence.
+- Added a regression assertion to prevent the unrelated host from returning.
+- Course discovery previously derived visible programme groups only from non-empty programme labels, which meant published courses with a null or blank `programme_group` could be omitted from the catalogue. The catalogue now groups those real course records under “Other courses” and supports filtering that group without altering source data.
+- Added a regression assertion for the fallback grouping. Changes are limited to `app/layout.tsx`, `components/course-catalogue.tsx` and `tests/platform-polish.test.mjs`; no backend, authentication, payment, schema, RLS, environment or dependency files were changed.
+- Latest code/test head: `622004c24f9ffa704990157e0bdead4e58839984`. Automated checks for this exact head have not yet reported a result; do not describe this latest batch as CI-passed until GitHub Actions completes.
+- Production remains unchanged: the Render service auto-deploys from `main`, while this work remains on the redesign branch and PR #116 remains unmerged.
