@@ -233,3 +233,21 @@ test('teacher studio gives existing course and lesson authoring workflows a resp
   assert.ok(styles.includes('.teacher-studio > .auth-form.portal-card'));
   assert.ok(styles.includes('@media (max-width: 680px)'));
 });
+
+
+test('admin dashboard uses an operational hierarchy and retains privileged workflow actions', async () => {
+  const page = await read('app/admin/page.tsx');
+  const styles = await read('app/design-system.css');
+  assert.ok(page.includes('className="portal-content admin-dashboard"'));
+  assert.ok(page.includes("profile?.role !== 'admin'"));
+  assert.ok(page.includes('action={updatePaymentSettings}'));
+  assert.ok(page.includes('<PaymentReviewForm'));
+  assert.ok(page.includes('action={assignTeacher}'));
+  assert.ok(page.includes('action={publishAnnouncement}'));
+  assert.ok(page.includes('action={setCoursePublication}'));
+  assert.ok(page.includes('role="status" className="form-success"'));
+  assert.ok(page.includes('role="alert" className="form-error"'));
+  assert.ok(styles.includes('.admin-dashboard > .portal-stats'));
+  assert.ok(styles.includes('.admin-dashboard .review-grid'));
+  assert.ok(styles.includes('@media (max-width: 760px)'));
+});
