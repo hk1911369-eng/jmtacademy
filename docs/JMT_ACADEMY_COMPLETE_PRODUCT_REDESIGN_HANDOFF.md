@@ -141,3 +141,8 @@ Feature-by-feature benchmark and open-source reuse register: `docs/superpowers/s
 ## 15. Product architecture and benchmark checkpoint
 
 The current target sitemap, role-navigation model, end-to-end journey contracts, current-main route inventory, PR preservation map, initial sourced benchmark matrix, licence cautions and remaining discovery gates are recorded in [`docs/JMT_ACADEMY_PRODUCT_ARCHITECTURE_AND_BENCHMARK_V1.md`](JMT_ACADEMY_PRODUCT_ARCHITECTURE_AND_BENCHMARK_V1.md). This is a recovery checkpoint, not a claim that Phase 1/2 research or the complete benchmark is finished. Continue reconciling PR #64's 19 specifications and PR #42's 424 changed files before locking architecture or selecting a visual direction.
+
+
+## 15. Product sitemap and journey architecture
+
+The proposed sitemap, role-specific navigation and 14 end-to-end critical journeys are documented in `docs/superpowers/specs/JMT_PRODUCT_SITEMAP_AND_ROLE_NAVIGATION_V1.md`. It includes the Student Today scope boundary, teacher/admin/guardian navigation, public admissions, AI, learning, assessment, labs, finance, offline and moderation flows. Route names remain proposed until reconciled with the full feature inventory and source contracts.
