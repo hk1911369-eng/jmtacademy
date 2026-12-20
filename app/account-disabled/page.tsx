@@ -5,7 +5,8 @@ import { signOut } from '@/app/actions/auth';
 
 export const metadata = { title: 'Account inactive', robots: { index: false, follow: false } };
 
-export default async function AccountDisabled() {\n  const copy = await getPublicCopy(); const t = copy.auth;
+export default async function AccountDisabled() {
+  const copy = await getPublicCopy(); const t = copy.auth;
   return <main className="auth-shell">
     <section className="auth-card account-status-page">
       <AuthBrandMark /><span className="auth-kicker">{t.accountStatus}</span>
