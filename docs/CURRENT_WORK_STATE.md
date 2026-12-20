@@ -3,7 +3,7 @@
 **Last refreshed:** 20 December 2026 (Asia/Dhaka)  
 **Canonical repository:** https://github.com/hk1911369-eng/jmtacademy  
 **Active redesign branch:** `design/jmt-premium-institution-redesign`  
-**Latest application and test head before this record:** `7a27f69ad34954b688ef80407ab35abfc3a4c1c3`  
+**Latest application and test head:** `918fba885c091f82149d75aff053792f0fb47320`  
 **Starting main SHA / merge base:** `22955a5e1e21336780f7b6ef0472a490e853eec9`  
 **Task:** `JMT-PREMIUM-REDESIGN-001`  
 **Pull request:** https://github.com/hk1911369-eng/jmtacademy/pull/116 (open, draft, unmerged)
@@ -162,3 +162,18 @@ Exact-head checks for `7a27f69ad34954b688ef80407ab35abfc3a4c1c3` all passed: CI 
 - Bengali student dashboard copy is materially broader but not yet complete: some dynamic database-owned labels/content and time/date formatting may remain English. Teacher/admin content parity is also incomplete. Do not claim complete bilingual parity.
 - Browser/device visual QA remains blocked because no connected browser or remote desktop device is available. No route is marked visually verified. The A/B/C six-screen comparative design exercise also remains incomplete; Direction C is the owner's selected implementation foundation.
 - Next implementation priority: audit the remaining student workspace routes for untranslated interface copy and responsive/accessibility gaps, then continue teacher/admin bilingual parity. Before each scoped implementation change, follow the capsule's EIRS preflight/evidence requirements and TDD; keep browser QA explicitly blocked until an actual browser session is available.
+
+
+## Continuation update — Exam War Room bilingual implementation and exact-head verification (20 December 2026)
+
+- `app/student/exam-war-room/page.tsx` now consumes the shared locale copy returned by `getPublicCopy()`. The page localizes the plan builder, course-access feedback, exam tracks, plan statuses, saved-plan summaries, task labels, empty states, success/error feedback, and date/number formatting for Bengali and English.
+- The existing login redirect, student-only role guard, active paid-course eligibility, Supabase reads, plan-generation action, cancellation action and saved revision-task queries remain in the route. The regression test was adjusted to assert the translated access message in shared copy rather than relying on an English literal in the page.
+- Exact current PR head: `918fba885c091f82149d75aff053792f0fb47320`.
+- All three workflows on this exact head completed successfully:
+  - CI run `50599365287`: **success**.
+  - Quality checks run `50599365300`: **success**.
+  - LMS quality checks run `50599365292`: **success**, including EIRS continuity preflight, evidence validation, live GitHub evidence verification, lint, guardrail tests, TypeScript, production build and dependency audit.
+- PR #116 remains open, draft and unmerged. The base branch remains `main`; no merge or production deployment occurred.
+- This verifies automated checks and source-level regression assertions only. It does not establish a live authenticated student journey or browser/device visual verification.
+- The route matrix above should now be read with the following refinement: `/student/exam-war-room` has bilingual page copy and locale-aware number/date formatting implemented; full route QA remains blocked.
+- Remaining acceptance gaps are unchanged: complete Bengali parity across the product, six-screen A/B/C comparative visual review, actual desktop/tablet/mobile browser inspection, and authenticated end-to-end verification across student, teacher and admin roles.
