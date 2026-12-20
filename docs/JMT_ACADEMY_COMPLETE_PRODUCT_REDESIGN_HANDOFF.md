@@ -1,0 +1,98 @@
+# JMT Academy — Complete Product Redesign Handoff
+
+**Repository:** https://github.com/hk1911369-eng/jmtacademy  
+**Main at recovery:** `f92f28d0d80226690896a5b85710728564971865`  
+**Task:** `JMT-COMPLETE-PRODUCT-REDESIGN-002`  
+**Branch:** `redesign/jmt-complete-product-experience-001`  
+**Previous redesign:** PR #116 merged and deployed, but not accepted as completion.  
+**Production:** https://jmtacademy-web.onrender.com — Render deploy `dep-dcjr88vf3r2c738v0oog`, commit `f92f28d0`, status Live.
+
+## 1. Mission
+
+PR #116 is an incomplete first pass. It refreshed existing routes and styling but did not deliver the complete future product. Do not repeat that mistake with another layer of CSS, filters, cards or superficial polish.
+
+Build a genuinely new, premium, internationally credible, multi-subject Learning Operating System. The complete intended frontend must be visible, navigable and demonstrable even where backend engineering is incomplete. Pending integrations need honest, clearly labelled prototype states. Never imply a simulated action is a real transaction, AI result, login or academic record. Website first; native apps later. The owner has no PC, so progress review must not require one.
+
+## 2. Three strategic priorities
+
+1. **JMT Learning Experience OS:** foundation of every screen—student-first navigation, personalised academic home, next best action, connected learning journey, planner, focus, mastery feedback, ethical engagement, mobile/low-bandwidth excellence, accessibility and continuity.
+2. **JMT Intelligence Engine:** Exam Question Predictor AI, AI Teacher, personalised learning, adaptive revision, mastery/mistake memory, recommendations and explainable academic analytics. Predictor and AI Teacher are separate systems with distinct data and evaluation.
+3. **Complete Learning Ecosystem:** courses, lessons, live/recorded classes, assessments, virtual labs, academic tools, community, teacher/guardian/admin workspaces, offline-batch entitlements, finance/payments, reporting, support, integrations and automation.
+
+## 3. Original Top 10 signature pillars
+
+Recovered from `docs/JMT_ACADEMY_PROJECT_NORTH_STAR.md` on open draft PR #64. Preserve them; do not silently narrow or reorder.
+
+1. **Exam Question Predictor AI:** authentic lawful historical board/admission question corpus; provenance; exam/year/board/subject/paper/chapter/topic/type/marks/cognitive-level mapping; syllabus-version awareness; transparent revision priorities, sample size and uncertainty; chronological holdout/back-testing; no exact-question guarantees.
+2. **JMT AI Teacher:** multi-subject Bangla/English syllabus/textbook-grounded tutor; step-by-step explanations, formulas, derivations, examples, hints-first/Socratic teaching, quizzes, misconception correction, sources, uncertainty and teacher escalation; reviewed content separate from generated drafts.
+3. **Personal Academic Command Centre:** annual planner, timetable, availability, weekday/weekend hours, sleep/wake preferences, realistic study allocation, goals, syllabus progress, exam countdowns, revision, missed-class archive, catch-up/plan repair, spaced revision, mistake memory and Exam War Room.
+4. **Virtual Lab Network:** curriculum-mapped Physics, Chemistry, Biology, Higher Mathematics and ICT labs; projectile motion/graphs, double pendulum, optics, waves, gas laws, electrochemistry, kinetics, equilibrium, photosynthesis, inheritance, microscope, cell division, matrix/vector, lab notebooks, evidence, reports, teacher feedback and isolated code/SQL execution.
+5. **JMT Learning Community:** subject/chapter discussions, doubts, peer help, teacher participation, notes library, preview/download/attribution, side-by-side comparison, quality rankings, bookmarks, study groups, moderation, reporting and minor-safe privacy.
+6. **Smart Examination and Assessment System:** question bank, source/syllabus mapping, chapter/topic tests, timed model tests, objective auto-grading, teacher marking for subjective work, rubrics, explanations, mistake analysis, results and privacy-conscious cohort analytics.
+7. **Academic Productivity Toolkit:** advanced scientific calculator, matrix/vector tools, formula library, graph plotting, unit conversions, HTML/CSS/JavaScript live preview, SQL run/view sandbox, C programming output and learning-oriented explanations.
+8. **Live Classes and Complete Learning Archive:** schedules, live teaching, attendance/participation, recordings, class archive, notes/attachments, captions/transcripts where available, bookmarks, resume playback, catch-up paths and explicit access entitlements.
+9. **Unified Teacher, Parent and Admin Workspace:** teacher planning/attendance/homework/feedback/assessments/insights; consent-aware guardian visibility; admin operations, roles, batches, roster authorisation, publishing, notices, support, audit and reporting.
+10. **Advanced Payment and Financial Management:** provider-neutral adapters, configurable gateways/methods, merchant/settlement configuration, protected bank destinations, finance roles, maker-checker approvals, fees/discounts/scholarships, references, receipts, refunds/chargebacks, signed webhooks, idempotency, reconciliation, immutable audit history and manual/offline proof review.
+
+## 4. Additional recovered requirements
+
+- Adaptive annual-to-daily planner: availability, recurring commitments, missed-class catch-up, plan versions, archive/restore, check-ins, weekly review and realistic workload warnings.
+- Community notes: compare, annotate, version, quality rubric, attribution, download, report/block/mute and teacher moderation.
+- Secure HTML/CSS/JS preview, SQL sandbox and C programming output; isolated execution, resource/time limits, no arbitrary network or production access.
+- Matrix/vector labs; advanced scientific calculator with equation/history; formula library, graphs and unit conversion.
+- Focus/Pomodoro/deep-work, distraction-light study, user-controlled themes, reduced motion, font sizing, optional routine/faith preferences and quiet hours. Never infer religion or force a mode.
+- Category notifications; notes workspace, formula sheets, bookmarks, video library/playlists, transcripts/captions and continue-watching.
+- Learning intelligence: concept graph, prerequisites, evidence-backed mastery/confidence/recency, mistake memory, spaced repetition, retesting, plan drift, weak-topic heatmaps, explainable next action and calibrated exam readiness.
+- AI doubt solver: text first; image/OCR/voice only after privacy and quality checks; classify topic, request missing context, hints-first solution, link to practice and escalate uncertainty.
+- Teacher AI authoring for draft questions/explanations/notes/plans with review/approve/publish; no AI-generated high-stakes grade is final without teacher approval.
+- Parent/guardian accounts: relationship invitation, channel verification, student assent/consent where required, academy review, scoped data, expiry, dispute, revocation and audit. No student impersonation or automatic role inheritance.
+- Offline-first PWA/library: eligible downloads, checksum/version verification, encrypted account-scoped storage, durable outbox, idempotent sync, conflict resolution, expiry/revocation and clear sync states. Never claim payment, grades or exam submission succeeded offline.
+- Physical offline-batch registry: authorised roll number is the entitlement source; duplicate detection, cohort/batch binding, transfer, revocation and audited free recorded-class access. Online students cannot self-grant offline benefits.
+- Permission-aware search across syllabus, lessons, notes, questions, labs and community; low-bandwidth mode, Android touch UI, accessibility, support and operational health.
+
+## 5. Authentication and payments
+
+Authentication must cover email/password, Google sign-in, Facebook sign-in, phone-number login, OTP, registration, recovery, onboarding, profile completion, session persistence/automatic return and role-aware navigation. Provider buttons may be labelled prototypes until integration is verified; never simulate successful identity verification.
+
+Payment receiving must explicitly include **bank payment, Google Pay receiving, bKash merchant receiving and other supported methods**. Show method-specific instructions, amount/fee breakdown, reference entry, pending/reviewed/confirmed/rejected/failed states, receipts, payment history, finance reconciliation, refunds/corrections where supported and audit history. Real collection requires merchant/bank onboarding, country availability, credentials, signed callbacks and verification. Never fabricate successful payment. Verify Google Pay availability and supported merchant flows in Bangladesh before claiming live capability.
+
+## 6. Current-main audit
+
+- Main at recovery: `f92f28d0d80226690896a5b85710728564971865`; PR #116 merged; Render production deploy Live on that commit.
+- Main has 31 page routes. Several intended areas lack dedicated routes, including parent workspace, community, planner, AI Teacher, Predictor, doubt solver, offline library, video library and full productivity toolkit.
+- Inspected login page exposes email/password only. Registration has an optional phone contact field, not phone login. Inspected auth actions use Supabase email/password; Google/Facebook OAuth and phone OTP were not found.
+- Inspected payment action accepts manual bKash/Nagad/Rocket claims with transaction ID, sender phone and proof upload for staff review. Bank appears as a finance-entry method, not a student receiving gateway. Google Pay receiving is absent from the inspected flow.
+- Student page has partial courses/enrolments, payment claims, notices, follow-ups, bounded attendance, goals, revision tasks, concept mastery and mistake memory; it is not the complete Student OS.
+- A previous production scrape surfaced `JMT QA Synthetic Cohort`; investigate visibility, but do not delete production data without authorization.
+
+## 7. Existing unmerged work — preserve and inspect
+
+- **PR #64** (open draft, 19 docs): North Star, Top 10, screen catalogue, design system, cross-role audit and detailed student/teacher/guardian/admin/payment/attendance/planner/learning screen specs. Based on older main; reconcile requirements, do not blindly merge.
+- **PR #42** (open draft, 424 files): Learning OS, practice, virtual labs/notebooks, security and academic research; broad and based on old main.
+- **PRs #44–45:** expanded AI/offline/video scope and architecture, stacked on #42/#44.
+- **PRs #49/#51/#52/#58/#59:** offline registry, integrity, download jobs, encrypted library/reader and PWA shell, with stacked dependencies.
+- **PRs #60–62:** catalogue/accessibility/SEO, fee snapshots, HSC 2027 Chemistry blueprint.
+- **PR #65:** Learning Experience OS public identity; **#66–68:** Student Today next action, lesson resume and calendar; **#73:** offline recording entitlements.
+- **PRs #81/#83/#96/#102/#114–115:** market intelligence, continuity/governance, curriculum atlas, Student Today specification/handoff and mobile evaluation. Preserve branches; inspect ancestry/checks before reuse.
+
+## 8. Design standard
+
+Create one original, coherent global-institution identity. Give the public website and every authenticated portal equal design quality. Avoid recolouring the old UI, generic dashboards, decorative gradients, gratuitous glassmorphism, clutter, fake metrics, empty feature cards and arbitrary animation. Support Bangla/English, Android-first touch use, tablet/laptop/desktop, 320–430px, 768px and 1440px, WCAG 2.2 AA, keyboard/screen reader, reduced motion and low-bandwidth recovery.
+
+Explore three distinct directions—A Editorial Academic, B Contemporary Scientific, C Modern Global Institution—on the same six actual screens: homepage, course discovery, course detail, student dashboard, lesson/classroom and mobile homepage. Compare, recommend and implement one system. Previous Direction C palette is a historical reference, not an instruction to reuse its layouts. No AI-generated website mockups; use inspectable coded screens and lawful assets.
+
+## 9. Architecture, safety and execution
+
+Required route families: public/institution/admissions; identity/onboarding; Student Today/profile; planner/calendar; course library/course home/lesson player; live/recorded archive; AI Teacher; Predictor/Exam War Room; doubt solver; community/notes; assessment/question bank/results; virtual labs/notebooks; academic toolkit; offline library/sync; teacher today/classes/attendance/content studio/marking/insights; guardian relationship/learner overview; admin operations/admissions/rosters/finance/providers/reconciliation/roles/audit/settings; notifications/search/support.
+
+Preserve auth, roles, authorization, RLS assumptions, existing data, enrolment, lesson progress, assessments, payments and privacy. This task is frontend-only: no schema/migration/RLS, lib, scripts, dependency manifests, middleware, environment, payment credentials, production data or deployment changes. Keep provider secrets server-side. Never trust client payment status. Generated academic content stays draft until teacher approval; Predictor outputs show evidence and uncertainty.
+
+Prefer proven free/open-source components/assets; verify licences and preserve notices in source/technical docs. No paid purchases without approval. Do not copy ACS/competitor UI, assets or branding.
+
+Execution: (1) recover/deduplicate source-linked feature inventory; (2) complete sitemap and feature-to-screen/workflow matrix; (3) benchmark credible references for each feature; (4) compare three directions on six screens; (5) implement complete journeys across public/auth/student/AI/academic/teacher/guardian/admin/community/labs/toolkit/offline/finance; (6) finish bilingual/responsive/accessibility/error/offline states; (7) verify route by route with real authorised sessions or labelled prototype fixtures; (8) update handoff and CURRENT_WORK_STATE with exact commit, tests, visual evidence, blockers and next action.
+
+## 10. Source documents and status
+
+Read the EIRS resume prompt, master execution prompt, North Star and benchmark standard, Learning OS roadmap, atomic acceptance backlog, expanded scope, screen catalogue, detailed role/screen specs and relevant PR #42/#44/#45/#64/#65–#73/#81/#96/#102/#114–#115. Some key specifications are on open, old-base PRs; preserve and reconcile, do not blindly merge.
+
+Recovery established the Top 3, Top 10, additional feature families, current route/auth/payment gaps, production deploy state and relevant unmerged work. The atomic inventory and full route-by-route audit are not yet complete. No product UI implementation has started on this branch. EIRS preflight, evidence-ledger validation and GitHub evidence verification passed at the starting commit. Next: complete the atomic feature-to-screen matrix before UI implementation.
