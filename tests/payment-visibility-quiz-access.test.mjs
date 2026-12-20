@@ -8,8 +8,8 @@ test('payment calendars and fee details are admin-only in the student management
   const page = await read('app/students/manage/page.tsx');
   const migration = await read('supabase/migrations/0030_admin_payment_calendar_and_paid_quiz_access.sql');
   assert.match(page, /const paymentCalendars = role === 'admin' \?/);
-  assert.match(page, /\{role === 'admin' && <>[\s\S]*Courses & monthly payment calendar/);
-  assert.match(page, /\{role !== 'admin' && <>[\s\S]*Enrolled courses/);
+  assert.match(page, /\{role === 'admin' && <>[\s\S]*\{t\.coursesAndPaymentCalendar\}/);
+  assert.match(page, /\{role !== 'admin' && <>[\s\S]*\{t\.enrolledCourses\}/);
   assert.match(migration, /public\.current_role\(\) is distinct from 'admin'/);
   assert.match(migration, /Only admins can view payment calendars/);
   assert.match(migration, /revoke all on function public\.get_student_payment_calendar\(uuid\) from public, anon/i);
