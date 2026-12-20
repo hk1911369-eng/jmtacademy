@@ -72,13 +72,6 @@ const navigation: Record<PortalRole, NavGroup[]> = {
   ],
 };
 
-const roleNames: Record<PortalRole, string> = {
-  student: 'Student workspace',
-  teacher: 'Teacher workspace',
-  staff: 'Staff workspace',
-  admin: 'Administration',
-};
-
 
 const portalLabels = {
   en: {
@@ -114,12 +107,12 @@ export async function PortalLayout({
   return (
     <main className={`portal-shell portal-layout portal-role-${role}`}>
       <aside className="portal-sidebar">
-        <Link className="portal-brand" href="/" aria-label="JMT Academy home">
+        <Link className="portal-brand" href="/" aria-label={locale === "bn" ? "জেএমটি একাডেমির মূল পৃষ্ঠা" : "JMT Academy home"}>
           <span className="portal-brand-symbol"><PortalIcon name="book-open" size={22}/></span>
           <span className="portal-brand-copy">JMT Academy<small>ONLINE & OFFLINE LEARNING</small></span>
         </Link>
         <div className="portal-role-label">{labels.role[role]}</div>
-        <nav className="portal-navigation" aria-label="Workspace navigation">
+        <nav className="portal-navigation" aria-label={locale === "bn" ? "কর্মক্ষেত্রের নেভিগেশন" : "Workspace navigation"}>
           {groups.map((group) => (
             <div className="portal-nav-group" key={group.label}>
               <span className="portal-nav-heading">{group.label}</span>
@@ -139,14 +132,14 @@ export async function PortalLayout({
         </nav>
         <div className="portal-sidebar-footer">
           <Link href="/"><PortalIcon name="arrow-left" size={15}/> {labels.public}</Link>
-          <span>Organised learning. Clear progress.</span>
+          <span>{labels.tagline}</span>
         </div>
       </aside>
       <div className="portal-workspace">
         <header className="portal-header portal-topbar">
           <div className="portal-topbar-title">
             <span>{labels.workspace}</span>
-            <strong>{title}</strong>
+            <strong>{locale === 'bn' ? labels.role[role] : title}</strong>
           </div>
           {role !== 'student' && <details className="portal-mobile-drawer">
             <summary><PortalIcon name="menu" size={17}/> {labels.menu}</summary>
@@ -165,7 +158,7 @@ export async function PortalLayout({
         </header>
         {children}
       </div>
-      {role === 'student' && <nav className="student-bottom-nav" aria-label="Student quick navigation">
+      {role === 'student' && <nav className="student-bottom-nav" aria-label={locale === "bn" ? "শিক্ষার্থীর দ্রুত নেভিগেশন" : "Student quick navigation"}>
         {[
           {key:'overview',label:labels.quick[0],href:'/student',icon:'home' as const},
           {key:'courses',label:labels.quick[1],href:'/courses',icon:'book-open' as const},
