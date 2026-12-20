@@ -327,3 +327,12 @@ Complete the deduplicated, source-linked atomic feature inventory and feature-to
 - Updated `.jmt/task-capsule.json` to task `JMT-COMPLETE-PRODUCT-REDESIGN-002`, branch `redesign/jmt-complete-product-experience-001`, starting from current main commit `f92f28d0d80226690896a5b85710728564971865`; docs paths are now in scope.
 - These documents are committed on the isolated redesign branch. No product UI, backend, payment-provider, production data, schema/RLS, environment or deployment changes were made.
 - This is a documentation/recovery checkpoint, not a completed feature inventory, design exploration or product redesign. Next implementation task remains the source-linked atomic feature-to-screen matrix and complete sitemap, then three coded design directions.
+
+
+### 2026-12-20 follow-up — inventory v0.1 and handoff PR
+
+- Documentation handoff is preserved in draft PR #117: https://github.com/hk1911369-eng/jmtacademy/pull/117. It is documentation/task-governance only; it is not merged and has not deployed.
+- New inventory: docs/superpowers/specs/JMT_COMPLETE_PRODUCT_FEATURE_INVENTORY_V1.md. It maps recovered product domains, features, route families, current status, backend/integration dependencies and policy blockers.
+- Inventory v0.1 captures the original Top 3, Top 10, Learning OS roadmap, atomic acceptance categories, role-specific screen specs, payment/auth owner requirements, offline and social-learning features, open-source reuse register and interaction patterns (Liquid Copy, Hold to Delete, Slide to Pay, Voice Note, Elastic Volume, Share Bloom, Live Search, Cart Stepper, Theme Switch).
+- The inventory is a recovery baseline, not yet the final exhaustive atomic list. Remaining work: reconcile the entire PR #42 file set and atomic backlog, all PR #64 screen specs, remaining stacked PRs and accessible project conversation records; then finalize the feature-to-screen acceptance matrix and role-based sitemap.
+- No product UI code or backend changes have been made on this task branch. No production data, database, RLS, environment, payment provider or deployment changes.
