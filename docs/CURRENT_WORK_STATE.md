@@ -233,3 +233,17 @@ Reconcile the 19 PR #64 design specifications against current-main routes/compon
 ### Current next concrete task
 
 Finish current-main component and representative route-level workflow inspection for the identified gaps, then reconcile the full feature inventory against the six-screen A/B/C coded exploration requirement. Before any code edit, obtain an executable EIRS preflight/test path; no local repository runner is available in this chat.
+
+
+### 2026-12-20 follow-up — current-main component spot audit and runner check
+
+- Inspected eight representative current-main components: course catalogue, Learning OS dashboard, portal layout, public navigation, virtual-lab studio, payment-review form, locale switcher and written-exam builder. Exact findings and gaps are recorded in feature inventory section 34.
+- Preservable foundations: data-backed bilingual Learning OS dashboard with evidence-aware next-step fallback; course catalogue filtering; route-preserving locale-switch mechanism; role-specific student/teacher/staff/admin navigation; basic five-subject lab examples; manual payment review; written-exam authoring.
+- Material gaps remain: guardian first-class navigation; complete public IA; full lab network; full student planner/classroom/notification/continuity; provider-neutral payment and reconciliation lifecycle; full assessment marking/release; full bilingual and accessibility verification.
+- Production synthetic/test-data investigation remains unknown: no authenticated production session or database inspection was performed. Do not claim production is clean or contaminated.
+- Rechecked exact branch head `351a541728a3315429a58742276a5888443b2acb`: GitHub push workflow lookup and combined status returned no runs/statuses for this head. Existing main workflow definitions are outside capsule write scope. No workflow was dispatched; no preflight, tests, lint, typecheck, build or browser inspection was executed.
+- No application code, tests, Supabase/backend files, workflows, production data, provider configuration, deployment, merge or PR state was changed.
+
+### Current next concrete task
+
+Complete the benchmark evidence register and the six-screen A/B/C coded exploration plan against the current stack, then establish a permitted remote CI/preflight run path. The implementation task remains blocked until EIRS preflight and exact-head verification can be performed; do not claim the coded directions exist.
