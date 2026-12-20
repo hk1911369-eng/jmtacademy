@@ -227,6 +227,11 @@ const copy = {
           approveAndActivate: "Approve & activate",
           reject: "Reject",
         },
+        role: "Role",
+        pendingReview: "PENDING REVIEW",
+        legacyFormat: "Legacy / not recorded",
+        monthly: "monthly",
+
       },
       applications: {
         kicker: "ADMISSIONS REVIEW",
@@ -1171,6 +1176,11 @@ const copy = {
           approveAndActivate: "অনুমোদন ও সক্রিয় করুন",
           reject: "প্রত্যাখ্যান করুন",
         },
+        role: "ভূমিকা",
+        pendingReview: "পর্যালোচনাধীন",
+        legacyFormat: "পুরোনো / নথিভুক্ত নয়",
+        monthly: "মাসিক",
+
       },
       applications: {
         kicker: "ভর্তি আবেদন পর্যালোচনা",
