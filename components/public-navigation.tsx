@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import { LocaleSwitcher } from '@/components/locale-switcher';
+import { getPublicCopy } from '@/components/public-copy';
 
-export function PublicNavigation({ academyName, returnTo }: { academyName: string; returnTo: string }) {
+export async function PublicNavigation({ academyName, returnTo }: { academyName: string; returnTo: string }) {
+  const copy = await getPublicCopy();
   return (
     <nav className="public-navigation" aria-label="Main navigation">
       <Link className="brand" href="/" aria-label={academyName + ' home'}>
@@ -9,23 +11,23 @@ export function PublicNavigation({ academyName, returnTo }: { academyName: strin
         <span>{academyName.toUpperCase()}<small>LEARN · PRACTISE · ACHIEVE</small></span>
       </Link>
       <div className="navlinks public-desktop-links">
-        <Link href="/courses">Courses</Link>
-        <Link href="/about#approach">Our approach</Link>
-        <Link href="/about">About</Link>
-        <Link href="/contact">Contact</Link>
-        <Link className="btn" href="/login">Student login ↗</Link>
+        <Link href="/courses">{copy.navCourses}</Link>
+        <Link href="/about#approach">{copy.navApproach}</Link>
+        <Link href="/about">{copy.navAbout}</Link>
+        <Link href="/contact">{copy.navContact}</Link>
+        <Link className="btn" href="/login">{copy.navLogin} ↗</Link>
         <LocaleSwitcher returnTo={returnTo} />
       </div>
       <details className="public-mobile-menu">
-        <summary aria-label="Open main menu"><span aria-hidden="true">☰</span><span>Menu</span></summary>
+        <summary aria-label={copy.menu}><span aria-hidden="true">☰</span><span>{copy.menu}</span></summary>
         <div className="public-mobile-menu-panel">
-          <Link href="/courses">Explore courses</Link>
-          <Link href="/about#approach">Our academic approach</Link>
-          <Link href="/about">About JMT Academy</Link>
-          <Link href="/contact">Contact and support</Link>
-          <Link href="/help">Help centre</Link>
-          <Link className="btn" href="/login">Student login</Link>
-          <Link className="public-mobile-enrol" href="/register">Start enrolment</Link>
+          <Link href="/courses">{copy.menuCourses}</Link>
+          <Link href="/about#approach">{copy.menuApproach}</Link>
+          <Link href="/about">{copy.menuAbout}</Link>
+          <Link href="/contact">{copy.menuContact}</Link>
+          <Link href="/help">{copy.helpCentre}</Link>
+          <Link className="btn" href="/login">{copy.navLogin}</Link>
+          <Link className="public-mobile-enrol" href="/register">{copy.startEnrolment}</Link>
           <LocaleSwitcher returnTo={returnTo} />
         </div>
       </details>
