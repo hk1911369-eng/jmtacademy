@@ -514,3 +514,8 @@ Acceptance:
 - Preserve the production record; do not delete or mutate it without authorization. Keep fixtures in isolated QA/test data.
 - Test anonymous and authenticated public routes, search/crawlers and direct detail URLs. Confirm no test price, synthetic schedule, QA labels or fixture data leaks.
 - Visual screenshot inspection of homepage/catalogue/login remains outstanding; text extraction does not prove visual quality.
+
+
+### Synthetic course root cause (read-only main source audit)
+
+Main public homepage/catalogue queries select published courses and exclude archived rows, but do not exclude synthetic/demo/test fixtures. Inspected course-studio, public-access and archive migrations did not expose an existing synthetic flag. Therefore the QA cohort appears as a normal published offering. No filter or data change has been made. Before safe containment, verify the exact production row/metadata through an authorized read-only path and define a trusted publication/fixture flag; an exact verified-slug server-side denylist may be temporary only, not the durable content model.
