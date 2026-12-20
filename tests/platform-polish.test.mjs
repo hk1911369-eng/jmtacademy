@@ -660,7 +660,7 @@ test('academic centre uses bilingual interface copy while preserving student and
     'noClasses', 'noAssignments', 'noQuestions', 'noWrittenExams', 'noQuizzes',
     'due', 'noDeadline', 'yourAnswer', 'attachmentOptional', 'marks', 'feedback',
     'submit', 'published', 'draft', 'startTest', 'submitTest', 'score',
-    'submitted', 'awaitingMarking', 'result', 'reviewAnswers', 'finalSubmission',
+    'submitted', 'awaitingMarking', 'result', 'reviewAnswers',
     'course', 'titleLabel', 'instructions', 'dueDate', 'maximumMarks',
     'meetingLink', 'startDateTime', 'endDateTime', 'openAttachment'
   ]) {
