@@ -131,3 +131,8 @@ Permanent rules to carry forward:
 - Evidence vocabulary is PASS, FAIL, BLOCKED, NOT RUN and NOT VERIFIED. A mergeable PR, successful build or live deployment is not proof of an accepted user journey.
 - Take initiative and do the work; do not make the owner repeat known requirements or execute avoidable chores. Keep CURRENT_WORK_STATE as the live checkpoint and read it back after updates.
 - Preserve low-bandwidth, mobile, bilingual, accessible, secure and resilient quality. Proportionate safeguards remain mandatory even when moving quickly.
+
+
+## 14. Benchmark matrix checkpoint
+
+Feature-by-feature benchmark and open-source reuse register: `docs/superpowers/specs/JMT_FEATURE_BENCHMARK_MATRIX_V1.md`. It maps Bangladesh market references, international specialist products, selective open-source adoption, measurement criteria and research gaps. Its 1 December 2026 market audit is a starting evidence snapshot; recheck dynamic product/provider claims before implementation or live-integration decisions.
