@@ -3,7 +3,7 @@
 **Last refreshed:** 20 December 2026 (Asia/Dhaka)  
 **Canonical repository:** https://github.com/hk1911369-eng/jmtacademy  
 **Active redesign branch:** `design/jmt-premium-institution-redesign`  
-**Latest application and test head:** `34faf62e6197c1acbc91eaba16ea29ca1750856b`  
+**Latest application and test head:** `34faf62e6197c1acbc91eaba16ea29ca1750856b` (latest source/test commit)  
 **Starting main SHA / merge base:** `22955a5e1e21336780f7b6ef0472a490e853eec9`  
 **Task:** `JMT-PREMIUM-REDESIGN-001`  
 **Pull request:** https://github.com/hk1911369-eng/jmtacademy/pull/116 (open, draft, unmerged)
@@ -21,8 +21,10 @@
 - A 31-route local HTTP smoke was also attempted. 9 routes returned 200 without backend configuration; 22 routes that invoke Supabase returned 500 because this isolated cloud checkout has no `NEXT_PUBLIC_SUPABASE_URL` or `NEXT_PUBLIC_SUPABASE_ANON_KEY`. These failures establish a missing local runtime configuration, not a production outage. No fake credentials or private student data were used.
 - Requests from the cloud QA runner to `https://jmtacademy-web.onrender.com` returned HTTP 429, so the live Render deployment could not be visually inspected from this runner.
 - Authenticated student, teacher and administrator journeys remain untested: no authorized test accounts/session were available in this isolated checkout. Do not claim role workflows are manually verified.
-- GitHub workflow lookup returned no new `push` or `pull_request` runs for exact head `34faf62...`. Local exact-head checks passed, but fresh hosted CI evidence is still pending. The previous successful hosted workflows remain tied to their recorded earlier commit.
-- The three-direction six-screen comparison remains incomplete; Direction C remains the owner's selected direction. Full bilingual parity across every route is still outstanding.
+- `npm audit --omit=dev`: 0 vulnerabilities in the local checkout.
+- Hosted workflows all passed on the handoff commit `e60826d09b9872131e25489f782738d9d66722cd` (which contains the exact source/test head `34faf62...`): CI `50611315120` (TypeScript, regression tests, ESLint); Quality `50611315161` (guardrail tests, ESLint, TypeScript, production build and dependency audit); LMS Quality `50611315160` (EIRS preflight, evidence validation, live GitHub evidence verification, guardrail tests, ESLint, TypeScript, production build and dependency audit). All three concluded **success**.
+- Source inspection found that `/labs` and `/student/receipt/[id]` still have English-only interface copy; `/portal` is a role router with no rendered content. Full bilingual parity across every route is still outstanding.
+- The three-direction six-screen comparison remains incomplete; Direction C remains the owner's selected direction.
 - No database/schema/RLS, authentication, payment, environment, dependency, production, merge or deployment changes were made.
 
 ## Repository and scope verification
