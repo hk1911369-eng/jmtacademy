@@ -17,7 +17,7 @@ export default async function Home(){
  const featured=courses?.[0];
  const heroImage=featured?.cover_image_path?db.storage.from('jmt-course-media').getPublicUrl(featured.cover_image_path,{transform:{width:1200,height:675,resize:'cover',quality:82}}).data.publicUrl:null;
  return <main className="jmt-home">
-  <div className="top">{academyName.toUpperCase()} · {academy?.tagline||copy.homeTop}</div>
+  <div className="top">{academyName.toUpperCase()} · {copy.locale==='en'?(academy?.tagline||copy.homeTop):copy.homeTop}</div>
   <PublicNavigation academyName={academyName} returnTo="/"/>
   <section className="jmt-hero"><div className="jmt-hero-copy"><span className="eyebrow">{copy.homeEyebrow}</span><h1>{copy.homeTitleOne}<br/><em>{copy.homeTitleTwo}</em></h1><p>{copy.homeDescription}</p><div className="jmt-hero-actions"><Link className="btn" href="/courses">{copy.exploreCourses}</Link><Link className="jmt-secondary" href="/register">{copy.startYourEnrolment}</Link></div><div className="jmt-benefits"><span>✓ {copy.benefitLive}</span><span>✓ {copy.benefitResources}</span><span>✓ {copy.benefitProgress}</span></div></div><div className="jmt-hero-side"><div className="jmt-hero-visual">{heroImage?<Image src={heroImage} alt="JMT Academy featured course" width={1200} height={675} priority sizes="(max-width: 960px) 100vw, 50vw" unoptimized />:<JmtHeroGraphic/>}</div><div className="jmt-floating-note"><b>Flexible learning</b><span>Live · Recorded · Offline</span></div></div></section>
   <section className="jmt-program-strip"><div><b>{copy.schoolStage}</b><span>{copy.schoolStageDesc}</span></div><div><b>{copy.higherStage}</b><span>{copy.higherStageDesc}</span></div><div><b>{copy.nextStage}</b><span>{copy.nextStageDesc}</span></div></section>
