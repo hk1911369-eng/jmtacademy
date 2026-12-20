@@ -269,7 +269,10 @@ test('quiz question concepts feed trusted mastery and mistake memory evidence', 
   assert.ok(action.includes('question_bank_id:q.id'));
   assert.ok(action.includes("concept_id:conceptId"));
   assert.ok(action.includes("concept_id:q.concept_id"));
-  assert.ok(page.includes('Knowledge graph concept (optional)'));
+  assert.ok(page.includes('academic.concept'));
+  const copy = await readFile(new URL('../components/public-copy.ts', import.meta.url), 'utf8');
+  assert.ok(copy.includes('Knowledge graph concept (optional)'));
+  assert.ok(copy.includes('জ্ঞান-মানচিত্রের ধারণা (ঐচ্ছিক)'));
   assert.ok(page.includes('questionConcepts'));
 });
 
@@ -280,8 +283,11 @@ test('quiz windows are available to teachers and start actions enforce the confi
   assert.ok(action.includes("select('id,starts_at,ends_at')"));
   assert.ok(action.includes('quiz.starts_at'));
   assert.ok(action.includes('quiz.ends_at'));
-  assert.ok(page.includes('Starts at (Bangladesh time, optional)'));
-  assert.ok(page.includes('Ends at (Bangladesh time, optional)'));
+  assert.ok(page.includes('academic.startsAt'));
+  assert.ok(page.includes('academic.endsAt'));
+  const copy = await readFile(new URL('../components/public-copy.ts', import.meta.url), 'utf8');
+  assert.ok(copy.includes('Starts at (Bangladesh time, optional)'));
+  assert.ok(copy.includes('শুরুর সময় (বাংলাদেশ সময়, ঐচ্ছিক)'));
 });
 
 test('quizzes enforce scheduled start/end windows and reject invalid answer references', async () => {
@@ -299,8 +305,11 @@ test('quizzes enforce scheduled start/end windows and reject invalid answer refe
   assert.ok(action.includes("select('id,starts_at,ends_at')"));
   assert.ok(action.includes('quiz.starts_at'));
   assert.ok(action.includes('quiz.ends_at'));
-  assert.ok(page.includes('Starts at (Bangladesh time, optional)'));
-  assert.ok(page.includes('Ends at (Bangladesh time, optional)'));
+  assert.ok(page.includes('academic.startsAt'));
+  assert.ok(page.includes('academic.endsAt'));
+  const copy = await readFile(new URL('../components/public-copy.ts', import.meta.url), 'utf8');
+  assert.ok(copy.includes('Starts at (Bangladesh time, optional)'));
+  assert.ok(copy.includes('শুরুর সময় (বাংলাদেশ সময়, ঐচ্ছিক)'));
 });
 
 test('Learning OS roadmap covers the full subject-agnostic product vision', async () => {
