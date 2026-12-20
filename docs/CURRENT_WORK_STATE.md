@@ -41,3 +41,12 @@ Product recovery and architecture are in progress. PR #116 remains an incomplete
 ## Next concrete task
 
 Read and reconcile all 19 PR #64 specifications and map the 424 PR #42 changed files by subsystem. Expand the atomic feature-to-route/workflow matrix with provenance, role, truth status, dependencies and acceptance criteria. Then complete the current-main component/permission audit and investigate the synthetic QA cohort. Only after those gates, build the three inspectable coded directions on identical six-screen content and interaction scope.
+
+
+### 2026-12-20 follow-up — benchmark research baseline
+
+- Added docs/superpowers/specs/JMT_FEATURE_BENCHMARK_MATRIX_V1.md.
+- It records feature-family benchmarks across ACS, 10 Minute School, Shikho, Khan Academy, Duolingo, MyStudyLife, Moodle, Google Classroom, Canvas, Gradescope, PhET, GeoGebra, Replit, BigBlueButton, Ed Discussion, guardian tools and Bangladesh payment-provider APIs.
+- It includes the selective open-source reuse register (BN Lab Simulations, myPhysicsLab, VChemLab, Virtual Microscope, virtual-lab protocol simulation, PhET, Moodle/Open edX, BigBlueButton and H5P), licence/architecture boundaries, matched-task measurement rubric and research gaps.
+- Benchmark evidence is explicitly labelled first-party, independent, user-friction or hypothesis. The 1 Dec 2026 market audit is a starting snapshot; dynamic product, pricing, API and country claims must be rechecked before implementation.
+- Next: reconcile roadmap/atomic acceptance criteria and PR #42 implementation/tests into the inventory; then finalize role journeys and sitemap before coded A/B/C explorations.
