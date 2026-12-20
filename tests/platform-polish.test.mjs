@@ -196,3 +196,25 @@ test('student profile and operational sections use a responsive, scoped dashboar
   assert.ok(styles.includes('.student-dashboard-content > .table-scroll'));
   assert.ok(styles.includes('@media (max-width: 700px)'));
 });
+
+
+test('academic centre presents existing class, assignment and assessment workflows in a responsive accessible hierarchy', async () => {
+  const page = await read('app/academic/page.tsx');
+  const styles = await read('app/design-system.css');
+  assert.ok(page.includes('className="portal-content academic-hub"'));
+  assert.ok(page.includes('action={createLiveClass}'));
+  assert.ok(page.includes('action={createAssignment}'));
+  assert.ok(page.includes('action={submitAssignment}'));
+  assert.ok(page.includes('action={gradeAssignment}'));
+  assert.ok(page.includes('action={createQuiz}'));
+  assert.ok(page.includes('action={submitQuiz}'));
+  assert.ok(page.includes('action={submitWrittenExam}'));
+  assert.ok(page.includes('action={gradeWrittenExam}'));
+  assert.ok(page.includes("if(!user) redirect('/login')"));
+  assert.ok(page.includes("!['student','admin','teacher','staff'].includes(profile.role)"));
+  assert.ok(page.includes('role="alert" className="form-error"'));
+  assert.ok(page.includes('role="status" className="form-success"'));
+  assert.ok(styles.includes('.academic-hub > #notifications'));
+  assert.ok(styles.includes('.academic-hub > .auth-form.portal-card'));
+  assert.ok(styles.includes('@media (max-width: 680px)'));
+});
