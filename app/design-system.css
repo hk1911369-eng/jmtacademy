@@ -1483,3 +1483,100 @@ html[lang="bn"] .portal-content select {
 @media (max-width: 420px) {
   .admin-dashboard > .portal-stats { grid-template-columns: minmax(0,1fr); }
 }
+
+
+/* Administrative subpages share safe form geometry while keeping each workflow's information hierarchy distinct. */
+.applications-review > h1,
+.finance-centre > .studio-heading h1,
+.academy-settings-page > .studio-heading h1,
+.student-records > h1 {
+  color: var(--navy);
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 500;
+  line-height: 1.13;
+  letter-spacing: -.03em;
+}
+.applications-review > .portal-grid { align-items: stretch; gap: 16px; }
+.applications-review > .portal-grid > .portal-card {
+  min-width: 0; padding: 21px; border: 1px solid var(--line);
+  border-radius: 15px; background: var(--surface); box-shadow: var(--shadow-soft);
+}
+.applications-review > .portal-grid > .portal-card h2 { margin: 8px 0 5px; font-size: 21px; }
+.applications-review .auth-form,
+.finance-centre > .auth-form,
+.academy-settings-page > .auth-form,
+.student-records > .auth-form {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
+  align-items: end; gap: 14px 18px;
+  padding: clamp(17px,2.2vw,24px);
+  border: 1px solid var(--line); border-radius: 15px;
+  background: var(--surface); box-shadow: var(--shadow-soft);
+}
+.applications-review .auth-form > label:has(textarea),
+.applications-review .auth-form > button,
+.finance-centre > .auth-form > label:has(textarea),
+.finance-centre > .auth-form > p,
+.finance-centre > .auth-form > button,
+.academy-settings-page > .auth-form > label:has(textarea),
+.academy-settings-page > .auth-form > p,
+.academy-settings-page > .auth-form > button,
+.student-records > .auth-form > label,
+.student-records > .auth-form > button { grid-column: 1 / -1; }
+.applications-review .auth-form label,
+.finance-centre .auth-form label,
+.academy-settings-page .auth-form label,
+.student-records .auth-form label {
+  display: grid; gap: 7px; min-width: 0;
+  color: #344555; font-size: 12px; font-weight: 700;
+}
+.applications-review .auth-form input,
+.applications-review .auth-form select,
+.applications-review .auth-form textarea,
+.finance-centre .auth-form input,
+.finance-centre .auth-form select,
+.finance-centre .auth-form textarea,
+.academy-settings-page .auth-form input,
+.academy-settings-page .auth-form select,
+.academy-settings-page .auth-form textarea,
+.student-records .auth-form input,
+.student-records .auth-form select,
+.student-records .auth-form textarea {
+  min-width: 0; min-height: 44px; padding: 10px 12px;
+  border: 1px solid #d8d5cc; border-radius: 9px;
+  background: #fffefa; color: var(--ink); font: inherit; font-weight: 450;
+}
+.applications-review .auth-form textarea,
+.finance-centre .auth-form textarea,
+.academy-settings-page .auth-form textarea,
+.student-records .auth-form textarea { min-height: 100px; resize: vertical; }
+.finance-centre > .portal-stats { margin-block: 22px 28px; }
+.finance-centre > .portal-stats > article {
+  border: 1px solid var(--line); border-radius: 13px;
+  background: var(--surface); box-shadow: var(--shadow-soft);
+}
+.finance-centre > h2 { margin-top: 38px; font-family: var(--font-display),Georgia,serif; font-size: clamp(23px,2.5vw,30px); }
+.finance-centre .table-scroll table { min-width: 700px; }
+.academy-settings-page > .auth-form { margin-top: 22px; }
+.student-records > .portal-card { min-width: 0; padding: clamp(17px,2.4vw,25px); border: 1px solid var(--line); border-radius: 15px; background: var(--surface); }
+.student-records > .portal-card h2 { font-size: clamp(20px,2.3vw,27px); }
+.student-records .portal-grid { align-items: stretch; gap: 13px; }
+.student-records .payment-instructions { min-width: 0; border: 1px solid var(--line); border-radius: 12px; background: #f9f7f1; overflow-wrap: anywhere; }
+.student-records .table-scroll table { min-width: 620px; }
+@media (max-width: 680px) {
+  .applications-review .auth-form,
+  .finance-centre > .auth-form,
+  .academy-settings-page > .auth-form,
+  .student-records > .auth-form { grid-template-columns: minmax(0,1fr); }
+  .applications-review .auth-form > label:has(textarea),
+  .applications-review .auth-form > button,
+  .finance-centre > .auth-form > label:has(textarea),
+  .finance-centre > .auth-form > p,
+  .finance-centre > .auth-form > button,
+  .academy-settings-page > .auth-form > label:has(textarea),
+  .academy-settings-page > .auth-form > p,
+  .academy-settings-page > .auth-form > button,
+  .student-records > .auth-form > label,
+  .student-records > .auth-form > button { grid-column: auto; }
+  .applications-review > .portal-grid > .portal-card { padding: 17px; }
+}
