@@ -30,8 +30,8 @@ export default async function VirtualLabsPage({ searchParams }: { searchParams: 
       <h1>Virtual labs & simulations</h1>
       <p className="muted">Interactive learning environments for different subjects. Change variables, observe outcomes and understand the principle behind each result.</p>
       <p className="virtual-labs-subjects"><b>Your enrolled subjects:</b> {subjects.length ? subjects.join(' · ') : 'Your courses'}</p>
-      {params.completed && <p className="form-success">Simulation recorded in your learning history.</p>}
-      {params.error && <p className="form-error">The simulation could not be recorded. Check your course access and try again.</p>}
+      {params.completed && <p role="status" className="form-success">Simulation recorded in your learning history.</p>}
+      {params.error && <p role="alert" className="form-error">The simulation could not be recorded. Check your course access and try again.</p>}
       <VirtualLabStudio courses={courses ?? []} subjects={subjects} />
     </section>
   </PortalLayout>;
