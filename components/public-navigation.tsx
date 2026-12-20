@@ -1,6 +1,7 @@
 import Link from 'next/link';
+import { LocaleSwitcher } from '@/components/locale-switcher';
 
-export function PublicNavigation({ academyName }: { academyName: string }) {
+export function PublicNavigation({ academyName, returnTo }: { academyName: string; returnTo: string }) {
   return (
     <nav className="public-navigation" aria-label="Main navigation">
       <Link className="brand" href="/" aria-label={academyName + ' home'}>
@@ -13,6 +14,7 @@ export function PublicNavigation({ academyName }: { academyName: string }) {
         <Link href="/about">About</Link>
         <Link href="/contact">Contact</Link>
         <Link className="btn" href="/login">Student login ↗</Link>
+        <LocaleSwitcher returnTo={returnTo} />
       </div>
       <details className="public-mobile-menu">
         <summary aria-label="Open main menu"><span aria-hidden="true">☰</span><span>Menu</span></summary>
@@ -24,6 +26,7 @@ export function PublicNavigation({ academyName }: { academyName: string }) {
           <Link href="/help">Help centre</Link>
           <Link className="btn" href="/login">Student login</Link>
           <Link className="public-mobile-enrol" href="/register">Start enrolment</Link>
+          <LocaleSwitcher returnTo={returnTo} />
         </div>
       </details>
     </nav>
