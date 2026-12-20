@@ -3,7 +3,7 @@
 **Last refreshed:** 20 December 2026 (Asia/Dhaka)  
 **Canonical repository:** https://github.com/hk1911369-eng/jmtacademy  
 **Active redesign branch:** `design/jmt-premium-institution-redesign`  
-**Latest application and test head:** `ed654faf4f41814980148554ee6bf1f939c15ae5`  
+**Latest application and test head:** `b323c855d9bdaf3a80190a95cb872e9005be76a6`  
 **Starting main SHA / merge base:** `22955a5e1e21336780f7b6ef0472a490e853eec9`  
 **Task:** `JMT-PREMIUM-REDESIGN-001`  
 **Pull request:** https://github.com/hk1911369-eng/jmtacademy/pull/116 (open, draft, unmerged)
@@ -90,7 +90,7 @@ These results apply to exact code/test head `5c7a0e2...`. The documentation-only
 | `/teacher/learning` | Learning evidence and revision-intervention hierarchy | Regression assertions passed | Blocked |
 | `/admin` | Operational dashboard hierarchy | Regression assertions passed | Blocked |
 | `/admin/applications` | Bilingual application review, localized statuses, delivery modes, feedback and Bangladesh-time dates | Role/action/data-query regression assertions passed in CI and LMS quality | Blocked |
-| `/admin/courses` | Course studio feedback and layout foundation | Regression assertions passed | Blocked |
+| `/admin/courses` | Bilingual course studio for programme, subjects, formats, pricing, teacher assignments, publication, archive and restore | Admin role/action/data, archive and price-history regression assertions passed in CI/LMS quality | Blocked |
 | `/admin/finance` | Reporting and ledger hierarchy | Regression assertions passed | Blocked |
 | `/admin/learning` | Bilingual subject and concept graph management, prerequisite and lesson mapping feedback | Admin-only/action/curriculum safeguard assertions passed in LMS quality | Blocked |
 | `/admin/settings` | Academy profile form hierarchy | Regression assertions passed | Blocked |
@@ -209,3 +209,13 @@ Exact-head checks for `7a27f69ad34954b688ef80407ab35abfc3a4c1c3` all passed: CI 
 - Regression tests now assert localized copy while preserving role, action and data-access checks. Exact code/test head `ed654faf4f41814980148554ee6bf1f939c15ae5` passed CI `50603722643`, Quality `50603722625` and LMS Quality `50603722619`. All three completed successfully, including TypeScript, ESLint, regression/guardrail tests, production builds, dependency audits, EIRS continuity preflight, evidence-ledger validation and live GitHub evidence verification.
 - Admin application review and curriculum routes remain visually unverified; no browser/device sign-off or authenticated admin journey is claimed.
 - Next implementation target: `/admin/courses`, followed by `/admin/finance` and `/admin/settings`. Preserve price-history, course archive, assignment and financial-record semantics.
+
+## Continuation update — bilingual admin course studio
+
+- `/admin/courses` now consumes shared `admin.courses` English/Bengali copy. Localized course creation/editing, programme groups, subjects, seat capacity, cover images, teaching method and schedule, delivery formats, monthly prices, admission fee, publication/enrolment controls, teacher team selection, existing courses, archive and restore states, and explanatory history-preservation notes.
+- Counts, BDT amounts and archived dates use locale-aware formatting. The selected language controls all page-owned labels while database-owned course names, programme values, subjects and teacher names remain unchanged.
+- Preserved the admin role gate, `saveAcademyCourse` and `setCourseArchived` actions, existing course/profile/assignment queries, cover-image storage URL, multi-teacher assignment fields, public course URLs, archived course records and historical payment semantics. No course prices were rewritten and no payment or enrolment logic was altered.
+- Updated the course lifecycle and programme-group regression assertions to check shared bilingual copy rather than hardcoded English. The tests continue to assert that archive/restore uses the existing safe RPC and does not delete records.
+- Exact code/test head `b323c855d9bdaf3a80190a95cb872e9005be76a6` passed CI `50604276101`, Quality `50604276086` and LMS Quality `50604276110`. All three succeeded, including regression/guardrail tests, ESLint, TypeScript, production build, dependency audit and EIRS continuity/evidence checks.
+- `/admin/courses` remains visually unverified; this is automated implementation and regression evidence, not an authenticated admin browser journey.
+- Next implementation targets: `/admin/finance` and `/admin/settings`, then full responsive and bilingual verification across all role workspaces. Do not merge or deploy.
