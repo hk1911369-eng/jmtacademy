@@ -278,3 +278,40 @@ Final names must be reconciled with the actual screen catalog before implementat
 3. Finalize sitemap and navigation by role.
 4. Build the three visual directions on the six required common screens; choose one.
 5. Start full frontend implementation only after the inventory and route architecture are coherent. Preserve all existing branches; do not merge/deploy without fresh explicit authorization.
+
+
+## 19. Student Today v1 — strict scope and data-integrity contract
+
+The detailed source is `docs/JMT_STUDENT_TODAY_PRODUCT_SPEC_V1.md` and its gap audit on open Student Today PR #102 / branch `docs/student-today-product-spec-v1`. Treat this as a focused Student Today contract, not the entire Student OS.
+
+- V1 owns one explainable next learning action, unified structured academic agenda, safe catch-up that never changes teacher deadlines, reliable lesson continuation, and mobile/bilingual/accessibility/resilience quality.
+- Student Today does not own global search ranking, the AI Teacher, the Predictor, mastery/proficiency semantics or entitlement policy. It consumes their separately governed services/contracts.
+- Next action must show verb/title, subject/course/batch, deadline/scheduled time with timezone, defensible duration only, human-readable reason, inspectable evidence/source and direct launch/continue.
+- Calendar events must come from structured authorised records: live classes, assignments, quizzes, written exams, revision tasks and student-created study blocks. Do not parse free-text schedule fields, invent recurring physical classes, infer cancellation/completion/access from missing data or turn undated work into fake dates.
+- Detect overlap from actual start/end intervals; adjacent events and same-day items are not automatically conflicts. Keep teacher deadlines immutable. Students may reschedule only their own personal study/revision blocks.
+- Distinguish true empty from not configured, loading, source failure, access denied and stale cached data. Never show “no events” when the source failed.
+- Restore the last acknowledged checkpoint for the correct student/lesson. Checkpoint is not completion; watch time/attendance is not mastery. Failed writes must be retryable/idempotent and preserve completion evidence.
+- Server identity, RLS, enrollment, cohort, batch, roster and entitlement checks remain authoritative. Guardian/payment details must not leak onto Student Today without a justified authorised use.
+- Offline cache must be labelled stale; queued writes remain pending until server confirmation. Never imply offline payment, grade, attendance or exam submission is final.
+- Required verification includes first-use/returning/overdue/sparse/full accounts, overlapping/adjacent events, physical vs online cohorts, eligible/unapproved/revoked/expired recording access, empty vs failed vs denied sources, checkpoint failure/retry, Bangla/English/mixed content, Android, keyboard/screen reader, slow network and airplane mode (400 kbps, 400 ms RTT, 5% packet loss).
+
+The PR #66–#68 and #84/#97/#99/#100 work contains partial implementation and regression tests for next action, playback, calendar, fail-closed availability, stable tie-breaking, student data availability and resource recovery. These branches are not main. Inspect ancestry and exact-head evidence before reusing them.
+
+## 20. Additional roadmap requirements made explicit
+
+- **Academic twin / unified learner model:** connect syllabus coverage, planner execution, attendance, lessons, practice, assessments, mistakes, labs and community contribution. Keep evidence, confidence and recency visible; distinguish missing evidence from poor performance.
+- **Explainable next-best action:** may recommend a class, lesson, note, lab, doubt thread, practice set, rest or replanning action; show why and confidence, and preserve learner agency.
+- **Overload detection:** identify plan drift, prerequisite gaps, misconceptions, exam risk and unrealistic workload; recommend recovery/rest instead of punitive streak pressure.
+- **Teacher content studio:** create/review/publish lessons, notes, questions, labs, study-plan templates and revision packs with version history.
+- **Assignment lifecycle at scale:** due dates, late policy, drafts, resubmissions, submission history, rubrics, feedback and pagination.
+- **Privacy-preserving analytics:** suppress small cohorts and protect student identity; measure meaningful outcomes (syllabus completion, learning gains, resolved doubts, quality of peer help, plan adherence, lab understanding and retention), not clicks or time-on-site.
+- **Human validation:** task-based usability tests with Bangladesh students, teachers and guardians before declaring major modules ready. Each module needs functional, authorization, abuse, accessibility, performance and retention tests plus empty/loading/error/offline states.
+
+## 21. Permanent identity, cohort and entitlement facts
+
+- JMT means Jayed, Mohammad and Talha; Mohammad is founder/creator, with equal visual dignity for Jayed and Talha in the identity symbol. JMT is multi-subject, not Chemistry-only.
+- HSC 2027 = 2025–26 XI intake; HSC 2028 = 2026–27 XI intake. Keep cohort, syllabus version, academic year, batch, course family, cycle/version, duration and access validity explicit.
+- “Offline academy” means physical classroom attendance. Free missed-class recordings are only for approved physical/offline students with authorised roll numbers; entitlement is server-enforced and tied to identity, cohort, batch and period.
+- Live and recorded-only offerings must accurately state teacher interaction and access rights.
+- Existing YouTube Live/Zoom links and unlisted YouTube recordings are the recorded low-cost baseline in founder records; do not claim a premium streaming provider is active without evidence.
+- Fee examples (e.g. admission fee ৳1,500 or a course-specific monthly fee such as Madani ৳700) are examples, not universal hard-coded prices. All pricing must be course/cohort/period configuration with historical snapshots.
