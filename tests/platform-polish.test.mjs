@@ -490,3 +490,28 @@ test('course application shares the institutional account identity without chang
   assert.ok(brand.includes('aria-label="JMT Academy"'));
   assert.ok(styles.includes('.auth-card .auth-brand-mark'));
 });
+
+
+test('public experience renders real Bengali copy from the selected locale, not only a Bengali document lang', async () => {
+  const locale = await read('components/public-copy.ts');
+  const navigation = await read('components/public-navigation.tsx');
+  const home = await read('app/page.tsx');
+  const about = await read('app/about/page.tsx');
+  const contact = await read('app/contact/page.tsx');
+  const help = await read('app/help/page.tsx');
+  const courses = await read('app/courses/page.tsx');
+  const detail = await read('app/courses/[slug]/page.tsx');
+  const styles = await read('app/design-system.css');
+  assert.ok(locale.includes("import { cookies } from 'next/headers'"));
+  assert.ok(locale.includes("jar.get('jmt_locale')"));
+  assert.ok(locale.includes('জেএমটি একাডেমি'));
+  assert.ok(navigation.includes('getPublicCopy'));
+  assert.ok(navigation.includes('copy.navCourses'));
+  for (const page of [home, about, contact, help, courses, detail]) {
+    assert.ok(page.includes('getPublicCopy'), 'each public route should localize its own interface copy');
+  }
+  assert.ok(styles.includes('html[lang="bn"]'));
+  assert.ok(styles.includes('line-height'));
+  assert.ok(home.includes('course.title'));
+  assert.ok(detail.includes('c.title'));
+});
