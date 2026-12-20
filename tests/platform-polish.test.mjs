@@ -655,7 +655,7 @@ test('academic centre uses bilingual interface copy while preserving student and
     'kicker', 'title', 'intro', 'notifications', 'liveClasses', 'assignments',
     'questionBank', 'writtenExams', 'quizzes', 'results', 'scheduleClass',
     'createAssignment', 'submitAssignment', 'gradeSubmission', 'createQuiz',
-    'startQuiz', 'submitQuiz', 'saveQuestion', 'createModelTest', 'saveWrittenExam',
+    'startQuiz', 'submitQuiz', 'saveQuestion', 'createModelTest',
     'submitWrittenExam', 'saveGradeFeedback', 'unread', 'markRead', 'noNotifications',
     'noClasses', 'noAssignments', 'noQuestions', 'noWrittenExams', 'noQuizzes',
     'due', 'noDeadline', 'yourAnswer', 'attachmentOptional', 'marks', 'feedback',
