@@ -136,3 +136,14 @@ Exact-head checks for `7a27f69ad34954b688ef80407ab35abfc3a4c1c3` all passed: CI 
 - Added a regression assertion for the fallback grouping. Changes are limited to `app/layout.tsx`, `components/course-catalogue.tsx` and `tests/platform-polish.test.mjs`; no backend, authentication, payment, schema, RLS, environment or dependency files were changed.
 - Latest code/test head: `622004c24f9ffa704990157e0bdead4e58839984`. Automated checks for this exact head have not yet reported a result; do not describe this latest batch as CI-passed until GitHub Actions completes.
 - Production remains unchanged: the Render service auto-deploys from `main`, while this work remains on the redesign branch and PR #116 remains unmerged.
+
+
+## Continuation update — bilingual authentication and application surfaces (20 December 2026)
+
+- Added shared English/Bengali authentication and application copy in `components/public-copy.ts` and applied it to `/login`, `/register`, `/forgot-password`, `/reset-password`, `/account-pending`, `/account-disabled` and `/apply`.
+- Added regression assertions requiring all seven routes to consume the shared bilingual copy while retaining their existing server actions, authentication guards, course-publication checks, delivery-mode eligibility and validation paths.
+- This is a scoped bilingual improvement, not proof of full Bengali parity: authenticated student, teacher, staff and administrator workspaces still require translation and verification. Dynamic database-owned course content is not translated by this change.
+- Exact code/test head `6d5b2f77c3ee96655222e40e41db71ef8f08ae1d` passed all three workflows: CI `50594176999` (TypeScript, regression tests, lint and production build); Quality `50594176960` (TypeScript, tests and lint); LMS quality `50594176941` (continuity preflight, evidence-ledger validation, live GitHub evidence verification, ESLint, guardrail tests, TypeScript, production build and dependency audit).
+- The branch remains `design/jmt-premium-institution-redesign`; PR #116 remains open, draft and unmerged. Main and production remain unchanged.
+- Browser/device visual verification remains blocked because no connected browser or remote desktop device is available. Automated source assertions do not count as visual verification or live authenticated journey testing.
+- Current verified route inventory remains 31 app page routes. Preserve the route matrix above; continue marking visual verification as blocked until actual desktop/mobile inspection is available.
