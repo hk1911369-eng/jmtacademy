@@ -21,7 +21,7 @@ const programmeLabel = (course: Course, otherCourses:string) => course.programme
 function price(value:number|null,contactUs:string,locale:'en'|'bn'){return value===null?contactUs:'৳'+Number(value).toLocaleString(locale==='bn'?'bn-BD':'en-BD');}
 export function CourseCatalogue({courses,copy}:{courses:Course[];copy:CatalogueCopy}){
  const [search,setSearch]=useState('');const [group,setGroup]=useState('all');const [mode,setMode]=useState('all');
- const groups=useMemo(()=>[...new Set(courses.map(course=>programmeLabel(course,copy.otherCourses)))].sort((a,b)=>a.localeCompare(b)),[courses]);
+ const groups=useMemo(()=>[...new Set(courses.map(course=>programmeLabel(course,copy.otherCourses)))].sort((a,b)=>a.localeCompare(b)),[courses,copy.otherCourses]);
  const filtered=useMemo(()=>courses.filter(c=>{
   const q=search.trim().toLowerCase();const hay=[c.title,c.description,c.programme_group,...(c.subjects??[])].filter(Boolean).join(' ').toLowerCase();
   return (!q||hay.includes(q))&&(group==='all'||programmeLabel(c,copy.otherCourses)===group)&&(mode==='all'||(c.delivery_modes??[]).includes(mode));
