@@ -405,3 +405,17 @@ test('virtual labs present enrolled-subject experiments in an accessible respons
   assert.ok(styles.includes('.virtual-lab-workspace'));
   assert.ok(styles.includes('@media (max-width: 680px)'));
 });
+
+
+test('legal information pages use the same readable public editorial layout', async () => {
+  const privacy = await read('app/privacy/page.tsx');
+  const terms = await read('app/terms/page.tsx');
+  const styles = await read('app/design-system.css');
+  assert.ok(privacy.includes('public-reading-page legal-page'));
+  assert.ok(terms.includes('public-reading-page legal-page'));
+  assert.ok(privacy.includes('href="/contact"'));
+  assert.ok(terms.includes('href="/courses"'));
+  assert.ok(styles.includes('.legal-page > p'));
+  assert.ok(styles.includes('.legal-page > h1'));
+  assert.ok(styles.includes('@media (max-width: 680px)'));
+});
