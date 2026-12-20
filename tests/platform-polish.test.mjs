@@ -443,3 +443,12 @@ test('course discovery exposes accessible labels and announces live search resul
   assert.ok(catalogue.includes('aria-label="Filter courses by learning format"'));
   assert.ok(catalogue.includes('aria-live="polite" aria-atomic="true"'));
 });
+
+
+test('course discovery keeps published courses with no programme label visible', async () => {
+  const catalogue = await read('components/course-catalogue.tsx');
+  assert.ok(catalogue.includes("const programmeLabel = (course: Course) => course.programme_group?.trim() || 'Other courses'")); 
+  assert.ok(catalogue.includes('courses.map(programmeLabel)'));
+  assert.ok(catalogue.includes('programmeLabel(c) === group'));
+  assert.ok(catalogue.includes('programmeLabel(c)}</h2>'));
+});
