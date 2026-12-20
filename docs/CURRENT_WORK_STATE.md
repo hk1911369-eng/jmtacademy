@@ -318,3 +318,12 @@ Additional recovered requirements include adaptive annual/daily planning and mis
 
 ### Next action
 Complete the deduplicated, source-linked atomic feature inventory and feature-to-screen/workflow matrix from the North Star, roadmap, atomic backlog, PR #64 specifications, PR #42 research/code and relevant open PRs. Then complete the sitemap and A/B/C six-screen design exploration before full UI implementation. Do not stop at homepage or cosmetic changes. Keep this checkpoint and the complete handoff updated after meaningful work.
+
+
+## 2026-12-20 — Complete design execution prompt added
+
+- Added `docs/JMT_ACADEMY_COMPLETE_PRODUCT_DESIGN_PROMPT.md` as the detailed product-wide design and implementation contract.
+- Added `docs/JMT_ACADEMY_COMPLETE_PRODUCT_REDESIGN_HANDOFF.md` as the recovery and scope handoff.
+- Updated `.jmt/task-capsule.json` to task `JMT-COMPLETE-PRODUCT-REDESIGN-002`, branch `redesign/jmt-complete-product-experience-001`, starting from current main commit `f92f28d0d80226690896a5b85710728564971865`; docs paths are now in scope.
+- These documents are committed on the isolated redesign branch. No product UI, backend, payment-provider, production data, schema/RLS, environment or deployment changes were made.
+- This is a documentation/recovery checkpoint, not a completed feature inventory, design exploration or product redesign. Next implementation task remains the source-linked atomic feature-to-screen matrix and complete sitemap, then three coded design directions.
