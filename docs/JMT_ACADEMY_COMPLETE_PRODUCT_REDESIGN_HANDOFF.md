@@ -146,3 +146,12 @@ The current target sitemap, role-navigation model, end-to-end journey contracts,
 ## 15. Product sitemap and journey architecture
 
 The proposed sitemap, role-specific navigation and 14 end-to-end critical journeys are documented in `docs/superpowers/specs/JMT_PRODUCT_SITEMAP_AND_ROLE_NAVIGATION_V1.md`. It includes the Student Today scope boundary, teacher/admin/guardian navigation, public admissions, AI, learning, assessment, labs, finance, offline and moderation flows. Route names remain proposed until reconciled with the full feature inventory and source contracts.
+
+
+## 16. Consolidated architecture and benchmark register
+
+The branch also contains `docs/JMT_ACADEMY_PRODUCT_ARCHITECTURE_AND_BENCHMARK_V1.md`, a concise architecture register with target route table, role navigation, end-to-end journey contracts, current-main audit, PR preservation map, benchmark matrix and remaining discovery gates. Treat it as the architecture overview; the detailed sitemap/14 journeys, feature inventory and benchmark matrix provide the expanded records.
+
+Student Today has a separate focused v1 specification and gap audit on PR #102. It must not absorb global search ranking, AI Teacher, Predictor, mastery semantics or entitlement policy. Its critical rules—structured events only, immutable teacher deadlines, honest source-failure states, checkpoint != completion and watch time != mastery—are recorded in the feature inventory.
+
+Important licence correction: PhET's regular HTML simulations are recorded as CC BY-NC 4.0 in the architecture research. Do not embed/adapt them in a paid/commercial JMT product without the required commercial licence. Moodle (GPL-3.0), Open edX (AGPLv3 core plus Apache components), H5P (per-library caveats) and JupyterLite (BSD-3-Clause) are candidates requiring exact integration/licence review, not automatic adoption.
