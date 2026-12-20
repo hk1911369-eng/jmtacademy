@@ -180,3 +180,17 @@ Read and reconcile all 19 PR #64 specifications and map the 424 PR #42 changed f
 ### Current next gate
 
 Before creating A/B/C coded explorations, complete the route-to-atomic-backlog reconciliation and current-main server-action/role-permission audit, inspect relevant PR #42 UI/test pairs without importing backend files, and run EIRS preflight in an environment with the repository checkout. The three directions must be coded, same-content/same-interaction comparisons—not generated images. No direction is selected yet.
+
+
+### 2026-12-20 follow-up — current-main action authorization reconnaissance
+
+- Reconfirmed canonical main remains at f92f28d0d80226690896a5b85710728564971865; execution branch before this documentation update was a0d6fa118617aaf433fa17cfe6cea99086876823.
+- Rechecked PR #117 live: still open and unmerged; it remains a documentation/recovery PR, not product implementation.
+- Reconciled the PR #42 changed-file inventory directly from GitHub: 424 paths, including 125 test files. The current inventory's precise family breakdown remains authoritative (133 database/Supabase, 125 tests, 54 docs, 35 app pages/routes, 26 components, 16 server actions, 13 domain libraries, 3 API routes, 3 scripts/operations, 3 CI workflows, 4 data files, 1 deployment config and 8 other). The PR #42 app directory contains 54 paths overall, not 54 page routes; that distinction is recorded in the inventory.
+- Inspected current-main server-action modules for auth, academic, course application/studio, Exam War Room, finance, Learning OS, learning, payments, student management and virtual labs. Recorded the first-pass action/role/RPC patterns and unresolved proof requirements in section 30 of the feature inventory. This is source reconnaissance only: no complete per-export permission/RLS audit and no security-pass claim.
+- No product UI, backend, database, RLS, production data, environment, credentials, provider configuration, deployment, merge or PR modification was performed.
+- No repository checkout/shell is available in this chat, so EIRS preflight and local tests could not be run here. Existing historical preflight/evidence records are not being represented as fresh verification of the current head.
+
+### Current next concrete task
+
+Finish the per-export permission/ownership map for academic.ts and learning.ts, tracing each action to its RPC/table policy and corresponding PR #42 test. Then complete the remaining PR #64 spec-to-route acceptance reconciliation and refresh the current-main UI/component map before any coded A/B/C exploration.
