@@ -114,3 +114,10 @@ Read and reconcile all 19 PR #64 specifications and map the 424 PR #42 changed f
 - Historical statuses distinguish static evidence, partial evidence, not evidenced, blocked and Passed only after reproducible current-candidate evidence. A source file or source-regex test is not a runtime pass.
 - Historical 36% whole-project score is explicitly low-confidence/provisional; do not reuse it as current completion. Re-score only from weighted atomic evidence.
 - Original execution priority: P0 trust/access/record integrity; P0 learner-record integrity; P1 core learner/teacher/assessment; P1 learning evidence; planner/AI/safe code gaps; P2 parent/community/notes/leaderboard/tenant scale; then browser/accessibility/offline/restore/monitoring/pilot.
+
+
+### 2026-12-20 follow-up — North-Star product standard recovered
+
+- Read JMT_NORTH_STAR_PRODUCT_STANDARD.md on the PR #42 branch and incorporated its full acceptance scope into feature inventory section 26.
+- Added the academic knowledge graph; evidence-backed adaptive learner model; explainable next action; grounded bilingual AI tutor and teacher copilot; secure assessment/paper assembly/item analysis; teacher/guardian operating systems; reviewed virtual-lab safety; moderated social learning; three course delivery models; dynamic academy operations; future-only tenant isolation; security/privacy/reliability; and outcome-based product scorecard.
+- These are acceptance requirements, not shipped-feature claims. Preserve the rule that a feature is not complete merely because its page renders; it must connect to data, permissions, notifications, analytics and end-to-end user journeys.
