@@ -810,6 +810,37 @@ test('admin curriculum graph uses bilingual copy while preserving subject and co
   for (const table of ['academic_subjects','learning_concepts','concept_prerequisites','courses','lessons','lesson_concepts']) assert.ok(page.includes(`db.from('${table}')`), table);
 });
 
+
+test('admin course studio uses bilingual copy while preserving course, price and teacher assignment actions', async () => {
+  const page = await read('app/admin/courses/page.tsx');
+  const copy = await read('components/public-copy.ts');
+  assert.ok(page.includes("import { getPublicCopy } from '@/components/public-copy'"));
+  assert.ok(page.includes('const { locale, admin } = await getPublicCopy()'));
+  assert.ok(page.includes('const t = admin.courses'));
+  for (const key of [
+    'title','kicker','intro','backDashboard','archiveSaved','created','updated','error','notFound',
+    'createTitle','editTitle','courseName','programme','capacity','subjects','description','coverPhoto',
+    'currentCover','viewCurrentImage','replaceCover','teachingMethod','schedule','availableFormats',
+    'liveRecorded','recordedOnly','offline','liveMonthlyPrice','recordedMonthlyPrice','offlineMonthlyPrice',
+    'admissionFee','publicationAndEnrolment','showPublic','acceptEnrolments','teacherTeam','chooseMultiple',
+    'noTeachers','addTeacherAccounts','saveChanges','createCourse','cancelEditing','existingCourses',
+    'teachers','noneAssigned','published','draft','enrolmentOpen','closed','editCourse','viewPublicPage',
+    'archiveCourse','archivedCourses','archived','archivedDate','historyPreserved','restoreCourse',
+    'editingPreservesUrl','priceHistoryNote'
+  ]) {
+    assert.ok(page.includes(`t.${key}`), `admin course studio must use t.${key}`);
+    assert.ok(copy.includes(`${key}:`), `shared admin course copy must define ${key}`);
+  }
+  for (const label of ['কোর্স স্টুডিও','কোর্সের নাম','প্রোগ্রাম / ব্যাচ','উপলভ্য মাধ্যম','শিক্ষক দল','আর্কাইভ করা কোর্স','কোর্স পুনরুদ্ধার করুন']) assert.ok(copy.includes(label), label);
+  assert.ok(page.includes("if(me?.role!=='admin')redirect('/portal')"));
+  assert.ok(page.includes('saveAcademyCourse'));
+  assert.ok(page.includes('setCourseArchived'));
+  for (const field of ['live_price_bdt','recorded_price_bdt','offline_price_bdt','admission_fee_bdt','teacher_ids','cover_image','is_published','enrollment_open']) assert.ok(page.includes(`name="${field}"`), field);
+  for (const table of ['courses','profiles','course_assignments']) assert.ok(page.includes(`db.from('${table}')`), table);
+  assert.ok(page.includes('archivedCourses'));
+  assert.ok(page.includes("toLocaleDateString(locale"));
+});
+
 test('course learning workspace uses bilingual interface copy without changing lesson access or actions', async () => {
   const page = await read('app/learn/[courseId]/page.tsx');
   const copy = await read('components/public-copy.ts');
