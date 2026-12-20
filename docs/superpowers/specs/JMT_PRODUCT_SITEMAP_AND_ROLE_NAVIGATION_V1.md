@@ -158,3 +158,16 @@ Admin is exception-first, queue-driven and audit-oriented. Different administrat
 4. Build three coded visual directions on the same six required screens before selecting the system.
 5. Verify every journey at mobile/tablet/desktop and English/Bangla, with authorised sessions for live paths and fixtures for prototype paths.
 6. Do not create orphan routes or empty feature cards. Every navigation destination must open a meaningful workflow.
+
+
+## 10. Canonical route-name reconciliation
+
+The concise target route table in `docs/JMT_ACADEMY_PRODUCT_ARCHITECTURE_AND_BENCHMARK_V1.md` is the canonical naming baseline. This document's earlier examples such as /parent and /student/toolkit were conceptual labels; before implementation normalize them to:
+- Guardian workspace: /guardian and /guardian/relationships, /guardian/learners/[id], /guardian/attendance, /guardian/progress, /guardian/fees, /guardian/notifications.
+- Intelligence: /intelligence/teacher, /intelligence/predictor, /intelligence/doubt-solver, /intelligence/plan, /intelligence/weak-topics, /intelligence/revision, /intelligence/mistakes.
+- Productivity: /tools/calculator, /tools/formula-library, /tools/graph, /tools/matrix, /tools/unit-converter, /tools/code-lab.
+- Learning continuity: /classroom/[sessionId], /library/videos, /library/resources, /offline, /offline/library, /offline/operations.
+- Community: /community, /community/subjects/[subject], /community/posts/[id], /notes, /study-groups.
+- Shared: /search, /notifications, /support, /support/requests/[id], /status.
+
+Existing routes such as /admin/applications, /admin/courses, /admin/finance and /admin/settings remain compatibility entry points until any replacement/redirect is implemented and tested. Proposed routes are not existing functionality. Keep route naming, authorization and navigation consistent across the inventory, architecture and implementation.
