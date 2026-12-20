@@ -378,3 +378,10 @@ test('public language switcher preserves the current public route and query cont
   const detail = await read('app/courses/[slug]/page.tsx');
   assert.ok(detail.includes('returnTo={"/courses/" + c.slug}'));
 });
+
+
+test('document language reads the locale cookie even when it is not the first cookie', async () => {
+  const language = await read('components/locale-document-language.tsx');
+  assert.ok(language.includes("document.cookie.match(/(?:^|;\\\\s*)jmt_locale=(bn|en)(?:;|$)/)"));
+  assert.ok(language.includes("document.documentElement.lang = match?.[1] ?? 'bn'"));
+});
