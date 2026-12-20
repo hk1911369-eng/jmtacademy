@@ -91,13 +91,13 @@ export default async function StudentManagement({searchParams}:{searchParams:Pro
   const activityWindowStart=Date.now()-7*24*60*60*1000;
 
   return <PortalLayout role={role as 'admin' | 'teacher' | 'staff'} active="students" title="Student records" returnTo="/students/manage">
-    <section className="portal-content">
+    <section className="portal-content student-records">
       <span className="auth-kicker">{role==='admin'?'ADMINISTRATION':'TEACHER & STAFF WORKSPACE'}</span>
       <h1>Student records & search</h1>
       <p className="muted">Search using Student ID, student mobile, guardian mobile or student name. Phone searches accept local Bangladesh numbers.</p>
-      {params.saved==='followup'&&<p className="form-success">Student follow-up saved.</p>}
-      {params.saved==='attendance'&&<p className="form-success">Attendance saved.</p>}{params.saved==='role'&&<p className="form-success">Account role updated.</p>}{params.saved==='account'&&<p className="form-success">Student account status updated. The change was recorded in the admin audit log.</p>}
-      {params.error&&<p className="form-error">The record could not be saved. Check the student, assigned course and entered details.</p>}
+      {params.saved==='followup'&&<p role="status" className="form-success">Student follow-up saved.</p>}
+      {params.saved==='attendance'&&<p role="status" className="form-success">Attendance saved.</p>}{params.saved==='role'&&<p role="status" className="form-success">Account role updated.</p>}{params.saved==='account'&&<p role="status" className="form-success">Student account status updated. The change was recorded in the admin audit log.</p>}
+      {params.error&&<p role="alert" className="form-error">The record could not be saved. Check the student, assigned course and entered details.</p>}
       <form method="get" className="auth-form portal-card" style={{gridTemplateColumns:'1fr auto',alignItems:'end'}}>
         <label>Student ID / student or guardian phone / name<input name="q" defaultValue={q} placeholder="e.g. SKC-2026-000001 or 01XXXXXXXXX" autoComplete="off"/></label>
         <button className="auth-submit">Search students</button>
