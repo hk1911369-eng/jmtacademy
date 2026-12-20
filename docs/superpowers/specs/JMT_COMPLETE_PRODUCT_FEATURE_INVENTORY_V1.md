@@ -315,3 +315,33 @@ The PR #66–#68 and #84/#97/#99/#100 work contains partial implementation and r
 - Live and recorded-only offerings must accurately state teacher interaction and access rights.
 - Existing YouTube Live/Zoom links and unlisted YouTube recordings are the recorded low-cost baseline in founder records; do not claim a premium streaming provider is active without evidence.
 - Fee examples (e.g. admission fee ৳1,500 or a course-specific monthly fee such as Madani ৳700) are examples, not universal hard-coded prices. All pricing must be course/cohort/period configuration with historical snapshots.
+
+
+## 22. PR #42 — subsystem-level reuse inventory (424 changed files)
+
+The open draft PR #42 is a large implementation/evidence branch, not merely a design proposal. Its changed-file inventory contains 424 files: 54 app files, 26 reusable components, 13 library modules, 133 Supabase migration/SQL files, 125 tests, 54 documentation files, 4 data/research files, 3 workflow files and several deployment/security documents. It is based on older main and must never be merged wholesale.
+
+| Subsystem recovered from PR #42 | Concrete evidence in changed-file inventory | Reuse posture in this frontend task |
+|---|---|---|
+| Learning OS / Student Today | learning-os-dashboard, learning-os actions, student dashboard, learning-action-ranking, student goal integrity, next-action ranking, calendar/revision concepts | Inspect components and user journeys; preserve verified logic only after comparing to current main and Student Today spec |
+| Student practice engine | /practice, student-practice-workspace, practice actions/authoring, adaptive ranking, concept targeting, question content governance, attempt history, practice review fallback | Major existing work on unmerged branch; audit UI/flow and tests before reuse |
+| Teacher/admin practice | /teacher/practice, /teacher/practice/analytics, /admin/practice-review, privacy-scoped staff analytics | Reuse only with assigned-course scope, small-cohort suppression and real session tests |
+| Written exams and assessments | written-exam-builder, written-exam-attempt, answer validation, autosave/recovery migrations, submission timing, publication locks | Preserve draft/final boundaries and historical attempts; no client-controlled grade/identity |
+| Assignment lifecycle | attachment-only submissions, write guards, grade guards, feedback visibility, version history/backfill, late/deadline audit references | Reconcile with current routes and deadline policy; do not alter teacher-set deadlines in Student Today |
+| Virtual lab catalogue and models | Physics/Chemistry/Biology labs, projectile, double pendulum, optics, waves, spring oscillator, gas laws, kinetics, equilibrium, electrochemistry, photosynthesis, inheritance, microscope, cell division; model register and tests | Strong candidate for selective frontend reuse after scientific, curriculum, mobile and licence review |
+| Lab notebooks and practical assessment | /student/lab-notebook, /teacher/lab-notebooks, /teacher/lab-analytics, private evidence API, practical assignment/rubric/review history | Preserve privacy, storage ownership, signed download, attribution and teacher review |
+| Finance and payment operations | payment-reconciliation component/lib, finance actions, payment approval/reconciliation tests, admin finance export | Existing manual workflow and reconciliation logic need current-main comparison; does not establish bKash merchant/Google Pay/bank gateway |
+| Academic catalogue and curriculum | course studio, multi-subject catalogue, curriculum authoring, concept mapping, NCTB HSC 2027/2028 source registers, author/edition/book registries | Treat as source/metadata evidence; preserve many-to-many subject mapping and edition/source provenance |
+| Security and record integrity | active-role guards, paid-access checks, quiz/assignment/payment guards, storage/evidence policy, rate limits, migration safety, discussion moderation | High-value but backend changes are prohibited in this task; inspect for contracts and regressions, do not cherry-pick migrations |
+| Export/operations/recovery | finance/student CSV exports, database backup/restore scripts, migration reconciliation, Render/security audits | Operational evidence only; no production execution or script changes under this task |
+
+Representative PR #42 routes absent from current main include /practice, /student/lab-notebook, /teacher/lab-notebooks, /teacher/lab-analytics, /teacher/practice, /teacher/practice/analytics, /admin/practice-review and /admin/virtual-labs. Their existence on PR #42 is not evidence they are deployed or accepted.
+
+### Reuse review sequence
+
+1. Compare each relevant PR #42 file against current main and any later PRs that supersede it.
+2. Read the exact server action, permission/RLS contract, component, tests and relevant migration together.
+3. Classify the feature as safe frontend reuse, UI redesign required, backend contract pending, superseded, conflicting or blocked.
+4. Do not copy frontend that depends on unmerged backend tables/RPCs without a clearly isolated prototype adapter.
+5. Do not cherry-pick any of the 133 migrations, 13 lib modules, scripts or dependency/config files in this task. Preserve them for a separately authorised backend-engineering task.
+6. Retain source provenance and test evidence; static test files are not proof of runtime behavior.
