@@ -130,3 +130,11 @@ Read and reconcile all 19 PR #64 specifications and map the 424 PR #42 changed f
 - Questions require origin/source/year, rights classification, syllabus mapping, independent review, review note and versioned publication; editing approved questions returns them to review.
 - Empty approved-question corpus means an honest empty state, never fake question sets. HSC 2028 ICT chapter headings alone do not justify invented subtopics or marks distribution.
 - Published content, research effects and curriculum mappings remain subject to teacher review and Bangladesh-specific validation.
+
+
+### 2026-12-20 follow-up — critical E2E test plan recovered
+
+- Read JMT_CRITICAL_JOURNEY_E2E_TEST_PLAN.md; it is a specification only and explicitly NOT EXECUTED.
+- Added the synthetic fixture model and seven critical journeys to inventory section 28: auth/roles, paid entitlement, payment review/reconciliation, exam integrity/autosave, practical evidence ownership, teacher authoring scope, practice/revision/analytics.
+- No real learner data or wallet transactions; use disposable staging and synthetic fixtures, stub external providers, assert browser-visible and persisted state, directly test denied server actions, redact Playwright traces.
+- P0 journeys and RLS/RPC/storage, migration, backup/restore, accessibility, privacy and monitoring evidence remain mandatory before production release review.
