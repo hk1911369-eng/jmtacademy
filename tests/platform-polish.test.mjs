@@ -218,3 +218,18 @@ test('academic centre presents existing class, assignment and assessment workflo
   assert.ok(styles.includes('.academic-hub > .auth-form.portal-card'));
   assert.ok(styles.includes('@media (max-width: 680px)'));
 });
+
+
+test('teacher studio gives existing course and lesson authoring workflows a responsive hierarchy', async () => {
+  const page = await read('app/teacher/page.tsx');
+  const styles = await read('app/design-system.css');
+  assert.ok(page.includes('className="portal-content teacher-studio"'));
+  assert.ok(page.includes("profile?.role!=='teacher'&&profile?.role!=='staff'&&profile?.role!=='admin'"));
+  assert.ok(page.includes('action={saveChapter}'));
+  assert.ok(page.includes('action={saveLesson}'));
+  assert.ok(page.includes('<LessonResourceUpload'));
+  assert.ok(page.includes('role="status" className="form-success"'));
+  assert.ok(page.includes('role="alert" className="form-error"'));
+  assert.ok(styles.includes('.teacher-studio > .auth-form.portal-card'));
+  assert.ok(styles.includes('@media (max-width: 680px)'));
+});
