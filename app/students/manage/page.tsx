@@ -136,7 +136,7 @@ export default async function StudentManagement({searchParams}:{searchParams:Pro
           </div>
           <div className="portal-grid" style={{marginTop:16}}>
             <div><b>{t.studentMobile}</b><p>{student.phone??t.notSupplied}</p><b>{t.guardian}</b><p>{student.guardian_name??t.notSupplied}</p><b>{t.guardianMobile}</b><p>{student.guardian_phone??t.notSupplied}</p></div>
-            <div><b>{t.location}</b><p>{student.location??'Not supplied'}</p><b>{t.birthGender}</b><p>{student.date_of_birth??'—'} / {student.gender??'—'}</p><b>{t.bloodGroup}</b><p>{student.blood_group??'—'}</p></div>
+            <div><b>{t.location}</b><p>{student.location??t.notSupplied}</p><b>{t.birthGender}</b><p>{student.date_of_birth??'—'} / {student.gender??'—'}</p><b>{t.bloodGroup}</b><p>{student.blood_group??'—'}</p></div>
             <div><b>{t.emergencyContact}</b><p>{student.emergency_contact??'—'}</p><b>{t.accountCreated}</b><p>{new Date(student.created_at).toLocaleDateString(locale==='bn'?'bn-BD':'en-GB',{timeZone:'Asia/Dhaka'})}</p></div>
           </div>
           {role === 'admin' && <>
