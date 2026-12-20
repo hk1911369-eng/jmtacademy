@@ -907,7 +907,7 @@ test('student management uses bilingual operational copy while preserving role a
     assert.ok(page.includes(`t.${key}`), `student management page must use t.${key}`);
     assert.ok(copy.includes(`${key}:`), `shared student management copy must define ${key}`);
   }
-  for (const label of ['শিক্ষার্থীর তথ্য ও অনুসন্ধান','শিক্ষার্থীর প্রোফাইল','উপস্থিতি','শেখার বিশ্লেষণ','শিক্ষকের ফলো-আপের ইতিহাস','শিক্ষার্থীর গোপনীয়তা']) assert.ok(copy.includes(label), label);
+  for (const label of ['শিক্ষার্থীর তথ্য ও অনুসন্ধান','শিক্ষার্থীর প্রোফাইল','উপস্থিতি','শেখার বিশ্লেষণ','শিক্ষক ও কর্মীদের ফলো-আপের ইতিহাস','শিক্ষার্থীর ব্যক্তিগত তথ্য']) assert.ok(copy.includes(label), label);
   assert.ok(page.includes("if (!['admin','teacher','staff'].includes(role)) redirect('/portal')"));
   assert.ok(page.includes("rpc('get_assigned_student_enrollments'"));
   for (const action of ['createStudentFollowup','markStudentAttendance','updateStudentFollowupStatus','updateAccountRole','setStudentAccountActive']) assert.ok(page.includes(action), action);
