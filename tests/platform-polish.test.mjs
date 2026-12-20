@@ -651,7 +651,7 @@ test('course learning workspace uses bilingual interface copy without changing l
   assert.ok(page.includes('getPublicCopy'));
   assert.ok(page.includes('const { locale, learning } = await getPublicCopy()'));
   assert.ok(page.includes('learning.'));
-  for (const label of ['Your progress','Learning at your pace','Course outline','Class videos, slides and files','Class discussion & questions']) assert.ok(copy.includes(label), label);
+  for (const label of ['YOUR PROGRESS','Learning at your pace','Course outline','Class videos, slides and files','Class discussion & questions']) assert.ok(copy.includes(label), label);
   for (const label of ['আপনার অগ্রগতি','নিজের গতিতে শিখুন','কোর্সের পাঠ্যসূচি','ক্লাসের ভিডিও, স্লাইড ও ফাইল','ক্লাস আলোচনা ও প্রশ্ন']) assert.ok(copy.includes(label), label);
   assert.ok(page.includes("if (!user) redirect('/login')"));
   assert.ok(page.includes("if (!isStaff && enrollment?.status !== 'active')"));
