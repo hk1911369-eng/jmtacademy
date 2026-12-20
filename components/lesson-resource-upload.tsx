@@ -25,7 +25,25 @@ function resourceType(mime: string) {
   return 'other';
 }
 
-export function LessonResourceUpload({ courseId, lessonId, copy, locale }: { courseId: string; lessonId: string; copy: Record<string,string>; locale: 'en'|'bn' }) {
+type ResourceUploadCopy = {
+  uploadTitle: string;
+  uploadDescription: string;
+  chooseFile: string;
+  captionOptional: string;
+  captionPlaceholder: string;
+  studentDownloadPermission: string;
+  uploadButton: string;
+  uploading: string;
+  chooseFileFirst: string;
+  unsupportedFile: string;
+  maxFileSize: string;
+  uploadInProgress: string;
+  uploadFailedPrefix: string;
+  attachFailed: string;
+  fileAdded: string;
+};
+
+export function LessonResourceUpload({ courseId, lessonId, copy, locale }: { courseId: string; lessonId: string; copy: ResourceUploadCopy; locale: 'en'|'bn' }) {
   const formatSize=(value:number)=>new Intl.NumberFormat(locale==='bn'?'bn-BD':'en-BD',{minimumFractionDigits:1,maximumFractionDigits:1}).format(value);
   const router = useRouter();
   const [file, setFile] = useState<File | null>(null);
