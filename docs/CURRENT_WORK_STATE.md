@@ -68,3 +68,11 @@ Read and reconcile all 19 PR #64 specifications and map the 424 PR #42 changed f
 - Recovered Student Today v1 contract and gap audit from PR #102; it is a focused v1 and explicitly does not own global search, AI Teacher, Predictor, mastery semantics or entitlement policy.
 - Corrected open-source licence assumptions: PhET regular HTML simulations are CC BY-NC 4.0 and not approved for paid/commercial JMT embedding without a commercial licence; Moodle is GPL-3.0; Open edX has AGPLv3 core plus Apache components; H5P has per-library caveats; JupyterLite is BSD-3-Clause. GeoGebra/Desmos/Replit require exact licence/terms review before adoption.
 - No UI direction has been selected and no product UI implementation is claimed. Benchmarking and architecture remain research baselines pending feature-by-feature hands-on matched-task validation.
+
+
+### 2026-12-20 follow-up — PR #42 subsystem inventory
+
+- Mapped the 424 changed files on open draft PR #42 into subsystems: 54 app files, 26 components, 13 lib modules, 133 Supabase migration/SQL files, 125 tests, 54 docs, 4 data/research files and 3 workflows plus deployment/security records.
+- Recovered additional unmerged routes: /practice, /student/lab-notebook, /teacher/lab-notebooks, /teacher/lab-analytics, /teacher/practice, /teacher/practice/analytics, /admin/practice-review and /admin/virtual-labs.
+- Feature inventory now distinguishes unmerged practice engine, teacher/admin analytics, written-exam autosave, assignment history, lab notebook/practical assessment, finance reconciliation, curriculum/book provenance, security/record-integrity and operations/export work.
+- Reuse gate: inspect component + server action + tests + migration together; do not merge/cherry-pick PR #42 wholesale. This frontend task prohibits its migrations, lib modules, scripts and dependency/config changes. No backend changes were made.
