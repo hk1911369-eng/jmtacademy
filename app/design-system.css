@@ -1905,3 +1905,11 @@ html[lang="bn"] .portal-content select {
 @media (max-width: 680px) {
   .legal-page > p { font-size: 13px; line-height: 1.9; }
 }
+
+
+.legal-page > h1 {
+  max-width: 21ch; margin: 9px 0 24px;
+  color: var(--navy); font-family: var(--font-display),Georgia,serif;
+  font-size: clamp(34px,4.6vw,52px); font-weight: 500;
+  line-height: 1.13; letter-spacing: -.03em;
+}
