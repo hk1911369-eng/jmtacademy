@@ -1580,3 +1580,64 @@ html[lang="bn"] .portal-content select {
   .student-records > .auth-form > button { grid-column: auto; }
   .applications-review > .portal-grid > .portal-card { padding: 17px; }
 }
+
+
+/* Teacher learning intelligence — distinguish evidence summaries from student-level interventions. */
+.teacher-learning-insights > .studio-heading h1 {
+  margin: 5px 0 10px;
+  color: var(--navy);
+  font-family: var(--font-display),Georgia,serif;
+  font-size: clamp(32px,4vw,46px);
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: -.03em;
+}
+.teacher-learning-insights > .learning-graph-stats {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 12px;
+  margin: 24px 0;
+}
+.teacher-learning-insights > .learning-graph-stats > .portal-card {
+  display: grid; gap: 5px; min-width: 0; padding: 18px;
+  border: 1px solid var(--line); border-radius: 13px;
+  background: var(--surface); box-shadow: var(--shadow-soft);
+}
+.teacher-learning-insights > .learning-graph-stats strong {
+  color: var(--navy); font-size: clamp(23px,2.5vw,31px); font-variant-numeric: tabular-nums;
+}
+.teacher-learning-insights > .portal-card {
+  min-width: 0; margin-block: 18px; padding: clamp(18px,2.4vw,26px);
+  border: 1px solid var(--line); border-radius: var(--radius-card);
+  background: var(--surface); box-shadow: var(--shadow-soft);
+}
+.teacher-learning-insights > .portal-card h2 { font-family: var(--font-display),Georgia,serif; font-size: clamp(22px,2.4vw,29px); font-weight: 500; }
+.teacher-learning-insights > .portal-grid { align-items: stretch; gap: 14px; }
+.teacher-learning-insights > .portal-grid > .portal-card {
+  min-width: 0; padding: 20px; border: 1px solid var(--line);
+  border-radius: 14px; background: var(--surface); box-shadow: none;
+}
+.teacher-learning-insights .learning-os-stats { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; }
+.teacher-learning-insights .learning-os-stat { min-width: 0; padding: 11px; }
+.teacher-learning-insights .learning-os-stat strong { font-size: 19px; font-variant-numeric: tabular-nums; }
+.teacher-learning-insights .teacher-revision-assignment { margin-top: 9px; }
+.teacher-learning-insights .teacher-revision-assignment > summary {
+  min-height: 42px; display: flex; align-items: center; color: var(--jade-deep);
+  font-size: 12px; font-weight: 750; cursor: pointer;
+}
+.teacher-learning-insights .teacher-revision-assignment form {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px;
+  padding: 13px; border: 1px solid var(--line); border-radius: 11px; background: #faf8f2;
+}
+.teacher-learning-insights .teacher-revision-assignment label { display: grid; gap: 6px; font-size: 11px; font-weight: 700; }
+.teacher-learning-insights .teacher-revision-assignment input,
+.teacher-learning-insights .teacher-revision-assignment select { min-width: 0; min-height: 42px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.teacher-learning-insights .teacher-revision-assignment button { min-height: 42px; grid-column: 1 / -1; }
+@media (max-width: 760px) {
+  .teacher-learning-insights > .learning-graph-stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .teacher-learning-insights .learning-os-stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 520px) {
+  .teacher-learning-insights > .learning-graph-stats { grid-template-columns: minmax(0,1fr); }
+  .teacher-learning-insights .teacher-revision-assignment form { grid-template-columns: minmax(0,1fr); }
+}
