@@ -140,7 +140,10 @@ test('student course catalogue groups real course access states into a responsiv
   assert.ok(page.includes('student-course-section'));
   assert.ok(page.includes('student-course-heading'));
   assert.ok(page.includes('student-course-card'));
-  assert.ok(page.includes('aria-label="Available courses and enrolment status"'));
+  assert.ok(page.includes('aria-label={student.availableCoursesAndStatus}'));
+  const copy = await read('components/public-copy.ts');
+  assert.ok(copy.includes("availableCoursesAndStatus: 'Available courses and enrolment status'"));
+  assert.ok(copy.includes("availableCoursesAndStatus: 'উপলভ্য কোর্স ও ভর্তির অবস্থা'"));
   assert.ok(styles.includes('.student-course-section .portal-grid'));
   assert.ok(styles.includes('.student-course-card'));
 });
