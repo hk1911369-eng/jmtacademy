@@ -87,3 +87,12 @@ Read and reconcile all 19 PR #64 specifications and map the 424 PR #42 changed f
 - This is source-scope recovery, not a fresh PR status/check audit and not runtime verification of PR #42. Full review of the 54 research/spec docs, current-main permission/component audit, and synthetic QA cohort investigation remain open.
 - No app code, database, RLS, production data, credentials, provider configuration, deployment or unrelated PR was changed.
 - Next: reconcile PR #42's 54 research/spec files and 125 tests against the atomic backlog and current-main routes, then audit the current implementation contracts.
+
+
+### 2026-12-20 follow-up — screen data/permission/recovery matrix
+
+- Recovered the full JMT_SCREEN_DATA_PERMISSION_DESIGN_MATRIX_V1 from PR #64.
+- Added its design-time contract to the feature inventory: server-authoritative identity/roles; least privilege; public-only published data; own application/learner records; assigned teacher scope; admin capability scope; verified guardian relationship; entitlement checks on every protected lesson/media/resource request; receipt IDs do not grant access; attendance unknown != absent; physical offline roster entitlements; privacy-scoped analytics/exports.
+- Added distinct states for true empty, source failure/unavailable, permission denied, partial data, expired/revoked, offline/stale, success and destructive confirmation.
+- Visual QA baseline: 360x800, 390x844, 768x1024, 1440x900; 44px targets; keyboard/screen-reader; WCAG AA; Bangla expansion; BDT and Asia/Dhaka time.
+- This matrix is a design contract only. It has not been validated against every current server action, schema or RLS policy; that reconciliation remains part of the audit.
