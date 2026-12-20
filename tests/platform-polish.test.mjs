@@ -560,6 +560,10 @@ test('legal information pages use the same readable public editorial layout', as
   assert.ok(terms.includes('public-reading-page legal-page'));
   assert.ok(privacy.includes('href="/contact"'));
   assert.ok(terms.includes('href="/courses"'));
+  assert.ok(privacy.includes('getPublicCopy'));
+  assert.ok(terms.includes('getPublicCopy'));
+  assert.ok(privacy.includes('প্ল্যাটফর্মটি একাডেমির সেবা প্রদান'));
+  assert.ok(terms.includes('শিক্ষার্থীদের অ্যাকাউন্ট তৈরি করতে হবে'));
   assert.ok(styles.includes('.legal-page > p'));
   assert.ok(styles.includes('.legal-page > h1'));
   assert.ok(styles.includes('@media (max-width: 680px)'));
