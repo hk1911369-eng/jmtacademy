@@ -449,6 +449,6 @@ test('course discovery keeps published courses with no programme label visible',
   const catalogue = await read('components/course-catalogue.tsx');
   assert.ok(catalogue.includes("const programmeLabel = (course: Course) => course.programme_group?.trim() || 'Other courses'")); 
   assert.ok(catalogue.includes('courses.map(programmeLabel)'));
-  assert.ok(catalogue.includes('programmeLabel(c) === group'));
-  assert.ok(catalogue.includes('programmeLabel(c)}</h2>'));
+  assert.ok(catalogue.includes('programmeLabel(c)===group'));
+  assert.ok(catalogue.includes('programmeLabel(rows[0])}</h2>'));
 });
