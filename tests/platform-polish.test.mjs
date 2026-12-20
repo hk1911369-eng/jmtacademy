@@ -356,7 +356,7 @@ test('admin dashboard and payment review use bilingual copy without changing pri
   for (const action of ['updatePaymentSettings','assignTeacher','publishAnnouncement','setCoursePublication']) assert.ok(page.includes(action));
   for (const table of ['profiles','manual_payment_submissions','private_payment_settings','course_assignments','notices','audit_logs']) assert.ok(page.includes(`from('${table}')`));
   assert.ok(page.includes("storage.from('payment-proofs').createSignedUrls"));
-  assert.ok(page.includes('eq(\'status\', \'approved\')'));
+  assert.ok(page.includes("eq('status', 'pending_review')"));
   assert.ok(page.includes('target="_blank" rel="noopener noreferrer"'));
   assert.ok(page.includes('copy={t.paymentReview}'));
 });
