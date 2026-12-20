@@ -373,7 +373,7 @@ test('public language switcher preserves the current public route and query cont
     ['app/courses/page.tsx', "'/courses'"],
   ]) {
     const page = await read(path);
-    assert.ok(page.includes('returnTo=' + route), path);
+    assert.ok(page.includes('returnTo=\"' + route.slice(1, -1) + '\"'), path);
   }
   const detail = await read('app/courses/[slug]/page.tsx');
   assert.ok(detail.includes('returnTo={"/courses/" + c.slug}'));
