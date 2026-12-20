@@ -136,3 +136,8 @@ Permanent rules to carry forward:
 ## 14. Benchmark matrix checkpoint
 
 Feature-by-feature benchmark and open-source reuse register: `docs/superpowers/specs/JMT_FEATURE_BENCHMARK_MATRIX_V1.md`. It maps Bangladesh market references, international specialist products, selective open-source adoption, measurement criteria and research gaps. Its 1 December 2026 market audit is a starting evidence snapshot; recheck dynamic product/provider claims before implementation or live-integration decisions.
+
+
+## 15. Product architecture and benchmark checkpoint
+
+The current target sitemap, role-navigation model, end-to-end journey contracts, current-main route inventory, PR preservation map, initial sourced benchmark matrix, licence cautions and remaining discovery gates are recorded in [`docs/JMT_ACADEMY_PRODUCT_ARCHITECTURE_AND_BENCHMARK_V1.md`](JMT_ACADEMY_PRODUCT_ARCHITECTURE_AND_BENCHMARK_V1.md). This is a recovery checkpoint, not a claim that Phase 1/2 research or the complete benchmark is finished. Continue reconciling PR #64's 19 specifications and PR #42's 424 changed files before locking architecture or selecting a visual direction.
