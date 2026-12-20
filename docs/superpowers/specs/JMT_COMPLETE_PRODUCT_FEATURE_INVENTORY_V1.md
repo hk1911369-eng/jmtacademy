@@ -519,3 +519,26 @@ Acceptance:
 ### Synthetic course root cause (read-only main source audit)
 
 Main public homepage/catalogue queries select published courses and exclude archived rows, but do not exclude synthetic/demo/test fixtures. Inspected course-studio, public-access and archive migrations did not expose an existing synthetic flag. Therefore the QA cohort appears as a normal published offering. No filter or data change has been made. Before safe containment, verify the exact production row/metadata through an authorized read-only path and define a trusted publication/fixture flag; an exact verified-slug server-side denylist may be temporary only, not the durable content model.
+
+
+## 30. Current-main server-action authorization reconnaissance (20 Dec 2026)
+
+**Source baseline:** canonical main commit f92f28d0d80226690896a5b85710728564971865. This is a first-pass source inspection of the listed action modules, not a complete authorization audit, runtime test or RLS verification.
+
+| Action module | Direct source-level pattern observed | Product/UX implication | Remaining proof |
+|---|---|---|---|
+| app/actions/auth.ts | Email/password sign-in, sign-up, sign-out and password recovery actions; no inspected Google/Facebook/phone-OTP flow | Keep those provider paths visibly integration-pending until configured and exercised | Inspect full callback/session lifecycle and provider settings in an authorised environment |
+| app/actions/academic.ts | Shared actor helper authenticates user and loads profile role; action-level role/ownership checks require function-by-function review | Do not infer teacher/student/admin capability from a visible route | Map every exported action to role, assigned-course/cohort scope, RPC and RLS contract |
+| app/actions/course-application.ts | Authenticated application submission; application review checks admin role | Applicant and reviewer need distinct states and permissions | Verify ownership, status transitions, duplicate handling and database policies |
+| app/actions/course-studio.ts | Course save/archive actions check admin role; teacher assignments use an RPC | Course publishing UI is an admin workflow; assignment is a separate privileged operation | Verify RPC authorization, teacher assignment semantics and publication locks |
+| app/actions/exam-war-room.ts | Authenticated actions delegate target create/cancel to RPCs | Target-planning UI can be prototyped, but persistence/authorization must not be implied beyond verified RPC behavior | Inspect RPC definitions and role/ownership enforcement |
+| app/actions/finance.ts | Finance-entry action checks admin role | Finance operations require role-specific views and explicit audit states | Verify row-level scope, correction/refund workflow and audit records |
+| app/actions/learning-os.ts | Shared admin context restricts curriculum/learning-graph authoring to admin | Separate learner-facing progress from admin curriculum authoring | Verify every mutation, graph constraints and source/reviewer provenance |
+| app/actions/learning.ts | Mixed student, admin, teacher/staff and authenticated actions; some teacher/staff operations check course assignment; discussion actions include rate limiting | Navigation must be action-scoped; a broad role shell must not imply every action is available | Build an export-by-export matrix, inspect ownership checks and underlying RLS/RPC |
+| app/actions/payments.ts | Student manual-payment submission; admin-only review/settings; rate-limit and RPC-backed approval/rejection paths | Student submission, pending review and confirmed payment are distinct; never show client-side confirmation as paid | Verify signed provider callbacks (if any), idempotency, reconciliation, proof access and authoritative ledger |
+| app/actions/student-management.ts | Actor helper permits admin/teacher/staff; account-role and active-state changes are admin-only | Teacher/staff roster views must be scoped; role/account controls must remain admin-only | Verify assigned cohort checks on each operation and audit trail |
+| app/actions/virtual-labs.ts | Authenticated simulation-completion action delegates persistence to RPC | Simulation interaction is not proof of physical practical competence or mastery | Verify course entitlement, RPC authorization and evidence semantics |
+
+**Important interpretation:** direct role checks are only one layer. Some actions delegate to RPCs or rely on Supabase row-level policies; this source read does not establish those controls. No vulnerability finding or security-pass claim is made. The task capsule prohibits changes to lib/** and supabase/**, so this reconnaissance is a design contract only.
+
+**Next audit step:** inspect each exported function in academic.ts and learning.ts, then trace its exact RPC/table/storage policy and relevant PR #42 regression test. Classify every action as self-owned, assigned-course/cohort, admin-only, public or pending/blocked. Never infer permissions from navigation visibility.
