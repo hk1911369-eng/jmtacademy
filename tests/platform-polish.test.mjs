@@ -160,7 +160,7 @@ test('exam preparation separates the plan builder from accessible revision histo
   assert.ok(page.includes('aria-labelledby="exam-plan-builder-title"'));
   assert.ok(page.includes('aria-labelledby="exam-plan-history-title"'));
   assert.ok(page.includes('className="exam-plan-summary"'));
-  assert.ok(page.includes('aria-label="Scheduled revision tasks"'));
+  assert.ok(page.includes('aria-label={exam.scheduledTasks}'));
   assert.ok(page.includes('data-status={task.status}'));
   assert.ok(page.includes('target.status===\'active\''));
   assert.ok(page.includes('profile?.role!==\'student\''));
