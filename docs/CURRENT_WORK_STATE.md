@@ -3,7 +3,7 @@
 **Last refreshed:** 20 December 2026 (Asia/Dhaka)  
 **Canonical repository:** https://github.com/hk1911369-eng/jmtacademy  
 **Active redesign branch:** `design/jmt-premium-institution-redesign`  
-**Latest application and test head:** `5c7a0e2bc7ec4ef610b04f3eacb5d4e3ff50495d`  
+**Latest application and test head:** `8d4d9fecd94856cce2b7b797d95a93b4b814a11b`  
 **Starting main SHA / merge base:** `22955a5e1e21336780f7b6ef0472a490e853eec9`  
 **Task:** `JMT-PREMIUM-REDESIGN-001`  
 **Pull request:** https://github.com/hk1911369-eng/jmtacademy/pull/116 (open, draft, unmerged)
@@ -79,14 +79,14 @@ These results apply to exact code/test head `5c7a0e2...`. The documentation-only
 | `/courses`, `/courses/[slug]` | Shared navigation, catalogue/detail styling and real data | Route/data structure regression assertions passed | Blocked |
 | `/apply` | Application presentation refined; existing guarded action preserved | Application action/access assertions passed | Blocked |
 | `/login`, `/register`, `/forgot-password`, `/reset-password`, `/account-disabled`, `/account-pending` | Shared auth foundation and recovery/status styling | Auth action and feedback assertions passed | Blocked |
-| `/academic` | Existing class, assignment, assessment and notification workflows given responsive hierarchy | Guard/action/feedback assertions passed | Blocked |
+| `/academic` | Bilingual classes, assignments, question bank, written exams, quizzes, grading, notifications and localized dates/numbers | Academic UI, role/access, action and data-query regression assertions passed in CI | Blocked |
 | `/labs` | Responsive experiment catalogue and workspace hierarchy; existing simulation workflow preserved | Route/access/experiment regression assertions passed | Blocked |
 | `/student` | Next action, assessment links, course access, profile/operations hierarchy | Regression assertions passed | Blocked |
 | `/student/exam-war-room` | Plan builder/history and responsive status hierarchy | Regression assertions passed | Blocked |
 | `/student/receipt/[id]` | Printable receipt and access-preserving layout | Regression assertions passed | Blocked |
 | `/learn/[courseId]` | Course progress, bilingual interface, outline, player/resources/discussion hierarchy | Classroom localization and action/access regression assertions passed in CI/LMS quality | Blocked |
 | `/portal` | Existing role router unchanged | Not separately tested in this redesign | Blocked |
-| `/teacher` | Course/chapter/lesson authoring hierarchy | Regression assertions passed | Blocked |
+| `/teacher` | Bilingual course/chapter/lesson authoring, lesson resources and chapter publication states | Teacher authoring, assignment boundaries and upload security regression assertions passed in CI | Blocked |
 | `/teacher/learning` | Learning evidence and revision-intervention hierarchy | Regression assertions passed | Blocked |
 | `/admin` | Operational dashboard hierarchy | Regression assertions passed | Blocked |
 | `/admin/applications` | Application review layout | Regression assertions passed | Blocked |
@@ -189,3 +189,14 @@ Exact-head checks for `7a27f69ad34954b688ef80407ab35abfc3a4c1c3` all passed: CI 
 - This is source implementation plus automated regression evidence, not a live authenticated journey or visual sign-off. `/learn/[courseId]` remains **visually unverified**. Browser/device QA remains blocked.
 - Latest code/test head: `5c7a0e2bc7ec4ef610b04f3eacb5d4e3ff50495d`. CI `50601132872`, Quality `50601132874` and LMS Quality `50601132876` all passed on this exact head.
 - Next action: continue bilingual parity in the remaining authenticated academic and teacher/admin routes, starting with the next highest-traffic student-facing workflow. Do not merge or deploy.
+
+## Continuation update — academic centre and teacher studio localization
+
+- `/academic` now consumes `getPublicCopy()` and the shared `academic` English/Bengali dictionary. Localized the workspace title and introduction, notification inbox and states, live classes and schedule form, assignment creation/submission/grading, question bank, difficulty/concept labels, written-exam flow, quiz/model-test flow, results and validation feedback.
+- Dates use the selected locale in Asia/Dhaka time; counts, marks, progress-related values and durations use locale-aware number formatting. Empty states are present for missing classes, assignments, questions, written exams and quizzes.
+- The existing `WrittenExamBuilder` receives the shared academic copy and locale. Its MCQ, short-answer and long-answer editing, dynamic question list, JSON submission and `createWrittenExam` action remain intact.
+- `/teacher` was already using shared bilingual teacher copy. The chapter list now uses the chapter-specific publication label, while course assignment boundaries, lesson authoring and `LessonResourceUpload` remain unchanged.
+- Existing login and role checks, course assignment/enrolment selection, Supabase reads, student submission ownership, teacher grading, question bank visibility, exam/quiz actions and storage upload validation were not relaxed or replaced. No schema, RLS, payment, environment or dependency changes were made.
+- Updated regression assertions for localized copy and retained route/action/data-access invariants. Initial failures exposed untranslated assertions and a stale type-format assertion; these were corrected without weakening the underlying checks. Exact code/test head `8d4d9fecd94856cce2b7b797d95a93b4b814a11b` passed CI run `50602807181` (TypeScript, regression tests, ESLint) and Quality run `50602807186` (guardrails, ESLint, TypeScript, production build and production dependency audit). LMS quality run `50602807185` was **cancelled**, not passed; its exact-head EIRS preflight/evidence verification therefore remains unconfirmed on this head.
+- These are automated source-level regression results, not proof of a live authenticated classroom journey. `/academic` and `/teacher` remain visually unverified; no desktop/mobile browser inspection is claimed.
+- Next implementation target: `/teacher/learning`, then the remaining admin operational routes. Continue to preserve their actual role/data boundaries and mark browser QA as blocked.
