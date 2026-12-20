@@ -78,6 +78,21 @@ test('authenticated workspace navigation localizes role menus and student quick 
   for (const label of ['আমার ড্যাশবোর্ড','শিক্ষার্থী কর্মক্ষেত্র','অর্থ ও হিসাব','শিক্ষার্থী ও উপস্থিতি']) assert.ok(layout.includes(label), label);
 });
 
+test('student learning dashboard uses the selected locale without replacing learning actions', async () => {
+  const dashboard = await read('components/learning-os-dashboard.tsx');
+  const student = await read('app/student/page.tsx');
+  assert.ok(student.includes('getPublicCopy'));
+  assert.ok(student.includes('<LearningOSDashboard locale={locale}'));
+  assert.ok(dashboard.includes("type Locale = 'en' | 'bn'"));
+  assert.ok(dashboard.includes('const bnCopy'));
+  assert.ok(dashboard.includes("locale === 'bn'"));
+  for (const label of ['আজকের ড্যাশবোর্ড','পুনরাবৃত্তির তালিকা','আসন্ন পরীক্ষা','বিষয়ভিত্তিক দক্ষতার মানচিত্র']) assert.ok(dashboard.includes(label), label);
+  assert.ok(dashboard.includes('action={completeRevisionTask}'));
+  assert.ok(dashboard.includes('action={createStudyGoal}'));
+  assert.ok(dashboard.includes('/academic#assignments'));
+  assert.ok(dashboard.includes('/learn/'));
+});
+
 test('home hero has original SVG artwork and accessible motion defaults', async () => {
   const home = await read('app/page.tsx');
   const art = await read('components/jmt-hero-graphic.tsx');
