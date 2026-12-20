@@ -8,7 +8,7 @@ import { DM_Sans, Playfair_Display, Noto_Sans_Bengali } from 'next/font/google';
 const dmSans = DM_Sans({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
 const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-display', display: 'swap' });
 const bengali = Noto_Sans_Bengali({ subsets: ['bengali'], variable: '--font-bengali', display: 'swap' });
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || process.env.RENDER_EXTERNAL_URL || 'https://sanjay-kumar-chemistry-lms.onrender.com').replace(/\/$/, '');
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || process.env.RENDER_EXTERNAL_URL || 'https://jmtacademy-web.onrender.com').replace(/\/$/, '');
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: 'JMT Academy | Online & Offline Learning', template: '%s | JMT Academy' },
