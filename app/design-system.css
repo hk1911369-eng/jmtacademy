@@ -1712,3 +1712,43 @@ html[lang="bn"] .portal-content select {
   .contact-page > .portal-grid > .portal-card,
   .public-course-detail > .portal-grid > .portal-card { padding: 17px; }
 }
+
+
+/* Account recovery and status pages — calm, explicit and consistent with the public institution. */
+.auth-card.auth-recovery-page,
+.auth-card.account-status-page {
+  width: min(100%, 520px);
+  padding: clamp(26px,4vw,42px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: 0 18px 60px rgba(16,38,60,.075);
+}
+.auth-card.auth-recovery-page h1,
+.auth-card.account-status-page h1 {
+  margin: 9px 0 13px;
+  color: var(--navy);
+  font-family: var(--font-display),Georgia,serif;
+  font-size: clamp(30px,4vw,40px);
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -.025em;
+}
+.auth-card.auth-recovery-page .auth-form label {
+  display: grid; gap: 7px; color: #344555; font-size: 12px; font-weight: 700;
+}
+.auth-card.auth-recovery-page .auth-form input {
+  min-height: 46px; padding: 11px 13px;
+  border: 1px solid #d8d5cc; border-radius: 9px;
+  background: #fffefa; color: var(--ink); font: inherit;
+}
+.auth-card.auth-recovery-page .auth-submit,
+.auth-card.account-status-page .auth-submit { width: 100%; min-height: 46px; }
+.auth-card.auth-recovery-page .form-error,
+.auth-card.auth-recovery-page .form-success {
+  padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px;
+}
+@media (max-width: 520px) {
+  .auth-card.auth-recovery-page,
+  .auth-card.account-status-page { padding: 24px 19px; border-radius: 15px; }
+}
