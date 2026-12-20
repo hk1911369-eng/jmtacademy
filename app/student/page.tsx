@@ -24,7 +24,7 @@ const paymentErrors: Record<string, string> = {
 
 export default async function StudentDashboard({ searchParams }: { searchParams: Promise<{ payment_error?: string; payment_success?: string; profile_error?: string; profile_success?: string; learning_error?: string; application_submitted?: string }> }) {
   const params = await searchParams;
-  const { locale } = await getPublicCopy();
+  const { locale, student } = await getPublicCopy();
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect('/login');
@@ -187,51 +187,51 @@ export default async function StudentDashboard({ searchParams }: { searchParams:
     return <form action={submitManualPayment} className="auth-form payment-form">
       <input type="hidden" name="course_id" value={courseId}/>
       <input type="hidden" name="payment_kind" value={kind}/>{deliveryMode&&<input type="hidden" name="delivery_mode" value={deliveryMode}/>} 
-      <p><b>Amount to send: ৳{amount.toLocaleString('en-BD')}</b></p>
-      <label>Payment method<select name="provider" required defaultValue=""><option value="" disabled>Select method</option>{(['bkash', 'nagad', 'rocket'] as const).map(p => <option key={p} value={p} disabled={!receiving.get(p)?.is_enabled}>{p.toUpperCase()}</option>)}</select></label>
-      <label>Transaction ID<input name="transaction_id" minLength={5} maxLength={100} required placeholder="Enter transaction ID" autoComplete="off"/></label>
-      <label>Sender mobile number<input name="sender_phone" inputMode="tel" pattern="(?:\\+?88)?01[3-9][0-9]{8}" maxLength={14} required placeholder="01XXXXXXXXX" autoComplete="tel"/></label>
-      <label>Payment screenshot (JPG, PNG or WebP · max 3 MB)<input name="payment_proof" type="file" accept="image/jpeg,image/png,image/webp" required/></label>
-      <p className="small-note">Upload the payment confirmation screenshot. It is stored privately and visible only to authorised academy administrators.</p>
-      <button className="auth-submit" type="submit">Submit for admin verification</button>
+      <p><b>{student.amountToSend}: ৳{amount.toLocaleString('en-BD')}</b></p>
+      <label>{student.paymentMethod}<select name="provider" required defaultValue=""><option value="" disabled>{student.selectMethod}</option>{(['bkash', 'nagad', 'rocket'] as const).map(p => <option key={p} value={p} disabled={!receiving.get(p)?.is_enabled}>{p.toUpperCase()}</option>)}</select></label>
+      <label>{student.transactionId}<input name="transaction_id" minLength={5} maxLength={100} required placeholder={student.enterTransactionId} autoComplete="off"/></label>
+      <label>{student.senderMobile}<input name="sender_phone" inputMode="tel" pattern="(?:\\+?88)?01[3-9][0-9]{8}" maxLength={14} required placeholder="01XXXXXXXXX" autoComplete="tel"/></label>
+      <label>{student.paymentScreenshot}<input name="payment_proof" type="file" accept="image/jpeg,image/png,image/webp" required/></label>
+      <p className="small-note">{student.paymentProofNote}</p>
+      <button className="auth-submit" type="submit">{student.submitForVerification}</button>
     </form>;
   }
 
-  return <PortalLayout role="student" active="overview" title="Student dashboard" returnTo="/student">
+  return <PortalLayout role="student" active="overview" title={student.dashboardTitle} returnTo="/student">
     <section className="portal-content student-dashboard-content">
-      <span className="auth-kicker">STUDENT PORTAL</span><h1>Welcome, {profile?.full_name || user.email}</h1>
-      <p className="muted">Your courses, enrollment and payment status in one place.</p>
-      <p><b>Permanent Student ID:</b> <code>{profile?.student_code ?? 'Being assigned'}</code> · Keep this ID safe. If forgotten, the office can find your profile using your or your guardian’s mobile number.</p>
-      {params.payment_success && <p className="form-success">Payment reference জমা হয়েছে। Admin যাচাই করার পর Enrollment সক্রিয় হবে।</p>}{params.application_submitted && <p className="form-success">Your course application has been submitted. You can follow its status below.</p>}
-      {params.payment_error && <p className="form-error">{paymentErrors[params.payment_error] ?? 'অনুরোধটি সম্পন্ন করা যায়নি।'}</p>}
-      {params.learning_error && <p className="form-error">{params.learning_error==='payment_due'?'Your current month tuition must be approved before opening lessons. Offline students receive the recorded library as part of their paid offline course.':'Course access is available only after payment approval.'}</p>}
-      {params.profile_success && <p className="form-success">Profile updated.</p>}{params.profile_error && <p className="form-error">Profile could not be updated. Check your name and Bangladesh mobile number.</p>}
-      <div className="portal-stats"><article><b>{activeCount}</b><span>Active courses</span></article><article><b>{pendingCount}</b><span>Payments under review</span></article><article><b>{applications?.length ?? 0}</b><span>Course applications</span></article></div>
+      <span className="auth-kicker">{student.portalLabel}</span><h1>{student.welcome},  {profile?.full_name || user.email}</h1>
+      <p className="muted">{student.dashboardIntro}</p>
+      <p><b>{student.permanentStudentId}:</b> <code>{profile?.student_code ?? student.beingAssigned}</code> · {student.studentIdHelp}</p>
+      {params.payment_success && <p className="form-success">Payment reference জমা হয়েছে। Admin যাচাই করার পর Enrollment সক্রিয় হবে।</p>}{params.application_submitted && <p className="form-success">{student.applicationSubmitted}</p>}
+      {params.payment_error && <p className="form-error">{paymentErrors[params.payment_error] ?? student.requestFailed}</p>}
+      {params.learning_error && <p className="form-error">{params.learning_error==='payment_due'?'{student.tuitionApprovalRequired}':student.courseAccessAfterPayment}</p>}
+      {params.profile_success && <p className="form-success">{student.profileUpdated}</p>}{params.profile_error && <p className="form-error">{student.profileUpdateFailed}</p>}
+      <div className="portal-stats"><article><b>{activeCount}</b><span>{student.activeCourses}</span></article><article><b>{pendingCount}</b><span>{student.paymentsUnderReview}</span></article><article><b>{applications?.length ?? 0}</b><span>{student.courseApplications}</span></article></div>
       <LearningOSDashboard locale={locale} goals={learningGoals} revisionTasks={revisionTasks} mastery={conceptMastery} mistakes={mistakeMemory} recommendations={learningRecommendations} courseNames={courseNames} upcomingExams={upcomingExams} upcomingAssignments={upcomingAssignments} />
-      <h2 id="profile">Student profile</h2>
-      {avatarUrl&&<p><Image src={avatarUrl} alt="Your profile" width={100} height={100} unoptimized style={{width:100,height:100,objectFit:'cover',borderRadius:16}}/></p>}
+      <h2 id="profile">{student.profileTitle}</h2>
+      {avatarUrl&&<p><Image src={avatarUrl} alt={student.profilePicture} width={100} height={100} unoptimized style={{width:100,height:100,objectFit:'cover',borderRadius:16}}/></p>}
       <form action={updateStudentDetails} className="auth-form portal-card student-profile-form" encType="multipart/form-data">
-        <label>Full name<input name="full_name" defaultValue={profile?.full_name ?? ''} required minLength={2} maxLength={100}/></label>
-        <label>Student mobile number<input name="phone" defaultValue={profile?.phone ?? ''} placeholder="01XXXXXXXXX" inputMode="tel" pattern="(?:\\+?88)?01[3-9][0-9]{8}" maxLength={14}/></label>
-        <label>Guardian name<input name="guardian_name" defaultValue={profile?.guardian_name??''} maxLength={100}/></label>
-        <label>Guardian mobile number<input name="guardian_phone" defaultValue={profile?.guardian_phone??''} placeholder="01XXXXXXXXX" inputMode="tel" pattern="(?:\\+?88)?01[3-9][0-9]{8}" maxLength={14}/></label>
-        <label>College / institution name<input name="college_name" defaultValue={profile?.college_name??''} maxLength={180}/></label>
-        <label>Village / area / district<input name="location" defaultValue={profile?.location??''} maxLength={180}/></label>
-        <label>Date of birth<input name="date_of_birth" type="date" defaultValue={profile?.date_of_birth??''}/></label>
-        <label>Gender<select name="gender" defaultValue={profile?.gender??''}><option value="">Prefer not to say</option><option value="male">Male</option><option value="female">Female</option><option value="other">Other</option><option value="prefer_not_to_say">Prefer not to say</option></select></label>
-        <label>Blood group<select name="blood_group" defaultValue={profile?.blood_group??''}><option value="">Not provided</option>{['A+','A-','B+','B-','AB+','AB-','O+','O-'].map(v=><option key={v}>{v}</option>)}</select></label>
-        <label>Emergency contact number<input name="emergency_contact" defaultValue={profile?.emergency_contact??''} placeholder="01XXXXXXXXX" inputMode="tel" pattern="(?:\\+?88)?01[3-9][0-9]{8}" maxLength={14}/></label>
-        <label>Profile picture (JPG, PNG or WebP; max 3 MB)<input name="profile_photo" type="file" accept="image/jpeg,image/png,image/webp"/></label>
-        <p className="muted small-note">Your Student ID and admission date are permanent and cannot be changed from this form.</p>
-        <button className="auth-submit">Save complete profile</button>
+        <label>{student.fullName}<input name="full_name" defaultValue={profile?.full_name ?? ''} required minLength={2} maxLength={100}/></label>
+        <label>{student.studentMobile}<input name="phone" defaultValue={profile?.phone ?? ''} placeholder="01XXXXXXXXX" inputMode="tel" pattern="(?:\\+?88)?01[3-9][0-9]{8}" maxLength={14}/></label>
+        <label>{student.guardianName}<input name="guardian_name" defaultValue={profile?.guardian_name??''} maxLength={100}/></label>
+        <label>{student.guardianMobile}<input name="guardian_phone" defaultValue={profile?.guardian_phone??''} placeholder="01XXXXXXXXX" inputMode="tel" pattern="(?:\\+?88)?01[3-9][0-9]{8}" maxLength={14}/></label>
+        <label>{student.institutionName}<input name="college_name" defaultValue={profile?.college_name??''} maxLength={180}/></label>
+        <label>{student.location}<input name="location" defaultValue={profile?.location??''} maxLength={180}/></label>
+        <label>{student.dateOfBirth}<input name="date_of_birth" type="date" defaultValue={profile?.date_of_birth??''}/></label>
+        <label>{student.gender}<select name="gender" defaultValue={profile?.gender??''}><option value="">{student.preferNotToSay}</option><option value="male">{student.male}</option><option value="female">{student.female}</option><option value="other">{student.other}</option><option value="prefer_not_to_say">{student.preferNotToSay}</option></select></label>
+        <label>{student.bloodGroup}<select name="blood_group" defaultValue={profile?.blood_group??''}><option value="">{student.notProvided}</option>{['A+','A-','B+','B-','AB+','AB-','O+','O-'].map(v=><option key={v}>{v}</option>)}</select></label>
+        <label>{student.emergencyContact}<input name="emergency_contact" defaultValue={profile?.emergency_contact??''} placeholder="01XXXXXXXXX" inputMode="tel" pattern="(?:\\+?88)?01[3-9][0-9]{8}" maxLength={14}/></label>
+        <label>{student.profilePictureUpload}<input name="profile_photo" type="file" accept="image/jpeg,image/png,image/webp"/></label>
+        <p className="muted small-note">{student.profileImmutableNote}</p>
+        <button className="auth-submit">{student.saveProfile}</button>
       </form>
-      <h2 id="announcements">Announcements</h2>{(notices??[]).length===0?<p className="muted">No announcements.</p>:<div className="portal-grid">{notices!.map(n=><article className="portal-card" key={n.id}><h3>{n.title}</h3><p>{n.body}</p></article>)}</div>}
-      <h2 id="feedback">Teacher feedback</h2>{(studentNotes??[]).length===0?<p className="muted">No teacher feedback has been shared with you.</p>:<div className="portal-grid">{studentNotes!.map(note=><article className="portal-card" key={note.id}><b>{note.category.replace('_',' ').toUpperCase()} · {note.severity.toUpperCase()}</b><p>{note.details}</p><p className="muted">Status: {note.follow_up_status} · {new Date(note.created_at).toLocaleDateString('en-GB',{timeZone:'Asia/Dhaka'})}</p></article>)}</div>}
-      <section className="student-course-section" aria-label="Available courses and enrolment status">
+      <h2 id="announcements">{student.announcements}</h2>{(notices??[]).length===0?<p className="muted">{student.noAnnouncements}</p>:<div className="portal-grid">{notices!.map(n=><article className="portal-card" key={n.id}><h3>{n.title}</h3><p>{n.body}</p></article>)}</div>}
+      <h2 id="feedback">{student.teacherFeedback}</h2>{(studentNotes??[]).length===0?<p className="muted">{student.noTeacherFeedback}</p>:<div className="portal-grid">{studentNotes!.map(note=><article className="portal-card" key={note.id}><b>{note.category.replace('_',' ').toUpperCase()} · {note.severity.toUpperCase()}</b><p>{note.details}</p><p className="muted">Status: {note.follow_up_status} · {new Date(note.created_at).toLocaleDateString('en-GB',{timeZone:'Asia/Dhaka'})}</p></article>)}</div>}
+      <section className="student-course-section" aria-label={student.availableCoursesAndStatus}>
         <div className="student-course-heading">
-          <div><span className="auth-kicker">YOUR ACADEMIC PATH</span><h2 id="courses">Available courses</h2>
-            <p className="muted">Review your course access, learning format and the next step for each subject.</p></div>
-          <span className="student-course-count">{(courses ?? []).length} courses</span>
+          <div><span className="auth-kicker">{student.academicPath}</span><h2 id="courses">{student.availableCourses}</h2>
+            <p className="muted">{student.courseAccessIntro}</p></div>
+          <span className="student-course-count">{(courses ?? []).length} {student.courses}</span>
         </div>
         <div className="portal-grid">{(courses ?? []).map(c => {
         const enrollment = enrollmentByCourse.get(c.id);
@@ -255,12 +255,12 @@ export default async function StudentDashboard({ searchParams }: { searchParams:
         </article>;
       })}</div>
       </section>
-      <h2 id="attendance">My attendance</h2>
-      <div className="portal-stats"><article><b>{attendanceSummary.present}</b><span>Present</span></article><article><b>{attendanceSummary.absent}</b><span>Absent</span></article><article><b>{attendanceSummary.late}</b><span>Late</span></article><article><b>{attendanceSummary.excused}</b><span>Excused</span></article></div>
-      {attendanceRows.length===0?<p className="muted">Your attendance records will appear here after a teacher or staff member marks a class.</p>:<div className="table-scroll"><table><thead><tr><th>Date</th><th>Course</th><th>Status</th><th>Note</th></tr></thead><tbody>{attendanceRows.slice(0,40).map(row=><tr key={row.id}><td>{row.attendance_date}</td><td>{courses?.find(course=>course.id===row.course_id)?.title??'Course'}</td><td><span className={row.status==='present'?'status-approved':row.status==='absent'?'status-pending':'muted'}>{row.status.toUpperCase()}</span></td><td>{row.note||'—'}</td></tr>)}</tbody></table></div>}
-      <h2 id="payments">Payment history</h2>
-      {(payments ?? []).length === 0 ? <p className="muted">No payment submissions yet.</p> : <div className="table-scroll"><table><thead><tr><th>Type</th><th>Learning format</th><th>Period</th><th>Transaction ID</th><th>Method</th><th>Amount</th><th>Status</th><th>Submitted</th><th>Review note</th><th>Proof</th><th>Receipt</th></tr></thead><tbody>{payments!.map(p => <tr key={p.id}><td>{p.payment_kind === 'initial' ? 'Admission + first month' : p.payment_kind === 'monthly' ? 'Monthly tuition' : 'Previous payment'}</td><td>{p.delivery_mode==='live_recorded'?'Live + recorded':p.delivery_mode==='recorded_only'?'Recorded only':p.delivery_mode==='offline'?'Offline':'Legacy'}</td><td>{p.billing_period}</td><td>{p.transaction_id}</td><td>{p.provider}</td><td>৳{p.amount_bdt}</td><td>{p.status}</td><td>{new Date(p.created_at).toLocaleDateString('en-GB',{timeZone:'Asia/Dhaka'})}</td><td>{p.status === 'rejected' ? p.admin_note : '—'}</td><td>{p.proof_storage_path?'Attached':'Legacy / unavailable'}</td><td>{p.status==='approved'?<Link href={'/student/receipt/'+p.id}>View receipt →</Link>:'—'}</td></tr>)}</tbody></table></div>}
-      <p className="muted small-note">New students should apply for a course and select a learning format first. The academy will confirm the correct fee and admission steps. Existing active students can continue to submit monthly payment references here.</p>
+      <h2 id="attendance">{student.myAttendance}</h2>
+      <div className="portal-stats"><article><b>{attendanceSummary.present}</b><span>{student.present}</span></article><article><b>{attendanceSummary.absent}</b><span>{student.absent}</span></article><article><b>{attendanceSummary.late}</b><span>{student.late}</span></article><article><b>{attendanceSummary.excused}</b><span>{student.excused}</span></article></div>
+      {attendanceRows.length===0?<p className="muted">{student.attendanceEmpty}</p>:<div className="table-scroll"><table><thead><tr><th>{student.date}</th><th>{student.course}</th><th>{student.status}</th><th>{student.note}</th></tr></thead><tbody>{attendanceRows.slice(0,40).map(row=><tr key={row.id}><td>{row.attendance_date}</td><td>{courses?.find(course=>course.id===row.course_id)?.title??'Course'}</td><td><span className={row.status==='present'?'status-approved':row.status==='absent'?'status-pending':'muted'}>{row.status.toUpperCase()}</span></td><td>{row.note||'—'}</td></tr>)}</tbody></table></div>}
+      <h2 id="payments">{student.paymentHistory}</h2>
+      {(payments ?? []).length === 0 ? <p className="muted">{student.noPayments}</p> : <div className="table-scroll"><table><thead><tr><th>{student.type}</th><th>{student.learningFormat}</th><th>{student.period}</th><th>{student.transactionId}</th><th>{student.method}</th><th>{student.amount}</th><th>{student.status}</th><th>{student.submitted}</th><th>{student.reviewNote}</th><th>{student.proof}</th><th>{student.receipt}</th></tr></thead><tbody>{payments!.map(p => <tr key={p.id}><td>{p.payment_kind === 'initial' ? student.admissionAndFirstMonth : p.payment_kind === 'monthly' ? student.monthlyTuition : student.previousPayment}</td><td>{p.delivery_mode==='live_recorded'?'Live + recorded':p.delivery_mode==='recorded_only'?'Recorded only':p.delivery_mode==='offline'?'Offline':'Legacy'}</td><td>{p.billing_period}</td><td>{p.transaction_id}</td><td>{p.provider}</td><td>৳{p.amount_bdt}</td><td>{p.status}</td><td>{new Date(p.created_at).toLocaleDateString('en-GB',{timeZone:'Asia/Dhaka'})}</td><td>{p.status === 'rejected' ? p.admin_note : '—'}</td><td>{p.proof_storage_path?'Attached':'Legacy / unavailable'}</td><td>{p.status==='approved'?<Link href={'/student/receipt/'+p.id}>View receipt →</Link>:'—'}</td></tr>)}</tbody></table></div>}
+      <p className="muted small-note">{student.paymentHistoryNote}</p>
     </section>
   </PortalLayout>;
 }
