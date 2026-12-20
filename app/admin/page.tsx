@@ -1,4 +1,5 @@
 import { PortalLayout } from '@/components/portal-layout';
+import { getPublicCopy } from '@/components/public-copy';
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/server';
@@ -8,6 +9,14 @@ import { PaymentReviewForm } from '@/components/payment-review-form';
 
 export default async function AdminDashboard({ searchParams }: { searchParams: Promise<{ review_error?: string; review_success?: string; settings_error?: string; settings_success?: string; assignment_error?: string; assignment_success?: string; announcement_error?: string; announcement_success?: string; course_error?: string; course_success?: string }> }) {
   const params = await searchParams;
+  const { locale, admin } = await getPublicCopy();
+  const t = admin.dashboard;
+  const formatNumber = (value:number) => new Intl.NumberFormat(locale === 'bn' ? 'bn-BD' : 'en-BD').format(value);
+  const money = (value:number) => '৳' + formatNumber(Math.round(value));
+  const formatDateTime = (value:string) => new Date(value).toLocaleString(locale === 'bn' ? 'bn-BD' : 'en-GB', { timeZone:'Asia/Dhaka' });
+  const labelMonth = (value:string | null | undefined) => value ? new Date(value + '-01T00:00:00Z').toLocaleDateString(locale === 'bn' ? 'bn-BD' : 'en-GB', { month:'long', year:'numeric', timeZone:'UTC' }) : '—';
+  const paymentKindLabel = (value:string) => value === 'initial' ? t.admissionFirstMonth : value === 'monthly' ? t.monthlyTuition : t.previousPayment;
+  const deliveryModeLabel = (value:string | null | undefined) => value === 'live_recorded' ? t.liveRecorded : value === 'recorded_only' ? t.recordedOnly : value === 'offline' ? t.offline : t.previousPayment;
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect('/login');
@@ -54,41 +63,41 @@ export default async function AdminDashboard({ searchParams }: { searchParams: P
     }
   }
 
-  return <PortalLayout role="admin" active="overview" title="Admin dashboard" returnTo="/admin">
-    <section className="portal-content admin-dashboard"><span className="auth-kicker">ADMINISTRATION</span><h1>JMT Academy administration</h1><p><Link className="btn" href="/admin/courses">Open Course Studio · Create courses, prices, photos and teacher teams</Link></p><p><Link className="btn" href="/admin/learning">Manage subjects & concept knowledge graph</Link></p><p><Link className="btn" href="/admin/applications">Review course applications · Online and offline admissions</Link></p><p><Link className="btn" href="/students/manage">Open student management · Search, dues, attendance</Link></p><p><a className="btn" href="/api/admin/student-export">Download student register · Excel/CSV</a></p><p className="muted">Welcome, {profile?.full_name || user.email}. Verify each payment in the wallet merchant account before approving.</p>
-      {params.review_success && <p role="status" className="form-success">Review decision saved. Enrollment and tuition access are updated only after approval.</p>}
-      {params.review_error && <p role="alert" className="form-error">Review failed: {params.review_error}</p>}
-      {params.settings_success && <p role="status" className="form-success">Payment receiving settings updated.</p>}
-      {params.settings_error && <p role="alert" className="form-error">Payment settings could not be saved. Check the Bangladesh mobile number format.</p>}
-      <div className="portal-stats"><article><b>{students ?? 0}</b><span>Student accounts</span></article><article><b>{pending ?? 0}</b><span>Pending payment reviews</span></article><article><b>{enrollments ?? 0}</b><span>Active enrollments</span></article><article><b>{courses?.length ?? 0}</b><span>Configured courses</span></article></div>
-      <h2 id="audit-log">Recent admin audit log</h2>
-      {(auditLogs??[]).length===0?<p className="muted">No recorded admin actions yet.</p>:<div className="table-scroll"><table><thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Record</th><th>Details</th></tr></thead><tbody>{(auditLogs??[]).map(row=><tr key={row.id}><td>{new Date(row.created_at).toLocaleString('en-GB',{timeZone:'Asia/Dhaka'})}</td><td>{auditActorNames.get(row.actor_id)||'System'}</td><td>{row.action.replaceAll('_',' ')}</td><td>{row.target_type} · {row.target_id||'—'}</td><td>{row.metadata?.amount_bdt?('৳'+Number(row.metadata.amount_bdt).toLocaleString('en-BD')):row.metadata?.course_id?courseNames.get(row.metadata.course_id)||'Course action':'—'}</td></tr>)}</tbody></table></div>}
-      <p className="muted small-note">Financial and payment actions are recorded for administrator review. This log is read-only.</p>
-      <h2 id="payment-reviews">Pending payment reviews</h2>
-      {(submissions ?? []).length === 0 ? <p className="muted">No pending payment submissions.</p> : <div className="portal-grid review-grid">{submissions!.map(p => <article className="portal-card" key={p.id}>
-        <span className="auth-kicker">{p.provider.toUpperCase()} · {p.payment_kind === 'initial' ? 'ADMISSION + FIRST MONTH' : p.payment_kind === 'monthly' ? 'MONTHLY TUITION' : 'PREVIOUS PAYMENT'} · PENDING REVIEW</span><h3>{courseNames.get(p.course_id) ?? 'JMT Academy course'}</h3>
-        <p><b>Student:</b> {studentNames.get(p.student_id) || p.student_id.slice(0, 8)}</p><p><b>Transaction ID:</b> <code>{p.transaction_id}</code></p><p><b>Learning format:</b> {p.delivery_mode==='live_recorded'?'Live + recorded':p.delivery_mode==='recorded_only'?'Recorded only':p.delivery_mode==='offline'?'Offline':'Legacy / not recorded'}</p><p><b>Fee breakdown:</b> {p.fee_monthly_bdt!==null&&p.fee_monthly_bdt!==undefined?`Course ৳${p.fee_monthly_bdt} + admission ৳${p.fee_admission_bdt??0}`:'Historic fee record'}</p><p><b>Billing month:</b> {p.billing_period}</p><p><b>Sender mobile:</b> {p.sender_phone ?? (p.sender_phone_last4 ? `Ending ${p.sender_phone_last4}` : 'Not supplied')}</p><p><b>Amount:</b> ৳{p.amount_bdt}</p><p><b>Payment proof:</b> {proofLinks.has(p.proof_storage_path)?<a href={proofLinks.get(p.proof_storage_path)} target="_blank" rel="noopener noreferrer">View private screenshot</a>:'Not attached (legacy submission)'}</p><p className="muted small-note">Submitted: {new Date(p.created_at).toLocaleString('en-GB',{timeZone:'Asia/Dhaka'})}</p>
-        <PaymentReviewForm submissionId={p.id}/>
+  return <PortalLayout role="admin" active="overview" title={t.title} returnTo="/admin">
+    <section className="portal-content admin-dashboard"><span className="auth-kicker">{t.kicker}</span><h1>{t.heading}</h1><p><Link className="btn" href="/admin/courses">{t.courseStudioLink}</Link></p><p><Link className="btn" href="/admin/learning">{t.curriculumLink}</Link></p><p><Link className="btn" href="/admin/applications">{t.applicationsLink}</Link></p><p><Link className="btn" href="/students/manage">{t.studentsLink}</Link></p><p><a className="btn" href="/api/admin/student-export">{t.studentExportLink}</a></p><p className="muted">{t.welcome}, {profile?.full_name || user.email}. {t.paymentVerificationWarning}</p>
+      {params.review_success && <p role="status" className="form-success">{t.reviewSuccess}</p>}
+      {params.review_error && <p role="alert" className="form-error">{t.reviewError} {params.review_error}</p>}
+      {params.settings_success && <p role="status" className="form-success">{t.paymentSettingsSaved}</p>}
+      {params.settings_error && <p role="alert" className="form-error">{t.paymentSettingsError}</p>}
+      <div className="portal-stats"><article><b>{students ?? 0}</b><span>{t.studentsMetric}</span></article><article><b>{pending ?? 0}</b><span>{t.pendingMetric}</span></article><article><b>{enrollments ?? 0}</b><span>{t.enrollmentsMetric}</span></article><article><b>{courses?.length ?? 0}</b><span>{t.coursesMetric}</span></article></div>
+      <h2 id="audit-log">{t.auditHeading}</h2>
+      {(auditLogs??[]).length===0?<p className="muted">{t.noAudit}</p>:<div className="table-scroll"><table><thead><tr><th>{t.time}</th><th>{t.actor}</th><th>{t.action}</th><th>{t.record}</th><th>{t.details}</th></tr></thead><tbody>{(auditLogs??[]).map(row=><tr key={row.id}><td>{new Date(row.created_at).formatDateTime(row.created_at)}</td><td>{auditActorNames.get(row.actor_id)||t.system}</td><td>{row.action.replaceAll('_',' ')}</td><td>{row.target_type} · {row.target_id||'—'}</td><td>{row.metadata?.amount_bdt?('৳'+Number(row.metadata.amount_bdt).toLocaleString('en-BD')):row.metadata?.course_id?courseNames.get(row.metadata.course_id)||t.courseAction:'—'}</td></tr>)}</tbody></table></div>}
+      <p className="muted small-note">{t.auditNote}</p>
+      <h2 id="payment-reviews">{t.paymentReviewHeading}</h2>
+      {(submissions ?? []).length === 0 ? <p className="muted">{t.noPendingPayments}</p> : <div className="portal-grid review-grid">{submissions!.map(p => <article className="portal-card" key={p.id}>
+        <span className="auth-kicker">{p.provider.toUpperCase()} · {p.payment_kind === 'initial' ? t.admissionFirstMonth.toUpperCase() : p.payment_kind === 'monthly' ? t.monthlyTuition.toUpperCase() : t.previousPayment.toUpperCase()} · PENDING REVIEW</span><h3>{courseNames.get(p.course_id) ?? t.courseFallback}</h3>
+        <p><b>{t.student}:</b> {studentNames.get(p.student_id) || p.student_id.slice(0, 8)}</p><p><b>{t.transactionId}:</b> <code>{p.transaction_id}</code></p><p><b>{t.learningFormat}:</b> {deliveryModeLabel(p.delivery_mode)}</p><p><b>{t.feeBreakdown}:</b> {p.fee_monthly_bdt!==null&&p.fee_monthly_bdt!==undefined?`${t.courseFee} ${money(Number(p.fee_monthly_bdt))} + ${t.admissionFee} ${money(Number(p.fee_admission_bdt??0))}`:t.historicFeeRecord}</p><p><b>{t.billingMonth}:</b> {labelMonth(p.billing_period)}</p><p><b>{t.senderMobile}:</b> {p.sender_phone ?? (p.sender_phone_last4 ? `${t.ending} ${p.sender_phone_last4}` : t.notSupplied)}</p><p><b>{t.amount}:</b> {money(Number(p.amount_bdt))}</p><p><b>{t.paymentProof}:</b> {proofLinks.has(p.proof_storage_path)?<a href={proofLinks.get(p.proof_storage_path)} target="_blank" rel="noopener noreferrer">{t.viewPrivateScreenshot}</a>:t.notAttachedLegacy}</p><p className="muted small-note">Submitted: {new Date(p.created_at).formatDateTime(row.created_at)}</p>
+        <PaymentReviewForm submissionId={p.id} copy={t.paymentReview}/>
       </article>)}</div>}
-      <h2 id="payment-settings">Payment receiving settings</h2>
-      <p className="muted small-note">These receiving numbers accept the course-specific admission and monthly fees shown for each selected learning format. Verify the amount, sender and transaction in the merchant wallet before approval.</p>
+      <h2 id="payment-settings">{t.paymentSettingsHeading}</h2>
+      <p className="muted small-note">{t.paymentSettingsNote}</p>
       <div className="portal-grid">{(paymentSettings ?? []).map(setting => <article className="portal-card" key={setting.provider}>
         <h3>{setting.provider.toUpperCase()}</h3>
         <form action={updatePaymentSettings} className="auth-form payment-form">
           <input type="hidden" name="provider" value={setting.provider}/>
-          <label>Receiving mobile number<input name="receiving_number" defaultValue={setting.receiving_number} inputMode="tel" pattern="(?:\\+?88)?01[3-9][0-9]{8}" maxLength={14} required/></label>
-          <label className="toggle-label"><input type="checkbox" name="is_enabled" defaultChecked={setting.is_enabled}/> Accept manual payment submissions</label>
-          <button className="auth-submit" type="submit">Save {setting.provider.toUpperCase()} settings</button>
+          <label>{t.receivingMobile}<input name="receiving_number" defaultValue={setting.receiving_number} inputMode="tel" pattern="(?:\\+?88)?01[3-9][0-9]{8}" maxLength={14} required/></label>
+          <label className="toggle-label"><input type="checkbox" name="is_enabled" defaultChecked={setting.is_enabled}/> {t.acceptManualPayments}</label>
+          <button className="auth-submit" type="submit">{t.saveProviderSettings}</button>
         </form>
       </article>)}</div>
-      <h2 id="teacher-assignments">Teacher course assignments</h2>
-      {params.assignment_success && <p role="status" className="form-success">Teacher assignment saved.</p>}{params.assignment_error && <p role="alert" className="form-error">Teacher assignment could not be saved.</p>}
-      <div className="portal-grid">{(courses ?? []).map(c=><article className="portal-card" key={c.id}><h3>{c.title}</h3><p>{c.programme_group} · {(c.delivery_modes??[]).join(' / ')}</p><p>Live ৳{c.live_price_bdt??'—'} · Recorded ৳{c.recorded_price_bdt??'—'} · Offline ৳{c.offline_price_bdt??'—'}</p><p>{(assignments??[]).filter(a=>a.course_id===c.id).length} assigned teacher/staff member(s)</p><form action={assignTeacher} className="auth-form payment-form"><input type="hidden" name="course_id" value={c.id}/><label>Assign teacher or staff<select name="teacher_id" required defaultValue=""><option value="" disabled>Select teacher</option>{(teachers??[]).map(t=><option key={t.id} value={t.id}>{t.full_name||t.id.slice(0,8)} · {t.role}</option>)}</select></label><button className="auth-submit">Assign teacher</button></form></article>)}</div>
-      <h2 id="announcements">Announcements</h2>
-      {params.announcement_success && <p role="status" className="form-success">Announcement saved.</p>}{params.announcement_error && <p role="alert" className="form-error">Announcement could not be saved.</p>}
-      <form action={publishAnnouncement} className="auth-form portal-card"><label>Title<input name="title" required maxLength={180}/></label><label>Message<textarea name="body" required rows={4} maxLength={10000}/></label><label className="toggle-label"><input type="checkbox" name="published"/> Publish now</label><button className="auth-submit">Save announcement</button></form>
-      {(notices??[]).length>0 && <div className="portal-grid">{notices!.map(n=><article className="portal-card" key={n.id}><h3>{n.title}</h3><p>{n.body}</p><span className="muted">{n.published_at?'Published':'Draft'}</span></article>)}</div>}
-      <h2 id="course-configuration">Course configuration</h2>{params.course_success&&<p className="form-success">Course publication setting saved.</p>}{params.course_error&&<p className="form-error">Course setting could not be saved.</p>}<div className="portal-grid">{(courses ?? []).map(c => <article className="portal-card" key={c.id}><h3>{c.title}</h3><p>৳{c.admission_fee_bdt} admission + ৳{c.monthly_fee_bdt} monthly</p><form action={setCoursePublication} className="auth-form payment-form"><input type="hidden" name="course_id" value={c.id}/><label className="toggle-label"><input type="checkbox" name="published" defaultChecked={c.is_published}/> Publish course</label><button className="auth-submit">Save publication</button></form></article>)}</div>
-      <p className="muted small-note">Approval is atomic: initial approval activates enrollment and records the paid-through date; monthly approval extends paid access. The Admin must still verify each wallet transaction independently.</p>
+      <h2 id="teacher-assignments">{t.teacherAssignmentsHeading}</h2>
+      {params.assignment_success && <p role="status" className="form-success">{t.teacherAssignmentSaved}</p>}{params.assignment_error && <p role="alert" className="form-error">{t.teacherAssignmentError}</p>}
+      <div className="portal-grid">{(courses ?? []).map(c=><article className="portal-card" key={c.id}><h3>{c.title}</h3><p>{c.programme_group} · {(c.delivery_modes??[]).map(deliveryModeLabel).join(' / ')}</p><p>{t.livePrice} {c.live_price_bdt===null?'—':money(Number(c.live_price_bdt))} · {t.recordedPrice} {c.recorded_price_bdt===null?'—':money(Number(c.recorded_price_bdt))} · {t.offlinePrice} {c.offline_price_bdt===null?'—':money(Number(c.offline_price_bdt))}</p><p>{formatNumber((assignments??[]).filter(a=>a.course_id===c.id).length)} {t.assignedTeacherCount}</p><form action={assignTeacher} className="auth-form payment-form"><input type="hidden" name="course_id" value={c.id}/><label>{t.assignTeacherLabel}<select name="teacher_id" required defaultValue=""><option value="" disabled>{t.selectTeacher}</option>{(teachers??[]).map(t=><option key={t.id} value={t.id}>{t.full_name||t.id.slice(0,8)} · {t.role}</option>)}</select></label><button className="auth-submit">{t.assignTeacher}</button></form></article>)}</div>
+      <h2 id="announcements">{t.announcementHeading}</h2>
+      {params.announcement_success && <p role="status" className="form-success">{t.announcementSaved}</p>}{params.announcement_error && <p role="alert" className="form-error">{t.announcementError}</p>}
+      <form action={publishAnnouncement} className="auth-form portal-card"><label>{t.announcementTitle}<input name="title" required maxLength={180}/></label><label>{t.announcementMessage}<textarea name="body" required rows={4} maxLength={10000}/></label><label className="toggle-label"><input type="checkbox" name="published"/> {t.publishNow}</label><button className="auth-submit">{t.saveAnnouncement}</button></form>
+      {(notices??[]).length>0 && <div className="portal-grid">{notices!.map(n=><article className="portal-card" key={n.id}><h3>{n.title}</h3><p>{n.body}</p><span className="muted">{n.published_at?t.published:t.draft}</span></article>)}</div>}
+      <h2 id="course-configuration">{t.courseConfigHeading}</h2>{params.course_success&&<p className="form-success">{t.publicationSaved}</p>}{params.course_error&&<p className="form-error">{t.courseSettingError}</p>}<div className="portal-grid">{(courses ?? []).map(c => <article className="portal-card" key={c.id}><h3>{c.title}</h3><p>{money(Number(c.admission_fee_bdt??0))} {t.admissionMonthlyFee} {money(Number(c.monthly_fee_bdt??0))} {t.monthlyTuition.toLowerCase()}</p><form action={setCoursePublication} className="auth-form payment-form"><input type="hidden" name="course_id" value={c.id}/><label className="toggle-label"><input type="checkbox" name="published" defaultChecked={c.is_published}/> {t.publishCourse}</label><button className="auth-submit">{t.savePublication}</button></form></article>)}</div>
+      <p className="muted small-note">{t.approvalAtomicNote}</p>
     </section></PortalLayout>;
 }
