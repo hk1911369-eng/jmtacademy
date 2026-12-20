@@ -591,3 +591,25 @@ test('account and application journeys render bilingual copy without changing se
   assert.ok(apply.includes('!course?.is_published'));
   assert.ok(apply.includes('!course.delivery_modes?.includes(p.mode)'));
 });
+
+
+test('student profile and payment history use shared bilingual copy without changing student data or payment actions', async () => {
+  const page = await read('app/student/page.tsx');
+  const copy = await read('components/public-copy.ts');
+  assert.ok(page.includes("const { locale, student } = await getPublicCopy()"));
+  assert.ok(page.includes('student.profileTitle'));
+  assert.ok(page.includes('student.paymentHistory'));
+  assert.ok(page.includes('student.saveProfile'));
+  assert.ok(page.includes('student.transactionId'));
+  assert.ok(copy.includes("profileTitle: 'Student profile'"));
+  assert.ok(copy.includes("profileTitle: 'শিক্ষার্থীর প্রোফাইল'"));
+  assert.ok(copy.includes("paymentHistory: 'Payment history'"));
+  assert.ok(copy.includes("paymentHistory: 'পেমেন্টের ইতিহাস'"));
+  assert.ok(page.includes('action={updateStudentDetails}'));
+  assert.ok(page.includes('action={submitManualPayment}'));
+  assert.ok(page.includes("if (profile?.role !== 'student') redirect('/portal')"));
+  assert.ok(page.includes("supabase.from('manual_payment_submissions')"));
+  assert.ok(page.includes('name="transaction_id"'));
+  assert.ok(page.includes('name="payment_proof"'));
+  assert.ok(page.includes("supabase.from('student_attendance')"));
+});
