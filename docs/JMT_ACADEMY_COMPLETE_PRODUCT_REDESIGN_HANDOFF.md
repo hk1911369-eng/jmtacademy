@@ -106,3 +106,11 @@ The first consolidated inventory and proposed route matrix now lives at:
 It covers the Top 3 strategic systems, Top 10 pillars, public and identity journeys, Student OS, AI, academic/practice, labs/toolkit, community, teacher, guardian, admin, finance, offline/resilience, communication and interaction patterns. It records current-main gaps, status vocabulary, route families, open-source reuse constraints and unresolved policy/integration decisions.
 
 Version 0.1 is a recovery baseline, not the final exhaustive atomic backlog. Continue reconciling the complete PR #42 424-file scope, all PR #64 screen specifications, other stacked branches and available project conversation records before declaring the inventory complete.
+
+
+## 12. Canonical execution prompt
+
+The detailed, owner-approved execution contract is also preserved at:
+`docs/JMT_ACADEMY_COMPLETE_PRODUCT_DESIGN_PROMPT.md`.
+
+That prompt is the controlling product-design and implementation instruction. It requires full product recovery, feature-by-feature benchmark research, three genuinely distinct coded directions on the same six screens, an implementation truth model, complete role-based journeys, responsive Bangla/English coverage and route-by-route verification. Read it together with this recovery handoff and the feature inventory; do not substitute this summary for the full prompt.
