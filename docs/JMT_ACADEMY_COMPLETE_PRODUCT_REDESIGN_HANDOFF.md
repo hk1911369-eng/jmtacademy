@@ -114,3 +114,20 @@ The detailed, owner-approved execution contract is also preserved at:
 `docs/JMT_ACADEMY_COMPLETE_PRODUCT_DESIGN_PROMPT.md`.
 
 That prompt is the controlling product-design and implementation instruction. It requires full product recovery, feature-by-feature benchmark research, three genuinely distinct coded directions on the same six screens, an implementation truth model, complete role-based journeys, responsive Bangla/English coverage and route-by-route verification. Read it together with this recovery handoff and the feature inventory; do not substitute this summary for the full prompt.
+
+
+## 13. Permanent founder governance and continuity
+
+The project also has a Founder Project Constitution and append-only Founder Lecture Archive on governance PR #83 (branch `governance/founder-continuity-v2-clean`). Read them at the start of each session and preserve their history. FL-015 was appended on 20 December 2026 to record the owner's correction that the full future product—not a cosmetic revision—must be made visible and demonstrable. Do not overwrite or silently rewrite archive entries.
+
+Permanent rules to carry forward:
+- Benchmark every feature against the strongest relevant products and credible open-source/research alternatives; inspect real workflows, define matched-task criteria, build an original JMT solution and report measured wins/ties/losses honestly. “100x better” is ambition, not a claim without evidence.
+- Strategic order remains Learning Experience OS, Intelligence Engine (separate AI Teacher and Predictor), then Complete Learning Ecosystem.
+- JMT means Jayed, Mohammad and Talha; preserve equal visual dignity for all three in identity symbolism. JMT is multi-subject, not Chemistry-only.
+- HSC 2027 = 2025–26 XI intake; HSC 2028 = 2026–27 XI intake. Keep cohort, syllabus version, batch, cycle, duration and access validity explicit.
+- “Offline academy” means physical classroom attendance. Free missed-class recordings are limited to approved physical students with authorized roll numbers and server-enforced cohort/batch/period entitlements.
+- Manual bKash/Nagad/Rocket claims are not automatic gateway integration. A claim is not a verified payment. No real-money activation without explicit approval and verified prerequisites.
+- Keep Production/Test projects separate. Never touch the legacy Supabase project or perform risky migrations/production changes without explicit approval.
+- Evidence vocabulary is PASS, FAIL, BLOCKED, NOT RUN and NOT VERIFIED. A mergeable PR, successful build or live deployment is not proof of an accepted user journey.
+- Take initiative and do the work; do not make the owner repeat known requirements or execute avoidable chores. Keep CURRENT_WORK_STATE as the live checkpoint and read it back after updates.
+- Preserve low-bandwidth, mobile, bilingual, accessible, secure and resilient quality. Proportionate safeguards remain mandatory even when moving quickly.
