@@ -176,3 +176,10 @@ Every data-backed screen must distinguish true empty, unavailable/source failure
 The precise changed-file and specification map is `docs/superpowers/specs/JMT_PR42_PR64_RECOVERY_MATRIX_V1.md`. PR #42's 424 paths include 133 database/Supabase files, 125 tests, 54 research/spec docs, 35 app pages/routes, 26 UI components, 16 server actions, 13 domain libraries, 3 API routes, 3 operations scripts, 3 CI workflows, 4 curriculum/benchmark datasets, 1 deployment config and 8 other files. PR #64 has 19 changed paths: 15 substantive design specs plus North Star and continuity/design-system/catalogue/benchmark material.
 
 This register distinguishes changed-file evidence from current branch freshness, CI, deployment or runtime evidence. Use it as the authoritative reuse-risk map; the earlier 54 “app files” count was a top-level directory count, not 54 page routes.
+
+
+## 21. Atomic acceptance baseline
+
+The original atomic acceptance backlog is `docs/JMT_ATOMIC_ACCEPTANCE_BACKLOG_2026-11-11.md` on the unmerged expanded-scope branch. Its P0/P1/LAB/LI/AI/COM/PAR/INS/OPS acceptance IDs and required proofs are summarized in section 25 of the feature inventory. Preserve the original evidence vocabulary: static evidence is not runtime proof; partially evidenced, not evidenced and blocked are not passes; Passed requires reproducible evidence on the current release candidate.
+
+The backlog's historical 36% whole-project estimate was explicitly low-confidence and provisional. Do not repeat it as current progress or a completion percentage. Re-score only after weighted atomic criteria are mapped to current evidence.
