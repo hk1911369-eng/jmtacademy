@@ -5208,3 +5208,40 @@ Obtain an already-authorised trusted full-history checkout of PR #108 at exact S
 
 ### Next action
 - EIRS Phase 1 is complete. Return to Student Today / Learning Experience OS, following the North Star's strategic order. Refresh the canonical repository, North Star and benchmark before selecting the next bounded implementation slice.
+
+
+## Completed session — 20 December 2026, 16:53 Asia/Dhaka
+
+### Live recovery and corrections
+- Confirmed repository metadata: default branch `main`; current main HEAD `22955a5e1e21336780f7b6ef0472a490e853eec9`. Latest commit search returned this as the newest main commit.
+- Read `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` (blob `265cdb7f73bba7c5c35074b7d83a0ab589cc49bb`), `docs/JMT_ACADEMY_MASTER_EXECUTION_PROMPT.md` (blob `7de8565846145f62c8b03ae1d924794764357d11`), this handoff, North Star, benchmark standard, archive handoff, current main task capsule, evidence ledger and EIRS evidence policy.
+- Runtime skill discovery returned 0 installed skills. No skill was claimed or used.
+- EIRS Phase 1 is complete: PR #107 merged as `e8580649b86c01eaceee94dba1beed68ecdb721`; PR #108 merged as `0bbcae824f8b35f10d08045af220fd5cb4a8f6e3`. The canonical handoff records final exact-head acceptance run `50496962581`, all commands passed, 10/10 active CI records verified and 19 archived records retained. This supersedes all older EIRS checkout-blocker statements.
+- The requested resume prompt is present on main now (blob above), contrary to the 19 Dec handoff's earlier 404 note.
+
+### Student Today dependency stack — refreshed
+- PR #66 head `3bc7ef51de14862e181bbe99b2322303de811406`, base main `22955a5e1e21336780f7b6ef0472a490e853eec9`. Exact-head CI `50519464810`, Quality `50519464785`, LMS Quality `50519464789`: all success.
+- PR #67 head `09b211aa66bd536fbf0f2d83634451c83653813f`, base #66 head `3bc7ef51de14862e181bbe99b2322303de811406`. Exact-head CI `50519998388`, Quality `50519998398`, LMS Quality `50519998414`: all success.
+- PR #68 head `d206728638876d5e5b3526397c1e5c8a945bd223`, base #67 head `09b211aa66bd536fbf0f2d83634451c83653813f`. Exact-head CI `50520273716`, Quality `50520273718`, LMS Quality `50520273770`: all success.
+- All three are still open, draft, mergeable and unmerged. Reviews returned empty. Preserve order #66 → #67 → #68. No authenticated browser/mobile/screen-reader student QA is evidenced.
+
+### Render QA state — material discrepancy discovered
+- Read-only Render inspection found existing free service `jmtacademy-qa-20261116`, ID `srv-dbt15jt6e07s73b50l50`, URL https://jmtacademy-qa-20261116.onrender.com.
+- Its current configured branch is `design/jmt-premium-institution-redesign`, not `feat/student-academic-calendar`; auto-deploy is off and PR previews are off.
+- Latest deployment is LIVE: `dep-dcjr328m7kps73b6lun0`, commit `ea7103b4641cc016eb17e77918532a51c53ba52f`, triggered by API at 20 Dec 2026 10:44 UTC. The commit diff is documentation-only route-matrix updates on the redesign branch. Exact-head CI `50613173019`, Quality `50613173014`, LMS Quality `50613173046` all completed successfully.
+- This contradicts the prior handoff's description of the QA service as still deployed at `88daa138...` on the calendar branch. The live Render metadata takes precedence.
+- Render connector did not expose the service's environment-variable values. It is therefore still unverified whether `NEXT_PUBLIC_SUPABASE_URL` equals the approved JMT Test URL `https://cullxqklmbdiosibgois.supabase.co`. No secrets or values were retrieved.
+- Do not switch the service branch, change environment variables, deploy PR #68, or perform authenticated QA until the owner verifies the QA service's Supabase URL in Render Dashboard and explicitly authorizes the QA branch/deployment transition. Production remains untouched.
+
+### PR #116 redesign context
+- PR #116 remains open, draft and unmerged. Current head `ea7103b4641cc016eb17e77918532a51c53ba52f`, base main `22955a5e1e21336780f7b6ef0472a490e853eec9`. Latest exact-head CI `50613173019`, Quality `50613173014`, LMS Quality `50613173046` all succeeded.
+- PR body reports source/test head `eb56692d393ad1ef153a11d70bf441adbc65ebed` with 256/256 regression tests, local build, EIRS checks and route/locale smoke tests. Those are PR-authored evidence statements; the live commit run results above independently confirm hosted workflows, not the owner-controlled authenticated user journeys.
+- PR #114 remains open/draft documentation handoff. Its body is the source of the Student Today QA checkpoint, but its earlier Render deployment statement is now stale as described above.
+
+### Changes and verification in this session
+- No application files, PRs, branches, migrations, database records, Auth/RLS/Storage, payments, Render configuration or deployments were changed.
+- Read-only checks: repository metadata, 100-branch page, recent PR inventory, PR #66–#68 changed paths/reviews, exact commit workflow runs, Render service metadata and latest five deployments.
+- No local npm commands or browser/authenticated UI tests were run.
+
+### Single next action
+Owner must verify in Render Dashboard that the existing QA service's `NEXT_PUBLIC_SUPABASE_URL` is exactly the approved Test project URL, and confirm that the QA service may be moved from the redesign branch to the Student Today calendar head. Until that owner-controlled confirmation/authorization exists, do not change Render configuration or deploy PR #68.
