@@ -169,3 +169,10 @@ Representative PR #42-only routes include /practice, /student/lab-notebook, /tea
 PR #64 also contains `docs/JMT_SCREEN_DATA_PERMISSION_DESIGN_MATRIX_V1.md`. Its design-time contract is now summarised in the feature inventory: trusted server-side role resolution; least-privilege student/teacher/admin/guardian scope; published-only public data; applicant-owned application data; entitlement checks on every protected lesson/media/resource request; receipt ID is not authorization; unknown attendance differs from absent; offline entitlement is physical-roster bound; guardian access requires an active verified relationship; analytics/exports require definitions, freshness and privacy thresholds.
 
 Every data-backed screen must distinguish true empty, unavailable/source failure, permission denied, partial data, expired/revoked, offline/stale, success and destructive-action confirmation. Design QA includes 360×800, 390×844, 768×1024 and 1440×900, 44px touch targets, keyboard/screen-reader, WCAG AA, Bangla expansion, BDT and Asia/Dhaka dates. The source matrix itself is not proof that current server actions/RLS have all been audited.
+
+
+## 20. PR #42 / #64 recovery register
+
+The precise changed-file and specification map is `docs/superpowers/specs/JMT_PR42_PR64_RECOVERY_MATRIX_V1.md`. PR #42's 424 paths include 133 database/Supabase files, 125 tests, 54 research/spec docs, 35 app pages/routes, 26 UI components, 16 server actions, 13 domain libraries, 3 API routes, 3 operations scripts, 3 CI workflows, 4 curriculum/benchmark datasets, 1 deployment config and 8 other files. PR #64 has 19 changed paths: 15 substantive design specs plus North Star and continuity/design-system/catalogue/benchmark material.
+
+This register distinguishes changed-file evidence from current branch freshness, CI, deployment or runtime evidence. Use it as the authoritative reuse-risk map; the earlier 54 “app files” count was a top-level directory count, not 54 page routes.
