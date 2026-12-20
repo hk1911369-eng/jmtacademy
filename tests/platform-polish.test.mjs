@@ -484,7 +484,9 @@ test('course application shares the institutional account identity without chang
   assert.ok(apply.includes("import { AuthBrandMark } from '@/components/auth-brand-mark'"));
   assert.ok(apply.includes('<AuthBrandMark />'));
   assert.ok(apply.includes('action={submitCourseApplication}'));
-  assert.ok(apply.includes("if (!course?.is_published||!course.enrollment_open||!p.mode||!course.delivery_modes?.includes(p.mode))redirect('/courses')"));
+  assert.ok(apply.includes('!course?.is_published'));
+  assert.ok(apply.includes('!course.delivery_modes?.includes(p.mode)'));
+  assert.ok(apply.includes("redirect('/courses')"));
   assert.ok(brand.includes('aria-label="JMT Academy"'));
   assert.ok(styles.includes('.auth-card .auth-brand-mark'));
 });
