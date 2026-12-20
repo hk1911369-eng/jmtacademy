@@ -301,3 +301,39 @@ test('teacher learning insights separate evidence signals and retain guarded rev
   assert.ok(styles.includes('.teacher-learning-insights .teacher-revision-assignment form'));
   assert.ok(styles.includes('@media (max-width: 520px)'));
 });
+
+
+test('public editorial, contact, help and course detail routes use the shared institutional reading system', async () => {
+  const about = await read('app/about/page.tsx');
+  const contact = await read('app/contact/page.tsx');
+  const help = await read('app/help/page.tsx');
+  const courses = await read('app/courses/page.tsx');
+  const detail = await read('app/courses/[slug]/page.tsx');
+  const styles = await read('app/design-system.css');
+  assert.ok(about.includes('public-reading-page about-page'));
+  assert.ok(about.includes('id="approach"'));
+  assert.ok(contact.includes('public-reading-page contact-page'));
+  assert.ok(contact.includes('createPublicClient'));
+  assert.ok(help.includes('public-reading-page help-page'));
+  assert.ok(courses.includes('public-course-catalogue'));
+  assert.ok(courses.includes('createPublicClient'));
+  assert.ok(detail.includes('public-course-detail'));
+  assert.ok(detail.includes('get_public_course_teachers'));
+  assert.ok(styles.includes('.public-reading-page > h1'));
+  assert.ok(styles.includes('.contact-page > .portal-grid'));
+  assert.ok(styles.includes('.public-course-detail > .portal-grid'));
+});
+
+test('application and authentication forms keep server actions and accessible feedback', async () => {
+  const apply = await read('app/apply/page.tsx');
+  const login = await read('app/login/page.tsx');
+  const register = await read('app/register/page.tsx');
+  assert.ok(apply.includes('action={submitCourseApplication}'));
+  assert.ok(apply.includes('className="auth-card application-card application-page"'));
+  assert.ok(apply.includes('role="alert" className="form-error"'));
+  assert.ok(login.includes('action={signIn}'));
+  assert.ok(login.includes('role="alert" className="form-error"'));
+  assert.ok(register.includes('action={signUp}'));
+  assert.ok(register.includes('role="alert" className="form-error"'));
+  assert.ok(register.includes('role="status" className="form-success"'));
+});
