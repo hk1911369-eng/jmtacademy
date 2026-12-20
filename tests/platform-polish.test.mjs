@@ -286,3 +286,18 @@ test('academy settings and student records retain their existing guarded actions
   assert.ok(styles.includes('.student-records .payment-instructions'));
   assert.ok(styles.includes('.academy-settings-page > .auth-form'));
 });
+
+
+test('teacher learning insights separate evidence signals and retain guarded revision interventions', async () => {
+  const page = await read('app/teacher/learning/page.tsx');
+  const styles = await read('app/design-system.css');
+  assert.ok(page.includes('className="portal-content teacher-learning-insights"'));
+  assert.ok(page.includes("if (!['admin','teacher','staff'].includes(role)) redirect('/portal')"));
+  assert.ok(page.includes('assignTeacherRevisionTask'));
+  assert.ok(page.includes('Number(item.evidence_count) >= 2'));
+  assert.ok(page.includes('role="status" className="form-success"'));
+  assert.ok(page.includes('role="alert" className="form-error"'));
+  assert.ok(styles.includes('.teacher-learning-insights > .learning-graph-stats'));
+  assert.ok(styles.includes('.teacher-learning-insights .teacher-revision-assignment form'));
+  assert.ok(styles.includes('@media (max-width: 520px)'));
+});
