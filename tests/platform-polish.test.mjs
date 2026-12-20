@@ -811,6 +811,44 @@ test('admin curriculum graph uses bilingual copy while preserving subject and co
 });
 
 
+
+test('student records workspace uses bilingual copy while preserving role and financial boundaries', async () => {
+  const page = await read('app/students/manage/page.tsx');
+  const copy = await read('components/public-copy.ts');
+  assert.ok(page.includes("import { getPublicCopy } from '@/components/public-copy'"));
+  assert.ok(page.includes('const { locale, studentManagement: t } = await getPublicCopy()'));
+  for (const key of [
+    'kickerAdmin','kickerStaff','title','heading','intro','followupSaved','attendanceSaved','roleSaved',
+    'accountSaved','error','searchLabel','searchPlaceholder','searchButton','enterSearch','noMatches',
+    'studentProfile','idPending','accountType','accountStatus','admitted','notRecorded','collegeNotAdded',
+    'studentMobile','guardian','guardianMobile','location','birthGender','bloodGroup','emergencyContact',
+    'accountCreated','coursesAndPaymentCalendar','noEnrollment','admissionFeePaid','notRecordedAsPaid',
+    'paidThrough','noMonthlyPayment','pendingReview','due','months','month','payment','amount','submitted',
+    'currentTuitionDue','contactOffice','admissionPaymentRequests','type','attendanceRecent','noAttendance',
+    'date','status','note','learningIntelligence','last7Days','recordedActivities','revisionTasksDue',
+    'conceptsWithEvidence','weakConcepts','noEvidence','mastery','evidenceItems','repeatedMistakes',
+    'noMistakes','occurrences','course','privacyNote','followupHistory','noFollowups','guardianCalled',
+    'yes','no','updateStatus','open','inProgress','resolved','accountAccess','activeCanSignIn',
+    'inactiveBlocked','deactivate','reactivate','accountRoleManagement','role','saveRole','markAttendance',
+    'attendanceDate','present','absent','late','excused','saveAttendance','optionalNote','addConcern',
+    'homeworkNotCompleted','attendanceIssue','academicPerformance','illness','discipline','guardianCall',
+    'other','priority','low','normal','high','urgent','details','detailsPlaceholder','guardianWasCalled',
+    'callResult','callResultPlaceholder','followupDate','showNoteToStudent','saveFollowup','financialPrivacyNote'
+  ]) {
+    assert.ok(page.includes(`t.${key}`), `student records page must use t.${key}`);
+    assert.ok(copy.includes(`${key}:`), `shared student management copy must define ${key}`);
+  }
+  for (const label of ['শিক্ষার্থীর তথ্য ও অনুসন্ধান','শিক্ষার্থীর প্রোফাইল','কোর্স ও মাসিক পেমেন্ট ক্যালেন্ডার','উপস্থিতি','শেখার বিশ্লেষণ','শিক্ষক / স্টাফ ফলো-আপের ইতিহাস','শিক্ষার্থীর ব্যক্তিগত তথ্য']) assert.ok(copy.includes(label), label);
+  assert.ok(page.includes("if (!['admin','teacher','staff'].includes(role)) redirect('/portal')"));
+  assert.ok(page.includes("rpc('get_assigned_student_enrollments'"));
+  assert.ok(page.includes("rpc('get_student_payment_calendar'"));
+  assert.ok(page.includes('role === \'admin\''));
+  for (const action of ['createStudentFollowup','markStudentAttendance','updateStudentFollowupStatus','updateAccountRole','setStudentAccountActive']) assert.ok(page.includes(action), action);
+  for (const table of ['profiles','enrollments','student_attendance','student_followups','learning_events','learner_concept_mastery','learner_mistake_memory','revision_tasks']) assert.ok(page.includes(`from('${table}')`), table);
+  assert.ok(page.includes("storage.from('student-avatars').createSignedUrl"));
+  assert.ok(page.includes('Database RLS restricts every returned profile to assigned courses.'));
+});
+
 test('admin course studio uses bilingual copy while preserving course, price and teacher assignment actions', async () => {
   const page = await read('app/admin/courses/page.tsx');
   const copy = await read('components/public-copy.ts');
