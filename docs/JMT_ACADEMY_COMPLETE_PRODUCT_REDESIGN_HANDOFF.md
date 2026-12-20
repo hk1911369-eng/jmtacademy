@@ -211,3 +211,10 @@ A fresh read-only live fetch on 20 December 2026 checked the homepage, /courses 
 - /login text presents a generic student/staff sign-in and role-access explanation; the inspected source still showed email/password only, without Google/Facebook/phone OTP login.
 
 **Required action:** exclude synthetic/QA fixtures from all public catalogue, homepage, search, SEO metadata and public enrolment paths using an explicit trusted fixture/publication flag or server-side allowlist. Do not delete or mutate the production record. Preserve the fixture in QA only. Investigate the exact query/data flag before coding; do not rely on a fragile title substring if a safe data contract exists.
+
+
+## 26. Synthetic-course query root-cause findings
+
+Read-only source inspection of main's `app/page.tsx`, `app/courses/page.tsx` and course query shows public pages currently filter only `is_published = true` and `archived_at IS NULL`; they do not apply a synthetic/demo/test-fixture exclusion. Inspected course-studio/public-access/archive migrations did not reveal an existing explicit synthetic flag. The public catalogue therefore treats the QA fixture as a normal published course.
+
+Do not invent a schema column or mutate the production record in this frontend task. Before implementing the safe exclusion, inspect the exact course row/available metadata through an authorized read-only path and agree the trusted publication/fixture contract. An exact-slug server-side denylist may be a temporary containment option only if its slug is verified and documented; it is not a substitute for a durable content-publication model. No filter has been implemented yet.
