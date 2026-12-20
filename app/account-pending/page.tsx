@@ -6,7 +6,8 @@ import { createClient } from '@/lib/supabase/server';
 import { signOut } from '@/app/actions/auth';
 
 export default async function AccountPendingPage() {
-  const copy = await getPublicCopy(); const t = copy.auth;\n  const supabase = await createClient();
+  const copy = await getPublicCopy(); const t = copy.auth;
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect('/login');
 
