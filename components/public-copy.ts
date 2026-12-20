@@ -222,6 +222,13 @@ const copy = {
         restoreCourse: "Restore course",
         editingPreservesUrl: "Editing preserves the existing public course URL and enrolment records.",
         priceHistoryNote: "Changing course prices does not rewrite historical payments.",
+        courseNameExample: "e.g. HSC 2027 Physics Complete Course",
+        programmeExample: "e.g. Primary, SSC 2027, University, Medical Admission",
+        capacityUnlimited: "Unlimited",
+        subjectsExample: "Physics, Chemistry, Biology",
+        teachingMethodExample: "Live teaching, practice, doubt solving",
+        scheduleExample: "Sun, Tue, Thu · 7:00 PM",
+
       },
     },
     adminLearning: {
@@ -804,6 +811,13 @@ const copy = {
         restoreCourse: "কোর্স পুনরুদ্ধার করুন",
         editingPreservesUrl: "সম্পাদনা করলে বিদ্যমান পাবলিক কোর্স URL ও ভর্তির রেকর্ড অক্ষত থাকে।",
         priceHistoryNote: "কোর্সের মূল্য পরিবর্তন করলে অতীতের পেমেন্টের তথ্য বদলায় না।",
+        courseNameExample: "যেমন: HSC ২০২৭ পদার্থবিজ্ঞান পূর্ণাঙ্গ কোর্স",
+        programmeExample: "যেমন: প্রাথমিক, SSC ২০২৭, বিশ্ববিদ্যালয়, মেডিকেল ভর্তি",
+        capacityUnlimited: "সীমাহীন",
+        subjectsExample: "পদার্থবিজ্ঞান, রসায়ন, জীববিজ্ঞান",
+        teachingMethodExample: "সরাসরি পাঠদান, অনুশীলন, প্রশ্নোত্তর",
+        scheduleExample: "রবি, মঙ্গল, বৃহস্পতি · সন্ধ্যা ৭টা",
+
       },
     },
     adminLearning: {
