@@ -345,3 +345,31 @@ Representative PR #42 routes absent from current main include /practice, /studen
 4. Do not copy frontend that depends on unmerged backend tables/RPCs without a clearly isolated prototype adapter.
 5. Do not cherry-pick any of the 133 migrations, 13 lib modules, scripts or dependency/config files in this task. Preserve them for a separately authorised backend-engineering task.
 6. Retain source provenance and test evidence; static test files are not proof of runtime behavior.
+
+
+## 23. Screen data, permission and recovery contract recovered from PR #64
+
+The source is `docs/JMT_SCREEN_DATA_PERMISSION_DESIGN_MATRIX_V1.md` on the open PR #64 specification branch. It is a design-time contract, not proof that every current server action/RLS policy has been audited. Before implementation, reconcile each screen row against the real server action, schema, RLS policy and authorised role.
+
+- **Public:** only published institutional/course facts; no private learner/staff/finance data.
+- **Applicant:** own application fields and status; staff decisions remain staff-only; support draft, duplicate, pending, rejected and needs-information.
+- **Identity:** avoid account enumeration; invalid/expired tokens reveal no account details; support rate-limit, resend, reset and accessible errors.
+- **Portal:** resolve role from trusted server-side profile; handle missing/inactive profile, unsupported role and session expiry.
+- **Student:** own enrolment, goals, schedule, checkpoint and evidence; no other learner records; each source has loading/empty/unavailable/retry/last-updated states.
+- **Course/lesson/media/resources:** verify current enrolment/entitlement on every protected request; signed URLs are bearer credentials; support stream failure, reconnect, expired/revoked links, upload/download interruption and duplicate prevention.
+- **Notes/doubts:** private notes remain private; peers see only intentionally shared content; teacher access is assigned-course scoped; include moderation/report/unavailable states.
+- **Planner/calendar:** own or assigned schedule only; true source failure differs from empty; timezone, conflict and undated-work handling must be explicit.
+- **Assignments/quizzes/exams:** own attempts/results for students; assigned cohort for teachers; protect answer keys and unreleased grades; show autosave, lost connection, duplicate-submit, late/locked, review and resubmission states.
+- **Labs:** show simulation assumptions and safe limits; do not imply simulation equals physical practical competence.
+- **Payments/receipts:** receipt ID alone grants no access; manual proof is not gateway confirmation; show pending/rejected/mismatch/verified only when supported by underlying authorised state.
+- **Attendance:** student own record, teacher assigned roster, admin permitted cohort; unknown/not recorded is distinct from absent; correction request and audit.
+- **Teacher:** verify active assignment and course/batch scope on every deep link and action; never infer permission from URL.
+- **Admin:** admin UI is not a superuser bypass; every operation needs server authorization and audit.
+- **Student registry/exports:** mask sensitive fields; role-specific edit/export rights; audit bulk exports.
+- **Offline registry:** only approved physical offline students with authorized roll, matching batch/cohort and active entitlement period receive free missed-class recordings; online-only and simply disconnected students do not qualify.
+- **Guardian:** active verified relationship and explicit scope required; no private notes, peer data, answer keys or unrestricted staff records.
+- **Analytics/exports:** show definitions, date range, freshness and source coverage; restrict row-level personal data and suppress small cohorts where appropriate.
+
+Every data-backed screen must design distinct loading, true-empty, unavailable, permission-denied, expired/revoked, partial-data, offline/slow-network, success and destructive/high-impact action states. A generic spinner/error panel is insufficient where independent sections can fail separately. High-impact actions preview scope, require explicit confirmation, collect a reason where needed and show the audit outcome.
+
+Design QA baseline from PR #64: mobile 360×800 and 390×844; tablet 768×1024; desktop 1440×900; reflow rather than crop; 44px touch targets; keyboard focus, accessible labels, screen-reader announcements and WCAG AA contrast; Bangla text expansion, BDT formatting, cohort labels and Asia/Dhaka date/time. Sample values are design-only and must be labelled/removed before real-data screenshots.
