@@ -1,11 +1,14 @@
 import { redirect } from 'next/navigation';
 import { PortalLayout } from '@/components/portal-layout';
 import { VirtualLabStudio } from '@/components/virtual-lab-studio';
+import { getPublicCopy } from '@/components/public-copy';
 import { createClient } from '@/lib/supabase/server';
 import { billingMonthEnd, currentBangladeshBillingPeriod } from '@/lib/pricing';
 
 export default async function VirtualLabsPage({ searchParams }: { searchParams: Promise<{ completed?: string; error?: string }> }) {
   const params = await searchParams;
+  const { locale } = await getPublicCopy();
+  const bn = locale === 'bn';
   const db = await createClient();
   const { data: { user } } = await db.auth.getUser();
   if (!user) redirect('/login');
@@ -24,15 +27,15 @@ export default async function VirtualLabsPage({ searchParams }: { searchParams: 
     .filter((subject): subject is string => typeof subject === 'string' && subject.trim().length > 0)
     .sort();
 
-  return <PortalLayout role="student" active="labs" title="Virtual labs" returnTo="/student">
+  return <PortalLayout role="student" active="labs" title={bn ? "ভার্চুয়াল ল্যাব" : "Virtual labs"} returnTo="/student">
     <section className="portal-content virtual-labs-page">
-      <span className="auth-kicker">JMT ACADEMY · EXPERIENTIAL LEARNING</span>
-      <h1>Virtual labs & simulations</h1>
-      <p className="muted">Interactive learning environments for different subjects. Change variables, observe outcomes and understand the principle behind each result.</p>
-      <p className="virtual-labs-subjects"><b>Your enrolled subjects:</b> {subjects.length ? subjects.join(' · ') : 'Your courses'}</p>
-      {params.completed && <p role="status" className="form-success">Simulation recorded in your learning history.</p>}
-      {params.error && <p role="alert" className="form-error">The simulation could not be recorded. Check your course access and try again.</p>}
-      <VirtualLabStudio courses={courses ?? []} subjects={subjects} />
+      <span className="auth-kicker">JMT ACADEMY · {bn ? "অভিজ্ঞতাভিত্তিক শিক্ষা" : "EXPERIENTIAL LEARNING"}</span>
+      <h1>{bn ? "ভার্চুয়াল ল্যাব ও সিমুলেশন" : "Virtual labs & simulations"}</h1>
+      <p className="muted">{bn ? "বিভিন্ন বিষয়ের জন্য ইন্টার‌্যাক্টিভ শেখার পরিবেশ। চলক পরিবর্তন করুন, ফলাফল পর্যবেক্ষণ করুন এবং প্রতিটি ফলাফলের পেছনের নীতিটি বুঝুন।" : "Interactive learning environments for different subjects. Change variables, observe outcomes and understand the principle behind each result."}</p>
+      <p className="virtual-labs-subjects"><b>{bn ? "আপনার ভর্তি করা বিষয়সমূহ:" : "Your enrolled subjects:"}</b> {subjects.length ? subjects.join(' · ') : (bn ? 'আপনার কোর্সসমূহ' : 'Your courses')}</p>
+      {params.completed && <p role="status" className="form-success">{bn ? "সিমুলেশনটি আপনার শেখার ইতিহাসে সংরক্ষিত হয়েছে।" : "Simulation recorded in your learning history."}</p>}
+      {params.error && <p role="alert" className="form-error">{bn ? "সিমুলেশনটি সংরক্ষণ করা যায়নি। আপনার কোর্সে প্রবেশাধিকার যাচাই করে আবার চেষ্টা করুন।" : "The simulation could not be recorded. Check your course access and try again."}</p>}
+      <VirtualLabStudio courses={courses ?? []} subjects={subjects} locale={locale} />
     </section>
   </PortalLayout>;
 }
