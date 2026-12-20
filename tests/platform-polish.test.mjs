@@ -668,6 +668,15 @@ test('academic centre uses bilingual interface copy while preserving student and
     assert.ok(copy.includes(`${key}:`), `shared copy must define ${key}`);
   }
   for (const label of ['একাডেমিক কেন্দ্র','শিক্ষার সময়সূচি, বাড়ির কাজ, অনুশীলনী পরীক্ষা ও ফলাফলের জন্য এক জায়গা।','বিজ্ঞপ্তির ইনবক্স','লাইভ ক্লাস ও সময়সূচি','অ্যাসাইনমেন্ট ও বাড়ির কাজ','লিখিত পরীক্ষা','কুইজ ও মডেল টেস্ট','ফলাফল ও প্রতিক্রিয়া']) assert.ok(copy.includes(label), label);
+  for (const key of ['classStatus','classStatusLive','classStatusScheduled','classStatusCompleted','classStatusCancelled','notificationDate','questionPlaceholder','chapterExample','topicExample','submittedLabel','studentReference']) assert.ok(page.includes(`academic.${key}`) || copy.includes(`${key}:`), key);
+  const builder = await read('components/written-exam-builder.tsx');
+  assert.ok(page.includes('<WrittenExamBuilder courses={courses} copy={academic} locale={locale}/>'));
+  assert.ok(builder.includes('createWrittenExam'));
+  assert.ok(builder.includes('copy:Record<string,string>'));
+  assert.ok(builder.includes("locale==='bn'?'bn-BD':'en-BD'"));
+  for (const key of ['examBuilderTitle','course','examTitle','instructions','opensAt','closesAt','questionNumber','questionType','shortAnswer','longAnswer','questionText','optionLabel','correctOption','marks','modelAnswerGuide','removeQuestion','addAnotherQuestion','publishExamImmediately','saveWrittenExam']) assert.ok(builder.includes(`copy.${key}`), key);
+  assert.ok(builder.includes('name="questions_json"'));
+  assert.ok(builder.includes("action={createWrittenExam}") || builder.includes('action={createWrittenExam}'));
   assert.ok(page.includes("if(!profile||!['student','admin','teacher','staff'].includes(profile.role)) redirect('/portal')"));
   for (const action of ['createLiveClass','createAssignment','submitAssignment','gradeAssignment','createQuiz','startQuiz','submitQuiz','createBankQuestion','createQuizFromBank','submitWrittenExam','gradeWrittenExam','markNotificationRead']) assert.ok(page.includes(`action={${action}}`) || page.includes(action), action);
   for (const table of ['live_classes','assignments','quizzes','quiz_attempts','assignment_submissions','notifications','question_bank','written_exams','written_exam_submissions']) assert.ok(page.includes(`supabase.from('${table}')`), table);
