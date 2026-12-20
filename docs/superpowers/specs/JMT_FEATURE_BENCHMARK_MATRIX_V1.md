@@ -104,3 +104,16 @@ A UI mockup, route, database table or source-regex test alone does not pass a fe
 - Validate PhET/GeoGebra/lab models against curriculum and subject experts.
 - Verify Bangladesh merchant onboarding, API, settlement and official country/product availability before selecting any payment provider. Google Pay receiving is an explicit product requirement but still requires country/product/merchant clarification.
 - Test low-cost Android and weak-network journeys with real Bangladesh students/teachers/guardians before declaring major modules ready.
+
+
+## 7. Additional platform-level open-source candidates and licence gates
+
+- **Moodle** — GPL-3.0. Strong role/activity/gradebook/localisation reference and mature LMS, but its PHP platform is not a drop-in Next.js component. Evaluate only if a separately justified integration or reuse path emerges.
+- **Open edX** — AGPLv3 core plus Apache-licensed components. Strong Studio/LMS separation, modular courses, assessment, analytics and APIs; substantial operational and licence review required before adoption.
+- **H5P** — licensing is generally MIT for core code, but individual content libraries/components have caveats. Check the exact library licence and host integration before use.
+- **JupyterLite** — BSD-3-Clause; candidate for browser-contained notebook execution through WebAssembly. It is not a server-side C/SQL sandbox and does not replace isolation for other untrusted execution.
+- **PhET regular HTML simulations** — the reviewed licence is CC BY-NC 4.0. Do not embed/adapt in a paid/commercial JMT product without obtaining the required commercial licence or confirming a separate permitted asset. “Open source/free” does not mean commercial reuse is allowed.
+- **GeoGebra / Desmos** — valuable maths/graphing references; do not assume their products, embeddable components or assets are open-source. Verify exact licence, embedding terms, account/data handling and commercial use before adoption.
+- **Replit** — product workflow reference, not a default open-source dependency. A hosted third-party sandbox may introduce cost, student-data and vendor-dependency constraints; compare self-hostable alternatives.
+
+A dependency decision must record exact repository/version, licence file, transitive notices, maintenance/security posture, accessibility, mobile behavior, data portability, hosting/operational cost and the specific JMT problem solved. Do not adopt a product merely because it is popular or described as open-source.
