@@ -59,3 +59,12 @@ Read and reconcile all 19 PR #64 specifications and map the 424 PR #42 changed f
 - Added its strict data/UX contract to the feature inventory: one explainable next action; structured authorised calendar events only; immutable teacher deadlines; no fabricated physical timetable; true interval overlap; empty vs failed vs denied distinction; checkpoint is not completion; watch time is not mastery; server-side entitlement; stale/offline state and conflict-safe sync.
 - Added docs/superpowers/specs/JMT_PRODUCT_SITEMAP_AND_ROLE_NAVIGATION_V1.md with public, student, teacher, guardian and admin navigation models plus 14 critical end-to-end journeys covering admissions, learning, absence, AI, Predictor, assessment, teacher operations, guardian linking, payment, offline entitlements, content publishing, community, offline continuity and admin exceptions.
 - Route names remain proposed pending reconciliation against every source contract and actual app routes. No orphan routes or decorative feature cards.
+
+
+### 2026-12-20 follow-up — architecture consolidation and licence correction
+
+- Recovered docs/JMT_ACADEMY_PRODUCT_ARCHITECTURE_AND_BENCHMARK_V1.md from the active branch. It consolidates proposed routes, role navigation, journey contracts, current-main route/auth/payment audit, PR preservation map and benchmark references.
+- Normalized the detailed sitemap route naming to the architecture baseline: /guardian, /intelligence/*, /tools/*, /classroom/*, /library/*, /offline/*, /community/* and shared /search, /notifications, /support, /status. Existing /admin routes remain compatibility entry points until redirects are tested.
+- Recovered Student Today v1 contract and gap audit from PR #102; it is a focused v1 and explicitly does not own global search, AI Teacher, Predictor, mastery semantics or entitlement policy.
+- Corrected open-source licence assumptions: PhET regular HTML simulations are CC BY-NC 4.0 and not approved for paid/commercial JMT embedding without a commercial licence; Moodle is GPL-3.0; Open edX has AGPLv3 core plus Apache components; H5P has per-library caveats; JupyterLite is BSD-3-Clause. GeoGebra/Desmos/Replit require exact licence/terms review before adoption.
+- No UI direction has been selected and no product UI implementation is claimed. Benchmarking and architecture remain research baselines pending feature-by-feature hands-on matched-task validation.
