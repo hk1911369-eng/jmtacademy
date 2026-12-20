@@ -7,7 +7,7 @@ import { AuthBrandMark } from '@/components/auth-brand-mark';
 export const metadata = { title: 'Apply', robots: { index: false, follow: false } };
 const labels:Record<string,string>={live_recorded:'Live classes + recordings',recorded_only:'Recorded-only access',offline:'Offline academy classes'};
 export default async function ApplyPage({searchParams}:{searchParams:Promise<{course?:string;mode?:string;error?:string}>}){
- const p=await searchParams;const copy=await getPublicCopy();const t=copy.auth;const db=await createClient();const {data:{user}}=await db.auth.getUser();if(!user)redirect('/login?next=/courses');
+ const p=await searchParams;const copy = await getPublicCopy();const t = copy.auth;const db=await createClient();const {data:{user}}=await db.auth.getUser();if(!user)redirect('/login?next=/courses');
  const [{data:profile},{data:course}]=await Promise.all([
  db.from('profiles').select('full_name,phone,guardian_name,guardian_phone,college_name,location').eq('id',user.id).maybeSingle(),
  db.from('courses').select('id,title,slug,programme_group,delivery_modes,enrollment_open,is_published,live_price_bdt,recorded_price_bdt,offline_price_bdt').eq('slug',p.course??'').maybeSingle()]);
