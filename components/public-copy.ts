@@ -123,6 +123,6 @@ const copy = {
 
 export async function getPublicCopy() {
   const jar = await cookies();
-  const locale = (jar.get('jmt_locale')?.value ?? jar.get('skc_locale')?.value) === 'en' ? 'en' : 'bn';
+  const locale: 'en' | 'bn' = (jar.get('jmt_locale')?.value ?? jar.get('skc_locale')?.value) === 'en' ? 'en' : 'bn';
   return { locale, ...copy[locale] };
 }
