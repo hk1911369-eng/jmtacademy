@@ -100,10 +100,10 @@ The route inventory contains 31 page routes. Shared styling is not counted as co
 ## Unresolved acceptance gaps and next work
 
 1. Browser visual QA at realistic desktop, tablet and mobile sizes is not available in this execution context. No visual acceptance claim is made.
-2. English/Bengali font and line-height safeguards exist, but complete translated content, equal Bengali hierarchy and language-switch route/context preservation are not verified.
+2. English/Bengali font and line-height safeguards exist, and public locale switching preserves route context. Complete translated content and equal Bengali hierarchy are still not verified.
 3. Direction A/B/C six-screen visual comparison was not completed; only an A homepage concept screenshot was inspected. Direction C remains the owner's selected implementation direction.
 4. Authenticated student, teacher and admin end-to-end journeys, live Supabase data states, keyboard navigation, console errors and real-device checks remain unverified.
-5. Route-specific refinement is still needed on some public/legal, lab, student calendar/notification/settings and teacher/admin operational details. The route matrix above intentionally separates implemented foundations from unstarted or unverified work.
+5. Route-specific refinement is still needed on legal pages, student calendar/notification/settings and some teacher/admin operational details. Virtual labs now have a dedicated responsive presentation. The route matrix above intentionally separates implemented foundations from unstarted or unverified work.
 6. Continue on `design/jmt-premium-institution-redesign`; preserve all unrelated PRs and branches. Do not merge PR #116, deploy, or change prohibited backend/security paths without explicit task-specific approval.
 
 
