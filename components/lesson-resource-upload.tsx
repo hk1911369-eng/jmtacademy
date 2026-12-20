@@ -25,7 +25,8 @@ function resourceType(mime: string) {
   return 'other';
 }
 
-export function LessonResourceUpload({ courseId, lessonId }: { courseId: string; lessonId: string }) {
+export function LessonResourceUpload({ courseId, lessonId, copy, locale }: { courseId: string; lessonId: string; copy: Record<string,string>; locale: 'en'|'bn' }) {
+  const formatSize=(value:number)=>new Intl.NumberFormat(locale==='bn'?'bn-BD':'en-BD',{minimumFractionDigits:1,maximumFractionDigits:1}).format(value);
   const router = useRouter();
   const [file, setFile] = useState<File | null>(null);
   const [caption, setCaption] = useState('');
@@ -34,10 +35,10 @@ export function LessonResourceUpload({ courseId, lessonId }: { courseId: string;
   const [message, setMessage] = useState('');
 
   async function upload() {
-    if (!file) { setMessage('Choose a video, PDF, slide or document first.'); return; }
-    if (!allowed.has(file.type)) { setMessage('This file type is not supported.'); return; }
-    if (file.size > 100 * 1024 * 1024) { setMessage('Maximum file size is 100 MB.'); return; }
-    setBusy(true); setMessage('Uploading file… Please keep this page open.');
+    if (!file) { setMessage(copy.chooseFileFirst); return; }
+    if (!allowed.has(file.type)) { setMessage(copy.unsupportedFile); return; }
+    if (file.size > 100 * 1024 * 1024) { setMessage(copy.maxFileSize); return; }
+    setBusy(true); setMessage(copy.uploadInProgress);
     const supabase = createBrowserClient(
       process.env.NEXT_PUBLIC_SUPABASE_URL!,
       process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
@@ -50,7 +51,7 @@ export function LessonResourceUpload({ courseId, lessonId }: { courseId: string;
       contentType: file.type, cacheControl: '3600', upsert: false,
     });
     if (uploadError) {
-      setBusy(false); setMessage('Upload failed: ' + uploadError.message); return;
+      setBusy(false); setMessage(copy.uploadFailedPrefix + uploadError.message); return;
     }
     const { error: rowError } = await supabase.from('lesson_resources').insert({
       lesson_id: lessonId, course_id: courseId, uploaded_by: (await supabase.auth.getUser()).data.user?.id,
@@ -59,26 +60,26 @@ export function LessonResourceUpload({ courseId, lessonId }: { courseId: string;
     });
     if (rowError) {
       await supabase.storage.from('lesson-materials').remove([path]);
-      setBusy(false); setMessage('File uploaded but could not be attached: ' + rowError.message); return;
+      setBusy(false); setMessage(copy.attachFailed + rowError.message); return;
     }
-    setFile(null); setCaption(''); setBusy(false); setMessage('File added to this lesson.');
+    setFile(null); setCaption(''); setBusy(false); setMessage(copy.fileAdded);
     router.refresh();
   }
 
   return (
     <section className="resource-upload">
-      <h4>Upload class material</h4>
-      <p className="muted">Video, PDF slides, PowerPoint, Word, Excel, images or audio · up to 100 MB each.</p>
-      <label className="resource-file-label">Choose file
+      <h4>{copy.uploadTitle}</h4>
+      <p className="muted">{copy.uploadDescription}</p>
+      <label className="resource-file-label">{copy.chooseFile}
         <input type="file" accept=".mp4,.webm,.mov,.pdf,.ppt,.pptx,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.webp,.mp3,.m4a,.wav" onChange={e => setFile(e.target.files?.[0] ?? null)} disabled={busy}/>
       </label>
-      {file && <p className="small-note">{file.name} · {(file.size / 1024 / 1024).toFixed(1)} MB</p>}
-      <label className="resource-caption">Caption (optional)
-        <input value={caption} onChange={e => setCaption(e.target.value)} maxLength={180} placeholder="e.g. Chapter 3 lecture and slides" disabled={busy}/>
+      {file && <p className="small-note">{file.name} · {formatSize(file.size / 1024 / 1024)} MB</p>}
+      <label className="resource-caption">{copy.captionOptional}
+        <input value={caption} onChange={e => setCaption(e.target.value)} maxLength={180} placeholder={copy.captionPlaceholder} disabled={busy}/>
       </label>
-      <label className="toggle-label"><input type="checkbox" checked={downloadable} onChange={e => setDownloadable(e.target.checked)} disabled={busy}/> Students can download this file</label>
-      <button type="button" className="auth-submit" onClick={upload} disabled={busy || !file}>{busy ? 'Uploading…' : 'Upload material'}</button>
-      {message && <p className={message.startsWith('File added') ? 'form-success' : 'form-error'} role="status">{message}</p>}
+      <label className="toggle-label"><input type="checkbox" checked={downloadable} onChange={e => setDownloadable(e.target.checked)} disabled={busy}/> {copy.studentDownloadPermission}</label>
+      <button type="button" className="auth-submit" onClick={upload} disabled={busy || !file}>{busy ? copy.uploading : copy.uploadButton}</button>
+      {message && <p className={message.startsWith(copy.fileAdded) ? 'form-success' : 'form-error'} role="status">{message}</p>}
     </section>
   );
 }
