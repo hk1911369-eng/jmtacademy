@@ -755,6 +755,35 @@ test('teacher learning insights use bilingual copy without widening assigned-stu
   assert.ok(page.includes("row.status === 'active' && courseIds.includes(row.course_id)"));
 });
 
+
+test('admin curriculum graph uses bilingual copy while preserving subject and concept safeguards', async () => {
+  const page = await read('app/admin/learning/page.tsx');
+  const copy = await read('components/public-copy.ts');
+  assert.ok(page.includes("import { getPublicCopy } from '@/components/public-copy'"));
+  assert.ok(page.includes('const { locale, adminLearning } = await getPublicCopy()'));
+  for (const key of [
+    'title','kicker','intro','courseStudio','subjectError','conceptError','parentError','prerequisiteError',
+    'prerequisiteSubjectError','lessonMapError','lessonSubjectError','cycleError','genericError',
+    'subjectSaved','conceptSaved','prerequisiteSaved','lessonMapSaved','genericSaved',
+    'subjects','concepts','prerequisiteLinks','lessonConnections','addSubject','subjectExamples',
+    'subjectName','description','saveSubject','addConcept','conceptIntro','addSubjectFirst','subject',
+    'conceptTitle','parentConceptOptional','topLevelConcept','curriculumLevel','primary','secondary',
+    'higherSecondary','university','general','examTracks','examTracksPlaceholder','estimatedStudyTime',
+    'sortOrder','publishConcept','createConcept','connectPrerequisites','prerequisiteIntro','needTwoConcepts',
+    'conceptToLearn','prerequisite','addPrerequisite','mapLessonToConcept','mappingIntro','mappingPrereq',
+    'lesson','concept','relevanceWeight','connectLesson','lessonsAvailable','across','activeCourses',
+    'connectionsSaved','subjectCatalogue','noSubjects','createFirstSubject','conceptFallback','minutes',
+    'published','draft'
+  ]) {
+    assert.ok(page.includes(`adminLearning.${key}`), `admin curriculum page must use adminLearning.${key}`);
+    assert.match(copy, new RegExp(`${key}:\\s*['"]`), `shared copy must define ${key}`);
+  }
+  for (const label of ['বিষয় ও ধারণার মানচিত্র','নতুন বিষয় যোগ করুন','নতুন ধারণা যোগ করুন','পূর্বশর্তের ধারণা যুক্ত করুন','পাঠের সঙ্গে ধারণা যুক্ত করুন','বিষয় তালিকা']) assert.ok(copy.includes(label), label);
+  assert.ok(page.includes("if (profile?.role !== 'admin') redirect('/portal')"));
+  for (const action of ['saveAcademicSubject','saveLearningConcept','saveConceptPrerequisite','mapLessonToConcept']) assert.ok(page.includes(action), action);
+  for (const table of ['academic_subjects','learning_concepts','concept_prerequisites','courses','lessons','lesson_concepts']) assert.ok(page.includes(`db.from('${table}')`), table);
+});
+
 test('course learning workspace uses bilingual interface copy without changing lesson access or actions', async () => {
   const page = await read('app/learn/[courseId]/page.tsx');
   const copy = await read('components/public-copy.ts');
