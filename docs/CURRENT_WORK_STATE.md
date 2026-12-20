@@ -105,3 +105,12 @@ Read and reconcile all 19 PR #64 specifications and map the 424 PR #42 changed f
 - PR #64: 19 changed paths; 15 substantive design specifications individually inspected, plus the North Star and continuity/design-system/catalogue/benchmark material.
 - The recovery register maps capabilities, constraints, reuse risks and uncompleted discovery gates. It explicitly distinguishes changed-file evidence from current CI, deployment or runtime evidence.
 - Remaining gates: read all 54 PR #42 research/spec docs; map each atomic backlog item to current route/component/test/status; inspect full PR #42 UI patches; refresh PR head/base/check/review state; investigate production-visible synthetic cohort read-only; complete current-main server-action/permission audit.
+
+
+### 2026-12-20 follow-up — atomic acceptance backlog recovered
+
+- Read the full 136-line JMT_ATOMIC_ACCEPTANCE_BACKLOG_2026-11-11.md on the unmerged expanded-scope branch.
+- Preserved its atomic ID families P0-01–13, P1-01–12, LAB-01–07, LI-01–06, AI-01–07, COM-01–03, PAR-01–02, INS-01 and OPS-01–07 in section 25 of the feature inventory, including their required proof and status vocabulary.
+- Historical statuses distinguish static evidence, partial evidence, not evidenced, blocked and Passed only after reproducible current-candidate evidence. A source file or source-regex test is not a runtime pass.
+- Historical 36% whole-project score is explicitly low-confidence/provisional; do not reuse it as current completion. Re-score only from weighted atomic evidence.
+- Original execution priority: P0 trust/access/record integrity; P0 learner-record integrity; P1 core learner/teacher/assessment; P1 learning evidence; planner/AI/safe code gaps; P2 parent/community/notes/leaderboard/tenant scale; then browser/accessibility/offline/restore/monitoring/pilot.
