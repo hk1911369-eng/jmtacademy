@@ -236,10 +236,6 @@ const copy = {
         recordedOnly: "Recorded only",
         offline: "Offline",
 
-        liveRecorded: "Live + recorded",
-        recordedOnly: "Recorded only",
-        offline: "Offline",
-
       },
       applications: {
         kicker: "ADMISSIONS REVIEW",
@@ -1188,10 +1184,6 @@ const copy = {
         pendingReview: "পর্যালোচনাধীন",
         legacyFormat: "পুরোনো / নথিভুক্ত নয়",
         monthly: "মাসিক",
-
-        liveRecorded: "সরাসরি ও রেকর্ড করা",
-        recordedOnly: "শুধু রেকর্ড করা",
-        offline: "অফলাইন",
 
         liveRecorded: "সরাসরি ও রেকর্ড করা",
         recordedOnly: "শুধু রেকর্ড করা",
