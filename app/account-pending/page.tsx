@@ -16,7 +16,7 @@ export default async function AccountPendingPage() {
 
   return (
     <main className="auth-shell">
-      <section className="auth-card">
+      <section className="auth-card account-status-page">
         <div className="auth-brand-mark" aria-label="JMT Academy"><span>J</span><b>JMT ACADEMY</b><small>ONLINE & OFFLINE LEARNING</small></div>
         <span className="auth-kicker">ACCOUNT SUPPORT</span>
         <h1>Account access is not assigned yet</h1>
