@@ -321,6 +321,45 @@ test('administrative applications and finance pages retain guarded review and le
   assert.ok(styles.includes('@media (max-width: 680px)'));
 });
 
+test('admin dashboard and payment review use bilingual copy without changing privileged actions', async () => {
+  const page = await read('app/admin/page.tsx');
+  const review = await read('components/payment-review-form.tsx');
+  const copy = await read('components/public-copy.ts');
+  assert.ok(page.includes("import { getPublicCopy } from '@/components/public-copy'"));
+  assert.ok(page.includes('const { locale, admin } = await getPublicCopy()'));
+  assert.ok(page.includes('const t = admin.dashboard'));
+  for (const key of [
+    'title','kicker','heading','courseStudioLink','curriculumLink','applicationsLink','studentsLink',
+    'studentExportLink','welcome','paymentVerificationWarning','reviewSuccess','reviewError',
+    'paymentSettingsSaved','paymentSettingsError','studentsMetric','pendingMetric','enrollmentsMetric',
+    'coursesMetric','auditHeading','noAudit','time','actor','action','record','details','system',
+    'courseAction','auditNote','paymentReviewHeading','noPendingPayments','admissionFirstMonth',
+    'monthlyTuition','previousPayment','courseFallback','student','transactionId','learningFormat',
+    'feeBreakdown','courseFee','admissionFee','historicFeeRecord','billingMonth','senderMobile',
+    'ending','notSupplied','amount','paymentProof','viewPrivateScreenshot','notAttachedLegacy','submitted',
+    'paymentSettingsHeading','paymentSettingsNote','receivingMobile','acceptManualPayments',
+    'saveProviderSettings','teacherAssignmentsHeading','teacherAssignmentSaved','teacherAssignmentError',
+    'programmeFormats','livePrice','recordedPrice','offlinePrice','assignedTeacherCount',
+    'assignTeacherLabel','selectTeacher','assignTeacher','announcementHeading','announcementSaved',
+    'announcementError','announcementTitle','announcementMessage','publishNow','saveAnnouncement',
+    'published','draft','courseConfigHeading','publicationSaved','courseSettingError',
+    'admissionMonthlyFee','publishCourse','savePublication','approvalAtomicNote'
+  ]) {
+    assert.ok(page.includes(`t.${key}`), `admin dashboard must use t.${key}`);
+    assert.ok(copy.includes(`${key}:`), `admin dashboard copy must define ${key}`);
+  }
+  for (const key of ['adminNote','rejectionPlaceholder','approveConfirm','rejectConfirm','approveAndActivate','reject']) {
+    assert.ok(review.includes(`copy.${key}`), `payment review must use copy.${key}`);
+    assert.ok(copy.includes(`${key}:`), `payment review copy must define ${key}`);
+  }
+  assert.ok(page.includes("profile?.role !== 'admin'"));
+  for (const action of ['updatePaymentSettings','assignTeacher','publishAnnouncement','setCoursePublication']) assert.ok(page.includes(action));
+  for (const table of ['profiles','manual_payment_submissions','private_payment_settings','course_assignments','notices','audit_logs']) assert.ok(page.includes(`from('${table}')`));
+  assert.ok(page.includes("storage.from('payment-proofs').createSignedUrls"));
+  assert.ok(page.includes('eq(\'status\', \'approved\')'));
+  assert.ok(page.includes('target="_blank" rel="noopener noreferrer"'));
+  assert.ok(page.includes('copy={t.paymentReview}'));
+});
 test('admin finance centre uses bilingual copy without changing ledger semantics', async () => {
   const page = await read('app/admin/finance/page.tsx');
   const copy = await read('components/public-copy.ts');
