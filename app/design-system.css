@@ -1174,3 +1174,143 @@ html[lang="bn"] .portal-content select {
   .student-dashboard-content > .portal-grid { grid-template-columns:minmax(0,1fr); }
   .student-dashboard-content > .table-scroll { margin-inline:-2px; border-radius:10px; }
 }
+
+
+/* Academic centre — preserve the existing teaching and assessment workflows while clarifying their hierarchy. */
+.academic-hub > .auth-kicker { color: var(--jade-deep); }
+.academic-hub > h1 {
+  max-width: 20ch;
+  margin: 8px 0 10px;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(34px, 4.2vw, 50px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -.03em;
+}
+.academic-hub > h1 + p { max-width: 68ch; margin-bottom: 26px; }
+.academic-hub > .form-error,
+.academic-hub > .form-success {
+  padding: 12px 15px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  font-weight: 650;
+}
+.academic-hub > .form-error { border-color: #e9c7c9; background: var(--danger-soft); color: var(--danger); }
+.academic-hub > .form-success { border-color: #c9dfd2; background: var(--success-soft); color: var(--success); }
+.academic-hub > #notifications,
+.academic-hub > #question-bank,
+.academic-hub > #written-exams {
+  margin-block: 26px 34px;
+  padding: clamp(18px, 2.5vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+.academic-hub > #notifications > .section-heading { align-items: flex-start; gap: 14px; }
+.academic-hub > #notifications h2,
+.academic-hub > #question-bank h2,
+.academic-hub > #written-exams h2 {
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(23px, 2.5vw, 30px);
+  font-weight: 500;
+}
+.academic-hub > h2 {
+  margin-top: 42px;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(24px, 2.7vw, 32px);
+  font-weight: 500;
+}
+.academic-hub > .auth-form.portal-card,
+.academic-hub > #written-exams > .auth-form.portal-card {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 15px 18px;
+  margin: 16px 0 22px;
+  padding: clamp(18px, 2.2vw, 25px);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--surface);
+  box-shadow: none;
+}
+.academic-hub > .auth-form.portal-card > h3,
+.academic-hub > .auth-form.portal-card > button,
+.academic-hub > .auth-form.portal-card > .toggle-label,
+.academic-hub > .auth-form.portal-card > label:has(textarea),
+.academic-hub > #written-exams > .auth-form.portal-card > p {
+  grid-column: 1 / -1;
+}
+.academic-hub .auth-form label {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  color: #344555;
+  font-size: 12px;
+  font-weight: 700;
+}
+.academic-hub .auth-form input:not([type="checkbox"]):not([type="radio"]),
+.academic-hub .auth-form select,
+.academic-hub .auth-form textarea {
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #d8d5cc;
+  border-radius: 9px;
+  background: #fffefa;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 450;
+}
+.academic-hub .auth-form textarea { min-height: 110px; resize: vertical; }
+.academic-hub .auth-form input:focus-visible,
+.academic-hub .auth-form select:focus-visible,
+.academic-hub .auth-form textarea:focus-visible {
+  border-color: var(--jade);
+  outline: 2px solid var(--jade);
+  outline-offset: 2px;
+}
+.academic-hub .auth-form .toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+}
+.academic-hub .auth-form .toggle-label input { width: 18px; height: 18px; flex: 0 0 auto; }
+.academic-hub .portal-grid { align-items: stretch; gap: 15px; }
+.academic-hub .portal-grid > .portal-card,
+.academic-hub > .portal-grid > .portal-card {
+  min-width: 0;
+  padding: 19px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: none;
+}
+.academic-hub .portal-card h3 { margin: 7px 0 9px; font-size: 18px; }
+.academic-hub .portal-card p { overflow-wrap: anywhere; }
+.academic-hub fieldset.portal-card {
+  min-width: 0;
+  margin: 14px 0;
+  padding: 17px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.academic-hub fieldset legend { max-width: 100%; padding-inline: 6px; color: var(--navy); font-weight: 750; }
+.academic-hub .table-scroll { margin-top: 14px; }
+.academic-hub .table-scroll table { min-width: 560px; }
+@media (max-width: 680px) {
+  .academic-hub > .auth-form.portal-card,
+  .academic-hub > #written-exams > .auth-form.portal-card { grid-template-columns: minmax(0,1fr); }
+  .academic-hub > .auth-form.portal-card > h3,
+  .academic-hub > .auth-form.portal-card > button,
+  .academic-hub > .auth-form.portal-card > .toggle-label,
+  .academic-hub > .auth-form.portal-card > label:has(textarea),
+  .academic-hub > #written-exams > .auth-form.portal-card > p { grid-column: auto; }
+  .academic-hub > #notifications,
+  .academic-hub > #question-bank,
+  .academic-hub > #written-exams { padding: 17px; }
+}
