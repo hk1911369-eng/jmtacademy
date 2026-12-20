@@ -3,7 +3,7 @@
 **Last refreshed:** 20 December 2026 (Asia/Dhaka)  
 **Canonical repository:** https://github.com/hk1911369-eng/jmtacademy  
 **Active redesign branch:** `design/jmt-premium-institution-redesign`  
-**Latest application and test head before this record:** `725f2ac26c23edcb6fc0f5b3e250a54719f3b6ae`  
+**Latest application and test head before this record:** `7a27f69ad34954b688ef80407ab35abfc3a4c1c3`  
 **Starting main SHA / merge base:** `22955a5e1e21336780f7b6ef0472a490e853eec9`  
 **Task:** `JMT-PREMIUM-REDESIGN-001`  
 **Pull request:** https://github.com/hk1911369-eng/jmtacademy/pull/116 (open, draft, unmerged)
@@ -74,7 +74,8 @@ These results apply to `fa994847...`. This documentation update creates a newer 
 |---|---|---|---|
 | `/` | Shared identity, hero and live-data content implemented | CI regression suite passed | Partial concept screenshot only; browser QA blocked |
 | `/about` | Shared navigation and editorial reading layout; approach section | CI regression assertions passed | Blocked |
-| `/contact`, `/help`, `/privacy`, `/terms` | Shared navigation and reading foundation | Route/navigation regression assertions passed | Blocked |
+| `/contact`, `/help` | Shared navigation and editorial reading layouts | Route/navigation regression assertions passed | Blocked |
+| `/privacy`, `/terms` | Shared navigation and dedicated legal editorial typography, readable line length and link treatment | Legal-route regression assertions passed | Blocked |
 | `/courses`, `/courses/[slug]` | Shared navigation, catalogue/detail styling and real data | Route/data structure regression assertions passed | Blocked |
 | `/apply` | Application presentation refined; existing guarded action preserved | Application action/access assertions passed | Blocked |
 | `/login`, `/register`, `/forgot-password`, `/reset-password`, `/account-disabled`, `/account-pending` | Shared auth foundation and recovery/status styling | Auth action and feedback assertions passed | Blocked |
@@ -117,4 +118,11 @@ The following work was added after the earlier route matrix was written:
 - The virtual-lab paid active-enrolment check, student-only role check, subject mapping, simulation calculations and recording action were not changed.
 - The route-preserving public locale control does **not** mean all public content is translated. Most route copy remains English; Bengali parity remains an open acceptance gap.
 
-Exact-head checks for `725f2ac26c23edcb6fc0f5b3e250a54719f3b6ae` all passed: CI `50588653662`, Quality `50588653611`, and LMS quality `50588653851`. The next documentation-only commit will require its own checks.
+Exact-head checks for `7a27f69ad34954b688ef80407ab35abfc3a4c1c3` all passed: CI `50589214781`, Quality `50589214767`, and LMS quality `50589214718`. The next documentation-only commit will require its own checks.
+
+
+## Continuation update — legal information routes
+
+- `/privacy` and `/terms` now use the shared public editorial layout with dedicated title, paragraph, link and narrow-screen typography rules.
+- Existing policy wording and the explicit owner-review caveats were preserved. This is a presentation refinement, not legal approval.
+- Regression coverage first failed because the pages did not use the editorial wrapper; the route wrapper and dedicated title/paragraph styles were then implemented. The exact code/test head `7a27f69ad34954b688ef80407ab35abfc3a4c1c3` passed CI `50589214781`, Quality `50589214767` and LMS quality `50589214718`.
