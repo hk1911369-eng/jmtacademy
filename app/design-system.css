@@ -2018,3 +2018,46 @@ button:disabled, .auth-submit:disabled {
   .auth-card .auth-brand-mark { margin-bottom: 20px; }
   .auth-card h1 { font-size: clamp(29px,8vw,34px); }
 }
+
+
+/* Bengali typography is a first-class layout mode, not merely a document language. */
+html[lang="bn"] body {
+  font-family: var(--font-bengali), var(--font-sans), system-ui, sans-serif;
+  line-height: 1.82;
+  letter-spacing: 0;
+}
+html[lang="bn"] h1,
+html[lang="bn"] h2,
+html[lang="bn"] h3,
+html[lang="bn"] h4,
+html[lang="bn"] .jmt-hero-copy h1,
+html[lang="bn"] .portal-content h1,
+html[lang="bn"] .auth-card h1,
+html[lang="bn"] .jmt-section-heading h2 {
+  font-family: var(--font-bengali), var(--font-sans), sans-serif;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-wrap: pretty;
+}
+html[lang="bn"] .auth-kicker,
+html[lang="bn"] .catalogue-kicker,
+html[lang="bn"] .jmt-home > .top {
+  letter-spacing: .015em;
+}
+html[lang="bn"] .btn,
+html[lang="bn"] .auth-submit,
+html[lang="bn"] .language-button,
+html[lang="bn"] .quiet-button,
+html[lang="bn"] .public-navigation a {
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+html[lang="bn"] .public-reading-page p,
+html[lang="bn"] .portal-card p,
+html[lang="bn"] .catalogue-card-body > p {
+  line-height: 1.9;
+}
+@media (max-width: 680px) {
+  html[lang="bn"] .jmt-hero-copy h1 { font-size: clamp(32px, 9vw, 48px); }
+  html[lang="bn"] .portal-content h1 { font-size: clamp(27px, 7vw, 35px); }
+}
