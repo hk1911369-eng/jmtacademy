@@ -354,6 +354,27 @@ test('admin finance centre uses bilingual copy without changing ledger semantics
   assert.ok(page.includes('/api/admin/student-export'));
   assert.ok(page.includes('type="month"'));
 });
+test('admin academy settings uses bilingual copy while preserving profile validation fields', async () => {
+  const page = await read('app/admin/settings/page.tsx');
+  const copy = await read('components/public-copy.ts');
+  assert.ok(page.includes("import { getPublicCopy } from '@/components/public-copy'"));
+  assert.ok(page.includes('const { admin } = await getPublicCopy()'));
+  assert.ok(page.includes('const t = admin.settings'));
+  for (const key of [
+    'title','kicker','intro','backDashboard','saved','invalidEntry','saveError','academyName','tagline',
+    'officialPhone','whatsappPhone','officialEmail','facebookPage','fullAddress','mapsLink','supportHours',
+    'phonePlaceholder','emailPlaceholder','facebookPlaceholder','addressPlaceholder','mapsPlaceholder',
+    'hoursPlaceholder','publishingNote','saveProfile'
+  ]) {
+    assert.ok(page.includes(`t.${key}`), `settings page must use t.${key}`);
+    assert.ok(copy.includes(`${key}:`), `academy settings copy must define ${key}`);
+  }
+  assert.ok(page.includes("actor?.role!=='admin'"));
+  assert.ok(page.includes('action={saveAcademyProfile}'));
+  for (const field of ['academy_name','tagline','contact_phone','whatsapp_phone','contact_email','facebook_url','physical_address','google_maps_url','support_hours']) {
+    assert.ok(page.includes(`name="${field}"`), `settings field ${field} must remain`);
+  }
+});
 test('academy settings and student records retain their existing guarded actions', async () => {
   const settings = await read('app/admin/settings/page.tsx');
   const students = await read('app/students/manage/page.tsx');
