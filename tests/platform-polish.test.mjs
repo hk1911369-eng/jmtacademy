@@ -708,7 +708,7 @@ test('teacher course studio uses bilingual copy while preserving assigned-course
   assert.ok(page.includes('LessonResourceUpload'));
   assert.ok(page.includes('copy={teacher} locale={locale}'));
   const uploader = await read('components/lesson-resource-upload.tsx');
-  assert.ok(uploader.includes('copy:Record<string,string>'));
+  assert.ok(uploader.includes('copy: Record<string,string>'));
   assert.ok(uploader.includes("locale==='bn'?'bn-BD':'en-BD'"));
   for (const key of ['uploadTitle','uploadDescription','chooseFile','captionOptional','captionPlaceholder','studentDownloadPermission','uploadButton','uploading','chooseFileFirst','unsupportedFile','maxFileSize','uploadInProgress','uploadFailedPrefix','attachFailed','fileAdded']) assert.ok(uploader.includes(`copy.${key}`), key);
   assert.ok(uploader.includes('allowed.has(file.type)'));
