@@ -277,3 +277,44 @@ Exact-head checks for `7a27f69ad34954b688ef80407ab35abfc3a4c1c3` all passed: CI 
 ## Next execution target
 
 Continue with a fresh route audit of any remaining student, teacher and administrative screens that still contain untranslated interface copy. Then complete the missing six-screen A/B/C concept comparison if the available design workspace supports it, and perform desktop/tablet/mobile visual QA when an authorized browser/device session is available. Do not merge or deploy.
+
+
+## 2026-12-20 — Owner correction: complete product redesign recovery (authoritative current checkpoint)
+
+### Mission correction
+The owner explicitly rejects PR #116 as completion. It is merged and deployed, but only an incomplete first pass. It refreshed existing routes and styling without exposing the complete intended JMT Academy product. Do not describe the redesign as accepted or complete. The new mission is a genuinely new, end-to-end premium Learning Experience OS and complete learning ecosystem. The frontend must expose the intended product even where backend engineering is pending, using honest, clearly labelled prototype states. No fake transactions, AI outputs, student records, grades or integrations.
+
+### New task and repository state
+- Canonical repo: hk1911369-eng/jmtacademy; main at recovery: f92f28d0d80226690896a5b85710728564971865.
+- New isolated branch: redesign/jmt-complete-product-experience-001, starting at that exact main SHA.
+- Task capsule: JMT-COMPLETE-PRODUCT-REDESIGN-002 in .jmt/task-capsule.json.
+- New durable handoff: docs/JMT_ACADEMY_COMPLETE_PRODUCT_REDESIGN_HANDOFF.md.
+- EIRS preflight passed on the new branch at the starting commit. Before branch creation, previous-task preflight passed; evidence ledger validation passed (29 records) and GitHub API verification passed (10/10 active CI records; 19 archived records retained, not reverified).
+- No product UI implementation has started on the new branch. No production DB/schema/RLS, environment, payment credentials, payment activation or deployment changes.
+
+### Live production state
+Render service jmtacademy-web is configured for main; latest observed deploy dep-dcjr88vf3r2c738v0oog is Live on commit f92f28d0. URL: https://jmtacademy-web.onrender.com. A live deployment is not proof that the owner's full redesign acceptance criteria are met.
+
+### Recovered authoritative product charter
+The original North Star on open draft PR #64 establishes three priorities: (1) JMT Learning Experience OS, (2) JMT Intelligence Engine, (3) Complete Learning Ecosystem. Its Top 10 pillars are: Exam Question Predictor AI; JMT AI Teacher; Personal Academic Command Centre; Virtual Lab Network; JMT Learning Community; Smart Examination and Assessment System; Academic Productivity Toolkit; Live Classes and Complete Learning Archive; Unified Teacher/Parent/Admin Workspace; Advanced Payment and Financial Management.
+
+Additional recovered requirements include adaptive annual/daily planning and missed-class catch-up; student notes/community and note comparison; HTML/CSS/JS, SQL and C labs; matrix/vector labs and advanced calculator; focus/Pomodoro and user-controlled routines; intelligent notifications; video library; concept graph/mastery/mistake memory/spaced revision; AI doubt solver and teacher-reviewed AI authoring; verified parent/guardian relationships and scoped access; encrypted offline library and conflict-aware sync; authorised offline-batch roll-number entitlements; permission-aware search and low-bandwidth support. See the new complete handoff for scope and safety detail.
+
+### Verified current-main gaps
+- Main has 31 page routes; several intended product areas have no dedicated routes yet, including parent workspace, community, planner, AI Teacher, Predictor, doubt solver, offline library, video library and full productivity toolkit.
+- Inspected login page supports email/password only. Registration includes an optional phone contact field, not phone authentication. Inspected auth actions use Supabase email/password; Google/Facebook OAuth and phone OTP were not found in those files.
+- Inspected payment action accepts manual bKash/Nagad/Rocket claims with transaction reference, sender phone and proof upload for staff review. Bank appears as a finance-entry method, not a student receiving gateway. Google Pay receiving is absent from the inspected flow.
+- Student page contains partial courses/enrolments, payment claims, notices, follow-ups, bounded attendance, goals, revision tasks, concept mastery and mistake memory; it is not the complete Student OS.
+- A prior production scrape surfaced JMT QA Synthetic Cohort; investigate visibility, but do not delete production data without authorization.
+
+### Existing unmerged work to preserve
+- PR #64: open draft, 19 design/specification docs including North Star, Top 10, screen catalogue, design system, cross-role audit and detailed student/teacher/guardian/admin/payment/attendance/planner/learning screen specs. Based on older main; reconcile requirements, do not blindly merge.
+- PR #42: open draft, 424 files covering Learning OS, practice, virtual labs/notebooks, security and academic research; broad and based on older main.
+- PRs #44–45: expanded AI/offline/video scope and architecture, stacked on #42/#44.
+- PRs #49/#51/#52/#58/#59: offline registry, integrity, download jobs, encrypted library and PWA shell, with stacked dependencies.
+- PRs #60–62: catalogue/accessibility/SEO, fee snapshots, HSC 2027 Chemistry blueprint.
+- PR #65: Learning Experience OS public identity; #66–68 Student Today and calendar; #73 offline recording entitlements.
+- PRs #81/#83/#96/#102/#114–115: market intelligence, continuity/governance, curriculum atlas, Student Today specification/handoff and mobile evaluation. Preserve branches; inspect ancestry/checks before reuse.
+
+### Next action
+Complete the deduplicated, source-linked atomic feature inventory and feature-to-screen/workflow matrix from the North Star, roadmap, atomic backlog, PR #64 specifications, PR #42 research/code and relevant open PRs. Then complete the sitemap and A/B/C six-screen design exploration before full UI implementation. Do not stop at homepage or cosmetic changes. Keep this checkpoint and the complete handoff updated after meaningful work.
