@@ -604,3 +604,37 @@ The following is a direct source read of the 20 Dec 2026 canonical-main snapshot
 ### What this establishes—and what it does not
 
 This is source-contract evidence for selected database operations and matching regression-test assertions. It is not execution evidence, a complete RLS/policy review, a proof of every table's grants, or a test-environment authorization result. In particular, the due-gating test references a later migration (`20261111150000_enforce_revision_task_due_and_course_access.sql`) that was not included in the three canonical-main migration excerpts above; do not attribute its assertions to the earlier completion migration. Keep UI states server-authoritative and distinguish source-inspected from test-environment-verified.
+
+
+## 33. PR #64 specification-to-current-main route reconciliation — 20 December 2026
+
+**Evidence boundary:** PR #64 is still an open draft against `main`, head `00bdb3476f057806e3a1ca3ec23c0751c7c25904`. Its 19 changed files were retrieved from GitHub. The route baseline below is the recursive Git tree for canonical `main` at `f92f28d0d80226690896a5b85710728564971865` (31 `page.tsx` route files). A route match means only that a page entry exists; it does not establish the full screen contract, authorization, responsive quality, bilingual coverage, interaction completion or test status.
+
+| PR #64 specification / artifact | Current-main route evidence | Reconciliation status | Required follow-through |
+|---|---|---|---|
+| Project North Star | Public, student, teacher, admin and lab route families exist; no dedicated Predictor/AI Teacher/guardian/planner/community/offline route families in the 31-page tree | Partial coverage; major scope absent as dedicated journeys | Preserve full Top 10 and all additional platform requirements in atomic feature-to-screen matrix |
+| Admin & Academy Operations | `/admin`, `/admin/applications`, `/admin/courses`, `/admin/finance`, `/admin/learning`, `/admin/settings`, `/students/manage` | Existing but incomplete route family | Map granular permissions and complete admissions, roster, staff, finance verification, audit and exception workflows |
+| Application Design System | `app/globals.css` and shared components exist | Existing foundations; not evidence of approved redesign system | Compare three coded directions, then specify tokens, Bangla type, component/state/accessibility rules |
+| Application Screen Catalogue | 31 current-main page routes | Inventory baseline exists; many catalogue journeys lack dedicated route evidence | Route-by-route screen and journey coverage, including orphan/deep-link/back navigation |
+| Best-in-Class Benchmark Standard | Benchmark specification exists on PR #64; separate current branch benchmark register exists | Research baseline, not proof of implementation or exhaustive current benchmarking | Revalidate dynamic product/API/licence claims and map each feature family to a measured reference and reuse decision |
+| Cross-Role Visual System Audit | Public, student, teacher and admin page entries exist | Audit artifact only; no coded A/B/C comparison in current-main route tree | Reinspect live current-main components and build identical six-screen coded comparisons |
+| Parent/Guardian Workspace | No `/guardian` route or relationship route in the 31-page tree | Missing dedicated route family | Design invitation, verification, consent/assent, academy approval, scoped overview, expiry and revocation |
+| Screen Data & Permission Matrix | Routes include role areas; no guardian route | Design contract only; current route presence does not prove data-policy enforcement | Attach each screen to data source, actor, permission, denied/empty/error/recovery states and server proof |
+| Student Assignments & Assessments | Student dashboard, course learning, Exam War Room; teacher learning and admin learning routes | Partial entry points; no dedicated student assignments/exams/results route family in page tree | Map assessment lifecycle, objective vs subjective marking, feedback, grade release, history and privacy |
+| Attendance, Progress, Results & Report Card | Student dashboard and teacher learning routes | Partial entry points; no dedicated attendance/results/report-card route family | Separate attendance evidence, absence explanation, progress semantics, teacher marking and report publication |
+| Course Home & Lesson Player | `/courses`, `/courses/[slug]`, `/learn/[courseId]` | Existing route family; completeness unverified | Reconcile public detail, authenticated course home, player, notes, transcript, questions, resources and continuity |
+| Live Class & Recording | Student/course learning and teacher learning routes; no dedicated live-class/recording route | Partial/implicit entry points only | Define preflight, join/reconnect, attendance vs participation, recording entitlement, archive and catch-up |
+| Planner, Calendar & Notifications | No dedicated planner/calendar/notification route in the 31-page tree | Missing dedicated route family | Define calendar source contracts, immutable deadlines, reminder preferences, quiet hours and deep links |
+| Profile, Enrolment, Payment & Billing | Student dashboard, application, receipt `/student/receipt/[id]`, admin finance | Partial route family | Reconcile profile, enrolment lifecycle, method instructions, proof review, receipt, refund/correction and server-authoritative status |
+| Resources, Notes & Doubts | Course learning route and labs; no dedicated notes/doubts/community route family | Partial entry points; private notes and doubts lack dedicated route evidence | Define private notes vs public discussion, resource rights, attribution, doubt escalation and moderation |
+| Student Today & Course Library | `/student`, `/courses` | Existing entry routes; contract implementation not established by tree | Test one explainable next action, authorised agenda, true overlap, stale/offline states and library search/filter recovery |
+| Teacher Workspace | `/teacher`, `/teacher/learning` | Existing but incomplete route family | Complete workload, roster, attendance, publishing, live classes, assessment/marking, intervention and communication workflows |
+| PR #64 continuity checkpoint | Repository handoff and current-work-state documents exist | Historical continuity artifact, not current operational truth | Use live refs and this handoff; do not carry forward old branch/production/test claims |
+
+### Explicit route gaps in canonical main tree
+
+No dedicated page route was found for guardian relationship/overview, AI Teacher, standalone Predictor workflow, student planner/calendar, notification centre, community, private notes workspace, offline library/entitlement, student assessment centre/results/report card, live-class/recording centre, teacher marking centre or granular admin audit/role operations. Some functionality may be embedded in existing pages or components; the route-tree check alone cannot prove absence of all code. Treat these as route/workflow gaps to inspect, not as proof that no underlying implementation exists.
+
+### Decision
+
+PR #64 is a rich design/specification source, not a merge-ready implementation baseline. Its docs were written against earlier main commit `e6c7fb6c66323f1b4493be3bf0a20134026f0f53`; all code assertions must be reconciled against current canonical main before reuse. No PR #64 code was merged, no branches were modified, and no route was added in this pass.
