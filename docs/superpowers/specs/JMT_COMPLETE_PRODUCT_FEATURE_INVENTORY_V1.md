@@ -502,3 +502,15 @@ P2 checks: keyboard-only sign-in/navigation/exams/uploads/review; visible focus,
 Automation order: disposable staging + deterministic seed/cleanup → pinned Playwright/CI integration → E2E-001/002 → E2E-003/004 → private-storage/teacher evidence → P0 release gate. Record commit SHA, workflow URL, browser/device/viewport, staging ID, fixture manifest, test ID/outcome, trace/screenshot, redaction, persisted-state reference and defect/retest.
 
 Release gate in source plan is **NOT EXECUTED**. Do not mark any journey Passed until current-candidate browser and persisted-state evidence exists. P0 journeys, RLS/RPC/storage staging tests, migration reconciliation, backup restore/rollback, accessibility, privacy and monitoring must pass before production release review.
+
+
+## 29. Production synthetic/test-fixture isolation — P0 content integrity
+
+Fresh read-only production fetch on 20 Dec 2026 confirmed JMT QA Synthetic Cohort is visible on both homepage and /courses. It is labelled “[SYNTHETIC QA] Offline Recording Entitlement”, “Synthetic-only QA course. Not a real student offering”, priced at ৳0 with “Not a real schedule”; both public pages are indexable (“index, follow”). This is a real visitor/search exposure, not just a local test fixture.
+
+Acceptance:
+- Synthetic/demo/QA records never appear in public homepage, course discovery, public search, structured data, SEO sitemap/metadata, admissions or enrolment paths.
+- Use an explicit trusted publication/fixture flag or server-side allowlist; do not rely on a client-side hide or fragile title substring.
+- Preserve the production record; do not delete or mutate it without authorization. Keep fixtures in isolated QA/test data.
+- Test anonymous and authenticated public routes, search/crawlers and direct detail URLs. Confirm no test price, synthetic schedule, QA labels or fixture data leaks.
+- Visual screenshot inspection of homepage/catalogue/login remains outstanding; text extraction does not prove visual quality.
