@@ -1,0 +1,280 @@
+# JMT Academy — Recovered Feature Inventory & Product Route Matrix v0.1
+
+**Task:** JMT-COMPLETE-PRODUCT-REDESIGN-002  
+**Baseline:** main at f92f28d0; product charter recovered from North Star PR #64, Learning OS roadmap/atomic backlog PR #42 branch, screen catalogue and role-specific specs PR #64, owner handoff and shared project conversations.  
+**Important:** This is a source-linked recovery baseline, not a claim that every historical conversation and every one of the 424 files in PR #42 has been atomically reviewed. Continue deduplication and append discoveries rather than silently dropping them.
+
+## 1. Status vocabulary and interpretation
+
+- **Existing and verified:** runtime/browser workflow has been directly exercised at the stated scope.
+- **Existing but incomplete:** source/routes/components exist, but material journey, state, responsive, language, security or runtime acceptance is missing.
+- **New frontend required:** no complete corresponding screen/workflow was found; build it as a demonstrable prototype.
+- **Prototype ready, backend pending:** use only after a real frontend prototype has been implemented and labelled.
+- **Integration pending:** interface/flow is required but provider/service setup is not connected or verified.
+- **Requires product clarification:** a policy, jurisdiction, provider or owner decision must be resolved before presenting it as a live capability.
+
+Source-code presence or a source-regex test is not runtime verification. Never mark a feature complete merely because a card or route exists.
+
+## 2. Strategic product pillars
+
+| Priority | Product system | Required outcome | Current baseline |
+|---|---|---|---|
+| P1 | JMT Learning Experience OS | Student-first, connected learning journey, next best action, planner, focus, mastery feedback, mobile/low-bandwidth continuity | Existing but incomplete |
+| P2 | JMT Intelligence Engine | Predictor, AI Teacher, personalised learning, adaptive revision, evidence and explainable insights | Foundations partial; complete learner-facing AI not evidenced |
+| P3 | Complete Learning Ecosystem | Academic delivery, labs, assessments, community, roles, finance, guardians, offline and operations | Many partial modules; broad missing journeys |
+
+## 3. Public institution and admissions
+
+| ID | Feature / workflow | Primary screens | Status | Dependency / prototype note |
+|---|---|---|---|---|
+| PUB-01 | Premium institutional homepage and identity | / | Existing but incomplete | Full product story, visual identity and real content |
+| PUB-02 | About, mission, learning approach, facilities, policies | /about, new institutional sections | Existing but incomplete | Verified institutional facts/assets |
+| PUB-03 | Multi-subject catalogue and discovery | /courses | Existing but incomplete | Subject/programme catalogue; search/filter/sort states |
+| PUB-04 | Course detail, outcomes, syllabus, teacher, format, fees, schedule | /courses/[slug] | Existing but incomplete | Published/closed/unavailable states; no invented facts |
+| PUB-05 | Admission/application journey and status tracking | /apply, admissions status | Existing but incomplete | Current application and enrolment contracts |
+| PUB-06 | Faculty/teacher profiles and verified expertise | public faculty directory/detail | New frontend required | Verified biographies and permissioned assets |
+| PUB-07 | News, events, announcements and academic calendar | public news/events | New frontend required | Published content source and archive |
+| PUB-08 | Contact, help, support and legal information | /contact, /help, /privacy, /terms | Existing but incomplete | Bilingual content, support states |
+| PUB-09 | English/Bangla locale and context-preserving switch | global shell | Existing but incomplete | All route copy, dates, BDT, Bangla typography |
+
+Target programme/subject catalogue recovered from PRODUCT_SCOPE: HSC 2027, HSC 2028, Admission Batch; Physics, Chemistry, Biology, Mathematics, Higher Mathematics, English, Bangla and ICT. Subject/programme names are catalogue data, not hard-coded enums; support future commerce/humanities and new subjects through admin workflows where approved.
+
+## 4. Identity and account lifecycle
+
+| ID | Feature / workflow | Primary screens | Status | Dependency / prototype note |
+|---|---|---|---|---|
+| AUTH-01 | Email/password login | /login | Existing but incomplete | Redesign entire experience |
+| AUTH-02 | Google sign-in | /login/provider | Integration pending | Supabase OAuth/provider configuration |
+| AUTH-03 | Facebook sign-in | /login/provider | Integration pending | Supabase OAuth/provider configuration |
+| AUTH-04 | Phone-number login | /login/phone | Integration pending | Country-aware phone validation and provider |
+| AUTH-05 | OTP request, resend, expiry, verify and recovery states | /login/otp | Integration pending | Rate limits, abuse controls, delivery provider |
+| AUTH-06 | Registration and student onboarding | /register, onboarding | Existing but incomplete | Role-safe public signup; student-only by default |
+| AUTH-07 | Password reset/recovery and account lifecycle | /forgot-password, /reset-password, status pages | Existing but incomplete | Email/OTP verification, expired/invalid states |
+| AUTH-08 | Persistent session / automatic return / secure logout | global identity shell | Existing but incomplete | Session refresh and stale-session handling |
+| AUTH-09 | Profile completion and account preferences | profile/settings | Existing but incomplete | Verified identity fields, privacy |
+| AUTH-10 | Role-aware routing and account status | student/teacher/staff/admin/guardian | Existing but incomplete | Server authorization remains security boundary |
+
+Phone on registration is only a contact field, not phone login. Do not conflate them.
+
+## 5. Student Learning Experience OS
+
+| ID | Feature / workflow | Primary screens | Status | Dependency / prototype note |
+|---|---|---|---|---|
+| STU-01 | Student Today / personal academic command centre | /student | Existing but incomplete | Recompose around one explainable next action |
+| STU-02 | Student identity/profile and enrolment | /student/profile | Existing but incomplete | Protected profile and course records |
+| STU-03 | Course library, enrolled/saved/discoverable states | /student/courses | Existing but incomplete | Active entitlement and discovery separation |
+| STU-04 | Course home, chapter/lesson outline | /learn/[courseId] or dedicated course home | Existing but incomplete | Current course route combines several contexts |
+| STU-05 | Lesson player, playback, notes/resources/discussion | lesson workspace | Existing but incomplete | Checkpoint integrity, accessible controls |
+| STU-06 | Live class schedule, join, reconnect, after-class | classes/live class | Existing but incomplete | Trusted class state and provider link |
+| STU-07 | Video/recording archive, transcripts, bookmarks, continue watching | learning archive | New frontend required | Media rights, entitlements, real transcript metadata |
+| STU-08 | Attendance history: present/absent/late/excused | attendance/report | Existing but incomplete | Current student view bounded to latest 100 rows |
+| STU-09 | Absence explanation/correction request and status | attendance detail | New frontend required | Approved correction policy and audit |
+| STU-10 | Attendance rate with eligible-session denominator | attendance report | New frontend required | Session model/denominator currently absent |
+| STU-11 | Academic calendar: class, quiz, exam, assignment, notices | planner/calendar | Existing but incomplete | PR #68 design branch; read-only limits documented |
+| STU-12 | Annual/term/weekly/daily planner | planner | New frontend required | Availability, syllabus, exams, tasks |
+| STU-13 | Student availability, sleep/wake, study windows, breaks/rest days | planner settings | New frontend required | User-controlled inputs; avoid over-planning |
+| STU-14 | Adaptive replanning and missed-class catch-up | planner recovery | New frontend required | Preserve fixed events and completed work |
+| STU-15 | Goals, check-ins, weekly review and plan history | planner/goals | Existing but incomplete | Current goal UI only exposes limited lesson completion |
+| STU-16 | Spaced revision, due tasks and retest loop | revision workspace | Existing but incomplete | Current fixed 1/3/7/14/30-day scheduler is baseline, not personalised model |
+| STU-17 | Concept mastery, evidence, confidence and recency | learning insights | Existing but incomplete | Sparse evidence must not become false certainty |
+| STU-18 | Mistake memory and misconception resolution | learning insights | Existing but incomplete | Correction evidence and resolved/unresolved states |
+| STU-19 | Progress reports, report cards, results and published marks | progress/results | Existing but incomplete | Recorded/provisional/published/corrected/unavailable distinctions |
+| STU-20 | Fees, payment history, due dates and official receipts | /student/fees, /student/receipt/[id] | Existing but incomplete | Current manual claim history/receipt only |
+| STU-21 | Notifications, reminders and preferences | inbox/settings | Existing but incomplete | Current in-app list has limited categories; no verified push/SMS/email scheduler |
+| STU-22 | Language, accessibility, privacy, session and account settings | profile/settings | Existing but incomplete | Bangla and accessible states |
+
+## 6. Intelligence Engine and AI
+
+| ID | Feature / workflow | Primary screens | Status | Dependency / prototype note |
+|---|---|---|---|---|
+| AI-01 | JMT AI Teacher: grounded multi-subject tutor | /student/ai-teacher | New frontend required | Approved corpus, retrieval, AI gateway and evaluation |
+| AI-02 | Hints-first/Socratic, worked examples, difficulty controls | AI Teacher session | New frontend required | Pedagogy and teacher-reviewed acceptance set |
+| AI-03 | Bangla/English subject terminology and notation | AI Teacher session | New frontend required | Bilingual subject benchmark |
+| AI-04 | Source/lesson citations and uncertainty display | AI Teacher session | New frontend required | Provenance and retrieval |
+| AI-05 | AI doubt solver, text-first question intake | /student/doubts/solve | New frontend required | Context classification, teacher escalation |
+| AI-06 | Image/OCR and voice doubt input | doubt solver | Requires product clarification | Privacy, consent, quality and temporary-file retention |
+| AI-07 | Exam Question Predictor | /student/question-predictor | New frontend required | Lawful historical question corpus and temporal validation |
+| AI-08 | Exam readiness, likely topic/format and uncertainty | Predictor/Exam War Room | New frontend required | Back-testing, calibration, no exact-question promise |
+| AI-09 | Personalised learning recommendations and next-best action | Student Today | Existing but incomplete | Explainable evidence and learner control |
+| AI-10 | Weak-topic/prerequisite/knowledge-gap analysis | learning insights | Existing but incomplete | Valid concept graph and evidence thresholds |
+| AI-11 | Adaptive study/revision plans | planner/AI insights | New frontend required | Availability and trustworthy learning events |
+| AI-12 | Practice-question/explanation generation | practice studio | Integration pending | Model, source rights, quality review |
+| AI-13 | Teacher AI authoring with approve/publish workflow | teacher content studio | New frontend required | Generated content remains draft |
+| AI-14 | AI evaluation, safety, cost, quotas and retention | AI operations | New frontend required | Server-side gateway, test sets and policy |
+
+## 7. Academic, practice and assessment
+
+| ID | Feature / workflow | Primary screens | Status | Dependency / prototype note |
+|---|---|---|---|---|
+| ASM-01 | Assignments: instructions, deadline, submission, feedback | assessment centre | Existing but incomplete | Draft/version/late policy gaps documented |
+| ASM-02 | MCQ quizzes and model tests | assessment centre | Existing but incomplete | Current attempt UI lacks visible timer/navigator/autosave |
+| ASM-03 | Written exams and answer submission | exam workspace | Existing but incomplete | Autosave/recovery and finality must be clear |
+| ASM-04 | Question bank with syllabus/concept tags | teacher/admin question bank | Existing but incomplete | Content governance and source provenance |
+| ASM-05 | Practice Studio and adaptive practice | /practice | Existing on unmerged PR #42 only | Reconcile code/tests; not on current main |
+| ASM-06 | Practice ranking by learning need and attempt history | practice workspace | Existing on unmerged PR #42 only | Fairness and historical scoring integrity |
+| ASM-07 | Question archive/version history | authoring/review | Existing on unmerged PR #42 only | Deletion must not rewrite past attempts |
+| ASM-08 | Teacher marking queue, rubric, feedback and review history | teacher review | Existing but incomplete | Current route lacks full queue/rubric/moderation |
+| ASM-09 | Result release, provisional/published/corrected/appeal states | results | New frontend required | Academic policy and audit |
+| ASM-10 | Student attempt navigator, saved status, resume and pre-submit review | exam/quiz attempt | New frontend required | Backend autosave and timing contract |
+| ASM-11 | Teacher analytics and privacy-thresholded cohort insights | /teacher/learning | Existing but incomplete | Assignment scope and minimum cohort size |
+| ASM-12 | Curriculum, syllabus, chapter, concept and book/edition mapping | curriculum atlas | Existing on unmerged PR #96/#42 work | NCTB source provenance and edition rights |
+
+## 8. Virtual labs and academic productivity toolkit
+
+| ID | Feature / workflow | Primary screens | Status | Dependency / prototype note |
+|---|---|---|---|---|
+| LAB-01 | Physics simulations: projectile, pendulum, optics, waves, circuits, motion | /labs/physics | Existing but incomplete; extensive models on PR #42 | Scientific validation and mobile QA |
+| LAB-02 | Chemistry: gas laws, kinetics, equilibrium, electrochemistry, titration | /labs/chemistry | Existing but incomplete; PR #42 | Model assumptions and safety notes |
+| LAB-03 | Biology: photosynthesis, genetics, microscope, cell division, physiology/ecology | /labs/biology | Existing but incomplete; PR #42 | Curriculum mapping and expert review |
+| LAB-04 | Higher mathematics: matrices, vectors, transformations, functions, calculus, statistics | /labs/mathematics | Existing but incomplete; PR #42 | Validated math models |
+| LAB-05 | ICT labs: HTML/CSS/JS editor with live preview | /labs/ict/web | New frontend required | Sandboxed execution; no app-server eval |
+| LAB-06 | SQL practice with constrained database and output | /labs/ict/sql | New frontend required | Isolated ephemeral sandbox, no production data |
+| LAB-07 | C programming exercise/compile/run output | /labs/ict/c | New frontend required | Isolated sandbox and resource limits |
+| LAB-08 | Lab notebook, saved experiment, measurements and evidence | lab notebook | Existing on PR #42 only | Private storage, ownership and signed downloads |
+| LAB-09 | Practical assignments, rubrics, teacher review history | lab/teacher review | Existing on PR #42 only | Evidence, attribution and assessment policy |
+| LAB-10 | Model register, expected-value tests and expert approval | lab admin | Existing documentation/partial tests | Expert review required before publication |
+| TOOL-01 | Advanced scientific calculator | /student/toolkit/calculator | New frontend required | Original UI; no Casio branding/assets |
+| TOOL-02 | Matrix/vector calculator and visualisation | /student/toolkit/math | New frontend required | Reuse validated numerical libraries if suitable |
+| TOOL-03 | Graph plotter and unit conversions | /student/toolkit/graphs | New frontend required | Accessibility and correct units |
+| TOOL-04 | Formula library and searchable reference | /student/toolkit/formulas | New frontend required | Rights/provenance for source material |
+
+## 9. Community, notes and social learning
+
+| ID | Feature / workflow | Primary screens | Status | Dependency / prototype note |
+|---|---|---|---|---|
+| COM-01 | Subject/chapter/concept-linked doubts and peer answers | community | Existing but incomplete | Current course discussions are limited |
+| COM-02 | Accepted/teacher-verified answer and escalation | community doubt detail | New frontend required | Verified role and teacher assignment |
+| COM-03 | Private student notes workspace | /student/notes | New frontend required | Owner-only by default |
+| COM-04 | Notes library: publish, save, preview, download, attribute | /community/notes | New frontend required | Copyright and provenance controls |
+| COM-05 | Side-by-side note compare, annotate and version | note comparison | New frontend required | Version history and author attribution |
+| COM-06 | Note quality rubric and ranked collections | notes discovery | New frontend required | Accuracy, alignment, clarity, originality; not popularity-only |
+| COM-07 | Study groups, topic rooms and peer challenges | community/groups | New frontend required | Moderation and minor-safe privacy |
+| COM-08 | Opt-in cohort/course leaderboards and badges | community/achievements | New frontend required | Anti-cheat, fair scoring, opt-out; no global minor exposure by default |
+| COM-09 | Report/block/mute/moderation and plagiarism/copyright reporting | community safety | New frontend required | Restricted moderation roles and audit |
+
+## 10. Teacher and staff workspace
+
+| ID | Feature / workflow | Primary screens | Status | Dependency / prototype note |
+|---|---|---|---|---|
+| TEA-01 | Teacher Today: next class, urgent queue, unresolved doubts | /teacher | Existing but incomplete | Current landing page is primarily course editor |
+| TEA-02 | Assigned courses, cohorts, batches and permissions | teacher workspace | Existing but incomplete | Course assignment and separate physical-batch assignment |
+| TEA-03 | Class studio: create/edit/publish lesson and schedule | class studio | Existing but incomplete | Publication safeguards |
+| TEA-04 | Live-class controls, join status, attendance and recording | live class studio | Existing but incomplete | Provider capability and trusted state |
+| TEA-05 | Attendance roster, bulk marking, absent/late/excused | attendance | Existing but incomplete | Current one-student form; no session ID/denominator |
+| TEA-06 | Attendance corrections with reason and audit history | attendance corrections | New frontend required | Correction model/policy |
+| TEA-07 | Resource library: upload, preview, version, publish | teacher resources | Existing but incomplete | Private storage, progress and stale-link cleanup |
+| TEA-08 | Assignment review queue, rubric, feedback, revision request | teacher review | Existing but incomplete | Current UI lacks full queue/version history |
+| TEA-09 | Quiz/written exam/question authoring and scheduling | assessment builder | Existing but incomplete | Draft/publish workflow and secure answer keys |
+| TEA-10 | Doubt/discussion inbox and moderation | teacher inbox | New frontend required | Course-scoped access |
+| TEA-11 | Evidence-backed learner progress and intervention | /teacher/learning | Existing but incomplete | Privacy thresholds and explanation |
+| TEA-12 | Teacher AI content authoring and approval | teacher AI studio | New frontend required | AI gateway, review and audit |
+| TEA-13 | Teacher profile, timetable, availability and notifications | teacher profile | New frontend required | Verified assignment and schedule sources |
+
+## 11. Parent / guardian workspace
+
+| ID | Feature / workflow | Primary screens | Status | Dependency / prototype note |
+|---|---|---|---|---|
+| PAR-01 | Separate guardian identity/account | /parent/login, /parent | New frontend required | No guardian role/workspace on main |
+| PAR-02 | Invite/link learner and verify channel/relationship | guardian linking | New frontend required | High-assurance relationship policy |
+| PAR-03 | Student assent/consent, academy review and dispute | guardian relationship | Requires product clarification | Age, capacity, custody and safeguarding policy |
+| PAR-04 | Linked learner selector and visible access scope | guardian home | New frontend required | Relationship state machine |
+| PAR-05 | Read-only learner summary and verified progress | guardian home | New frontend required | No private notes, peer data or internal staff records |
+| PAR-06 | Attendance/absence and approved correction context | guardian attendance | New frontend required | Data minimisation |
+| PAR-07 | Fees, paid/pending/overdue and receipts | guardian finance | New frontend required | Scoped financial visibility |
+| PAR-08 | Calendar, upcoming work, notices and teacher updates | guardian updates | New frontend required | Scoped notifications |
+| PAR-09 | Revoke, expire, dispute and audit relationship | guardian settings/admin | New frontend required | Server-enforced access and audit |
+
+## 12. Administration and academy operations
+
+| ID | Feature / workflow | Primary screens | Status | Dependency / prototype note |
+|---|---|---|---|---|
+| ADM-01 | Operations overview and exception-first queues | /admin | Existing but incomplete | Current long dashboard lacks full triage |
+| ADM-02 | Admissions queue, decision, missing documents and audit | /admin/applications | Existing but incomplete | Current list capped; no full pagination |
+| ADM-03 | Course/subject/programme/batch studio and publishing | /admin/courses | Existing but incomplete | Preserve catalogue data model |
+| ADM-04 | Student registry, profile, cohort and records | /students/manage | Existing but incomplete | Scoped access and sensitive-field minimisation |
+| ADM-05 | Teacher/staff management, permissions and assignments | staff management | Existing but incomplete | Capability-scoped roles and audit |
+| ADM-06 | Physical offline batch registry, roll approval and entitlements | offline academy registry | Existing on unmerged PR #42/#73 only | Authorised roster is source of truth |
+| ADM-07 | Attendance/exam/class operations and incident queues | /admin/learning | Existing but incomplete | Source-specific workflow states |
+| ADM-08 | Finance ledger, fee schedules, discounts/scholarships | /admin/finance | Existing but incomplete | Immutable snapshots and append-only corrections |
+| ADM-09 | Payment review, reconciliation, refund and dispute | finance operations | Existing but incomplete | Maker-checker, audit, idempotency |
+| ADM-10 | Analytics, CSV/export, data freshness and privacy | reports | Existing but incomplete | Export authorization and audit |
+| ADM-11 | Announcements, audience targeting and delivery status | admin communications | Existing but incomplete | Scheduling and delivery service pending |
+| ADM-12 | Roles, audit, settings, security and retention | /admin/settings | Existing but incomplete | Admin-only, no destructive silent actions |
+| ADM-13 | Community moderation and content governance | admin moderation | New frontend required | Report queues and restricted review |
+
+## 13. Finance and payment-receiving system
+
+| ID | Feature / workflow | Primary screens | Status | Dependency / prototype note |
+|---|---|---|---|---|
+| PAY-01 | Bank transfer receiving with protected destination/instructions | student checkout/finance | Integration pending | Bank account, settlement and verification policy |
+| PAY-02 | Google Pay receiving | student checkout/finance | Requires product clarification | Verify product/merchant availability in Bangladesh; do not assume Google Pay consumer wallet equals merchant acquiring |
+| PAY-03 | bKash merchant receiving | student checkout/finance | Integration pending | Merchant account/API, signed callback and settlement reconciliation |
+| PAY-04 | Other provider-neutral methods | student checkout/finance | New frontend required | Configurable adapters; do not hard-code methods |
+| PAY-05 | Method-specific amount/fee, instructions and reference | payment flow | New frontend required | Server-calculated fee snapshot |
+| PAY-06 | Manual proof upload and pending verification | payment flow | Existing but incomplete | Current manual bKash/Nagad/Rocket claim workflow |
+| PAY-07 | Admin maker-checker review, rejection reason and audit | admin finance | Existing but incomplete | Existing RPC workflow; extend only with approval |
+| PAY-08 | Official receipt and payment history timeline | student finance | Existing but incomplete | Current history is limited; status timeline missing |
+| PAY-09 | Refund/correction/chargeback and reconciliation | admin finance | Existing but incomplete | Policy and provider events |
+| PAY-10 | Signed webhooks, idempotency and settlement matching | backend integration | Integration pending | Backend/provider work not part of this frontend task |
+| PAY-11 | Fees, due dates, grace periods and entitlement state | student/admin finance | Existing but incomplete | Historical fee snapshots must not be rewritten |
+
+## 14. Offline, resilience, communication and cross-cutting UX
+
+| ID | Feature / workflow | Primary screens | Status | Dependency / prototype note |
+|---|---|---|---|---|
+| OFF-01 | Installable mobile-first PWA and low-bandwidth mode | global shell | New frontend required | Service worker and offline strategy later |
+| OFF-02 | Eligible content download manager and offline library | /student/offline | Existing on unmerged PR #49–59 only | Explicit entitlement and rights |
+| OFF-03 | Encrypted account-scoped local content | offline library | Existing on unmerged PR #58 only | Key lifecycle and device storage |
+| OFF-04 | Durable outbox and conflict-aware sync | offline status | New frontend required | Server sync protocol pending |
+| OFF-05 | Safe offline draft/resume; never claim exam/payment finality offline | assignments/notes | New frontend required | Conflict policy and server confirmation |
+| OFF-06 | Physical offline recording entitlement and secure player | offline archive | Existing on unmerged PR #73/#42 only | Approved roll, batch and active entitlement |
+| COMMS-01 | In-app notifications, read/unread and category filters | inbox | Existing but incomplete | Existing limited categories/list |
+| COMMS-02 | User category preferences, quiet hours and digests | notification settings | New frontend required | Preference and scheduler backend absent |
+| COMMS-03 | Email/SMS/push/WhatsApp delivery and retry health | notification centre | Integration pending | Delivery providers, consent, receipts |
+| COMMS-04 | Student/teacher/admin messaging and announcements | messaging | Existing but incomplete | Role scope, moderation and retention |
+| UX-01 | Liquid Copy, Hold to Delete, Slide to Pay, Voice Note, Elastic Volume, Share Bloom, Live Search, Cart Stepper, Theme Switch | appropriate product contexts | New frontend required | Historical interaction concepts; implement only where useful, accessible and reduced-motion-safe |
+| UX-02 | Light/dark, focus, font sizing, reduced motion and high contrast | preferences | Existing but incomplete | User-controlled; no coercive theme |
+| UX-03 | Search across courses, lessons, syllabus, notes, questions, labs and community | global search | New frontend required | Permission-aware indexed search |
+| UX-04 | Loading/empty/unavailable/partial/error/success/permission states | every route | Existing but incomplete | Never show zero when a source failed |
+| UX-05 | Keyboard, screen reader, 44px touch targets, Bangla layout, 200% zoom | all surfaces | Existing but incomplete | WCAG 2.2 AA and manual device testing |
+| UX-06 | Privacy, minor safety, data export and account lifecycle | settings/admin | Existing but incomplete | Policy and audited controls |
+
+## 15. Product sitemap / proposed route map
+
+Final names must be reconciled with the actual screen catalog before implementation. These are route families, not a claim that every URL already exists.
+
+- **Public:** /, /about, /programmes, /courses, /courses/[slug], /faculty, /events, /news, /admissions, /apply, /contact, /help, /legal.
+- **Identity:** /login, /login/google, /login/facebook, /login/phone, /verify-otp, /register, /onboarding, /forgot-password, /reset-password, /account.
+- **Student:** /student, /student/profile, /student/courses, /student/planner, /student/calendar, /student/attendance, /student/results, /student/fees, /student/notifications, /student/notes, /student/offline, /student/video-library, /student/community.
+- **Learning/AI:** /courses/[slug]/learn, /learn/[courseId], /student/ai-teacher, /student/question-predictor, /student/doubt-solver, /student/exam-war-room, /student/practice, /student/assessments.
+- **Labs/toolkit:** /labs, /labs/[subject]/[lab], /labs/notebook, /student/toolkit, /student/toolkit/calculator, /student/toolkit/matrix-vector, /student/toolkit/code, /student/toolkit/sql.
+- **Teacher:** /teacher, /teacher/today, /teacher/classes, /teacher/attendance, /teacher/resources, /teacher/assignments, /teacher/assessments, /teacher/doubts, /teacher/learning, /teacher/ai-studio.
+- **Guardian:** /parent, /parent/link, /parent/learners/[id], /parent/attendance, /parent/calendar, /parent/finance, /parent/updates, /parent/settings.
+- **Admin:** /admin, /admin/applications, /admin/courses, /admin/students, /admin/staff, /admin/batches, /admin/attendance, /admin/assessments, /admin/finance, /admin/finance/reconciliation, /admin/notifications, /admin/moderation, /admin/reports, /admin/roles, /admin/audit, /admin/settings.
+
+## 16. Open-source reuse register recovered
+
+- **BN Lab Simulations (MIT):** selectively adapt double-pendulum equations/RK4 numerical approach only; JMT keeps its own typed SI model, bounds, renderer, mobile controls and tests. Do not assume upstream validation proves JMT correctness.
+- **myPhysicsLab (Apache-2.0):** reference for mechanics/optics models; do not import its full build/runtime without scoped review.
+- **VChemLab (MIT):** experiment catalogue/apparatus pedagogy reference; do not import its monolithic localStorage app as JMT architecture.
+- **Virtual Microscope:** interaction reference only; no root licence was found in reviewed branch, so do not copy code/specimen images/assets without rights verification.
+- **Virtual lab protocol simulation (LGPL-3.0 code / CC-BY-4.0 content):** do not import until distribution and content-attribution obligations are reviewed.
+- General rule: use mature open-source tools when suitable, verify licence, retain required notices in source/technical docs, and avoid reinventing solved infrastructure. Do not copy competitor branding/UI/assets.
+
+## 17. Known blockers and policy decisions
+
+1. Google Pay receiving in Bangladesh: confirm exact Google Pay product, merchant acquiring availability, settlement currency/account and provider API before representing a live payment path.
+2. Bank transfer receiving: confirm destination account ownership, reconciliation method, payment-reference format, verification authority and refund policy.
+3. bKash merchant receiving: merchant account/API/webhook access and settlement reconciliation are not present in the inspected main flow.
+4. Guardian relationship: define age/assent, legal guardian evidence, custody/dispute, safeguarding and data-scope policy before backend access is granted.
+5. AI: select provider/model only after cost, privacy, Bangla quality, curriculum grounding and evaluation gates; frontend can be prototyped now.
+6. Offline: decide eligible content/licence, expiry, device limits, sync conflict policy and physical offline-batch entitlement rules.
+7. Current main and open PR branches have diverged/stacked histories. Review exact ancestry and conflicts before reusing code.
+
+## 18. Immediate next execution
+
+1. Reconcile every row above with PR #42's 424-file change list, PR #64's 19 design/spec files, the remaining relevant PRs and available project conversation records.
+2. Expand the matrix into atomic acceptance criteria with source links, screens, user roles, status, backend dependency and prototype acceptance.
+3. Finalize sitemap and navigation by role.
+4. Build the three visual directions on the six required common screens; choose one.
+5. Start full frontend implementation only after the inventory and route architecture are coherent. Preserve all existing branches; do not merge/deploy without fresh explicit authorization.
