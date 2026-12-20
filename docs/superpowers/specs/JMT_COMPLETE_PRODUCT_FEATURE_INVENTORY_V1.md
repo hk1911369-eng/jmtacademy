@@ -460,3 +460,21 @@ Programme → subject → syllabus/version → chapter → topic → concept →
 - Audit role changes, payment decisions, exam events, publication and sensitive exports; tested backups/restore; monitoring for errors, latency, queues, suspicious access and payment/exam anomalies; student-data retention/export/correction/deletion policies.
 - A module is done only after end-to-end journeys, allowed/denied permission tests, mobile/desktop/keyboard/accessibility/low-bandwidth checks, loading/empty/error/retry/recovery states, unit/integration/E2E tests, correct privacy-aware analytics/audit, measured performance budgets, updated docs/operations notes and no unresolved critical/high security/data-integrity issue.
 - Product scorecard measures activation, mastery gain/retention, assessment improvement with sample size, teacher intervention latency, playback/exam recovery/payment reconciliation reliability, task completion/accessibility/mobile performance/support burden, trust/security/restore outcomes and AI groundedness/Bangla quality/latency/cost. Never optimize vanity metrics at the expense of learning, safety or trust.
+
+
+## 27. Practice Studio pedagogy and content-publication gates
+
+Source: `docs/JMT_PRACTICE_STUDIO_EVIDENCE_BASED_DESIGN_2026-11-14.md` on PR #42.
+
+- Teach before testing: retrieval prompts follow a lesson, textbook section or teacher-approved explanation. A not-yet-taught concept may be used diagnostically only when explicitly labelled.
+- Practice is low stakes, with feedback and a clear explanation after submission; practice attempts are not formal exam grades.
+- Match question format to syllabus outcomes: MCQ, short answer, worked numerical, diagram, code-writing and creative/written responses where required.
+- Schedule spaced retrieval from recent evidence/mastery; one correct answer is not durable mastery.
+- Interleave related concepts only after foundations; do not randomize unrelated topics merely to appear adaptive.
+- Concept-map recall is an optional scaffold, not mandatory for every topic.
+- Measure delayed learning/return-session retention, not only immediate session accuracy.
+- Keep full syllabus coverage visible; prioritisation is a practice suggestion, never an exam-question guarantee.
+- Every question stores origin type, exact source reference/year where available, rights status, syllabus mapping, answer/explanation, reviewer and review note. New submissions are unpublished; an independent authorised reviewer checks accuracy, explanation, curriculum fit and rights. Editing an approved question returns it to review. A public URL does not prove reproduction permission.
+- If no approved questions exist, the Practice Studio must show an honest empty state and teacher/content-authoring next step; never create fake question sets to fill the UI.
+- HSC 2028 ICT anchor file in PR #42 contains six chapter headings extracted from the official NCTB 2026–27 syllabus PDF only. No subtopics, learning outcomes or marks distribution may be invented from those headings; detailed concepts remain teacher-review candidates.
+- Research evidence (retrieval practice, spacing, interleaving, concept mapping) includes non-Bangladesh populations. Treat it as design support, not proof of identical local effects; validate with Bangladesh learners and subject teachers.
