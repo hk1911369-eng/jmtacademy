@@ -64,7 +64,7 @@ export default async function ExamWarRoomPage({searchParams}:{searchParams:Promi
           </label>
           <label>{exam.targetExam}
             <select name="target_track" defaultValue="hsc" required>
-              {Object.entries(trackLabels).map(([value,label])=><option key={value} value={value}>{label}</option>)}
+              {Object.entries(exam.tracks).map(([value,label])=><option key={value} value={value}>{label}</option>)}
             </select>
           </label>
           <label>{exam.examDate}
@@ -112,7 +112,7 @@ export default async function ExamWarRoomPage({searchParams}:{searchParams:Promi
               </div>
               {targetTasks.length===0?<p className="exam-plan-empty muted">{exam.noMappedConcepts}</p>:
                 <><ol className="exam-plan-task-list" aria-label={exam.scheduledTasks}>{targetTasks.slice(0,30).map(task=><li key={task.id}>
-                  <div><b>{task.title}</b><small><time dateTime={task.scheduled_for}>{new Date(task.scheduled_for).toLocaleString(locale === 'bn' ? 'bn-BD' : 'en-GB',{timeZone:'Asia/Dhaka'})}</time> <span aria-hidden="true">·</span> {exam.priority} {formatNumber(task.priority)}/৫</small></div>
+                  <div><b>{task.title}</b><small><time dateTime={task.scheduled_for}>{new Date(task.scheduled_for).toLocaleString(locale === 'bn' ? 'bn-BD' : 'en-GB',{timeZone:'Asia/Dhaka'})}</time> <span aria-hidden="true">·</span> {exam.priority} {formatNumber(task.priority)}/{formatNumber(5)}</small></div>
                   <span className="exam-task-status" data-status={task.status}>{statusLabel(task.status)}</span>
                 </li>)}</ol>{targetTasks.length>30&&<p className="exam-plan-list-note">{exam.showingFirst} {formatNumber(targetTasks.length)} {exam.scheduledTasksCount}</p>}</>}
             </article>;
