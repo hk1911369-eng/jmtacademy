@@ -198,3 +198,16 @@ PR #42's evidence-based Practice Studio specification is summarized in inventory
 ## 24. Critical E2E release gate
 
 PR #42's `docs/JMT_CRITICAL_JOURNEY_E2E_TEST_PLAN.md` is a specification only and explicitly **NOT EXECUTED**. Inventory section 28 preserves its synthetic fixture matrix and seven critical journeys: auth/roles; paid entitlement/expiry; payment submission/reconciliation/approval; exam integrity/autosave/recovery; practical assignment/private evidence; teacher authoring/review scope; practice/revision/analytics. Use disposable staging, synthetic data, direct authorization attacks, visible plus persisted-state assertions, Playwright traces with redaction and exact-commit evidence. P0 journeys, RLS/RPC/storage tests, migration reconciliation, backup/restore, accessibility, privacy and monitoring must pass before any production release review.
+
+
+## 25. Fresh production content audit — synthetic QA course is publicly visible
+
+A fresh read-only live fetch on 20 December 2026 checked the homepage, /courses and /login.
+
+- The homepage and /courses both publicly display **JMT QA Synthetic Cohort**, labelled “[SYNTHETIC QA] Offline Recording Entitlement” and “Synthetic-only QA course. Not a real student offering.”
+- The course catalogue reports 1 total course and shows an offline monthly price of ৳0, admission fee ৳0 and “Synthetic QA fixture · Not a real schedule.”
+- Both public pages currently advertise indexable robots metadata (“index, follow”). This exposes a test fixture to real visitors/search crawlers even though it is labelled synthetic.
+- The homepage copy is currently Bengali and includes the updated tagline/programme/learning-mode content. Text extraction alone does not establish visual redesign quality; screenshot/browser visual inspection remains outstanding.
+- /login text presents a generic student/staff sign-in and role-access explanation; the inspected source still showed email/password only, without Google/Facebook/phone OTP login.
+
+**Required action:** exclude synthetic/QA fixtures from all public catalogue, homepage, search, SEO metadata and public enrolment paths using an explicit trusted fixture/publication flag or server-side allowlist. Do not delete or mutate the production record. Preserve the fixture in QA only. Investigate the exact query/data flag before coding; do not rely on a fragile title substring if a safe data contract exists.
