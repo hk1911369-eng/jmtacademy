@@ -3,7 +3,7 @@
 **Last refreshed:** 20 December 2026 (Asia/Dhaka)  
 **Canonical repository:** https://github.com/hk1911369-eng/jmtacademy  
 **Active redesign branch:** `design/jmt-premium-institution-redesign`  
-**Latest application and test head before this record:** `fa9948476b2d1c8d9f1877f1e4c68017e0416037`  
+**Latest application and test head before this record:** `725f2ac26c23edcb6fc0f5b3e250a54719f3b6ae`  
 **Starting main SHA / merge base:** `22955a5e1e21336780f7b6ef0472a490e853eec9`  
 **Task:** `JMT-PREMIUM-REDESIGN-001`  
 **Pull request:** https://github.com/hk1911369-eng/jmtacademy/pull/116 (open, draft, unmerged)
@@ -11,7 +11,7 @@
 ## Repository and scope verification
 
 - The task capsule was re-read on the active branch. It authorizes edits only under `app/**`, `components/**`, `docs/superpowers/specs/**`, `docs/CURRENT_WORK_STATE.md`, `.jmt/task-capsule.json` and `tests/**`.
-- The latest compare before this documentation update showed 116 commits ahead and 0 behind `main`. It listed 39 changed paths. No prohibited paths were changed: no `supabase/**`, `lib/**`, `scripts/**`, environment files, dependency manifests, middleware, Render configuration or evidence ledger.
+- The latest compare before this documentation update showed 135 commits ahead and 0 behind `main`. It listed 41 changed paths. No prohibited paths were changed: no `supabase/**`, `lib/**`, `scripts/**`, environment files, dependency manifests, middleware, Render configuration or evidence ledger.
 - PR #116 remains draft, open and unmerged. No production deployment or payment, schema, RLS, auth, environment or dependency changes were made. No unrelated PR or branch was modified.
 - Direction C — Modern Global Institution — remains the owner's selected direction. Palette and type foundation: navy `#10263C`, ivory `#F5F1E8`, jade `#147A68`, copper `#98612D`; DM Sans, Playfair Display and Noto Sans Bengali.
 - Three Figma concept pages exist, but only the Direction A homepage screenshot was inspected. The six-screen A/B/C comparison was not completed. Do not claim all three directions received equivalent visual review.
@@ -26,10 +26,11 @@
 - `components/jmt-hero-graphic.tsx` and `app/page.tsx`: original academic SVG identity and data-backed homepage; existing Supabase course/settings queries and course media retained.
 
 ### Public website and account access
-- Shared public navigation is used by homepage, About, Contact, Help, Privacy, Terms, Course Catalogue and Course Detail.
+- Shared public navigation is used by homepage, About, Contact, Help, Privacy, Terms, Course Catalogue and Course Detail. Public pages now expose the existing locale switcher and preserve the current route (including dynamic course-detail slug) on language change.
 - About includes an evidence-grounded explanation of the existing lessons → practice → feedback → progress journey.
 - Public reading, contact, catalogue and course-detail layouts have route-family styling. Course pages continue to use live published course data and public teacher data.
 - Application form retains the existing server action, authenticated access, course publication/enrolment checks and format eligibility. Login, registration, recovery, reset and account-status pages have refined auth layouts and accessible feedback states.
+- `components/locale-document-language.tsx` now correctly parses the `jmt_locale` cookie when it follows other cookies. This repairs document-language selection, not page translation.
 - This is not proof of complete bilingual content parity or live form journey verification.
 
 ### Student learning experience
@@ -38,6 +39,7 @@
 - `/student/receipt/[id]`: printable approved-payment receipt with transaction reference, payment/course breakdown and configured academy details. Existing ownership/admin checks and real payment queries retained.
 - `/learn/[courseId]`: course-scoped progress, accessible progress display, outline linked to actual lesson anchors, and improved player/resource/discussion hierarchy. Existing lesson playback, resources, completion, bookmark and discussion actions retained.
 - `/academic`: responsive hierarchy for notifications, live classes, assignments, grading, question bank, written exams, quizzes and results. Existing server actions, course filtering and role checks retained.
+- `/labs`: dedicated responsive experiment catalogue, control/result panels, keyboard focus styling and accessible success/error feedback. Existing active paid-enrolment gate, subject matching, simulation calculations and completion action retained.
 
 ### Teacher and administration
 - `/teacher`: course, chapter and lesson authoring hierarchy with existing save actions and resource upload retained.
@@ -77,7 +79,7 @@ These results apply to `fa994847...`. This documentation update creates a newer 
 | `/apply` | Application presentation refined; existing guarded action preserved | Application action/access assertions passed | Blocked |
 | `/login`, `/register`, `/forgot-password`, `/reset-password`, `/account-disabled`, `/account-pending` | Shared auth foundation and recovery/status styling | Auth action and feedback assertions passed | Blocked |
 | `/academic` | Existing class, assignment, assessment and notification workflows given responsive hierarchy | Guard/action/feedback assertions passed | Blocked |
-| `/labs` | Shared workspace foundation only; route-specific redesign not started | Not separately tested | Blocked |
+| `/labs` | Responsive experiment catalogue and workspace hierarchy; existing simulation workflow preserved | Route/access/experiment regression assertions passed | Blocked |
 | `/student` | Next action, assessment links, course access, profile/operations hierarchy | Regression assertions passed | Blocked |
 | `/student/exam-war-room` | Plan builder/history and responsive status hierarchy | Regression assertions passed | Blocked |
 | `/student/receipt/[id]` | Printable receipt and access-preserving layout | Regression assertions passed | Blocked |
@@ -103,3 +105,16 @@ The route inventory contains 31 page routes. Shared styling is not counted as co
 4. Authenticated student, teacher and admin end-to-end journeys, live Supabase data states, keyboard navigation, console errors and real-device checks remain unverified.
 5. Route-specific refinement is still needed on some public/legal, lab, student calendar/notification/settings and teacher/admin operational details. The route matrix above intentionally separates implemented foundations from unstarted or unverified work.
 6. Continue on `design/jmt-premium-institution-redesign`; preserve all unrelated PRs and branches. Do not merge PR #116, deploy, or change prohibited backend/security paths without explicit task-specific approval.
+
+
+## Continuation update — public locale access and virtual labs
+
+The following work was added after the earlier route matrix was written:
+
+- Public locale switch control is now visible in desktop and mobile public navigation. Each public route passes its own safe relative `returnTo` value, including `/courses/[slug]`.
+- Fixed locale cookie matching so a `jmt_locale` cookie can be found after other browser cookies. The regression test was first observed failing on the old double-escaped regex, then passed after the regex correction.
+- Virtual labs now have a responsive, subject-filtered experiment catalogue, clearer experiment workspace, keyboard focus treatment, responsive controls and result surfaces, and explicit accessible status/error feedback.
+- The virtual-lab paid active-enrolment check, student-only role check, subject mapping, simulation calculations and recording action were not changed.
+- The route-preserving public locale control does **not** mean all public content is translated. Most route copy remains English; Bengali parity remains an open acceptance gap.
+
+Exact-head checks for `725f2ac26c23edcb6fc0f5b3e250a54719f3b6ae` all passed: CI `50588653662`, Quality `50588653611`, and LMS quality `50588653851`. The next documentation-only commit will require its own checks.
