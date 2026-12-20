@@ -1314,3 +1314,80 @@ html[lang="bn"] .portal-content select {
   .academic-hub > #question-bank,
   .academic-hub > #written-exams { padding: 17px; }
 }
+
+
+/* Teacher studio — separate course structure, lesson authoring and published material without altering teaching actions. */
+.teacher-studio > .auth-kicker { color: var(--jade-deep); }
+.teacher-studio > h1 {
+  max-width: 18ch;
+  margin: 8px 0 12px;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(34px, 4.2vw, 50px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -.03em;
+}
+.teacher-studio > h2 {
+  margin-top: 42px;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(24px, 2.7vw, 32px);
+  font-weight: 500;
+}
+.teacher-studio > .portal-grid { align-items: stretch; gap: 16px; }
+.teacher-studio > .portal-grid > .portal-card {
+  min-width: 0;
+  padding: 21px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+.teacher-studio > .auth-form.portal-card {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  align-items: start;
+  gap: 15px 18px;
+  margin-block: 18px 24px;
+  padding: clamp(18px, 2.4vw, 27px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+.teacher-studio > .auth-form.portal-card > button,
+.teacher-studio > .auth-form.portal-card > .toggle-label,
+.teacher-studio > .auth-form.portal-card > label:has(textarea) { grid-column: 1 / -1; }
+.teacher-studio .auth-form label {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  color: #344555;
+  font-size: 12px;
+  font-weight: 700;
+}
+.teacher-studio .auth-form input:not([type="checkbox"]),
+.teacher-studio .auth-form select,
+.teacher-studio .auth-form textarea {
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #d8d5cc;
+  border-radius: 9px;
+  background: #fffefa;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 450;
+}
+.teacher-studio .auth-form textarea { min-height: 110px; resize: vertical; }
+.teacher-studio .auth-form .toggle-label { display: flex; align-items: center; gap: 10px; }
+.teacher-studio .auth-form .toggle-label input { width: 18px; height: 18px; flex: 0 0 auto; }
+.teacher-studio .portal-card h3 { margin: 5px 0 10px; font-size: 18px; }
+.teacher-studio .portal-card p { overflow-wrap: anywhere; }
+.teacher-studio .lesson-resource-upload { min-width: 0; }
+@media (max-width: 680px) {
+  .teacher-studio > .auth-form.portal-card { grid-template-columns: minmax(0,1fr); }
+  .teacher-studio > .auth-form.portal-card > button,
+  .teacher-studio > .auth-form.portal-card > .toggle-label,
+  .teacher-studio > .auth-form.portal-card > label:has(textarea) { grid-column: auto; }
+  .teacher-studio > .portal-grid > .portal-card { padding: 17px; }
+}
