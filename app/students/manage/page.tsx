@@ -32,6 +32,7 @@ export default async function StudentManagement({searchParams}:{searchParams:Pro
   const params = await searchParams;
   const { locale, studentManagement: t } = await getPublicCopy();
   const formatNumber = (value:number) => new Intl.NumberFormat(locale === 'bn' ? 'bn-BD' : 'en-BD').format(value);
+  const formatDate = (value: string | null | undefined) => value ? new Date(value.slice(0,10) + 'T00:00:00Z').toLocaleDateString(locale === 'bn' ? 'bn-BD' : 'en-GB', { day:'numeric', month:'short', year:'numeric', timeZone:'UTC' }) : t.notRecorded;
   const statusLabel = (value:string) => value === 'in_progress' ? t.inProgress : value === 'resolved' ? t.resolved : value === 'open' ? t.open : value;
   const priorityLabel = (value:string) => value === 'urgent' ? t.urgent : value === 'high' ? t.high : value === 'low' ? t.low : t.normal;
   const reasonLabel = (value:string) => value === 'homework' ? t.homeworkNotCompleted : value === 'attendance' ? t.attendanceIssue : value === 'academic' ? t.academicPerformance : value === 'illness' ? t.illness : value === 'discipline' ? t.discipline : value === 'guardian_call' ? t.guardianCall : t.other;
@@ -106,8 +107,8 @@ export default async function StudentManagement({searchParams}:{searchParams:Pro
       {params.saved==='followup'&&<p role="status" className="form-success">{t.followupSaved}</p>}
       {params.saved==='attendance'&&<p role="status" className="form-success">{t.attendanceSaved}</p>}{params.saved==='role'&&<p role="status" className="form-success">{t.roleSaved}</p>}{params.saved==='account'&&<p role="status" className="form-success">{t.accountSaved}</p>}
       {params.error&&<p role="alert" className="form-error">{t.error}</p>}
-      <form method="get" className="auth-form portal-card" style={{gridTemplateColumns:'1fr auto',alignItems:'end'}}>
-        <label>{t.searchLabel}<input name="q" defaultValue={q} placeholder={t.searchPlaceholder} autoComplete="off"/></label>
+      <form method="get" role="search" className="auth-form portal-card student-record-search">
+        <label>{t.searchLabel}<input name="q" type="search" aria-label={t.searchLabel} defaultValue={q} placeholder={t.searchPlaceholder} autoComplete="off"/></label>
         <button className="auth-submit" >{t.searchButton}</button>
       </form>
       {!q&&<p className="muted">{t.enterSearch}</p>}
@@ -131,12 +132,12 @@ export default async function StudentManagement({searchParams}:{searchParams:Pro
             {photo?<Image src={photo} alt={t.studentProfile} width={86} height={86} unoptimized style={{width:86,height:86,objectFit:'cover',borderRadius:18,border:'1px solid var(--line)'}}/>:<div style={{width:86,height:86,borderRadius:18,background:'#eaf3ff',display:'grid',placeItems:'center',fontSize:30}}>👤</div>}
             <div style={{flex:1,minWidth:220}}>
               <span className="auth-kicker">{t.studentProfile}</span><h2 style={{margin:'4px 0'}}>{student.full_name||t.studentFallback}</h2>
-              <b>{student.student_code??t.idPending}</b><p className="muted" style={{margin:'4px 0'}}>{t.accountType}: {student.role==='student'?t.student:student.role==='teacher'?t.teacher:t.staff} · {t.accountStatus}: {student.is_active?t.active:t.inactive} · {t.admitted}: {student.admission_date??t.notRecorded} · {student.college_name??t.collegeNotAdded}</p>
+              <b>{student.student_code??t.idPending}</b><p className="muted" style={{margin:'4px 0'}}>{t.accountType}: {student.role==='student'?t.student:student.role==='teacher'?t.teacher:t.staff} · {t.accountStatus}: {student.is_active?t.active:t.inactive} · {t.admitted}: {formatDate(student.admission_date)} · {student.college_name??t.collegeNotAdded}</p>
             </div>
           </div>
           <div className="portal-grid" style={{marginTop:16}}>
             <div><b>{t.studentMobile}</b><p>{student.phone??t.notSupplied}</p><b>{t.guardian}</b><p>{student.guardian_name??t.notSupplied}</p><b>{t.guardianMobile}</b><p>{student.guardian_phone??t.notSupplied}</p></div>
-            <div><b>{t.location}</b><p>{student.location??t.notSupplied}</p><b>{t.birthGender}</b><p>{student.date_of_birth??'—'} / {student.gender??'—'}</p><b>{t.bloodGroup}</b><p>{student.blood_group??'—'}</p></div>
+            <div><b>{t.location}</b><p>{student.location??t.notSupplied}</p><b>{t.birthGender}</b><p>{formatDate(student.date_of_birth)} / {student.gender==='male'?t.genderMale:student.gender==='female'?t.genderFemale:student.gender==='other'?t.genderOther:student.gender==='prefer_not_to_say'?t.genderPreferNotToSay:t.notRecorded}</p><b>{t.bloodGroup}</b><p>{student.blood_group??'—'}</p></div>
             <div><b>{t.emergencyContact}</b><p>{student.emergency_contact??'—'}</p><b>{t.accountCreated}</b><p>{new Date(student.created_at).toLocaleDateString(locale==='bn'?'bn-BD':'en-GB',{timeZone:'Asia/Dhaka'})}</p></div>
           </div>
           {role === 'admin' && <>
@@ -148,7 +149,7 @@ export default async function StudentManagement({searchParams}:{searchParams:Pro
             const dueMonths=months.filter(month=>!(enrollment.paid_through&&enrollment.paid_through>=billingMonthEnd(month))&&!coursePayments.some((p:any)=>p.billing_period===month&&p.payment_status==='pending_review')).length;
             return <div key={enrollment.id} className="payment-instructions">
               <b>{courseNames.get(enrollment.course_id)??t.courseFallback}</b> · {enrollmentStatusLabel(enrollment.status)} · {t.admissionFeePaid}: {enrollment.admission_fee_paid?t.recordedAsPaid:t.notRecordedAsPaid}
-              <p>{t.paidThrough}: <b>{enrollment.paid_through??t.noMonthlyPayment}</b> · {t.pendingReview}: <b>{formatNumber(pendingMonths)}</b> {t.months} · {t.due}: <b>{formatNumber(dueMonths)}</b> {t.months} / ৳{formatNumber(dueMonths*700)}</p>
+              <p>{t.paidThrough}: <b>{enrollment.paid_through?formatDate(enrollment.paid_through):t.noMonthlyPayment}</b> · {t.pendingReview}: <b>{formatNumber(pendingMonths)}</b> {t.months} · {t.due}: <b>{formatNumber(dueMonths)}</b> {t.months} / ৳{formatNumber(dueMonths*700)}</p>
               <div className="table-scroll"><table><thead><tr><th>{t.month}</th><th>{t.payment}</th><th>{t.amount}</th><th>{t.submitted}</th></tr></thead><tbody>
                 {months.map(month=>{
                   const payment=coursePayments.find((p:any)=>p.billing_period===month);
@@ -164,7 +165,7 @@ export default async function StudentManagement({searchParams}:{searchParams:Pro
           </>}
           {role !== 'admin' && <><h3>{t.enrolledCourses}</h3>{studentEnrollments.length===0?<p className="muted">{t.noEnrollment}</p>:studentEnrollments.map(enrollment=><p key={enrollment.id}><b>{courseNames.get(enrollment.course_id)??t.courseFallback}</b> · {enrollmentStatusLabel(enrollment.status)}</p>)}</>}
           <h3>{t.attendanceRecent}</h3>
-          {studentAttendance.length===0?<p className="muted">{t.noAttendance}</p>:<div className="table-scroll"><table><thead><tr><th>{t.date}</th><th>{t.course}</th><th>{t.status}</th><th>{t.note}</th></tr></thead><tbody>{studentAttendance.slice(0,10).map(a=><tr key={a.id}><td>{a.attendance_date}</td><td>{courseNames.get(a.course_id)??t.courseFallback}</td><td>{a.status==='present'?t.present:a.status==='absent'?t.absent:a.status==='late'?t.late:t.excused}</td><td>{a.note??'—'}</td></tr>)}</tbody></table></div>}
+          {studentAttendance.length===0?<p className="muted">{t.noAttendance}</p>:<div className="table-scroll"><table><thead><tr><th>{t.date}</th><th>{t.course}</th><th>{t.status}</th><th>{t.note}</th></tr></thead><tbody>{studentAttendance.slice(0,10).map(a=><tr key={a.id}><td>{formatDate(a.attendance_date)}</td><td>{courseNames.get(a.course_id)??t.courseFallback}</td><td>{a.status==='present'?t.present:a.status==='absent'?t.absent:a.status==='late'?t.late:t.excused}</td><td>{a.note??'—'}</td></tr>)}</tbody></table></div>}
           <h3>{t.learningIntelligence} · {t.last7Days}</h3>
           <div className="portal-grid">
             <div className="payment-instructions"><b>{formatNumber(recentLearningEvents.length)}</b><p>{t.recordedActivities}</p></div>
