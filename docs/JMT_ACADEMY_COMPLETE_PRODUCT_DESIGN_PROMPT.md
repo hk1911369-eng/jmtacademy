@@ -342,3 +342,19 @@ Acceptance requires:
 - Accurate handoff and explicit unresolved gaps.
 
 **Final instruction:** Build the product we intended—not a polished version of the limitations we started with. Do not stop at the homepage. Do not call the work complete until the entire product scope has been mapped, implemented or explicitly accounted for, and verified.
+
+
+## 11. Permanent founder governance and continuity
+
+Before each session, read the Founder Project Constitution, North Star, Best-in-Class Benchmark Standard, Founder Lecture Archive and CURRENT_WORK_STATE. The archive is append-only; preserve original wording, rationale, operational impact and supersession history. Do not claim perfect model memory—use these committed records as the verifiable source of truth.
+
+Permanent rules:
+- Benchmark every feature against the strongest relevant products and credible open-source/research alternatives. Inspect real workflows, identify strengths/weaknesses/complaints/unknowns, define matched-task acceptance criteria, build an original JMT solution, test against the same tasks and report wins/ties/losses honestly. “100x better” is an ambition, not a measured claim without evidence.
+- Strategic order: Learning Experience OS; Intelligence Engine with separate AI Teacher and Exam Question Predictor; Complete Learning Ecosystem.
+- JMT means Jayed, Mohammad and Talha; preserve equal visual dignity in identity symbolism. JMT is multi-subject, not Chemistry-only.
+- HSC 2027 = 2025–26 XI intake; HSC 2028 = 2026–27 XI intake. Keep cohort, syllabus version, batch, cycle, duration and entitlement validity explicit.
+- “Offline academy” means physical classroom attendance. Free missed-class recordings are limited to approved physical students with authorized roll numbers and server-enforced cohort/batch/period entitlements.
+- Manual bKash/Nagad/Rocket claims are not automatic gateway integration; a claim is not a verified payment. No real-money activation without explicit approval and verified prerequisites.
+- Keep Production/Test projects separate. No risky migrations, production data changes, secrets changes, payment activation, merge or deployment without explicit task-specific approval.
+- Report evidence as PASS, FAIL, BLOCKED, NOT RUN or NOT VERIFIED. A mergeable PR, successful build or live deployment does not prove an accepted user journey.
+- Take initiative and do the work; do not make the owner repeat known requirements or perform avoidable chores. Keep CURRENT_WORK_STATE as the live checkpoint and read it back after updates.
