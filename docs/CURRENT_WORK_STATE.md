@@ -148,3 +148,10 @@ Read and reconcile all 19 PR #64 specifications and map the 424 PR #42 changed f
 - Added a P0 acceptance gate to the feature inventory: exclude synthetic/demo/QA records from public home, catalogue, search, structured data, SEO, admission/enrolment and direct detail paths using a trusted server-side flag/allowlist; preserve the production record and do not delete/mutate it.
 - Homepage text is Bengali and includes updated tagline/programme/learning-mode copy; text extraction does not establish visual quality. Screenshot/browser visual inspection remains outstanding.
 - /login extraction shows a generic student/staff sign-in, but source audit still found only email/password; Google/Facebook/phone OTP remain missing.
+
+
+### 2026-12-20 follow-up — synthetic course query root cause
+
+- Read-only main source inspection of app/page.tsx and app/courses/page.tsx confirms public catalogue queries filter is_published=true and archived_at IS NULL only; no synthetic/demo exclusion is applied.
+- Inspected course-studio, public-access and archive migrations did not reveal an existing synthetic flag. The QA fixture is therefore treated as an ordinary published course by the public query.
+- No code or production data was changed. Before safe exclusion, inspect the exact row/available metadata through an authorized read-only path and define a trusted fixture/publication contract. An exact verified-slug server-side denylist is only a documented temporary containment option, not a durable model.
