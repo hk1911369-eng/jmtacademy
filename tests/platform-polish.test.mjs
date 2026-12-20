@@ -452,3 +452,26 @@ test('course discovery keeps published courses with no programme label visible',
   assert.ok(catalogue.includes('programmeLabel(c)===group'));
   assert.ok(catalogue.includes('programmeLabel(rows[0])}</h2>'));
 });
+
+
+test('all account entry, recovery and status routes share one branded identity component', async () => {
+  const component = await read('components/auth-brand-mark.tsx');
+  assert.ok(component.includes('aria-label="JMT Academy"'));
+  assert.ok(component.includes('aria-hidden="true"'));
+  for (const path of [
+    'app/login/page.tsx',
+    'app/register/page.tsx',
+    'app/forgot-password/page.tsx',
+    'app/reset-password/page.tsx',
+    'app/account-pending/page.tsx',
+    'app/account-disabled/page.tsx',
+  ]) {
+    const page = await read(path);
+    assert.ok(page.includes("import { AuthBrandMark } from '@/components/auth-brand-mark'"), path);
+    assert.ok(page.includes('<AuthBrandMark />'), path);
+  }
+  const styles = await read('app/design-system.css');
+  assert.ok(styles.includes('.auth-card .auth-brand-mark'));
+  assert.ok(styles.includes('.auth-card .auth-brand-mark > span'));
+  assert.ok(styles.includes('@media (max-width: 520px)'));
+});
