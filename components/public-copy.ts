@@ -136,6 +136,7 @@ const copy = {
     courseOfflineDesc: 'Attend in-person classes. Active offline students also receive recorded lessons free as make-up support.',
     backCatalogue: '← Back to course catalogue', searchLabel: 'Search courses, subjects or topics', searchPlaceholder: 'e.g. Physics, HSC 2027, Biology', programmeLabel: 'Programme', allProgrammes: 'All programmes', formatLabel: 'Learning format', allFormats: 'All formats', clearFilters: 'Clear filters', showing: 'Showing', of: 'of', availableCourses: 'available courses', noMatches: 'No matching courses', noMatchesDesc: 'Try another subject, programme or learning format, or clear the filters.', showAll: 'Show all courses', monthlyLive: 'Live / month', monthlyRecorded: 'Recorded / month', monthlyOffline: 'Offline / month', admission: 'One-time admission:', viewCourse: 'View course & enrol →', enrolmentSoon: 'Enrolment opening soon', contactUs: 'Contact us', otherCourses: 'Other courses',
     academic: {
+      optionLabel: "Option",
       notificationDate: "Notification date",
       classStatus: "Class status",
       classStatusScheduled: "Scheduled",
@@ -447,6 +448,7 @@ const copy = {
     courseOfflineDesc: 'একাডেমিতে সরাসরি ক্লাস করুন। সক্রিয় অফলাইন শিক্ষার্থীরা অনুপস্থিত ক্লাসের সহায়তায় রেকর্ড করা পাঠও পান।',
     backCatalogue: '← কোর্স তালিকায় ফিরুন', searchLabel: 'কোর্স, বিষয় বা অধ্যায় খুঁজুন', searchPlaceholder: 'যেমন: পদার্থবিজ্ঞান, HSC ২০২৭, জীববিজ্ঞান', programmeLabel: 'প্রোগ্রাম', allProgrammes: 'সব প্রোগ্রাম', formatLabel: 'শেখার মাধ্যম', allFormats: 'সব মাধ্যম', clearFilters: 'ফিল্টার মুছুন', showing: 'দেখানো হচ্ছে', of: 'মোট', availableCourses: 'টি কোর্স', noMatches: 'মিলছে এমন কোনো কোর্স নেই', noMatchesDesc: 'অন্য বিষয়, প্রোগ্রাম বা শেখার মাধ্যম দিয়ে খুঁজুন, অথবা ফিল্টার মুছে দিন।', showAll: 'সব কোর্স দেখুন', monthlyLive: 'সরাসরি / মাস', monthlyRecorded: 'রেকর্ড করা / মাস', monthlyOffline: 'অফলাইন / মাস', admission: 'এককালীন ভর্তি ফি:', viewCourse: 'কোর্স দেখুন ও ভর্তি হন →', enrolmentSoon: 'ভর্তি শিগগিরই শুরু হবে', contactUs: 'যোগাযোগ করুন', otherCourses: 'অন্যান্য কোর্স',
     academic: {
+      optionLabel: "বিকল্প",
       notificationDate: "বিজ্ঞপ্তির তারিখ",
       classStatus: "ক্লাসের অবস্থা",
       classStatusScheduled: "নির্ধারিত",
