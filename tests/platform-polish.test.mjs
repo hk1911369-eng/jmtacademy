@@ -613,3 +613,31 @@ test('student profile and payment history use shared bilingual copy without chan
   assert.ok(page.includes('name="payment_proof"'));
   assert.ok(page.includes("supabase.from('student_attendance')"));
 });
+
+
+test('student course access and payment instructions use shared bilingual copy while preserving real enrolment and payment data', async () => {
+  const page = await read('app/student/page.tsx');
+  const copy = await read('components/public-copy.ts');
+  for (const key of [
+    'courseLabel', 'courseEnrolled', 'paymentReview', 'accepted', 'openForApplication',
+    'notEnrolled', 'initialPaymentReview', 'tuitionPaidThrough', 'openLessons',
+    'monthlyTuitionReview', 'payMonthlyTuition', 'monthlyTuition', 'currentBillingMonth',
+    'currentlyUnavailable', 'walletSafety', 'applicationStatus', 'applicationNotSubmitted',
+    'academyNote', 'completeAdmissionPayment', 'oneTimeAdmissionFee', 'lessonsActivateAfterPayment',
+    'contactToConfirmFee', 'viewApplication', 'viewCourseApply', 'availableFormats',
+    'contactAcademy', 'perMonth', 'liveRecorded', 'recordedOnly', 'offline', 'legacy',
+    'attached', 'legacyUnavailable', 'viewReceipt', 'statusLabel', 'presentStatus',
+    'absentStatus', 'lateStatus', 'excusedStatus'
+  ]) {
+    assert.ok(page.includes(`student.${key}`), `student page must use student.${key}`);
+    assert.match(copy, new RegExp(`${key}:\\s*['"]`), `shared copy must define ${key}`);
+  }
+  assert.ok(page.includes('latestApplicationByCourse.get(c.id)'));
+  assert.ok(page.includes('enrollmentByCourse.get(c.id)'));
+  assert.ok(page.includes('pending.has(`${c.id}:initial:${period}`)'));
+  assert.ok(page.includes('pending.has(`${c.id}:monthly:${period}`)'));
+  assert.ok(page.includes('action={submitManualPayment}'));
+  assert.ok(page.includes('href={`/learn/${c.id}`}'));
+  assert.ok(page.includes("href={'/courses/'+c.slug}"));
+  assert.ok(page.includes("supabase.from('manual_payment_submissions')"));
+});
