@@ -688,6 +688,37 @@ test('academic centre uses bilingual interface copy while preserving student and
   for (const table of ['live_classes','assignments','quizzes','quiz_attempts','assignment_submissions','notifications','question_bank','written_exams','written_exam_submissions']) assert.ok(page.includes(`supabase.from('${table}')`), table);
 });
 
+
+test('teacher course studio uses bilingual copy while preserving assigned-course editing boundaries', async () => {
+  const page = await read('app/teacher/page.tsx');
+  const copy = await read('components/public-copy.ts');
+  assert.ok(page.includes("import { getPublicCopy } from '@/components/public-copy'"));
+  assert.ok(page.includes('const { locale, teacher } = await getPublicCopy()'));
+  for (const key of [
+    'kicker','staffWorkspace','adminTeachingView','teacherWorkspace','title','studentManagementLink',
+    'signedInAs','onlyAssignedCourses','lessonSaved','lessonSaveError','checkCourseAssignment',
+    'chapterSaved','chapterSaveError','assignedCourses','noAssignedCourses','askAdmin','lessons',
+    'courseChapters','chapterTitle','description','publishChapter','addChapter','chapterPublished',
+    'createLesson','teacherMaterialOnly','videoNotDrm','course','chapterOptional','selectAssignedCourse',
+    'noChapter','lessonTitle','shortDescription','lessonText','lessonContentPlaceholder','videoUrlOptional',
+    'publishLessonImmediately','saveLesson','existingLessons','noLessons','published','draft',
+    'completions','updateLesson','staffCannotChangePayments'
+  ]) {
+    assert.ok(page.includes(`teacher.${key}`), `teacher page must use teacher.${key}`);
+    assert.match(copy, new RegExp(`${key}:\\\\s*['"]`), `shared copy must define ${key}`);
+  }
+  for (const label of ['শিক্ষক কর্মক্ষেত্র','নির্ধারিত কোর্সসমূহ','কোর্সের অধ্যায়','নতুন পাঠ তৈরি করুন','বিদ্যমান পাঠসমূহ','প্রকাশিত','খসড়া']) assert.ok(copy.includes(label), label);
+  assert.ok(page.includes("if(profile?.role!=='teacher'&&profile?.role!=='staff'&&profile?.role!=='admin') redirect('/portal')"));
+  assert.ok(page.includes('saveChapter'));
+  assert.ok(page.includes('saveLesson'));
+  assert.ok(page.includes('LessonResourceUpload'));
+  assert.ok(page.includes("supabase.from('course_assignments')"));
+  assert.ok(page.includes("supabase.from('lessons')"));
+  assert.ok(page.includes("supabase.from('chapters')"));
+  assert.ok(page.includes("supabase.from('lesson_progress')"));
+  assert.ok(page.includes("cannot approve payments"));
+});
+
 test('course learning workspace uses bilingual interface copy without changing lesson access or actions', async () => {
   const page = await read('app/learn/[courseId]/page.tsx');
   const copy = await read('components/public-copy.ts');
