@@ -1978,3 +1978,43 @@ button:disabled, .auth-submit:disabled {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* One consistent institutional signature across sign-in, registration and recovery. */
+.auth-card .auth-brand-mark {
+  grid-template-columns: 46px minmax(0,1fr);
+  column-gap: 12px;
+  align-items: center;
+  margin: 0 0 24px;
+  color: var(--navy);
+}
+.auth-card .auth-brand-mark > span {
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 12px;
+  background: var(--navy);
+  color: var(--surface);
+  font-family: var(--font-display),Georgia,serif;
+  font-size: 26px;
+  font-weight: 600;
+}
+.auth-card .auth-brand-mark > b {
+  font-size: 13px;
+  font-weight: 850;
+  letter-spacing: .09em;
+}
+.auth-card .auth-brand-mark > small {
+  color: var(--muted);
+  font-size: 8px;
+  letter-spacing: .13em;
+}
+.auth-card > .auth-kicker { margin-top: 0; }
+.auth-card .auth-form { gap: 15px; }
+.auth-card .auth-form label { gap: 7px; line-height: 1.5; }
+.auth-card .auth-form input { padding: 11px 13px; }
+.auth-card .auth-foot a { color: var(--jade-deep); }
+@media (max-width: 520px) {
+  .auth-card .auth-brand-mark { margin-bottom: 20px; }
+  .auth-card h1 { font-size: clamp(29px,8vw,34px); }
+}
