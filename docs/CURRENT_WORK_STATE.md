@@ -207,3 +207,16 @@ Finish the per-export permission/ownership map for academic.ts and learning.ts, 
 ### Current next concrete task
 
 Trace the relevant current-main Supabase policies/RPC definitions and matching PR #42 regression tests for the academic/learning actions, then reconcile the remaining PR #64 screen-spec acceptance rows against the 31-route main baseline. Keep this read-only until the authorization and product-route matrix is complete.
+
+
+### 2026-12-20 follow-up — focused learning RPC and PR #42 test trace
+
+- Rechecked live GitHub refs: canonical `main` remains `f92f28d0d80226690896a5b85710728564971865`; execution branch is `9936d4dc10b59ea9ca5b1fd703c43df8247624e8`. PR #117 remains open/draft and unmerged; PR #42 and #64 remain open/draft against main.
+- Inspected three canonical-main migrations: secure revision completion, quiz schedule/answer-integrity enforcement, and audited/scoped teacher revision assignment. Recorded exact identity, role, ownership, enrolment, row-lock, answer-boundary, audit and EXECUTE grant/revoke checks in feature inventory section 32.
+- Inspected two PR #42 branch test files (atomic lesson completion and revision due gating). Recorded their assertions and clearly separated PR-branch source from canonical-main evidence. Tests were not executed; no CI/test-environment authorization claim is made.
+- This pass does not establish complete RLS/table-policy coverage or prove every path is secure. It is a bounded source-contract trace. No application code, tests, Supabase files, production data, provider configuration, deployment, merge or PR state was changed.
+- EIRS preflight and local test commands remain unavailable because this chat has no repository checkout/shell runner. Do not treat historical EIRS records as fresh verification of the current branch head.
+
+### Current next concrete task
+
+Reconcile the 19 PR #64 design specifications against current-main routes/components and the complete feature inventory, marking each spec requirement as implemented, partial, missing or blocked with exact route evidence. Keep implementation blocked until that reconciliation and an executable preflight path are established.
