@@ -20,8 +20,8 @@ export default async function CourseStudio({searchParams}:{searchParams:Promise<
  const archivedCourses=(courses??[]).filter(c=>Boolean(c.archived_at));
  return <PortalLayout role="admin" active="courses" title="Course studio" returnTo="/admin/courses"><section className="portal-content course-studio">
  <div className="studio-heading"><div><span className="auth-kicker">JMT ACADEMY · ADMIN CONTROL</span><h1>Course studio</h1><p className="muted">Create, edit and organise every programme, course format, price, cover image, schedule and teaching team.</p></div><Link className="quiet-button" href="/admin">Back to admin</Link></div>
- {p.archive_saved&&<p className="form-success">Course archive status updated. Existing enrolments, payments and learning history were preserved.</p>}{p.saved&&<p className="form-success">{p.updated?'Course changes saved.':'Course created and teacher team assigned.'}</p>}{p.error&&<p className="form-error">Could not save ({p.error}). Check the fields and try again.</p>}
- {p.edit&&!selected&&<p className="form-error">That course could not be found. Choose a course below.</p>}
+ {p.archive_saved&&<p role="status" className="form-success">Course archive status updated. Existing enrolments, payments and learning history were preserved.</p>}{p.saved&&<p role="status" className="form-success">{p.updated?'Course changes saved.':'Course created and teacher team assigned.'}</p>}{p.error&&<p role="alert" className="form-error">Could not save ({p.error}). Check the fields and try again.</p>}
+ {p.edit&&!selected&&<p role="alert" className="form-error">That course could not be found. Choose a course below.</p>}
  <article className="portal-card studio-create"><h2>{selected?'Edit course':'Create a course'}</h2>
  <form action={saveAcademyCourse} className="auth-form studio-form">
  {selected&&<input type="hidden" name="course_id" value={selected.id}/>}
