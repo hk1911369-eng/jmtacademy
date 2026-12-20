@@ -51,3 +51,11 @@ Read and reconcile all 19 PR #64 specifications and map the 424 PR #42 changed f
 - It includes the selective open-source reuse register (BN Lab Simulations, myPhysicsLab, VChemLab, Virtual Microscope, virtual-lab protocol simulation, PhET, Moodle/Open edX, BigBlueButton and H5P), licence/architecture boundaries, matched-task measurement rubric and research gaps.
 - Benchmark evidence is explicitly labelled first-party, independent, user-friction or hypothesis. The 1 Dec 2026 market audit is a starting snapshot; dynamic product, pricing, API and country claims must be rechecked before implementation.
 - Next: reconcile roadmap/atomic acceptance criteria and PR #42 implementation/tests into the inventory; then finalize role journeys and sitemap before coded A/B/C explorations.
+
+
+### 2026-12-20 follow-up — Student Today contract and role sitemap
+
+- Recovered Student Today v1 and its gap audit from the open Student Today specification branch/PR #102. It sharply separates Student Today from global search, AI Teacher, Predictor, mastery semantics and entitlement policy.
+- Added its strict data/UX contract to the feature inventory: one explainable next action; structured authorised calendar events only; immutable teacher deadlines; no fabricated physical timetable; true interval overlap; empty vs failed vs denied distinction; checkpoint is not completion; watch time is not mastery; server-side entitlement; stale/offline state and conflict-safe sync.
+- Added docs/superpowers/specs/JMT_PRODUCT_SITEMAP_AND_ROLE_NAVIGATION_V1.md with public, student, teacher, guardian and admin navigation models plus 14 critical end-to-end journeys covering admissions, learning, absence, AI, Predictor, assessment, teacher operations, guardian linking, payment, offline entitlements, content publishing, community, offline continuity and admin exceptions.
+- Route names remain proposed pending reconciliation against every source contract and actual app routes. No orphan routes or decorative feature cards.
