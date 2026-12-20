@@ -39,5 +39,5 @@ test('teacher workspace surfaces evidence-based learning signals within RLS scop
   assert.ok(page.includes("from('revision_tasks')"));
   assert.ok(page.includes('Number(item.evidence_count)>=3'));
   assert.ok(page.includes('Number(item.mastery_score)<0.55'));
-  assert.ok(page.includes('These are learning signals, not exam-result predictions'));
+  assert.ok(page.includes('t.learningSignalsNote'));
 });
