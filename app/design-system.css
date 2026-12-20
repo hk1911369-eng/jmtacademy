@@ -1391,3 +1391,95 @@ html[lang="bn"] .portal-content select {
   .teacher-studio > .auth-form.portal-card > label:has(textarea) { grid-column: auto; }
   .teacher-studio > .portal-grid > .portal-card { padding: 17px; }
 }
+
+
+/* Administration — high-signal operational hierarchy and safe, readable review surfaces. */
+.admin-dashboard > .auth-kicker { color: var(--jade-deep); }
+.admin-dashboard > h1 {
+  max-width: 20ch;
+  margin: 8px 0 18px;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(34px, 4.2vw, 50px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -.03em;
+}
+.admin-dashboard > p > .btn {
+  min-height: 42px;
+  padding: 10px 14px;
+  border-radius: 9px;
+  font-size: 11px;
+  text-align: left;
+}
+.admin-dashboard > .portal-stats {
+  margin-block: 26px 34px;
+  gap: 12px;
+}
+.admin-dashboard > .portal-stats > article {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+.admin-dashboard > h2 {
+  margin-top: 42px;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(24px, 2.7vw, 32px);
+  font-weight: 500;
+}
+.admin-dashboard > .portal-grid { align-items: stretch; gap: 15px; }
+.admin-dashboard > .portal-grid > .portal-card,
+.admin-dashboard .review-grid > .portal-card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: none;
+}
+.admin-dashboard .review-grid > .portal-card { border-top: 3px solid var(--copper); }
+.admin-dashboard .portal-card h3 { margin: 5px 0 10px; font-size: 18px; }
+.admin-dashboard .portal-card p { overflow-wrap: anywhere; }
+.admin-dashboard .auth-form label {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  color: #344555;
+  font-size: 12px;
+  font-weight: 700;
+}
+.admin-dashboard .auth-form input:not([type="checkbox"]),
+.admin-dashboard .auth-form select,
+.admin-dashboard .auth-form textarea {
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #d8d5cc;
+  border-radius: 9px;
+  background: #fffefa;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 450;
+}
+.admin-dashboard .auth-form .toggle-label { display: flex; align-items: center; gap: 10px; }
+.admin-dashboard .auth-form .toggle-label input { width: 18px; height: 18px; }
+.admin-dashboard .table-scroll { margin-top: 14px; }
+.admin-dashboard .table-scroll table { min-width: 760px; }
+.admin-dashboard .review-grid .auth-submit { width: 100%; }
+.admin-dashboard .form-error,
+.admin-dashboard .form-success {
+  padding: 12px 15px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+}
+.admin-dashboard .form-error { border-color: #e9c7c9; background: var(--danger-soft); color: var(--danger); }
+.admin-dashboard .form-success { border-color: #c9dfd2; background: var(--success-soft); color: var(--success); }
+@media (max-width: 760px) {
+  .admin-dashboard > .portal-stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .admin-dashboard > .portal-grid { grid-template-columns: minmax(0,1fr); }
+  .admin-dashboard > .portal-grid > .portal-card,
+  .admin-dashboard .review-grid > .portal-card { padding: 17px; }
+}
+@media (max-width: 420px) {
+  .admin-dashboard > .portal-stats { grid-template-columns: minmax(0,1fr); }
+}
