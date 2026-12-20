@@ -193,3 +193,8 @@ The full North-Star standard from PR #42 is incorporated into section 26 of the 
 ## 23. Practice Studio evidence and publication rules
 
 PR #42's evidence-based Practice Studio specification is summarized in inventory section 27. Practice must teach before testing, remain low-stakes, match syllabus question formats, use spaced retrieval and delayed-retention evidence, interleave only after foundations, and preserve full syllabus coverage. Questions require source/rights provenance and independent review; edits to approved questions return to review. An empty approved-question corpus must produce an honest empty state, not invented sample sets. HSC 2028 ICT chapter headings are not sufficient evidence to invent subtopics or marks distributions.
+
+
+## 24. Critical E2E release gate
+
+PR #42's `docs/JMT_CRITICAL_JOURNEY_E2E_TEST_PLAN.md` is a specification only and explicitly **NOT EXECUTED**. Inventory section 28 preserves its synthetic fixture matrix and seven critical journeys: auth/roles; paid entitlement/expiry; payment submission/reconciliation/approval; exam integrity/autosave/recovery; practical assignment/private evidence; teacher authoring/review scope; practice/revision/analytics. Use disposable staging, synthetic data, direct authorization attacks, visible plus persisted-state assertions, Playwright traces with redaction and exact-commit evidence. P0 journeys, RLS/RPC/storage tests, migration reconciliation, backup/restore, accessibility, privacy and monitoring must pass before any production release review.
