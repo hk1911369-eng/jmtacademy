@@ -315,7 +315,7 @@ test('administrative applications and finance pages retain guarded review and le
   assert.ok(finance.includes('className="portal-content finance-centre"'));
   assert.ok(finance.includes("actor?.role !== 'admin'"));
   assert.ok(finance.includes('action={saveFinanceEntry}'));
-  assert.ok(finance.includes('Verified wallet payment ledger'));
+  assert.ok(finance.includes('t.verifiedWalletLedger'));
   assert.ok(styles.includes('.applications-review > .portal-grid'));
   assert.ok(styles.includes('.finance-centre > .portal-stats'));
   assert.ok(styles.includes('@media (max-width: 680px)'));
