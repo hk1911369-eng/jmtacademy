@@ -21,7 +21,7 @@ type Mastery = {
 };
 type UpcomingExam = {
   id:string; title:string; course_id:string; starts_at:string; ends_at:string|null;
-  total_{t('marks')}:number; kind:string; duration_minutes:number|null;
+  total_marks:number; kind:string; duration_minutes:number|null;
 };
 type UpcomingAssignment = {
   id:string; title:string; course_id:string; due_at:string; max_marks:number;
@@ -119,7 +119,7 @@ export function LearningOSDashboard({ locale, goals, revisionTasks, mastery, mis
         </select>
       </label>
       <label>{t('Target')}
-        <input name="target_value" type="number" {t('minutes')}="1" max="100000" step="1" required placeholder="e.g. 300"/>
+        <input name="target_value" type="number" min="1" max="100000" step="1" required placeholder="e.g. 300"/>
       </label>
       <label>{t('Course (optional)')}
         <select name="course_id" defaultValue="">
