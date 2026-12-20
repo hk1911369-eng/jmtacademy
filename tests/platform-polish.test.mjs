@@ -672,7 +672,7 @@ test('academic centre uses bilingual interface copy while preserving student and
   const builder = await read('components/written-exam-builder.tsx');
   assert.ok(page.includes('<WrittenExamBuilder courses={courses} copy={academic} locale={locale}/>'));
   assert.ok(builder.includes('createWrittenExam'));
-  assert.ok(builder.includes('copy: Record<string,string>'));
+  assert.ok(builder.includes('copy:Record<string,string>'));
   assert.ok(builder.includes("locale==='bn'?'bn-BD':'en-BD'"));
   for (const key of ['examBuilderTitle','course','examTitle','instructions','opensAt','closesAt','questionNumber','questionType','shortAnswer','longAnswer','questionText','optionLabel','correctOption','marks','modelAnswerGuide','removeQuestion','addAnotherQuestion','publishExamImmediately','saveWrittenExam']) { assert.ok(builder.includes(`copy.${key}`), key); assert.match(copy, new RegExp(`${key}:\\s*['\"]`), `shared copy must define ${key}`); }
   assert.ok(builder.includes('name="questions_json"'));
