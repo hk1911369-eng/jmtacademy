@@ -195,7 +195,7 @@ export default async function StudentManagement({searchParams}:{searchParams:Pro
             <b>{t.accountAccess}</b><p className="muted">{student.is_active?t.activeCanSignIn:t.inactiveBlocked}</p>
             <button className={student.is_active?'quiet-button':'auth-submit'}>{student.is_active?t.deactivate:t.reactivate}</button>
           </form>}
-          {role==='admin'&&<form action={updateAccountRole} className="auth-form portal-card" style={{marginTop:16}}><input type="hidden" name="profile_id" value={student.id}/><b>{t.roleManagement}</b><label>{t.role}<select name="role" defaultValue={student.role}><option value="student">{t.student}</option><option value="teacher">{t.teacher}</option><option value="staff">{t.staff}</option></select></label><button className="auth-submit" >{t.saveRole}</button></form>}
+          {role==='admin'&&<form action={updateAccountRole} className="auth-form portal-card" style={{marginTop:16}}><input type="hidden" name="profile_id" value={student.id}/><b>{t.accountRoleManagement}</b><label>{t.role}<select name="role" defaultValue={student.role}><option value="student">{t.student}</option><option value="teacher">{t.teacher}</option><option value="staff">{t.staff}</option></select></label><button className="auth-submit" >{t.saveRole}</button></form>}
           {studentEnrollments.map(enrollment=><div key={enrollment.id} className="portal-grid" style={{marginTop:14}}>
             <form action={markStudentAttendance} className="auth-form portal-card">
               <input type="hidden" name="student_id" value={student.id}/><input type="hidden" name="course_id" value={enrollment.course_id}/>
