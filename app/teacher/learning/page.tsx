@@ -4,6 +4,7 @@ import { PortalLayout } from '@/components/portal-layout';
 import { createClient } from '@/lib/supabase/server';
 import { fetchAllPages } from '@/lib/pagination';
 import { assignTeacherRevisionTask } from '@/app/actions/teacher-learning';
+import { getPublicCopy } from '@/components/public-copy';
 
 type Student = { id: string; full_name: string | null; student_code: string | null };
 type Goal = { id: string; student_id: string; course_id: string; goal_type: string; target_value: number; current_value: number; period_end: string };
@@ -16,6 +17,10 @@ type Mistake = { id: string; student_id: string; course_id: string; mistake_type
 
 export default async function TeacherLearningInsights({ searchParams }: { searchParams?: Promise<{ revision_assigned?: string; error?: string }> }) {
   const params = searchParams ? await searchParams : {};
+  const { locale, teacher } = await getPublicCopy();
+  const learning = teacher.learning;
+  const formatNumber = (value:number) => new Intl.NumberFormat(locale === 'bn' ? 'bn-BD' : 'en-BD').format(value);
+  const goalLabel = (value:string) => value === 'lesson_completions' ? learning.goalLessonCompletions : value.replaceAll('_', ' ');
   const db = await createClient();
   const { data: { user } } = await db.auth.getUser();
   if (!user) redirect('/login');
@@ -97,8 +102,8 @@ export default async function TeacherLearningInsights({ searchParams }: { search
     const subject = Array.isArray(concept?.academic_subjects) ? concept.academic_subjects[0] : concept?.academic_subjects;
     const score = Number(item.mastery_score);
     const current = conceptGroups.get(item.concept_id) ?? {
-      title: concept?.title ?? 'Learning concept',
-      subject: subject?.name ?? 'Subject',
+      title: concept?.title ?? learning.learningConceptFallback,
+      subject: subject?.name ?? learning.subjectFallback,
       total: 0,
       learners: 0,
       needsSupport: 0,
@@ -114,34 +119,34 @@ export default async function TeacherLearningInsights({ searchParams }: { search
     .slice(0, 12);
   const activeStudentCount = activeStudentIds.length;
 
-  return <PortalLayout role={role as 'admin'|'teacher'|'staff'} active="learning-insights" title="Learning analytics" returnTo="/teacher/learning">
+  return <PortalLayout role={role as 'admin'|'teacher'|'staff'} active="learning-insights" title={learning.title} returnTo="/teacher/learning">
     <section className="portal-content teacher-learning-insights">
       <div className="studio-heading">
-        <div><span className="auth-kicker">LEARNING ANALYTICS & INTERVENTION</span><h1>Student learning insights</h1>
-          <p className="muted">Evidence-based signals from your assigned courses. Predictions are intentionally withheld until enough validated assessment data exists.</p></div>
-        <Link className="quiet-button" href="/students/manage">Student records</Link>
+        <div><span className="auth-kicker">{learning.kicker}</span><h1>{learning.title}</h1>
+          <p className="muted">{learning.intro}</p></div>
+        <Link className="quiet-button" href="/students/manage">{learning.studentRecords}</Link>
       </div>
-      {params.revision_assigned && <p role="status" className="form-success">Targeted revision assigned to the learner.</p>}
-      {params.error === 'revision' && <p role="alert" className="form-error">Could not assign this revision. Check the paid enrollment, course mapping and existing pending task.</p>}
+      {params.revision_assigned && <p role="status" className="form-success">{learning.revisionAssigned}</p>}
+      {params.error === 'revision' && <p role="alert" className="form-error">{learning.revisionAssignError}</p>}
       <div className="learning-graph-stats">
-        <article className="portal-card"><strong>{courses.length}</strong><span>Assigned courses</span></article>
-        <article className="portal-card"><strong>{activeStudentCount}</strong><span>Active learners</span></article>
-        <article className="portal-card"><strong>{due.length}</strong><span>Revision tasks due</span></article>
-        <article className="portal-card"><strong>{lowMastery.length}</strong><span>Low-mastery signals</span></article>
+        <article className="portal-card"><strong>{formatNumber(courses.length)}</strong><span>{learning.assignedCourses}</span></article>
+        <article className="portal-card"><strong>{formatNumber(activeStudentCount)}</strong><span>{learning.activeLearners}</span></article>
+        <article className="portal-card"><strong>{formatNumber(due.length)}</strong><span>{learning.revisionTasksDue}</span></article>
+        <article className="portal-card"><strong>{formatNumber(lowMastery.length)}</strong><span>{learning.lowMasterySignals}</span></article>
       </div>
       <article className="portal-card">
-        <h2>Class topic heatmap</h2>
-        <p className="muted">Topics are ranked by average mastery across learners with at least two evidence points. The support count helps identify where a teacher-led review may be useful.</p>
+        <h2>{learning.topicHeatmap}</h2>
+        <p className="muted">{learning.heatmapDescription}</p>
         {classConcepts.length === 0
-          ? <p className="muted">A class heatmap will appear when assigned learners have enough verified topic evidence.</p>
+          ? <p className="muted">{learning.heatmapEmpty}</p>
           : <ul className="learning-os-list">{classConcepts.map(item => {
               const average = Math.round(item.averageMastery * 100);
               return <li key={item.conceptId}>
                 <b>{item.title}</b> <span className="muted">· {item.subject}</span>
                 <div className="learning-os-stats">
-                  <div className="learning-os-stat"><strong>{average}%</strong><span>Average mastery</span></div>
-                  <div className="learning-os-stat"><strong>{item.learners}</strong><span>Learners tracked</span></div>
-                  <div className="learning-os-stat"><strong>{item.needsSupport}</strong><span>Below 50%</span></div>
+                  <div className="learning-os-stat"><strong>{formatNumber(average)}%</strong><span>{learning.averageMastery}</span></div>
+                  <div className="learning-os-stat"><strong>{formatNumber(item.learners)}</strong><span>{learning.learnersTracked}</span></div>
+                  <div className="learning-os-stat"><strong>{formatNumber(item.needsSupport)}</strong><span>{learning.belowFifty}</span></div>
                 </div>
                 <div className="learning-os-meter" role="progressbar" aria-valuenow={average} aria-valuemin={0} aria-valuemax={100}>
                   <span style={{ width: average + '%' }} />
@@ -149,8 +154,8 @@ export default async function TeacherLearningInsights({ searchParams }: { search
               </li>;
             })}</ul>}
       </article>
-      {dataLoadError && <p role="alert" className="form-error">Some learning analytics could not be loaded completely. Refresh the page to try again.</p>}
-      {!activeStudentCount ? <article className="portal-card"><h2>No active learners yet</h2><p className="muted">When students are actively enrolled in your assigned courses and learning evidence is collected, their support signals will appear here.</p></article> :
+      {dataLoadError && <p role="alert" className="form-error">{learning.dataLoadError}</p>}
+      {!activeStudentCount ? <article className="portal-card"><h2>{learning.noActiveLearners}</h2><p className="muted">{learning.noActiveLearnersDescription}</p></article> :
         <div className="portal-grid">{activeStudentIds.map(studentId => {
           const student = studentById.get(studentId);
           const studentGoals = goals.filter(goal => goal.student_id === studentId);
@@ -159,54 +164,54 @@ export default async function TeacherLearningInsights({ searchParams }: { search
           const studentMastery = lowMastery.filter(item => item.student_id === studentId);
           const studentMistakes = mistakes.filter(item => item.student_id === studentId);
           const courseSet = new Set<string>(activeEnrollments.filter((row: any) => row.student_id === studentId).map((row: any) => String(row.course_id)));
-          const studentCourseNames = [...courseSet].map(id => courseNames.get(id) ?? 'Course').join(', ');
+          const studentCourseNames = [...courseSet].map(id => courseNames.get(id) ?? learning.courseFallback).join(', ');
           return <article className="portal-card" key={studentId}>
-            <span className="auth-kicker">{student?.student_code ?? 'STUDENT'}</span>
-            <h2>{student?.full_name ?? 'Student'}</h2>
+            <span className="auth-kicker">{student?.student_code ?? learning.studentCodeFallback}</span>
+            <h2>{student?.full_name ?? learning.studentFallback}</h2>
             <p className="muted">{studentCourseNames}</p>
             <div className="learning-os-stats">
-              <div className="learning-os-stat"><strong>{studentGoals.length}</strong><span>Active goals</span></div>
-              <div className="learning-os-stat"><strong>{studentDue.length}</strong><span>Revision due</span></div>
-              <div className="learning-os-stat"><strong>{studentMastery.length}</strong><span>Weak concepts</span></div>
-              <div className="learning-os-stat"><strong>{studentMistakes.length}</strong><span>Repeated errors</span></div>
+              <div className="learning-os-stat"><strong>{formatNumber(studentGoals.length)}</strong><span>{learning.activeGoals}</span></div>
+              <div className="learning-os-stat"><strong>{formatNumber(studentDue.length)}</strong><span>{learning.revisionDue}</span></div>
+              <div className="learning-os-stat"><strong>{formatNumber(studentMastery.length)}</strong><span>{learning.weakConcepts}</span></div>
+              <div className="learning-os-stat"><strong>{formatNumber(studentMistakes.length)}</strong><span>{learning.repeatedErrors}</span></div>
             </div>
-            {studentGoals.length > 0 && <div><b>Study targets</b><ul className="learning-os-list">{studentGoals.map(goal => <li key={goal.id}>{goal.current_value}/{goal.target_value} {goal.goal_type.replaceAll('_',' ')} · {courseNames.get(goal.course_id) ?? 'Course'}</li>)}</ul></div>}
-            {studentDue.length > 0 && <div><b>Revision overdue / due</b><ul className="learning-os-list">{studentDue.slice(0,4).map(task => <li key={task.id}>{task.title} · {courseNames.get(task.course_id) ?? 'Course'}</li>)}</ul></div>}
-            {studentMastery.length > 0 && <div><b>Concepts needing support</b><ul className="learning-os-list">{studentMastery.slice(0,5).map(item => {
+            {studentGoals.length > 0 && <div><b>{learning.studyTargets}</b><ul className="learning-os-list">{studentGoals.map(goal => <li key={goal.id}>{formatNumber(goal.current_value)}/{formatNumber(goal.target_value)} {goalLabel(goal.goal_type)} · {courseNames.get(goal.course_id) ?? learning.courseFallback}</li>)}</ul></div>}
+            {studentDue.length > 0 && <div><b>{learning.revisionOverdue}</b><ul className="learning-os-list">{studentDue.slice(0,4).map(task => <li key={task.id}>{task.title} · {courseNames.get(task.course_id) ?? learning.courseFallback}</li>)}</ul></div>}
+            {studentMastery.length > 0 && <div><b>{learning.conceptsNeedingSupport}</b><ul className="learning-os-list">{studentMastery.slice(0,5).map(item => {
               const concept = Array.isArray(item.learning_concepts) ? item.learning_concepts[0] : item.learning_concepts;
               const score = Math.round(Number(item.mastery_score)*100);
               const assignedCourse = activeEnrollments.find((row:any) => row.student_id === studentId
                 && courseSubjectKeys.has(String(row.course_id) + ':' + String(concept?.subject_id ?? '')));
               const alreadyPending = revisions.some((task:any) => task.student_id === studentId && task.concept_id === item.concept_id);
               return <li key={item.concept_id}>
-                {concept?.title ?? 'Learning concept'} · {score}% mastery · {item.evidence_count} evidence
+                {concept?.title ?? learning.learningConceptFallback} · {formatNumber(score)}% mastery · {formatNumber(item.evidence_count)} {learning.evidence}
                 {alreadyPending
-                  ? <small className="learning-os-muted">A revision is already pending for this concept.</small>
+                  ? <small className="learning-os-muted">{learning.revisionAlreadyPending}</small>
                   : assignedCourse && <details className="teacher-revision-assignment">
-                      <summary>Assign targeted revision</summary>
+                      <summary>{learning.assignTargetedRevision}</summary>
                       <form action={assignTeacherRevisionTask} className="auth-form">
                         <input type="hidden" name="student_id" value={studentId}/>
                         <input type="hidden" name="course_id" value={assignedCourse.course_id}/>
                         <input type="hidden" name="concept_id" value={item.concept_id}/>
-                        <label>Review date (Bangladesh time)
+                        <label>{learning.reviewDate}
                           <input type="date" name="scheduled_date" min={todayDhaka} defaultValue={todayDhaka} required/>
                         </label>
-                        <label>Priority
+                        <label>{learning.priority}
                           <select name="priority" defaultValue="2">
-                            <option value="1">Urgent</option><option value="2">High</option><option value="3">Normal</option>
-                            <option value="4">Low</option><option value="5">Optional</option>
+                            <option value="1">{learning.urgent}</option><option value="2">{learning.high}</option><option value="3">{learning.normal}</option>
+                            <option value="4">{learning.low}</option><option value="5">{learning.optional}</option>
                           </select>
                         </label>
-                        <button type="submit">Assign revision</button>
+                        <button type="submit">{learning.assignRevision}</button>
                       </form>
                     </details>}
               </li>;
             })}</ul></div>}
-            {studentMistakes.length > 0 && <div><b>Repeated mistake patterns</b><ul className="learning-os-list">{studentMistakes.slice(0,4).map(item => <li key={item.id}>{item.mistake_type.replaceAll('_',' ')} · {item.occurrence_count} occurrences</li>)}</ul></div>}
-            {!studentGoals.length&&!studentDue.length&&!studentMastery.length&&!studentMistakes.length&&<p className="muted">No intervention signal yet. Continue collecting learning evidence.</p>}
+            {studentMistakes.length > 0 && <div><b>{learning.repeatedMistakePatterns}</b><ul className="learning-os-list">{studentMistakes.slice(0,4).map(item => <li key={item.id}>{item.mistake_type.replaceAll('_',' ')} · {formatNumber(item.occurrence_count)}</li>)}</ul></div>}
+            {!studentGoals.length&&!studentDue.length&&!studentMastery.length&&!studentMistakes.length&&<p className="muted">{learning.noInterventionSignal}</p>}
           </article>;
         })}</div>}
-      <p className="muted small-note">Only students in your assigned courses are included. Learner-wide preferences and global goals are not shown to teaching staff.</p>
+      <p className="muted small-note">{learning.privacyNote}</p>
     </section>
   </PortalLayout>;
 }
