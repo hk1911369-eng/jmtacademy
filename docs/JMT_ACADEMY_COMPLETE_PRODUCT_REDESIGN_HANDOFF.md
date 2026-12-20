@@ -155,3 +155,10 @@ The branch also contains `docs/JMT_ACADEMY_PRODUCT_ARCHITECTURE_AND_BENCHMARK_V1
 Student Today has a separate focused v1 specification and gap audit on PR #102. It must not absorb global search ranking, AI Teacher, Predictor, mastery semantics or entitlement policy. Its critical rules—structured events only, immutable teacher deadlines, honest source-failure states, checkpoint != completion and watch time != mastery—are recorded in the feature inventory.
 
 Important licence correction: PhET's regular HTML simulations are recorded as CC BY-NC 4.0 in the architecture research. Do not embed/adapt them in a paid/commercial JMT product without the required commercial licence. Moodle (GPL-3.0), Open edX (AGPLv3 core plus Apache components), H5P (per-library caveats) and JupyterLite (BSD-3-Clause) are candidates requiring exact integration/licence review, not automatic adoption.
+
+
+## 17. PR #42 subsystem audit
+
+The 424-file PR #42 inventory is now grouped in the feature inventory. It contains 54 app files, 26 components, 13 library modules, 133 migrations/SQL files, 125 tests, 54 docs, 4 data/research files and 3 workflows plus deployment/security records. Its subsystems include Student Today/Learning OS, adaptive practice, teacher/admin practice analytics, written exams/autosave, assignments/version history, virtual labs, lab notebooks/practical assessment, finance reconciliation, curriculum/book provenance, role/payment/security integrity and operational exports/recovery.
+
+Representative PR #42-only routes include /practice, /student/lab-notebook, /teacher/lab-notebooks, /teacher/lab-analytics, /teacher/practice, /teacher/practice/analytics, /admin/practice-review and /admin/virtual-labs. They are not on current main. Inspect component + action + tests + migration together before any reuse. This frontend task does not permit cherry-picking its migrations, lib modules, scripts or dependency/config changes.
