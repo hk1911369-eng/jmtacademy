@@ -21,7 +21,7 @@ type Mastery = {
 };
 type UpcomingExam = {
   id:string; title:string; course_id:string; starts_at:string; ends_at:string|null;
-  total_marks:number; kind:string; duration_minutes:number|null;
+  total_{t('marks')}:number; kind:string; duration_minutes:number|null;
 };
 type UpcomingAssignment = {
   id:string; title:string; course_id:string; due_at:string; max_marks:number;
@@ -54,7 +54,7 @@ export function LearningOSDashboard({ locale, goals, revisionTasks, mastery, mis
       kind: 'revision' as const,
       title: task.title,
       scheduledAt: task.scheduled_for,
-      detail: `${courseNames.get(task.course_id) ?? 'Course'} · Priority ${task.priority}/5`,
+      detail: `${courseNames.get(task.course_id) ?? t('Course')} · Priority ${task.priority}/5`,
       taskId: task.id,
     })),
     ...upcomingExams.map(exam => ({
@@ -100,7 +100,7 @@ export function LearningOSDashboard({ locale, goals, revisionTasks, mastery, mis
           <input type="hidden" name="task_id" value={nextAction.taskId}/>
           <button type="submit">{t('Complete this revision')}</button>
         </form> : nextAction.kind === 'recommendation' ? <Link href={nextAction.href}>{t('Study this lesson →')}</Link> : <Link href={nextAction.href}>{nextAction.kind === 'exam' ? t('Open academic centre →') : t('Open assignments →')}</Link>}
-      </> : <p className="learning-os-muted">No scheduled learning action is available yet. {t('Your next step')} will appear when a revision, assessment, assignment or evidence-backed lesson recommendation is available.</p>}
+      </> : <p className="learning-os-muted">{t('No scheduled learning action is available yet. Your next step will appear when a revision, assessment, assignment or evidence-backed lesson recommendation is available.')}</p>}
     </section>
 
     <div className="learning-os-stats">
@@ -119,7 +119,7 @@ export function LearningOSDashboard({ locale, goals, revisionTasks, mastery, mis
         </select>
       </label>
       <label>{t('Target')}
-        <input name="target_value" type="number" min="1" max="100000" step="1" required placeholder="e.g. 300"/>
+        <input name="target_value" type="number" {t('minutes')}="1" max="100000" step="1" required placeholder="e.g. 300"/>
       </label>
       <label>{t('Course (optional)')}
         <select name="course_id" defaultValue="">
@@ -141,7 +141,7 @@ export function LearningOSDashboard({ locale, goals, revisionTasks, mastery, mis
           <ul className="learning-os-list">{goals.map(goal => {
             const progress = Math.min(100, Math.round(Number(goal.current_value) / Number(goal.target_value) * 100));
             return <li key={goal.id}>
-              <b>{goalLabels[goal.goal_type] ?? goal.goal_type}</b> · {goal.current_value} / {goal.target_value} {goal.status === 'completed' ? '· Completed' : ''}
+              <b>{t(goalLabels[goal.goal_type] ?? goal.goal_type)}</b> · {goal.current_value} / {goal.target_value} {goal.status === 'completed' ? '· '+t('Completed') : ''}
               <div className="learning-os-meter" role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}>
                 <span style={{ width: progress + '%' }}/>
               </div>
@@ -169,8 +169,8 @@ export function LearningOSDashboard({ locale, goals, revisionTasks, mastery, mis
         {upcomingExams.length === 0 ? <p className="learning-os-muted">{t('No scheduled quizzes or written exams in your active courses.')}</p> :
           <ul className="learning-os-list">{upcomingExams.map(exam => <li key={exam.kind + exam.id}>
             <b>{exam.title}</b> <span className="learning-os-muted">· {exam.kind}</span>
-            <small className="learning-os-muted">{courseNames.get(exam.course_id) ?? 'Course'} · {new Date(exam.starts_at).toLocaleString('en-GB',{timeZone:'Asia/Dhaka'})} Bangladesh time · {exam.total_marks} marks{exam.duration_minutes ? ' · '+exam.duration_minutes+' min' : ''}</small>
-            <p><a href="/academic">Open academic centre</a></p>
+            <small className="learning-os-muted">{courseNames.get(exam.course_id) ?? 'Course'} · {new Date(exam.starts_at).toLocaleString('en-GB',{timeZone:'Asia/Dhaka'})} {t('Bangladesh time')} · {exam.total_marks} marks{exam.duration_minutes ? ' · '+exam.duration_minutes+' min' : ''}</small>
+            <p><a href="/academic">{t('Open academic centre →')}</a></p>
           </li>)}</ul>}
       </div>
       <div>
@@ -179,7 +179,7 @@ export function LearningOSDashboard({ locale, goals, revisionTasks, mastery, mis
           <ul className="learning-os-list">{upcomingAssignments.map(assignment => <li key={assignment.id}>
             <b>{assignment.title}</b>
             <small className="learning-os-muted">{courseNames.get(assignment.course_id) ?? 'Course'} · Due {new Date(assignment.due_at).toLocaleString('en-GB',{timeZone:'Asia/Dhaka'})} Bangladesh time · {assignment.max_marks} marks</small>
-            <p><a href="/academic#assignments">Open assignment</a></p>
+            <p><a href="/academic#assignments">{t('Open assignments →')}</a></p>
           </li>)}</ul>}
       </div>
     </div>
@@ -188,9 +188,9 @@ export function LearningOSDashboard({ locale, goals, revisionTasks, mastery, mis
     {mistakes.length === 0
       ? <p className="learning-os-muted">{t('Your quiz mistakes will be saved here after concept-mapped quizzes are completed. Repeated patterns help target revision; they do not reduce your grade.')}</p>
       : <div className="learning-os-columns">{mistakes.map(mistake => <details className="learning-os-stat" key={mistake.id}>
-          <summary><b>{mistake.prompt_snapshot}</b><small className="learning-os-muted"> · {mistake.occurrence_count} occurrence{mistake.occurrence_count===1?'':'s'} · {courseNames.get(mistake.course_id)??'Course'}</small></summary>
+          <summary><b>{mistake.prompt_snapshot}</b><small className="learning-os-muted"> · {mistake.occurrence_count} occurrence{mistake.occurrence_count===1?'':'s'} · {courseNames.get(mistake.course_id)?? t('Course')}</small></summary>
           <p><b>{t('Your answer:')}</b> {mistake.response_snapshot}</p>
-          <p><b>{t('Correct answer:')}</b> {mistake.correct_answer_snapshot||'{t('Review the answer with your teacher.')}'}</p>
+          <p><b>{t('Correct answer:')}</b> {mistake.correct_answer_snapshot || t('Review the answer with your teacher.')}</p>
           {mistake.explanation_snapshot&&<p><b>{t('Explanation:')}</b> {mistake.explanation_snapshot}</p>}
           <small className="learning-os-muted">{t('Last seen')} {new Date(mistake.last_seen_at).toLocaleDateString('en-GB',{timeZone:'Asia/Dhaka'})} · {mistake.source_type}</small>
         </details>)}</div>}
@@ -200,7 +200,7 @@ export function LearningOSDashboard({ locale, goals, revisionTasks, mastery, mis
       ? <p className="learning-os-muted">{t('Personal lesson recommendations will appear when a topic has at least three verified learning signals and a published lesson is available in a currently paid course. Recommendations are based on evidence, not guesses.')}</p>
       : <ul className="learning-os-list">{recommendations.map(item => <li key={item.lessonId}>
           <b>{item.lessonTitle}</b>
-          <small className="learning-os-muted"> Revisit {item.conceptTitle} · {item.masteryScore===null?'{t('Prerequisite not assessed yet')}':Math.round(item.masteryScore*100)+'% current mastery'} · {item.rootCauseFor?'Prerequisite to revisit for '+item.rootCauseFor:'{t('Evidence-backed weak topic')}'} · {courseNames.get(item.courseId) ?? t('Your course')}</small>
+          <small className="learning-os-muted"> Revisit {item.conceptTitle} · {item.masteryScore===null ? t('Prerequisite not assessed yet'):Math.round(item.masteryScore*100)+'% current mastery'} · {item.rootCauseFor?t('Prerequisite to revisit for')+' '+item.rootCauseFor : t('Evidence-backed weak topic')} · {courseNames.get(item.courseId) ?? t('Your course')}</small>
           <p><Link href={`/learn/${item.courseId}#lesson-${item.lessonId}`}>{t('Study this lesson →')}</Link></p>
         </li>)}</ul>}
 
@@ -211,8 +211,8 @@ export function LearningOSDashboard({ locale, goals, revisionTasks, mastery, mis
         const subject = Array.isArray(concept?.academic_subjects) ? concept.academic_subjects[0] : concept?.academic_subjects;
         const score = Math.round(Number(item.mastery_score) * 100);
         return <div className="learning-os-stat" key={item.concept_id}>
-          <b>{concept?.title ?? '{t('Learning topic')}'}</b>
-          <small className="learning-os-muted"> · {subject?.name ?? '{t('Subject')}'} · {item.evidence_count} {t('evidence items')}</small>
+          <b>{concept?.title ?? t('Learning topic')}</b>
+          <small className="learning-os-muted"> · {subject?.name ?? t('Subject')} · {item.evidence_count} {t('evidence items')}</small>
           <div className="learning-os-meter" role="progressbar" aria-valuenow={score} aria-valuemin={0} aria-valuemax={100}>
             <span style={{ width: score + '%' }}/>
           </div>
