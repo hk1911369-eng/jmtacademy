@@ -115,14 +115,14 @@ export default async function TeacherLearningInsights({ searchParams }: { search
   const activeStudentCount = activeStudentIds.length;
 
   return <PortalLayout role={role as 'admin'|'teacher'|'staff'} active="learning-insights" title="Learning analytics" returnTo="/teacher/learning">
-    <section className="portal-content">
+    <section className="portal-content teacher-learning-insights">
       <div className="studio-heading">
         <div><span className="auth-kicker">LEARNING ANALYTICS & INTERVENTION</span><h1>Student learning insights</h1>
           <p className="muted">Evidence-based signals from your assigned courses. Predictions are intentionally withheld until enough validated assessment data exists.</p></div>
         <Link className="quiet-button" href="/students/manage">Student records</Link>
       </div>
-      {params.revision_assigned && <p className="form-success">Targeted revision assigned to the learner.</p>}
-      {params.error === 'revision' && <p className="form-error">Could not assign this revision. Check the paid enrollment, course mapping and existing pending task.</p>}
+      {params.revision_assigned && <p role="status" className="form-success">Targeted revision assigned to the learner.</p>}
+      {params.error === 'revision' && <p role="alert" className="form-error">Could not assign this revision. Check the paid enrollment, course mapping and existing pending task.</p>}
       <div className="learning-graph-stats">
         <article className="portal-card"><strong>{courses.length}</strong><span>Assigned courses</span></article>
         <article className="portal-card"><strong>{activeStudentCount}</strong><span>Active learners</span></article>
@@ -149,7 +149,7 @@ export default async function TeacherLearningInsights({ searchParams }: { search
               </li>;
             })}</ul>}
       </article>
-      {dataLoadError && <p className="form-error">Some learning analytics could not be loaded completely. Refresh the page to try again.</p>}
+      {dataLoadError && <p role="alert" className="form-error">Some learning analytics could not be loaded completely. Refresh the page to try again.</p>}
       {!activeStudentCount ? <article className="portal-card"><h2>No active learners yet</h2><p className="muted">When students are actively enrolled in your assigned courses and learning evidence is collected, their support signals will appear here.</p></article> :
         <div className="portal-grid">{activeStudentIds.map(studentId => {
           const student = studentById.get(studentId);
