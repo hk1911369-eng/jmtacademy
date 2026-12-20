@@ -1887,3 +1887,21 @@ html[lang="bn"] .portal-content select {
   .virtual-lab-catalogue,
   .virtual-lab-results { grid-template-columns: minmax(0,1fr); }
 }
+
+
+/* Legal pages share the public editorial rhythm without changing policy meaning. */
+.legal-page > p {
+  max-width: 74ch; margin: 0 0 17px;
+  color: #455666; font-size: 14px; line-height: 1.9;
+}
+.legal-page > p a {
+  color: var(--jade-deep); font-weight: 750;
+  text-decoration-thickness: 1px; text-underline-offset: 3px;
+}
+.legal-page > p a:focus-visible {
+  outline: 3px solid rgba(20,122,104,.25); outline-offset: 3px;
+  border-radius: 2px;
+}
+@media (max-width: 680px) {
+  .legal-page > p { font-size: 13px; line-height: 1.9; }
+}
