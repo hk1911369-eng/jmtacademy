@@ -79,10 +79,10 @@ export default async function FinanceCentre({ searchParams }: { searchParams: Pr
   const paymentCourseMap = new Map((paymentCourses ?? []).map(row => [row.id, row.title]));
 
   return <PortalLayout role="admin" active="finance" title="Finance & accounts" returnTo="/admin/finance">
-    <section className="portal-content">
+    <section className="portal-content finance-centre">
       <div className="studio-heading"><div><span className="auth-kicker">JMT ACADEMY · ACCOUNTS</span><h1>Finance & accounts centre</h1><p className="muted">Track verified wallet payments, cash receipts, expenses, refunds and course-wise collections.</p></div><Link className="quiet-button" href="/admin">Back to admin</Link></div>
-      {params.saved&&<p className="form-success">Finance entry saved to the ledger.</p>}
-      {params.error&&<p className="form-error">{params.error==='invalid'?'Check the entry type, category, description, amount and date.':'The finance entry could not be saved. Confirm that migration 0017 has been applied.'}</p>}
+      {params.saved&&<p role="status" className="form-success">Finance entry saved to the ledger.</p>}
+      {params.error&&<p role="alert" className="form-error">{params.error==='invalid'?'Check the entry type, category, description, amount and date.':'The finance entry could not be saved. Confirm that migration 0017 has been applied.'}</p>}
       <form method="get" className="auth-form portal-card" style={{ gridTemplateColumns: '1fr auto', alignItems: 'end', maxWidth: 520 }}>
         <label>Report month<input type="month" name="month" defaultValue={monthKey}/></label>
         <button className="auth-submit">View report</button>
