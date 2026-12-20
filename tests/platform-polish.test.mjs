@@ -708,7 +708,7 @@ test('teacher course studio uses bilingual copy while preserving assigned-course
   assert.ok(page.includes('LessonResourceUpload'));
   assert.ok(page.includes('copy={teacher} locale={locale}'));
   const uploader = await read('components/lesson-resource-upload.tsx');
-  assert.ok(uploader.includes('copy: Record<string,string>'));
+  assert.ok(uploader.includes('copy: ResourceUploadCopy'));
   assert.ok(uploader.includes("locale==='bn'?'bn-BD':'en-BD'"));
   for (const key of ['uploadTitle','uploadDescription','chooseFile','captionOptional','captionPlaceholder','studentDownloadPermission','uploadButton','uploading','chooseFileFirst','unsupportedFile','maxFileSize','uploadInProgress','uploadFailedPrefix','attachFailed','fileAdded']) assert.ok(uploader.includes(`copy.${key}`), key);
   assert.ok(uploader.includes('allowed.has(file.type)'));
@@ -745,7 +745,7 @@ test('teacher learning insights use bilingual copy without widening assigned-stu
   ]) {
     assert.ok(page.includes(`learning.${key}`), `teacher learning page must use learning.${key}`);
   }
-  for (const label of ['শিক্ষার্থীর শেখার অগ্রগতি','শ্রেণির বিষয়ভিত্তিক দক্ষতার মানচিত্র','সক্রিয় শিক্ষার্থী','পুনরাবৃত্তির কাজ বাকি','সহায়তা প্রয়োজন এমন ধারণা','নির্ধারিত পুনরাবৃত্তি','শিক্ষার্থীর গোপনীয়তা']) assert.ok(copy.includes(label), label);
+  for (const label of ['শিক্ষার্থীর শেখার বিশ্লেষণ','শ্রেণির বিষয়ভিত্তিক দক্ষতার মানচিত্র','সক্রিয় শিক্ষার্থী','পুনরাবৃত্তির কাজ বাকি','সহায়তা প্রয়োজন এমন ধারণা','লক্ষ্যভিত্তিক পুনরাবৃত্তি নির্ধারণ করুন','শিক্ষার্থীর ব্যক্তিগত পছন্দ']) assert.ok(copy.includes(label), label);
   assert.ok(page.includes("if (!user) redirect('/login')"));
   assert.ok(page.includes("if (!['admin','teacher','staff'].includes(role)) redirect('/portal')"));
   assert.ok(page.includes('fetchAllPages'));
