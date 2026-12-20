@@ -171,6 +171,20 @@ test('exam preparation separates the plan builder from accessible revision histo
 });
 
 
+test('student exam preparation localizes its interface while preserving student-only access and plan actions', async () => {
+  const page = await read('app/student/exam-war-room/page.tsx');
+  const copy = await read('components/public-copy.ts');
+  assert.ok(page.includes('getPublicCopy'));
+  assert.ok(page.includes('const { locale, exam } = await getPublicCopy()'));
+  assert.ok(page.includes('exam.'));
+  assert.ok(page.includes("if(!user)redirect('/login')"));
+  assert.ok(page.includes("profile?.role!=='student'"));
+  assert.ok(page.includes('action={createExamWarRoomTarget}') || page.includes('action={createExamWarRoomTarget'));
+  assert.ok(page.includes('action={cancelExamWarRoomTarget}') || page.includes('action={cancelExamWarRoomTarget'));
+  assert.ok(copy.includes('exam:'));
+  for (const label of ['পরীক্ষার প্রস্তুতি','পুনরাবৃত্তির পরিকল্পনা তৈরি করুন','কোনো সক্রিয় পেইড কোর্স নেই']) assert.ok(copy.includes(label), label);
+});
+
 test('verified payment receipt presents an accessible responsive record without changing access rules', async () => {
   const page = await read('app/student/receipt/[id]/page.tsx');
   const styles = await read('app/design-system.css');
