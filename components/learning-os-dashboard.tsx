@@ -89,7 +89,7 @@ export function LearningOSDashboard({ locale, goals, revisionTasks, mastery, mis
   return <section id="learning-os" className="portal-card learning-os-panel">
     <span className="auth-kicker">{t('YOUR LEARNING OS')}</span>
     <h2>{t('Today dashboard')}</h2>
-    <p className="learning-os-muted">{t('A subject-independent view of your study goals, revision queue and topic mastery. Insights improve as you complete lessons and assessments.)}</p>
+    <p className="learning-os-muted">{t('A subject-independent view of your study goals, revision queue and topic mastery. Insights improve as you complete lessons and assessments.')}</p>
     <section className="learning-next-step" aria-labelledby="learning-next-step-title">
       <span className="auth-kicker">{t('PRIORITY')}</span>
       <h3 id="learning-next-step-title">{t('Your next step')}</h3>
@@ -205,7 +205,7 @@ export function LearningOSDashboard({ locale, goals, revisionTasks, mastery, mis
         </li>)}</ul>}
 
     <h3>{t('Topic mastery map')}</h3>
-    {mastery.length === 0 ? <p className="learning-os-muted">{t('Topic-level mastery will appear after concepts are mapped to lessons and enough practice evidence is collected.')}</p> :
+    {mastery.length === 0 ? <p className="learning-os-muted">{t('Topic-level mastery will appear after concepts are mapped to lessons and enough practice evidence is collected. Your scores are not guessed.')}</p> :
       <div className="learning-os-columns">{mastery.map(item => {
         const concept = Array.isArray(item.learning_concepts) ? item.learning_concepts[0] : item.learning_concepts;
         const subject = Array.isArray(concept?.academic_subjects) ? concept.academic_subjects[0] : concept?.academic_subjects;
