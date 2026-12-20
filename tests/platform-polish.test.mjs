@@ -850,6 +850,17 @@ test('student records workspace uses bilingual copy while preserving role and fi
   for (const table of ['profiles','enrollments','student_attendance','student_followups','learning_events','learner_concept_mastery','learner_mistake_memory','revision_tasks']) assert.ok(page.includes(`from('${table}')`), table);
   assert.ok(page.includes("storage.from('student-avatars').createSignedUrl"));
   assert.ok(page.includes('t.financialPrivacyNote'));
+  assert.ok(page.includes("const formatDate = (value: string | null | undefined) =>"));
+  for (const field of ['student.admission_date','student.date_of_birth','a.attendance_date','enrollment.paid_through']) {
+    assert.ok(page.includes(`formatDate(${field})`), `${field} must use the selected locale's date format`);
+  }
+  assert.ok(page.includes('className="student-record-search"'));
+  assert.ok(page.includes('aria-label={t.searchLabel}'));
+  assert.ok(page.includes('genderMale') && page.includes('genderFemale') && page.includes('genderOther') && page.includes('genderPreferNotToSay'));
+  const styles = await read('app/design-system.css');
+  assert.ok(styles.includes('.student-records .student-record-search'));
+  assert.ok(styles.includes('@media (max-width: 680px)'));
+  assert.ok(styles.includes('grid-template-columns: minmax(0,1fr)'));
   assert.ok(copy.includes('Private student records are restricted by database policies'));
 });
 
