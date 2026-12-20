@@ -217,7 +217,8 @@ test('programme groups are universal and no longer restricted to chemistry-era c
   assert.ok(action.includes("? 'SSC'" ) || action.includes("?'SSC'"));
   assert.ok(adminPage.includes('Programme / cohort'));
   assert.ok(adminPage.includes('Vocational & Skills'));
-  assert.ok(catalogue.includes('courses.map(c=>c.programme_group)'));
+  assert.ok(catalogue.includes('courses.map(programmeLabel)'));
+  assert.ok(catalogue.includes("course.programme_group?.trim() || 'Other courses'"));
   assert.equal(catalogue.includes("const groups=['HSC 2027','HSC 2028','Admission Batch']"), false);
 });
 
