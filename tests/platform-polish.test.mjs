@@ -10,6 +10,8 @@ test('public pages have route-specific canonical URLs and caching', async () => 
   assert.ok(layout.includes('DM_Sans('));
   assert.ok(layout.includes('Playfair_Display('));
   assert.ok(layout.includes('Noto_Sans_Bengali('));
+  assert.ok(layout.includes("'https://jmtacademy-web.onrender.com'"));
+  assert.equal(layout.includes('sanjay-kumar-chemistry-lms.onrender.com'), false);
   assert.equal(layout.includes("alternates: { canonical: '/' }"), false);
   for (const [path,canonical] of [
     ['app/page.tsx',"canonical: '/'"],
