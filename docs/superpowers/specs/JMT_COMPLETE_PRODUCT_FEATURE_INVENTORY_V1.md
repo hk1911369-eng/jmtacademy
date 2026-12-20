@@ -405,3 +405,58 @@ Primary source: `docs/JMT_ATOMIC_ACCEPTANCE_BACKLOG_2026-11-11.md` on branch `au
 Original execution order: P0 trust/access/academic-record integrity → P0 learner-record integrity → P1 core learner/teacher/assessment journeys → P1 learning evidence → P1 planner/AI/safe code gaps → P2 parent/community/notes/leaderboard/tenant scale → release/browser/accessibility/offline/restore/monitoring/pilot.
 
 The source backlog recorded a 36% **low-confidence provisional** whole-project estimate in its historical snapshot. Do not reuse this as a current completion score; re-score only from weighted atomic evidence on the current candidate.
+
+
+## 26. North-Star product and engineering standard recovered from PR #42
+
+Source: `docs/JMT_NORTH_STAR_PRODUCT_STANDARD.md`. These are product acceptance requirements, not claims of shipped capability.
+
+### Academic knowledge graph
+Programme → subject → syllabus/version → chapter → topic → concept → prerequisites → learning objectives → lesson/resources → practice/questions → assessment evidence → mastery → recommended next action. Subject structures must be configurable and not forced into one chapter/question template. Curriculum mappings require provenance/review status and historical syllabus versions. Bengali and English labels, explanations, terminology and search are first-class. Academic admins manage mappings/prerequisites without code changes.
+
+### Adaptive learner model
+- Mastery carries confidence and evidence count, not an opaque single score.
+- Track forgetting/revision estimates, spaced retrieval, misconception/recurring-error patterns, prerequisites, pace, consistency, engagement and assessment trends.
+- Recommend the next lesson, question set, revision session or teacher intervention with a human-readable reason.
+- Learners can correct/dismiss recommendations. Predictions are not guarantees; readiness must be calibrated against real exam outcomes before consequential use.
+
+### AI teaching and teacher copilot
+- Bilingual subject-aware tutoring grounded in approved JMT materials with cited lesson/source references.
+- Socratic hints, worked examples, step-by-step/alternative explanations and practice generation.
+- Image/question input only where supported; explicitly show OCR/interpretation uncertainty.
+- Safe refusal/escalation; no fabricated citations, answer keys or syllabus claims.
+- Teacher copilot drafts lesson plans, question variants, rubrics, explanations and revision plans from approved material; suggests misconceptions/support needs.
+- Educator approval remains in control of publishing, grading decisions and interventions; maintain generated/edited/approved/published audit history.
+- Version prompts/models/retrieval/evaluation sets; measure factuality, syllabus alignment, Bangla quality, bias, safety, latency and cost; minimise student data sent to external providers.
+
+### Assessment and exam intelligence
+- Configurable question bank with subject-specific types, marks, difficulty, tags, concept mapping, syllabus version, provenance and review.
+- Server-authoritative exam timing, attempt state, autosave, reconnect recovery and auditable submission.
+- Randomisation/paper assembly with blueprint constraints and duplicate detection.
+- Practice, chapter tests, full mock exams, timed admission drills and teacher-assigned assessments.
+- Feedback includes solution steps, misconception, concept gap and follow-up.
+- Item analysis may include difficulty, discrimination, distractor performance and reliability only where sample size justifies it.
+
+### Teacher and guardian operating systems
+- Teacher calendar/preparation, online/offline attendance, assignment/marking/rubric/feedback/resubmission, cohort/individual progress, intervention queues, content review/version/publishing and privacy-safe student/guardian communication.
+- Guardian view requires verified relationship and consent; may expose only approved attendance, progress, upcoming work, fee status and teacher-approved reports. Alerts are actionable/configurable; wellbeing and escalation safeguards are required. Separate academic indicators from sensitive personal data.
+
+### Virtual lab and social safety
+- Every lab has learning objectives, instructions, safe interaction constraints, checkpoints and completion evidence. Show units, assumptions, uncertainty and model limitations where relevant; provide low-bandwidth/accessibility alternatives.
+- Hazard-modelled labs use reviewed age-appropriate safety challenges: bounded non-graphic simulated mistakes, causal explanation and safer principle; never provide instructions for creating real dangerous conditions. Subject educator and safety reviewer approval before publication.
+- Community includes course discussions, study groups, peer explanation, moderated Q&A and teacher-led sessions. Reputation rewards helpful learning, not spam/popularity; include report/block/rate limits and minor-safe defaults.
+
+### Delivery models and academy operations
+- Support three explicit course models: live + recorded; recorded-only; offline classroom with authorised recorded make-up access.
+- Resumable playback, adaptive media where available, downloads only for authorised materials with expiry/revocation, low-bandwidth/compressed/deferred loading and reconnect resilience.
+- Attendance/progress reconcile safely across online/offline sessions; offline sync conflicts are explicit and never silently overwrite exam/payment records.
+- Dynamic subjects, programmes, batches, courses, schedules, teachers, pricing, discounts, enrolments and capacity; multiple teachers per course with explicit permissions.
+- Student lifecycle: enquiry → application → admission → enrolment → learning → completion/alumni.
+- Finance, notifications, announcements, support cases and operational reporting must be auditable.
+- Multi-academy SaaS is future architecture only; do not expose tenant switching or sell multi-tenancy until tenant isolation is implemented and independently tested across APIs, storage, search, analytics, exports and jobs.
+
+### Security and quality gates
+- Least privilege, deny-by-default authorization, server validation and RLS; MFA for privileged roles where supported; secure recovery/session management; rate limits, abuse controls, secrets hygiene, dependency scanning and safe file handling.
+- Audit role changes, payment decisions, exam events, publication and sensitive exports; tested backups/restore; monitoring for errors, latency, queues, suspicious access and payment/exam anomalies; student-data retention/export/correction/deletion policies.
+- A module is done only after end-to-end journeys, allowed/denied permission tests, mobile/desktop/keyboard/accessibility/low-bandwidth checks, loading/empty/error/retry/recovery states, unit/integration/E2E tests, correct privacy-aware analytics/audit, measured performance budgets, updated docs/operations notes and no unresolved critical/high security/data-integrity issue.
+- Product scorecard measures activation, mastery gain/retention, assessment improvement with sample size, teacher intervention latency, playback/exam recovery/payment reconciliation reliability, task completion/accessibility/mobile performance/support burden, trust/security/restore outcomes and AI groundedness/Bangla quality/latency/cost. Never optimize vanity metrics at the expense of learning, safety or trust.
