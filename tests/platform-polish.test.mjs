@@ -251,3 +251,38 @@ test('admin dashboard uses an operational hierarchy and retains privileged workf
   assert.ok(styles.includes('.admin-dashboard .review-grid'));
   assert.ok(styles.includes('@media (max-width: 760px)'));
 });
+
+
+test('administrative applications and finance pages retain guarded review and ledger workflows', async () => {
+  const applications = await read('app/admin/applications/page.tsx');
+  const finance = await read('app/admin/finance/page.tsx');
+  const styles = await read('app/design-system.css');
+  assert.ok(applications.includes('className="portal-content applications-review"'));
+  assert.ok(applications.includes("me?.role!=='admin'"));
+  assert.ok(applications.includes('action={reviewCourseApplication}'));
+  assert.ok(applications.includes('role="status" className="form-success"'));
+  assert.ok(finance.includes('className="portal-content finance-centre"'));
+  assert.ok(finance.includes("actor?.role !== 'admin'"));
+  assert.ok(finance.includes('action={saveFinanceEntry}'));
+  assert.ok(finance.includes('Verified wallet payment ledger'));
+  assert.ok(styles.includes('.applications-review > .portal-grid'));
+  assert.ok(styles.includes('.finance-centre > .portal-stats'));
+  assert.ok(styles.includes('@media (max-width: 680px)'));
+});
+
+test('academy settings and student records retain their existing guarded actions', async () => {
+  const settings = await read('app/admin/settings/page.tsx');
+  const students = await read('app/students/manage/page.tsx');
+  const styles = await read('app/design-system.css');
+  assert.ok(settings.includes('className="portal-content academy-settings-page"'));
+  assert.ok(settings.includes("actor?.role!=='admin'"));
+  assert.ok(settings.includes('action={saveAcademyProfile}'));
+  assert.ok(students.includes('className="portal-content student-records"'));
+  assert.ok(students.includes('action={markStudentAttendance}'));
+  assert.ok(students.includes('action={createStudentFollowup}'));
+  assert.ok(students.includes('action={updateStudentFollowupStatus}'));
+  assert.ok(students.includes('action={setStudentAccountActive}'));
+  assert.ok(students.includes('action={updateAccountRole}'));
+  assert.ok(styles.includes('.student-records .payment-instructions'));
+  assert.ok(styles.includes('.academy-settings-page > .auth-form'));
+});
