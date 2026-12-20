@@ -475,3 +475,16 @@ test('all account entry, recovery and status routes share one branded identity c
   assert.ok(styles.includes('.auth-card .auth-brand-mark > span'));
   assert.ok(styles.includes('@media (max-width: 520px)'));
 });
+
+
+test('course application shares the institutional account identity without changing its guarded submission', async () => {
+  const apply = await read('app/apply/page.tsx');
+  const brand = await read('components/auth-brand-mark.tsx');
+  const styles = await read('app/design-system.css');
+  assert.ok(apply.includes("import { AuthBrandMark } from '@/components/auth-brand-mark'"));
+  assert.ok(apply.includes('<AuthBrandMark />'));
+  assert.ok(apply.includes('action={submitCourseApplication}'));
+  assert.ok(apply.includes("if (!course?.is_published||!course.enrollment_open||!p.mode||!course.delivery_modes?.includes(p.mode))redirect('/courses')"));
+  assert.ok(brand.includes('aria-label="JMT Academy"'));
+  assert.ok(styles.includes('.auth-card .auth-brand-mark'));
+});
