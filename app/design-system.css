@@ -1641,3 +1641,74 @@ html[lang="bn"] .portal-content select {
   .teacher-learning-insights > .learning-graph-stats { grid-template-columns: minmax(0,1fr); }
   .teacher-learning-insights .teacher-revision-assignment form { grid-template-columns: minmax(0,1fr); }
 }
+
+
+/* Public editorial pages — a shared reading system with room for real academy information. */
+.public-reading-page > .auth-kicker { color: var(--jade-deep); }
+.public-reading-page > h1 {
+  max-width: 19ch; margin: 9px 0 22px;
+  color: var(--navy); font-family: var(--font-display),Georgia,serif;
+  font-size: clamp(36px,5vw,56px); font-weight: 500;
+  line-height: 1.12; letter-spacing: -.035em;
+}
+.public-reading-page > p {
+  max-width: 72ch; color: #405262; font-size: 15px; line-height: 1.9;
+}
+.public-reading-page > h3 {
+  margin: 27px 0 5px; padding-top: 17px;
+  border-top: 1px solid var(--line);
+  color: var(--navy); font-family: var(--font-display),Georgia,serif;
+  font-size: 21px; font-weight: 600;
+}
+.public-reading-page > section#approach {
+  margin: 34px 0; padding: clamp(21px,3vw,34px);
+  border: 1px solid #d5e1d9; border-left: 4px solid var(--jade);
+  border-radius: 16px; background: var(--surface);
+}
+.public-reading-page > section#approach h2 {
+  max-width: 24ch; margin: 6px 0 14px;
+  color: var(--navy); font-family: var(--font-display),Georgia,serif;
+  font-size: clamp(24px,3vw,34px); font-weight: 500; line-height: 1.2;
+}
+.contact-page > .portal-grid { align-items: stretch; gap: 14px; margin-block: 24px; }
+.contact-page > .portal-grid > .portal-card {
+  min-width: 0; padding: 20px; border: 1px solid var(--line);
+  border-radius: 14px; background: var(--surface); box-shadow: var(--shadow-soft);
+}
+.contact-page > .portal-grid h3 { margin: 0 0 8px; font-family: var(--font-display),Georgia,serif; font-size: 19px; }
+.contact-page > .portal-grid a { overflow-wrap: anywhere; font-weight: 700; }
+.help-page > h3 { margin-top: 24px; }
+.help-page > h3 + p { margin-top: 5px; }
+.public-course-detail > h1 {
+  max-width: 22ch; margin: 8px 0 22px;
+  font-family: var(--font-display),Georgia,serif;
+  font-size: clamp(34px,4.5vw,54px); font-weight: 500; line-height: 1.12;
+}
+.public-course-detail > .course-detail-cover {
+  display: block; width: 100%; height: auto; max-height: 480px;
+  margin: 22px 0; border-radius: 16px; object-fit: cover;
+}
+.public-course-detail > .portal-grid { align-items: stretch; gap: 15px; margin-block: 20px 34px; }
+.public-course-detail > .portal-grid > .portal-card {
+  min-width: 0; padding: 22px; border: 1px solid var(--line);
+  border-radius: 15px; background: var(--surface); box-shadow: var(--shadow-soft);
+}
+.public-course-detail > .portal-grid > .portal-card h2 { margin: 9px 0; font-size: 25px; }
+.public-course-detail > .portal-grid > .portal-card .btn { display: inline-flex; min-height: 44px; align-items: center; }
+.application-page .auth-kicker { color: var(--jade-deep); }
+.application-page h1 {
+  color: var(--navy); font-family: var(--font-display),Georgia,serif;
+  font-size: clamp(30px,4vw,42px); font-weight: 500; line-height: 1.15;
+}
+.application-page .auth-form label { display: grid; gap: 7px; font-size: 12px; font-weight: 700; }
+.application-page .auth-form input,
+.application-page .auth-form textarea {
+  min-height: 44px; min-width: 0; padding: 10px 12px;
+  border: 1px solid #d8d5cc; border-radius: 9px;
+  background: var(--surface); color: var(--ink); font: inherit;
+}
+@media (max-width: 680px) {
+  .contact-page > .portal-grid { grid-template-columns: minmax(0,1fr); }
+  .contact-page > .portal-grid > .portal-card,
+  .public-course-detail > .portal-grid > .portal-card { padding: 17px; }
+}
