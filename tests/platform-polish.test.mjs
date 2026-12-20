@@ -644,3 +644,23 @@ test('student course access and payment instructions use shared bilingual copy w
   assert.ok(page.includes("href={'/courses/'+c.slug}"));
   assert.ok(page.includes("supabase.from('manual_payment_submissions')"));
 });
+
+test('course learning workspace uses bilingual interface copy without changing lesson access or actions', async () => {
+  const page = await read('app/learn/[courseId]/page.tsx');
+  const copy = await read('components/public-copy.ts');
+  assert.ok(page.includes('getPublicCopy'));
+  assert.ok(page.includes('const { locale, learning } = await getPublicCopy()'));
+  assert.ok(page.includes('learning.'));
+  for (const label of ['Your progress','Learning at your pace','Course outline','Class videos, slides and files','Class discussion & questions']) assert.ok(copy.includes(label), label);
+  for (const label of ['আপনার অগ্রগতি','নিজের গতিতে শিখুন','কোর্সের পাঠ্যসূচি','ক্লাসের ভিডিও, স্লাইড ও ফাইল','ক্লাস আলোচনা ও প্রশ্ন']) assert.ok(copy.includes(label), label);
+  assert.ok(page.includes("if (!user) redirect('/login')"));
+  assert.ok(page.includes("if (!isStaff && enrollment?.status !== 'active')"));
+  assert.ok(page.includes('markLessonComplete'));
+  assert.ok(page.includes('toggleLessonBookmark'));
+  assert.ok(page.includes('postLessonDiscussion'));
+  assert.ok(page.includes('toggleLessonReaction'));
+  assert.ok(page.includes('pinLessonDiscussion'));
+  assert.ok(page.includes("supabase.from('lesson_progress')"));
+  assert.ok(page.includes("supabase.from('lesson_discussions')"));
+  assert.ok(page.includes('LessonResourceAccess'));
+});
