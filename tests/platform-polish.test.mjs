@@ -182,7 +182,7 @@ test('student exam preparation localizes its interface while preserving student-
   assert.ok(page.includes('getPublicCopy'));
   assert.ok(page.includes('const { locale, exam } = await getPublicCopy()'));
   assert.ok(page.includes('exam.'));
-  assert.ok(page.includes("if(!user)redirect('/login')"));
+  assert.ok(page.includes("if (!user) redirect('/login')"));
   assert.ok(page.includes("profile?.role!=='student'"));
   assert.ok(page.includes('action={createExamWarRoomTarget}') || page.includes('action={createExamWarRoomTarget'));
   assert.ok(page.includes('action={cancelExamWarRoomTarget}') || page.includes('action={cancelExamWarRoomTarget'));
@@ -194,11 +194,15 @@ test('verified payment receipt presents an accessible responsive record without 
   const page = await read('app/student/receipt/[id]/page.tsx');
   const styles = await read('app/design-system.css');
   assert.ok(page.includes("if(!user)redirect('/login')"));
-  assert.ok(page.includes("payment.status!=='approved'"));
-  assert.ok(page.includes("actor?.role!=='admin'"));
+  assert.ok(page.includes("payment.status !== 'approved'"));
+  assert.ok(page.includes("actor?.role !== 'admin'"));
   assert.ok(page.includes('aria-labelledby="receipt-title"'));
   assert.ok(page.includes('aria-labelledby="receipt-details-title"'));
-  assert.ok(page.includes('<dt>Transaction ID</dt>'));
+  assert.ok(page.includes('Transaction ID'));
+  assert.ok(page.includes('getPublicCopy'));
+  assert.ok(page.includes('পেমেন্টের বিবরণ'));
+  assert.ok(page.includes('money(Number(payment.amount_bdt), locale)'));
+  assert.ok(page.includes('<PrintButton locale={locale}/>'));
   assert.ok(page.includes('PrintButton'));
   assert.ok(page.includes('receipt-note'));
   assert.ok(styles.includes('.receipt-grid'));
@@ -206,6 +210,19 @@ test('verified payment receipt presents an accessible responsive record without 
   assert.ok(styles.includes('@media print'));
 });
  
+test('virtual labs and payment receipts provide Bengali and English interface copy', async () => {
+  const labsPage = await read('app/labs/page.tsx');
+  const studio = await read('components/virtual-lab-studio.tsx');
+  const receipt = await read('app/student/receipt/[id]/page.tsx');
+  const print = await read('components/print-button.tsx');
+  assert.ok(labsPage.includes('getPublicCopy'));
+  assert.ok(studio.includes('locale: Locale'));
+  assert.ok(studio.includes('পদার্থবিজ্ঞান'));
+  assert.ok(receipt.includes('getPublicCopy'));
+  assert.ok(receipt.includes('পেমেন্টের বিবরণ'));
+  assert.ok(print.includes('locale'));
+});
+
 test('lesson learning provides an accessible course outline linked to real lesson sections', async () => {
   const page = await read('app/learn/[courseId]/page.tsx');
   const styles = await read('app/design-system.css');
@@ -540,10 +557,12 @@ test('virtual labs present enrolled-subject experiments in an accessible respons
   assert.ok(page.includes("if (!user) redirect('/login')"));
   assert.ok(page.includes("profile?.role !== 'student'"));
   assert.ok(page.includes('if (error || !enrollments?.length) redirect'));
-  assert.ok(page.includes('<VirtualLabStudio courses={courses ?? []} subjects={subjects} />'));
+  assert.ok(page.includes('<VirtualLabStudio courses={courses ?? []} subjects={subjects} locale={locale} />'));
   assert.ok(page.includes('role="status" className="form-success"'));
   assert.ok(page.includes('role="alert" className="form-error"'));
-  assert.ok(studio.includes('aria-label="Simulation catalogue"'));
+  assert.ok(studio.includes("copy('Simulation catalogue'"));
+  assert.ok(studio.includes('এখনো কোনো উপযুক্ত সিমুলেশন নেই'));
+  assert.ok(studio.includes('শেখার মূলনীতি'));
   assert.ok(studio.includes('No matching simulation yet'));
   assert.ok(styles.includes('.virtual-labs-page'));
   assert.ok(styles.includes('.virtual-lab-catalogue'));
