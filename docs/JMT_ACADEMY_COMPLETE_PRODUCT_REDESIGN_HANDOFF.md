@@ -390,3 +390,13 @@ Inspect and reconcile the existing `docs/ai-exam-predictor-teacher-data-blueprin
 - Exact-head EIRS preflight, regression, lint, typecheck, build and dependency audit must be checked on the final PR head before reporting green.
 - No browser visual inspection, external integration test, authenticated journey test, Android device QA or WCAG 2.2 AA audit has been performed.
 - No dependencies, backend, database/schema/RLS, secrets, provider, paid service, deployment configuration, merge or production deployment changed.
+
+
+### Verification addendum — 21 December 2026
+
+For productivity code head `0aecb6b594dea79b25021fdcbca7e5684216cd58`:
+- CI run `50840891773`: passed regression tests, TypeScript and ESLint.
+- LMS quality run `50840891878`: passed EIRS continuity preflight, evidence-ledger validation, live GitHub evidence verification, ESLint, guardrails, TypeScript, production build and production dependency audit.
+- An earlier regression test failed on an overly strict expected-copy string; the test assertion was corrected and exact-head CI subsequently passed.
+- Separate Quality Checks run `50840891785` remained in production build when last checked; production build and dependency audit had already passed in the LMS quality workflow.
+- No browser visual, authenticated role, Android device or WCAG 2.2 AA verification is claimed.
