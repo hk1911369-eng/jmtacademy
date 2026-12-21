@@ -18,7 +18,7 @@ test('academic toolkit is a protected, noindex student route with bilingual navi
 });
 
 test('focus timer supports presets, start, pause, reset and local-only completion', () => {
-  for (const token of ['setDuration', 'setRemaining', 'setEndsAt', 'startTimer', 'pauseTimer', 'resetTimer', 'window.setInterval', 'Session is not saved']) {
+  for (const token of ['setDuration', 'setRemaining', 'setEndsAt', 'startTimer', 'pauseTimer', 'resetTimer', 'window.setInterval', 'not saved to an academic record']) {
     assert.ok(component.includes(token), token);
   }
   assert.match(component, /role="timer"/);
