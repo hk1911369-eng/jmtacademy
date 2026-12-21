@@ -453,3 +453,13 @@ Research and selectively adapt the recovered ray-optics and wave-interference mo
 - Source-level strengths include noindex/prototype disclosure, matched content, local review interactions, responsive CSS, reduced-motion override and focus-visible styling.
 - No browser screenshots, visual inspection, authenticated role testing, Android device QA, formal WCAG audit, performance measurement or usability study was performed. These remain unverified.
 - Next: redesign the A/B/C explorations at the system/layout/interaction level while holding the six tasks and data constant; make the mobile homepage a true responsive counterpart; complete bilingual/theme/state coverage; then conduct browser/device/accessibility/performance review before recommending a direction.
+
+
+## 2026-12-21 exact-head verification and design continuation
+
+- Current PR #117 remains open/draft against main at `f92f28d0d80226690896a5b85710728564971865`; branch head at this checkpoint: `9432bbd8048cd17d02243cc71c8f097f818688fa`.
+- Exact-head EIRS/LMS run `50845718854` passed continuity preflight, evidence-ledger validation, live GitHub evidence verification, lint, guardrails, TypeScript, production build and production dependency audit. Exact-head Quality run `50845718780` passed guardrails, lint, TypeScript, build and production audit. Exact-head CI run `50845719006` passed TypeScript, regression tests and lint.
+- Vercel combined status is a separate failure: deployment rate-limited, retry after 24 hours. No deployment retry or hosting change is authorised.
+- The A/B/C source audit is documented in `docs/research/JMT_DESIGN_DIRECTION_SOURCE_AUDIT_2026-12-21.md`. The three directions are currently visual skins over a shared component composition, not sufficiently distinct design systems. The mobile homepage, Bangla parity, theme switch and classroom depth also need work.
+- Browser visual/device QA remains unverified: no connected browser context or paired desktop device was available for this checkpoint. No Android, authenticated E2E, formal WCAG 2.2 AA or performance pass is claimed.
+- Next: produce a concrete system/layout-level A/B/C correction proposal and establish a reliable owner-inspectable preview path before further visual acceptance. Do not pick a final direction on the owner's behalf.
