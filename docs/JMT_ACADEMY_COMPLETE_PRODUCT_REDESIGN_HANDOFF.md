@@ -365,3 +365,28 @@ Inspect and reconcile the existing `docs/ai-exam-predictor-teacher-data-blueprin
 - Quality Checks run `50839404814`: production build was still running at the time of this handoff entry; recheck exact-head status.
 - No browser/device/visual inspection, authenticated browser QA or WCAG 2.2 AA audit has been performed.
 - No merge, deployment, Supabase schema/RLS/data, secrets, dependency, payment-provider or deployment configuration changes.
+
+## 2026-12-21 continuation — researched productivity toolkit
+
+### Research and architecture decision
+- Inspected the live task capsule; only app/components/public/docs/tests paths are allowed, while package manifests/lockfiles and dependency changes are prohibited.
+- Reviewed the current product sitemap, feature inventory and benchmark matrix before implementation.
+- Added a focused research record at `docs/research/JMT_PRODUCTIVITY_TOOLKIT_RESEARCH_2026-12-21.md` and extended the benchmark matrix.
+- GeoGebra Calculator Suite is a mature integrated mathematics destination; Desmos is a strong expression-list/graph-canvas reference with documented keyboard accessibility. JSXGraph (dual MIT/LGPL) and Math.js (Apache-2.0) are future candidates only; neither was added because dependencies are prohibited by the task capsule. GeoGebra's official download/licensing information distinguishes non-commercial free use from commercial licensing, so JMT must not assume commercial embedding rights.
+- The implementation deliberately avoids a homemade CAS, arbitrary `eval`/Function execution, and unisolated code/SQL execution.
+
+### Implemented — `/tools`
+- Student-only server-gated and noindex academic toolkit route; added English/Bangla navigation.
+- Local focus timer with 25/45/60-minute presets, start/pause/reset and no academic-record claim.
+- Searchable subject-filtered formula reference with Bengali labels and copy feedback.
+- Common length, mass, time, speed and temperature conversions with finite-number validation.
+- Explicit external hand-offs to GeoGebra Calculator Suite and Desmos Graphing Calculator; no embed, data exchange or JMT save claim.
+- Code, SQL and C execution remain unavailable pending a separately isolated, resource-limited sandbox.
+- Status: **Frontend prototype** for the JMT workspace; local tools are browser-only and not persisted. Advanced math tools are external services.
+
+### Tests and limits
+- Added `tests/productivity-workspace.test.mjs` covering route protection/noindex, navigation, timer controls, formula filtering/copy, bilingual labels, unit categories, temperature conversion, external-tool boundaries, unsafe execution restrictions and responsive/focus/reduced-motion CSS.
+- Productivity implementation commit: `115f85c934a6bba3e889b39ec3aa2a54c0af1907`; benchmark and handoff documentation commits follow it.
+- Exact-head EIRS preflight, regression, lint, typecheck, build and dependency audit must be checked on the final PR head before reporting green.
+- No browser visual inspection, external integration test, authenticated journey test, Android device QA or WCAG 2.2 AA audit has been performed.
+- No dependencies, backend, database/schema/RLS, secrets, provider, paid service, deployment configuration, merge or production deployment changed.
