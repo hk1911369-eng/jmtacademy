@@ -329,3 +329,14 @@ Inspect and reconcile the existing `docs/ai-exam-predictor-teacher-data-blueprin
 - Real approved-resource retrieval, source citations, verified answer keys, deterministic calculation verification, AI evaluation, quotas/privacy controls and teacher escalation.
 - Full bilingual/viewport/accessibility visual inspection.
 - Guardian relationship workflow, offline continuity, community, toolkit, finance provider integrations and remaining role-specific journeys.
+
+## 2026-12-21 continuation — guardian relationship prototype
+
+- Added `/guardian` as a noindex, bilingual frontend prototype linked from the Help Centre.
+- The local workflow covers request preparation, invitation prepared/not sent, channel verification pending, learner consent/assent, academy review, scoped-access preview and revocation preview.
+- The interface explicitly warns users not to enter real personal information. It uses example-only values and no real learner records; it sends no invitation, performs no identity verification, captures no real consent, grants no access and stores no relationship.
+- The scope boundary distinguishes potentially shareable attendance/progress/calendar/fee/notices summaries from private messages, notes, other learners' records, credentials and unreleased grades/internal notes.
+- Guardians are not represented as an existing authenticated profile role. The page is a design-review prototype only; no guardian identity, relationship table, consent service, academy approval, scoped RLS policy, session revocation or audit integration was added.
+- Added `tests/guardian-workspace-prototype.test.mjs` for route/noindex, bilingual copy, journey stages, truth labels, privacy boundaries and responsive/accessibility CSS expectations.
+- Latest guardian implementation head before handoff update: `1f0399c2163db5ef5788cea6375d23f63415fe8b`. The prior code checkpoint `abf8ef29af67cd331bd2cab65880a10c5da8993e` passed CI, Quality Checks and LMS Quality Checks. No GitHub Actions runs were returned for the guardian head at the time of inspection; combined status exposed only a pending Vercel check. Guardian code is therefore unverified by CI/build/EIRS until fresh checks complete.
+- No database, RLS, auth role, production data, provider, dependency, environment or deployment changes. No merge or deployment.
