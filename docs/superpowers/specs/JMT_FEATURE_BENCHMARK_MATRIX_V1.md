@@ -160,3 +160,23 @@ First-party and technical sources:
 Implementation decision: a second Physics sub-experiment uses the existing Physics subject/course completion contract. The bounded model is placed in `components/**` because the active task capsule prohibits `lib/**` changes. It uses SI units, RK4 integration, optional quadratic drag with constant air density and fixed area, a ground-impact interpolation, finite-value guards and bounded parameter/time limits. The student UI compares that result with the ideal same-height/no-drag formula, provides Bangla/English controls and a text alternative for the SVG trajectory. No new dependency, server template ID, RPC parameter, migration or entitlement path was introduced.
 
 This is a source and implementation review, not scientific sign-off or a matched-task usability study. The simulation still requires Physics teacher review, independent domain validation, browser/mobile inspection and accessibility review before production acceptance. See `docs/research/JMT_VIRTUAL_LABS_RESEARCH_2026-12-21.md`.
+
+
+## 2026-12-21 mandatory design-quality research update
+
+| Design concern | Primary reference checked | Verified guidance | JMT rule |
+|---|---|---|---|
+| Material hierarchy / Liquid Glass | Apple HIG Materials and Adopting Liquid Glass | Liquid Glass is a distinct functional layer for controls/navigation; Apple advises against using it in the content layer and recommends restraint. Standard materials remain appropriate for content surfaces. | Use only where functional layering improves navigation/control clarity. CSS blur alone is not Liquid Glass. Any web version is Liquid Glass-inspired, not native Apple Liquid Glass. Test fallback, contrast, reduced transparency/motion and performance. |
+| Responsive/adaptive layout | Material Design 3 adaptive design principles | Adaptive experiences change structure and panes with device/context, rather than merely scaling one layout. | Design deliberate mobile, tablet and desktop information architecture; do not shrink desktop layouts. |
+| Accessibility | W3C WCAG 2.2 and WAI Target Size (Minimum) | WCAG 2.2 AA includes contrast and target-size requirements; automated checks do not prove full conformance. | Target WCAG 2.2 AA, with manual keyboard, focus, screen-reader, zoom, reflow, target spacing and reduced-motion review. JMT's 44px target is a design goal above the WCAG minimum where practical. |
+| Runtime performance | web.dev Core Web Vitals | LCP, INP and CLS measure loading, interaction responsiveness and visual stability. | Measure real/lab performance; do not let blur layers, oversized media, layout shifts or unnecessary client code undermine low-end Android and weak-network use. |
+
+First-party sources checked 21 Dec 2026:
+- Apple HIG Materials: https://developer.apple.com/design/human-interface-guidelines/materials
+- Apple Adopting Liquid Glass: https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass
+- Material Design 3 adaptive design: https://m3.material.io/foundations/layout/applying-layout/window-size-classes
+- W3C WCAG 2.2: https://www.w3.org/TR/WCAG22/
+- WAI Target Size (Minimum): https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html
+- web.dev Core Web Vitals: https://web.dev/articles/vitals
+
+This is a standards review, not proof that JMT currently conforms or performs well. See `docs/JMT_PRODUCT_DESIGN_QUALITY_STANDARD_V1.md` for mandatory implementation and acceptance gates.
