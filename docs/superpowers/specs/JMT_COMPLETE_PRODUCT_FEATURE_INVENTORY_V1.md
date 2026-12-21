@@ -693,3 +693,29 @@ Implementation evidence:
 - `tests/predictor-navigation.test.mjs` covers route authorization/noindex, bilingual navigation, named exam fields and the no-fabricated-prediction boundary.
 - Exact-head test suite: 263 passed, 0 failed. See CI run 50825661017. LMS quality run 50825660880 passed EIRS preflight, evidence validation, live GitHub evidence verification, lint, guardrails, TypeScript, production build and dependency audit. Quality run 50825661006 passed guardrails, lint, TypeScript, build and dependency audit.
 - Browser visual inspection, real-device QA and authenticated runtime testing remain NOT RUN. Automated source-contract and build success are not a claim of user-tested behavior.
+
+
+## 37. JMT AI Teacher — distinct curriculum-aware tutoring request workflow
+
+| ID | Feature / workflow | Route / screen | Truth status | Dependency / acceptance boundary |
+|---|---|---|---|---|
+| AI-TUTOR-01 | Subject/course/lesson/topic context | `/intelligence/teacher` | Frontend prototype | Student role required; context is local only and is not linked to an authoritative course record. |
+| AI-TUTOR-02 | Language, learning mode and level selection | Same route | Frontend prototype | Bengali/English, hints-first, step-by-step, worked example, understanding check and foundation/standard/advanced selectors. |
+| AI-TUTOR-03 | Text-first doubt/request composition | Same route | Frontend prototype | Local validation and request summary only; no upload/OCR/voice and no external model call. |
+| AI-TUTOR-04 | Source-grounding and answer-integrity disclosure | Same route | Frontend prototype | Approved source library, citations, answer keys and confidence are explicitly unavailable. No generated answer or invented citation. |
+| AI-TUTOR-05 | Teacher escalation draft | Same route | Frontend prototype | Draft preview only; no teacher queue, notification, ticket or message is sent. |
+| AI-TUTOR-06 | Grounded tutoring answer, deterministic checks and continuity | Same route (future service) | Backend engineering pending / integration pending | Requires approved syllabus/textbook resources, source IDs, retrieval filters, answer-key separation, calculation validation, Bengali/English evaluation, privacy/rate limits and teacher escalation service. |
+
+Source reconciliation:
+- PR #63 (`Define AI exam predictor and AI teacher data blueprint`) is closed and explicitly marked superseded. Its one-file blueprint is retained as supplementary design research, not an active implementation baseline.
+- PR #42's recovered North Star, Learning OS roadmap and temporal Predictor validation protocol provide the broader product and safety standard.
+- The AI Teacher requirements retained here are approved-resource retrieval, subject/topic filters, lesson/source citations, separate verified answer keys, stepwise explanations, deterministic calculation checks, bilingual evaluation, uncertainty and teacher escalation. AI-generated academic content remains a draft until educator approval.
+- No AI model, approved JMT retrieval corpus, verified answer library or teacher escalation queue is connected.
+
+Implementation evidence:
+- `app/intelligence/teacher/page.tsx` enforces authenticated student role with the existing Supabase server client and is noindex/nofollow.
+- `components/ai-teacher-workflow.tsx` provides the separate structured tutor request; it is not a generic chat and does not generate answers.
+- `components/portal-layout.tsx` adds the bilingual student navigation item.
+- `tests/ai-teacher-navigation.test.mjs` covers role/noindex, context fields, source-grounding boundary and unsent teacher escalation.
+- Exact code-head suite: 266 passed, 0 failed. CI `50826893729`; Quality `50826893700`; LMS quality `50826894042`. EIRS preflight, evidence-ledger validation, live GitHub evidence verification, guardrails, lint, TypeScript, production build and dependency audit passed.
+- Browser visual inspection, authenticated runtime test, real Android device test and WCAG 2.2 AA review remain NOT RUN.
