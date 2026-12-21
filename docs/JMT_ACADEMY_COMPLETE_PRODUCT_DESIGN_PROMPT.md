@@ -374,3 +374,19 @@ Use these committed records as the working source of truth; do not rely on conve
 - Founder Project Constitution and append-only Founder Lecture Archive on governance PR #83; FL-015 records the complete-product correction.
 
 These documents are a recovery baseline, not a claim that all 54 PR #42 research files, all current server actions/RLS policies, production synthetic data or runtime workflows have been fully audited. Finish the named discovery gates before selecting a final design or claiming feature acceptance.
+
+
+---
+
+## Mandatory design quality governance
+
+Before every UI/design implementation, read and follow `docs/JMT_PRODUCT_DESIGN_QUALITY_STANDARD_V1.md`. It is mandatory and supplements—not replaces—the active task capsule, live EIRS instructions, security boundaries, product inventory, sitemap and benchmark matrix.
+
+In particular:
+- Research current official guidance and relevant products before selecting patterns; document evidence, trade-offs, licence, maintenance, accessibility, mobile fit and unknowns.
+- Do not confuse CSS blur with Liquid Glass. Treat Liquid Glass as a selective functional-layer reference; keep content surfaces calm and legible, use robust fallbacks, and test contrast, reduced transparency/motion and performance.
+- Build a coherent JMT design system and task-centred workflows, not generic dashboard templates or fashionable decoration.
+- Treat mobile Android and Bangla/English parity as first-class requirements.
+- Every control must work and provide feedback/recovery. Every screen needs loading, empty, error, denied, offline/stale and relevant pending/success states.
+- Visual inspection, interaction testing, keyboard/screen-reader review, responsive checks, accessibility and performance evidence are separate acceptance gates. Passing CI is not visual acceptance.
+- No design direction or feature is “world-class” or accepted without evidence and the required owner decision.
