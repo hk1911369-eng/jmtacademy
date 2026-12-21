@@ -341,3 +341,27 @@ Inspect and reconcile the existing `docs/ai-exam-predictor-teacher-data-blueprin
 - Latest guardian implementation head before handoff update: `1f0399c2163db5ef5788cea6375d23f63415fe8b`. The prior code checkpoint `abf8ef29af67cd331bd2cab65880a10c5da8993e` passed CI, Quality Checks and LMS Quality Checks. No GitHub Actions runs were returned for the guardian head at the time of inspection; combined status exposed only a pending Vercel check. Guardian code is therefore unverified by CI/build/EIRS until fresh checks complete.
 - No database, RLS, auth role, production data, provider, dependency, environment or deployment changes. No merge or deployment.
 - Exact-head checks passed on `a0457433b35838bffc101167ce31c53880a33dc3`: CI run `50835802440`; LMS Quality run `50835802234` (EIRS preflight, evidence validation, live GitHub evidence, lint, guardrails, TypeScript, production build and dependency audit); Quality run `50835802227` (guardrails, lint, TypeScript and production build); Vercel preview check succeeded. These checks cover the guardian implementation and tests, but not subsequent documentation-only commits.
+
+
+## 2026-12-21 continuation — offline learning continuity prototype
+
+### Implemented
+- Added student-only, noindex route `/offline` and student navigation entry with English/Bangla labels.
+- Added a bilingual resource library with search, selectable resources, local queue-preview state, and clear resource statuses.
+- Added sync-readiness feedback, production safety requirements, and device/privacy guidance.
+- Added `tests/offline-workspace.test.mjs` for route/role/noindex, navigation, local-only state, safety boundaries, and responsive/focus expectations.
+
+### Truth and security boundary
+- Status: **Frontend prototype**. Resource rows are synthetic demonstration fixtures, not enrolled-course content or learner records.
+- Queue preparation changes only React component state. It does not download or persist files.
+- No localStorage, IndexedDB, service worker, encryption, device binding, integrity check, entitlement, durable outbox, sync endpoint or conflict resolver is implemented.
+- Sync is explicitly unavailable. A queued preview cannot confirm attendance, grades, fees, exams or assignment submissions.
+- Production offline requires account-scoped encrypted storage, authorised offline entitlements, integrity/version/expiry/revocation, idempotent outbox, conflict review and server-authoritative academic/financial records.
+
+### Verification
+- Code head: `db38c499ae807072fca120df2c238917c5ac23a6`.
+- LMS quality run `50839404938`: passed EIRS continuity preflight, evidence-ledger validation, live GitHub evidence verification, ESLint, guardrails, TypeScript, production build and production dependency audit.
+- CI run `50839404771`: passed TypeScript, regression tests and ESLint.
+- Quality Checks run `50839404814`: production build was still running at the time of this handoff entry; recheck exact-head status.
+- No browser/device/visual inspection, authenticated browser QA or WCAG 2.2 AA audit has been performed.
+- No merge, deployment, Supabase schema/RLS/data, secrets, dependency, payment-provider or deployment configuration changes.
