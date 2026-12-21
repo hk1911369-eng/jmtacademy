@@ -459,3 +459,20 @@ Continue the evidence-led route/feature inventory and benchmark reconciliation, 
 - No browser visual inspection, screenshot evidence, Android device QA, authenticated role E2E, formal WCAG 2.2 AA audit or performance measurement was performed. The connected browser context is unavailable in this chat and no paired desktop device is connected; visual/device checks remain unverified.
 - The prior design-direction source audit remains the latest design inspection. Its findings still stand: A/B/C share one screen composition, mobile homepage is not a true responsive counterpart, Bangla parity is partial, no theme switch is present, and classroom/Student Today are review slices.
 - Next single action: prepare a design-system and layout-level correction proposal for the three directions (not code changes yet), because owner selection must be based on inspectable, equivalent six-screen experiences. Resolve a supported preview/browser inspection path before claiming visual acceptance.
+
+## A/B/C design correction specification — 21 Dec 2026
+
+- Added `docs/research/JMT_DESIGN_DIRECTION_CORRECTION_SPEC_2026-12-21.md` at commit `7a2ee4c21bfdbd9aecf6e5311bc03cf6f84d6cfb`.
+- The specification converts the source audit into an implementation contract: three distinct layout/navigation/component grammars; one shared canonical content and interaction fixture; the same six screens and equivalent tasks/data density; genuine responsive mobile homepage; complete English/Bangla parity; local Light/Dark/System theme preview; loading/empty/error/offline/denied/pending states; keyboard, contrast, zoom and reduced-motion/transparency gates.
+- A = editorial/asymmetric typographic system; B = scientific modular workbench; C = calm global institutional grid. These are design hypotheses, not final winners. No direction is selected. Previous C palette is not privileged.
+- Liquid Glass is optional and must be compared with opaque controls. No decorative blur; CSS blur must not be called native Liquid Glass.
+- Evaluation scorecard requires rendered evidence across task clarity, hierarchy, trust, learning focus, navigation, data comprehension, Bangla, accessibility, mobile, extensibility, performance and distinctiveness.
+- The owner must inspect all three coded directions before final selection. No screenshot/browser/device visual inspection has yet been performed.
+- Latest PR #117 head before this documentation commit: `63dec08bc5380a16cffad7cc7bf89ac969005828`; open draft against `main`. The new documentation commit requires exact-head checks before any latest-head green claim.
+- No app code, production service, Supabase, credentials, dependencies, payment provider, deployment configuration, merge or deployment was changed.
+- The active task capsule allowlist remains `app/**`, `components/**`, `public/**`, `docs/**`, `tests/**`, `.jmt/task-capsule.json`; prohibited paths remain untouched.
+- No local repository execution environment is available in this chat, so EIRS preflight could not be run here. Do not proceed to code changes or claim preflight until an approved repository execution environment is available.
+
+### Next single action
+
+Refactor the /design-lab architecture into truly distinct A/B/C layout and navigation systems over one shared six-screen fixture contract. First run EIRS preflight in an approved repository execution environment. If unavailable, continue source-level design planning only; do not claim code implementation or visual acceptance.
