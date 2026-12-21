@@ -39,10 +39,10 @@
 
 **Interface:** `simulateProjectileMotion(parameters)` returns finite sampled points, range, peak height, flight time, apex time and an explicit model description. Parameters and bounds are documented in the research note.
 
-- [ ] Write model tests first: canonical 20 m/s, 45°, 9.81 m/s² no-drag case; drag reduces range; zero-angle boundary; malformed/non-finite/out-of-range parameters; finite output and bounded flight.
-- [ ] Commit the tests alone and verify CI fails specifically because the model module is missing.
-- [ ] Implement the bounded RK4 model in the components directory and its declaration.
-- [ ] Verify the exact-head CI model tests pass.
+- [x] Write model tests first: canonical 20 m/s, 45°, 9.81 m/s² no-drag case; drag reduces range; zero-angle boundary; malformed/non-finite/out-of-range parameters; finite output and bounded flight.
+- [x] Commit the tests alone and verify CI fails specifically because the model module is missing (EIRS guardrail run `50842203456` recorded `ERR_MODULE_NOT_FOUND` for the missing model).
+- [x] Implement the bounded RK4 model in the components directory and its ESM declaration.
+- [x] Verify exact-head CI model tests pass (run `50842462618`, before the UI layer).
 
 ### Task 2: Bilingual interactive component
 
@@ -54,11 +54,11 @@
 
 **Interface:** `ProjectileMotionLab({ locale, onInteraction })`; `onInteraction` is called only when a learner changes a parameter or resets the experiment.
 
-- [ ] Add the component integration test before implementation and verify it fails.
-- [ ] Build EN/BN controls, result summary, SVG graph with units/accessible text, ideal no-drag comparison and assumptions.
-- [ ] Add a Physics sub-experiment selector preserving the existing Ohm's-law view.
-- [ ] Keep the parent completion form and `lab_id=physics`; no changes to `app/actions/virtual-labs.ts` or its RPC.
-- [ ] Verify the targeted regression test, full test suite, lint, typecheck and build on the exact PR head.
+- [x] Add the component integration test before implementation and verify it fails on the missing component/Physics workspace integration (EIRS run `50842789853`).
+- [x] Build EN/BN controls, result summary, SVG graph with units/accessible text, ideal no-drag comparison and assumptions.
+- [x] Add a Physics sub-experiment selector preserving the existing Ohm's-law view.
+- [x] Keep the parent completion form and `lab_id=physics`; no changes to `app/actions/virtual-labs.ts` or its RPC.
+- [x] Verify targeted regression tests, full 294-test suite, ESLint, TypeScript and production build on code head `b499da251152bdea94a7dc998f1af650fc4b774b` (CI `50843082833`, LMS quality `50843082675`, Quality checks `50843082872`).
 
 ### Task 3: Documentation and handoff
 
@@ -67,6 +67,6 @@
 - Modify: `docs/JMT_ACADEMY_COMPLETE_PRODUCT_REDESIGN_HANDOFF.md`
 - Modify: `docs/superpowers/specs/JMT_FEATURE_BENCHMARK_MATRIX_V1.md`
 
-- [ ] Record the source evidence, model assumptions, status and licence decisions.
-- [ ] Read the changed files back from GitHub.
+- [x] Record source evidence, model assumptions, implementation status and licence decisions in the research note and benchmark matrix.
+- [x] Read the model, component, studio integration, tests, CSS and documentation back from GitHub.
 - [ ] Verify EIRS, CI, quality checks and exact-head build. Browser/device/scientific sign-off remains explicitly pending until performed.
