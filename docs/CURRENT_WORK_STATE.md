@@ -436,3 +436,14 @@ Continue the evidence-led route/feature inventory and benchmark reconciliation, 
 - This governance document does not retroactively make existing screens compliant. The current coded directions remain unselected and visually unaccepted; no new screenshots, browser inspection, Android device QA, formal WCAG audit or user study is claimed.
 - Standards references recorded in the design standard and benchmark matrix include Apple HIG, W3C WCAG 2.2, Material adaptive design and web.dev Core Web Vitals.
 - Next design task: inspect the actual A/B/C `/design-lab` implementation and six matched screens against the new scorecard; document specific visual/interaction gaps and prioritize a design-system correction plan before extending visual implementation.
+
+
+## Design direction source audit — 21 Dec 2026
+
+- Static source audit recorded in `docs/research/JMT_DESIGN_DIRECTION_SOURCE_AUDIT_2026-12-21.md` for `app/design-lab/page.tsx`, `components/design-direction-lab.tsx` and `app/design-lab/design-lab.css`.
+- Finding: A/B/C currently share one React screen composition and are differentiated mostly through CSS tokens, typography and a few background/sidebar treatments. This is a useful early skin comparison, but not yet three genuinely distinct design systems or sufficient evidence to select a winner.
+- The mobile homepage is a simplified phone-frame composition, not yet proof that the same homepage content and conversion journey adapt responsively. Bangla parity is partial; theme switching is not present in the inspected design-lab component; classroom and Student Today are review slices with local demo state, not complete live workflows.
+- The inspected design-lab CSS contains no blur/backdrop-filter or Liquid Glass implementation. Do not add blur merely to satisfy fashion; assess material hierarchy and selective glass-inspired navigation against opaque alternatives with legibility, fallback, accessibility and performance checks.
+- Source-level strengths include noindex/prototype disclosure, matched content, local review interactions, responsive CSS, reduced-motion override and focus-visible styling.
+- No browser screenshots, visual inspection, authenticated role testing, Android device QA, formal WCAG audit, performance measurement or usability study was performed. These remain unverified.
+- Next: redesign the A/B/C explorations at the system/layout/interaction level while holding the six tasks and data constant; make the mobile homepage a true responsive counterpart; complete bilingual/theme/state coverage; then conduct browser/device/accessibility/performance review before recommending a direction.
