@@ -142,3 +142,15 @@ Product scope exceeds the 31 existing page routes. The recovered inventory v0.1 
 - Founder governance/FL-015 is appended to the archive on PR #83.
 
 This is still a documentation/recovery checkpoint. The full 54-document PR #42 research review, current-main server-action/RLS audit, production synthetic-cohort investigation and hands-on benchmark tasks remain open. No visual direction is selected and no product UI implementation is claimed. PR #117 is a draft documentation/research PR only; it has not merged or deployed.
+
+
+## 10. Implementation status update — 21 December 2026
+
+| Route | Role | Workflow | Truth status | Permission / service boundary |
+|---|---|---|---|---|
+| `/design-lab` | Owner review | Compare A/B/C on six matched experiences | Frontend prototype | noindex/nofollow; demonstration fixtures only; not linked from production navigation |
+| `/intelligence/predictor` | Student | Configure exam context and inspect evidence readiness | Frontend prototype | authenticated student role enforced server-side; no corpus/model call; no prediction or persisted academic record |
+
+The Predictor route is intentionally fail-closed with respect to evidence: corpus coverage, provenance, syllabus version, chronological sample size and calibration are unavailable until independently verified services exist. Its local form is not an AI result. The required production dependencies are a rights-reviewed historical corpus, syllabus-version mapping, provenance register, model service, chronological holdout/back-test and calibration report.
+
+Automated exact-head checks passed at code head `c6c541b9de07e723fbfbefead26a4178136e179b` (CI 263/263; Quality; LMS quality/EIRS). Browser, authenticated runtime, Android and WCAG 2.2 AA verification remain outstanding.
