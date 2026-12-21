@@ -154,3 +154,14 @@ This is still a documentation/recovery checkpoint. The full 54-document PR #42 r
 The Predictor route is intentionally fail-closed with respect to evidence: corpus coverage, provenance, syllabus version, chronological sample size and calibration are unavailable until independently verified services exist. Its local form is not an AI result. The required production dependencies are a rights-reviewed historical corpus, syllabus-version mapping, provenance register, model service, chronological holdout/back-test and calibration report.
 
 Automated exact-head checks passed at code head `c6c541b9de07e723fbfbefead26a4178136e179b` (CI 263/263; Quality; LMS quality/EIRS). Browser, authenticated runtime, Android and WCAG 2.2 AA verification remain outstanding.
+
+
+## 11. AI Teacher route and source contract — 21 December 2026
+
+| Route | Role | Workflow | Truth status | Permission / service boundary |
+|---|---|---|---|---|
+| `/intelligence/teacher` | Student | Structured subject/lesson-aware tutoring request, learning mode, local review and teacher-escalation draft | Frontend prototype | authenticated student role enforced server-side; no model call, no resource retrieval, no answer generation, no message/ticket sent |
+
+The route is distinct from Predictor: Predictor configures an exam-pattern evidence request; AI Teacher configures a learner's concept/question and preferred teaching approach. The two must not be collapsed into a generic chat interface.
+
+Grounded answer dependencies remain unimplemented: approved JMT syllabus/textbook resource index, source-level citations, verified answer keys, deterministic calculation checks, bilingual pedagogy evaluation, uncertainty/refusal policy, rate limits/privacy controls and a real teacher escalation queue. Generated teaching content must remain draft-only until educator approval.
