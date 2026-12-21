@@ -12,14 +12,17 @@ Product recovery, architecture and first implementation slices are in progress. 
 
 ## Latest implementation checkpoint
 
-- Latest branch head before this state update: `1f0399c2163db5ef5788cea6375d23f63415fe8b`.
+- Latest verified implementation checkpoint: `a0457433b35838bffc101167ce31c53880a33dc3`.
 - Three coded design directions are available at the noindex owner-review route `/design-lab`, with matched six-screen explorations and explicit demonstration-only fixtures. C remains provisional, not owner-approved.
 - Student-only Predictor and JMT AI Teacher workflows are implemented as separate noindex prototypes. They do not fabricate forecasts, tutor answers, citations, or live AI results.
 - Added `/guardian` as a noindex, bilingual guardian relationship prototype. It demonstrates request preparation, invitation, channel verification, learner consent, academy review, scoped access and revocation states. It uses no real learner data, sends no invitation, verifies no identity and saves no relationship.
 - The Help Centre now links to the guardian prototype. The route is a reviewable frontend prototype, not an authenticated guardian portal; the current profile-role model does not yet include a guardian role.
 - Guardian workflow source test added at `tests/guardian-workspace-prototype.test.mjs`.
-- The prior checkpoint `abf8ef29af67cd331bd2cab65880a10c5da8993e` had passing CI, Quality Checks and LMS Quality Checks, including EIRS preflight. Those results do not validate the newer guardian commits.
-- On the latest guardian head, GitHub Actions runs were not returned by the commit-run lookup; the combined commit status showed only a pending Vercel status. Do not claim the new guardian work has passed CI, build or EIRS yet.
+- Exact-head verification on `a0457433b35838bffc101167ce31c53880a33dc3` passed:
+  - CI run `50835802440`: passed regression tests, ESLint and post steps.
+  - LMS Quality Checks run `50835802234`: passed EIRS continuity preflight, evidence-ledger validation, live GitHub evidence verification, ESLint, guardrails, TypeScript, production build and production dependency audit.
+  - Quality Checks run `50835802227`: passed guardrails, ESLint, TypeScript and production build.
+  - Vercel preview status: success (`8Lu3jta6Q2hnMWxs3kuj1xRQDxv8`). This is a preview check, not a production deployment.
 
 ## Remaining high-priority work
 
