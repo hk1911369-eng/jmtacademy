@@ -662,3 +662,34 @@ No authenticated production session, live database inspection or production data
 ### Verification runner status
 
 The active branch head was rechecked as `351a541728a3315429a58742276a5888443b2acb`. GitHub Actions workflow-run lookup for that exact push head returned no runs; combined commit status returned no statuses. This means there is no fresh CI evidence attached to this exact head through those endpoints. The three workflow definitions present on main are `.github/workflows/ci.yml`, `lms-quality-checks.yml` and `quality-checks.yml`; they are outside the task capsule's allowed write paths. No workflow was dispatched and no test command was executed.
+
+
+## 35. Coded design-direction review workspace — 21 December 2026
+
+**Route:** `/design-lab` (noindex/nofollow; owner review only).  
+**Truth status:** Frontend prototype.  
+**Evidence:** `components/design-direction-lab.tsx`, `app/design-lab/page.tsx`, `app/design-lab/design-lab.css`, `docs/JMT_DESIGN_DIRECTION_EXPLORATION_V1.md`.
+
+- A — Editorial Academic, B — Contemporary Scientific and C — Modern Global Institution are coded as distinct variants.
+- Each direction contains the same six experiences: homepage, course discovery, course detail, student dashboard, lesson/classroom and responsive mobile homepage.
+- Local interactions include direction/screen switching, English/Bangla preview, subject search/filter, course shortlisting, lesson tabs and demonstration checkpoint/feedback.
+- All records and state are disclosed as demonstration fixtures. The route is excluded from public indexing and is not part of the production navigation.
+- C is a provisional design recommendation only; the owner has not approved it and no comparative usability study has been run.
+- CI and source-contract coverage do not substitute for browser screenshots, Android device inspection, keyboard/screen-reader review or WCAG 2.2 AA verification. Those remain outstanding.
+
+## 36. Exam Question Predictor — first authenticated frontend workflow
+
+| ID | Feature / workflow | Route / screen | Truth status | Dependency / acceptance boundary |
+|---|---|---|---|---|
+| AI-PRED-01 | Student exam-context configuration | `/intelligence/predictor` | Frontend prototype | Student role required; exam, board, year, subject, paper, chapter, topic, question type and marks are configurable locally. No data is sent or persisted. |
+| AI-PRED-02 | Evidence-readiness disclosure | Same route | Frontend prototype | Corpus coverage, provenance, syllabus version, chronological sample size and back-test calibration are explicitly unavailable. No fabricated confidence or topic ranks. |
+| AI-PRED-03 | Prediction output and limitations | Same route | Backend engineering pending / integration pending | The UI intentionally does not generate predictions. A lawful rights-reviewed corpus, versioned syllabus map, source provenance, model service and chronological holdout/calibration evaluation are prerequisites. |
+
+Implementation evidence:
+- `app/intelligence/predictor/page.tsx` enforces authenticated student role using the existing Supabase server client; non-students are redirected to the role portal and anonymous users to login.
+- `components/predictor-workflow.tsx` provides the bilingual (English/Bangla) form and local readiness review. It does not call a model, query a question bank, create academic records or claim that a prediction ran.
+- `components/portal-layout.tsx` adds a student-only navigation entry and bilingual label.
+- `app/intelligence/predictor/predictor.css` provides responsive layout, focus treatment and reduced-motion fallback.
+- `tests/predictor-navigation.test.mjs` covers route authorization/noindex, bilingual navigation, named exam fields and the no-fabricated-prediction boundary.
+- Exact-head test suite: 263 passed, 0 failed. See CI run 50825661017. LMS quality run 50825660880 passed EIRS preflight, evidence validation, live GitHub evidence verification, lint, guardrails, TypeScript, production build and dependency audit. Quality run 50825661006 passed guardrails, lint, TypeScript, build and dependency audit.
+- Browser visual inspection, real-device QA and authenticated runtime testing remain NOT RUN. Automated source-contract and build success are not a claim of user-tested behavior.
