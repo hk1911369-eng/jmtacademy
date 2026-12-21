@@ -338,3 +338,23 @@ Complete requirement-level reconciliation of all 19 PR #64 specifications and th
 3. Continue source reconciliation of the PR #42/#64 specifications against current routes, components, server actions, permission boundaries and current tests.
 4. Implement the distinct Predictor and AI Teacher workflows as labelled prototypes until real model/corpus services exist; then connect role navigation without weakening existing auth and RLS.
 5. Continue complete product route implementation for guardian, offline continuity, community, toolkit and remaining role workflows. Do not describe this checkpoint as complete-product acceptance.
+
+
+---
+
+### 2026-12-21 follow-up — first authenticated Predictor workflow
+
+- Added `/intelligence/predictor` as a student-only route using the existing Supabase server client and role check. Anonymous visitors are redirected to login; non-students are redirected to their authorised portal.
+- Added a bilingual English/Bangla configuration flow for exam, board, year, subject, paper, chapter, topic, question type and marks, plus a local readiness review.
+- The route is `noindex,nofollow`. It does not call an AI model, query historical questions, persist selections or create academic records.
+- Evidence panel explicitly shows corpus coverage, source provenance, syllabus version, chronological sample size and calibration as unavailable. It generates no predictions, confidence percentages or topic rankings. A lawful rights-reviewed corpus, versioned syllabus map and chronological holdout evaluation remain prerequisites.
+- Added student portal navigation with bilingual labels. Feature truth status: **Frontend prototype**; real prediction service: **Integration/backend pending**.
+- TDD evidence: the initial navigation contract test failed on the missing student navigation entry (expected RED). A subsequent test-file syntax issue was corrected. Final exact-head CI passed 263/263 tests; ESLint and TypeScript passed. LMS quality passed EIRS preflight, evidence-ledger validation, live GitHub evidence verification, guardrails, production build and dependency audit.
+- Exact code head before this documentation update: `c6c541b9de07e723fbfbefead26a4178136e179b`.
+- Workflow runs: CI `50825661017`; Quality checks `50825661006`; LMS quality `50825660880`. All three completed successfully on that code head.
+- No browser screenshots, visual inspection, authenticated browser test, Android device test or WCAG 2.2 AA audit has been performed. No deployment or merge.
+- No Supabase schema/RLS/data, server actions, credentials, dependencies, payment setup or deployment configuration changed.
+
+### Next concrete task
+
+Recover and reconcile the dedicated Predictor/AI Teacher data blueprint and implement the separate JMT AI Teacher student workflow as an honest, bilingual, curriculum-grounding prototype. Do not reuse the Predictor interaction as a generic chat screen.
