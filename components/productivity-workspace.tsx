@@ -6,16 +6,16 @@ type Locale = 'en' | 'bn';
 type Category = 'length' | 'mass' | 'time' | 'speed' | 'temperature';
 
 const formulas = [
-  { id: 'newton-2', subject: 'Physics', title: 'Newton’s second law', formula: 'F = ma', detail: 'Net force equals mass multiplied by acceleration.', bn: 'লব্ধি বল = ভর × ত্বরণ।', tags: 'mechanics force motion' },
-  { id: 'kinetic', subject: 'Physics', title: 'Kinetic energy', formula: 'K = ½mv²', detail: 'Translational kinetic energy for a body of mass m moving at speed v.', bn: 'ভর m ও বেগ v হলে গতিশক্তি K = ½mv²।', tags: 'energy work motion' },
-  { id: 'ohm', subject: 'Physics', title: 'Ohm’s law', formula: 'V = IR', detail: 'For an ohmic conductor under constant physical conditions.', bn: 'নির্দিষ্ট ভৌত অবস্থায় বিভব পার্থক্য V = IR।', tags: 'electricity current resistance' },
-  { id: 'wave', subject: 'Physics', title: 'Wave relation', formula: 'v = fλ', detail: 'Wave speed equals frequency multiplied by wavelength.', bn: 'তরঙ্গের বেগ = কম্পাঙ্ক × তরঙ্গদৈর্ঘ্য।', tags: 'waves frequency wavelength' },
-  { id: 'quadratic', subject: 'Mathematics', title: 'Quadratic equation roots', formula: 'x = (−b ± √(b² − 4ac)) / 2a', detail: 'For ax² + bx + c = 0, where a ≠ 0.', bn: 'ax² + bx + c = 0 সমীকরণের মূল নির্ণয়ের সূত্র; a ≠ 0।', tags: 'algebra polynomial roots' },
-  { id: 'distance', subject: 'Mathematics', title: 'Distance between two points', formula: 'd = √((x₂−x₁)² + (y₂−y₁)²)', detail: 'Euclidean distance between two points in a Cartesian plane.', bn: 'কার্তেসীয় সমতলে দুটি বিন্দুর মধ্যবর্তী দূরত্ব।', tags: 'coordinate geometry' },
-  { id: 'derivative', subject: 'Mathematics', title: 'Power rule', formula: 'd(xⁿ)/dx = nxⁿ⁻¹', detail: 'For a constant exponent n where the derivative is defined.', bn: 'n ধ্রুবক হলে xⁿ-এর অন্তরক nxⁿ⁻¹।', tags: 'calculus differentiation' },
-  { id: 'molarity', subject: 'Chemistry', title: 'Molarity', formula: 'M = n / V', detail: 'Amount of solute in moles divided by solution volume in litres.', bn: 'দ্রবণের প্রতি লিটারে দ্রবের মোল সংখ্যা।', tags: 'solution concentration' },
-  { id: 'ideal-gas', subject: 'Chemistry', title: 'Ideal gas equation', formula: 'PV = nRT', detail: 'Use consistent units for pressure, volume, amount, gas constant and temperature.', bn: 'চাপ, আয়তন, মোল, গ্যাস ধ্রুবক ও তাপমাত্রার একক সামঞ্জস্যপূর্ণ হতে হবে।', tags: 'gas thermodynamics' },
-  { id: 'photosynthesis', subject: 'Biology', title: 'Photosynthesis (simplified)', formula: '6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂', detail: 'Simplified overall equation; actual photosynthesis proceeds through multiple stages.', bn: 'এটি সামগ্রিক সরলীকৃত সমীকরণ; সালোকসংশ্লেষণ একাধিক ধাপে ঘটে।', tags: 'plant energy' },
+  { id: 'newton-2', subject: 'Physics', title: 'Newton’s second law', titleBn: 'নিউটনের দ্বিতীয় সূত্র', formula: 'F = ma', detail: 'Net force equals mass multiplied by acceleration.', bn: 'লব্ধি বল = ভর × ত্বরণ।', tags: 'mechanics force motion' },
+  { id: 'kinetic', subject: 'Physics', title: 'Kinetic energy', titleBn: 'গতিশক্তি', formula: 'K = ½mv²', detail: 'Translational kinetic energy for a body of mass m moving at speed v.', bn: 'ভর m ও বেগ v হলে গতিশক্তি K = ½mv²।', tags: 'energy work motion' },
+  { id: 'ohm', subject: 'Physics', title: 'Ohm’s law', titleBn: 'ওহমের সূত্র', formula: 'V = IR', detail: 'For an ohmic conductor under constant physical conditions.', bn: 'নির্দিষ্ট ভৌত অবস্থায় বিভব পার্থক্য V = IR।', tags: 'electricity current resistance' },
+  { id: 'wave', subject: 'Physics', title: 'Wave relation', titleBn: 'তরঙ্গের সম্পর্ক', formula: 'v = fλ', detail: 'Wave speed equals frequency multiplied by wavelength.', bn: 'তরঙ্গের বেগ = কম্পাঙ্ক × তরঙ্গদৈর্ঘ্য।', tags: 'waves frequency wavelength' },
+  { id: 'quadratic', subject: 'Mathematics', title: 'Quadratic equation roots', titleBn: 'দ্বিঘাত সমীকরণের মূল', formula: 'x = (−b ± √(b² − 4ac)) / 2a', detail: 'For ax² + bx + c = 0, where a ≠ 0.', bn: 'ax² + bx + c = 0 সমীকরণের মূল নির্ণয়ের সূত্র; a ≠ 0।', tags: 'algebra polynomial roots' },
+  { id: 'distance', subject: 'Mathematics', title: 'Distance between two points', titleBn: 'দুটি বিন্দুর মধ্যবর্তী দূরত্ব', formula: 'd = √((x₂−x₁)² + (y₂−y₁)²)', detail: 'Euclidean distance between two points in a Cartesian plane.', bn: 'কার্তেসীয় সমতলে দুটি বিন্দুর মধ্যবর্তী দূরত্ব।', tags: 'coordinate geometry' },
+  { id: 'derivative', subject: 'Mathematics', title: 'Power rule', titleBn: 'ঘাতের অন্তরীকরণ সূত্র', formula: 'd(xⁿ)/dx = nxⁿ⁻¹', detail: 'For a constant exponent n where the derivative is defined.', bn: 'n ধ্রুবক হলে xⁿ-এর অন্তরক nxⁿ⁻¹।', tags: 'calculus differentiation' },
+  { id: 'molarity', subject: 'Chemistry', title: 'Molarity', titleBn: 'মোলারিটি', formula: 'M = n / V', detail: 'Amount of solute in moles divided by solution volume in litres.', bn: 'দ্রবণের প্রতি লিটারে দ্রবের মোল সংখ্যা।', tags: 'solution concentration' },
+  { id: 'ideal-gas', subject: 'Chemistry', title: 'Ideal gas equation', titleBn: 'আদর্শ গ্যাস সমীকরণ', formula: 'PV = nRT', detail: 'Use consistent units for pressure, volume, amount, gas constant and temperature.', bn: 'চাপ, আয়তন, মোল, গ্যাস ধ্রুবক ও তাপমাত্রার একক সামঞ্জস্যপূর্ণ হতে হবে।', tags: 'gas thermodynamics' },
+  { id: 'photosynthesis', subject: 'Biology', title: 'Photosynthesis (simplified)', titleBn: 'সালোকসংশ্লেষণ (সরলীকৃত)', formula: '6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂', detail: 'Simplified overall equation; actual photosynthesis proceeds through multiple stages.', bn: 'এটি সামগ্রিক সরলীকৃত সমীকরণ; সালোকসংশ্লেষণ একাধিক ধাপে ঘটে।', tags: 'plant energy' },
 ];
 
 const unitLabels: Record<Category, { en: string; bn: string; units: string[] }> = {
@@ -114,7 +114,7 @@ export function ProductivityWorkspace({ locale }: { locale: Locale }) {
   }), [query, subject]);
 
   const unitOptions = unitLabels[category].units;
-  const numericAmount = Number(amount);
+  const numericAmount = amount.trim() === '' ? Number.NaN : Number(amount);
   const converted = Number.isFinite(numericAmount) ? category === 'temperature'
     ? convertTemperature(numericAmount, fromUnit, toUnit)
     : numericAmount * (factors[category]?.[fromUnit] ?? 1) / (factors[category]?.[toUnit] ?? 1)
@@ -223,7 +223,7 @@ export function ProductivityWorkspace({ locale }: { locale: Locale }) {
         {feedback && <p className="productivity-feedback" role="status">{feedback}</p>}
         <div className="productivity-formula-list">
           {visibleFormulas.map(item => <article className="productivity-formula" key={item.id}>
-            <div><span>{locale === 'bn' ? t[item.subject.toLowerCase() as 'physics' | 'mathematics' | 'chemistry' | 'biology'] : item.subject}</span><h3>{item.title}</h3><strong>{item.formula}</strong><p>{locale === 'bn' ? item.bn : item.detail}</p></div>
+            <div><span>{locale === 'bn' ? t[item.subject.toLowerCase() as 'physics' | 'mathematics' | 'chemistry' | 'biology'] : item.subject}</span><h3>{locale === 'bn' ? item.titleBn : item.title}</h3><strong>{item.formula}</strong><p>{locale === 'bn' ? item.bn : item.detail}</p></div>
             <button type="button" className="productivity-secondary" onClick={() => copyFormula(item.formula)}>{t.copy}</button>
           </article>)}
           {visibleFormulas.length === 0 && <p className="productivity-empty">{t.empty}</p>}
