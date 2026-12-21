@@ -218,3 +218,46 @@ A fresh read-only live fetch on 20 December 2026 checked the homepage, /courses 
 Read-only source inspection of main's `app/page.tsx`, `app/courses/page.tsx` and course query shows public pages currently filter only `is_published = true` and `archived_at IS NULL`; they do not apply a synthetic/demo/test-fixture exclusion. Inspected course-studio/public-access/archive migrations did not reveal an existing explicit synthetic flag. The public catalogue therefore treats the QA fixture as a normal published course.
 
 Do not invent a schema column or mutate the production record in this frontend task. Before implementing the safe exclusion, inspect the exact course row/available metadata through an authorized read-only path and agree the trusted publication/fixture contract. An exact-slug server-side denylist may be a temporary containment option only if its slug is verified and documented; it is not a substitute for a durable content-publication model. No filter has been implemented yet.
+
+
+---
+
+## 27. 2026-12-21 execution continuation — coded direction exploration and C system foundation
+
+### Completed in this checkpoint
+
+- Added noindex owner-review route `/design-lab` with three distinct coded directions:
+  - A — Editorial Academic
+  - B — Contemporary Scientific
+  - C — Modern Global Institution
+- Each direction presents the same six experiences: homepage, course discovery, course detail, student dashboard, lesson/classroom and mobile homepage.
+- Added local interactions for direction/screen switching, search/filter, course shortlisting, lesson tabs, demonstration checkpoint, answer feedback and English/Bangla switching.
+- Added persistent prototype/demo disclosure, responsive layouts, keyboard focus styles, touch-target refinements and reduced-motion rules. No live auth, AI, academic, media or payment service is claimed.
+- Added source-contract tests and `docs/JMT_DESIGN_DIRECTION_EXPLORATION_V1.md` with the comparison, trade-offs and provisional C recommendation.
+- Reassessed the prior C palette. The coded C direction uses cool neutral surfaces, graphite-blue text and mineral-blue accents; it does not carry forward the former jade/copper palette.
+- Applied the provisional C token system to shared `app/design-system.css` used by existing routes. Existing server actions, Supabase query paths, role guards and data contracts were preserved.
+- Updated the existing palette guardrail assertions to match the new C token values; the complete test file was preserved and the guardrail suite passed.
+
+### Verification evidence
+
+- Code checkpoint: `663947b0e4f79de1b77eb33f61084f9dbfdecf8e`.
+- CI run `50823656034`: passed TypeScript, regression tests and ESLint.
+- LMS quality run `50823656027`: passed EIRS preflight, evidence-ledger validation, live GitHub evidence verification, ESLint, guardrail tests, TypeScript, production build and production dependency audit.
+- Quality checks run `50823656073`: guardrail tests, ESLint and TypeScript passed; production build was still running at last check. Do not claim all three workflows passed on that code checkpoint until the run concludes.
+- Current-work-state update commit: `c11d9fdcee636628b620c38ac3f1fa6a4a255635`.
+
+### Not completed / not verified
+
+- No browser visual inspection, screenshot evidence, real Android device check, zoom/keyboard/screen-reader audit or WCAG 2.2 AA verification.
+- No authenticated end-to-end role testing on the new direction.
+- No full source-level reconciliation of every PR #42/#64 specification against current-main routes and permission boundaries.
+- Predictor, AI Teacher, guardian, offline, community, toolkit and remaining admin/teacher journeys are not yet implemented to the full brief.
+- No deployment or merge. This checkpoint is not complete-product acceptance.
+
+### Next execution sequence
+
+1. Verify exact-head workflows after this handoff commit.
+2. Finish source/route/permission reconciliation and update the feature-to-route matrix with evidence and explicit gaps.
+3. Implement the distinct Predictor and AI Teacher workflows as honest prototypes pending model/corpus services.
+4. Continue guardian, offline, community, productivity toolkit and role-specific journeys, preserving current security boundaries.
+5. Complete route-by-route browser/device/accessibility testing and publish a truthful final handoff only after all acceptance criteria are met.
