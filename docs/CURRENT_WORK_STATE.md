@@ -358,3 +358,22 @@ Complete requirement-level reconciliation of all 19 PR #64 specifications and th
 ### Next concrete task
 
 Recover and reconcile the dedicated Predictor/AI Teacher data blueprint and implement the separate JMT AI Teacher student workflow as an honest, bilingual, curriculum-grounding prototype. Do not reuse the Predictor interaction as a generic chat screen.
+
+
+---
+
+### 2026-12-21 follow-up — JMT AI Teacher prototype and source reconciliation
+
+- Recovered PR #63, which is closed and explicitly superseded; its single-file Predictor/AI Teacher blueprint is supplementary research, not an active implementation baseline.
+- Reconciled its AI Teacher requirements against PR #42's North Star, Learning OS roadmap and Predictor temporal-validation protocol. The durable requirements are approved-resource retrieval, subject/topic filters, source citations, separate verified answer keys, stepwise teaching, deterministic calculation checks, bilingual evaluation, uncertainty and teacher escalation. AI-generated academic material stays draft-only until educator approval.
+- Added a separate student-only `/intelligence/teacher` route. The structured workflow captures subject, course, lesson, topic, language, teaching mode, level and text question; it is not a generic chat.
+- Added local request review and a teacher-escalation draft preview. Neither action sends data, calls a model, creates a ticket or claims a teacher was contacted.
+- The source library, citations, verified answer keys and confidence are explicitly unavailable. No tutor answer, hint, worked solution or quiz is fabricated.
+- Feature truth status: **Frontend prototype**. Grounded tutor/model, approved knowledge library, answer verification and teacher queue: **Backend engineering / integration pending**.
+- Exact code head: `911a05bcadd968f42dd6327758f5e0c946a96bcc`.
+- Workflows: CI `50826893729` (266 tests passed, zero failures; TypeScript and ESLint passed); Quality `50826893700` (guardrails, lint, TypeScript, production build and dependency audit passed); LMS quality `50826894042` (EIRS preflight, evidence validation, live GitHub evidence verification, guardrails, lint, TypeScript, production build and dependency audit passed).
+- No browser/device/visual/accessibility inspection or authenticated runtime test has been performed. No deployment, merge, DB/schema/RLS, production data, secrets, dependencies or payment setup changed.
+
+### Next concrete task
+
+Continue the source/route/permission gap audit, then implement the guardian relationship and scoped learner-overview prototype. Keep relationship verification, student consent/assent, academy approval, revocation and audit boundaries explicit; do not expose student-private notes or messages.
