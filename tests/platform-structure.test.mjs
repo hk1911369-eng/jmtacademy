@@ -33,10 +33,10 @@ test('robots and sitemap use the same canonical fallback origin as metadata', as
     read('app/sitemap.ts'),
     read('app/robots.ts'),
   ]);
-  const fallback = /https:\\/\\/jmtacademy-web\\.onrender\\.com/;
-  assert.match(layout, fallback);
-  assert.match(sitemap, fallback);
-  assert.match(robots, fallback);
+  const fallback = 'https://jmtacademy-web.onrender.com';
+  assert.ok(layout.includes(fallback));
+  assert.ok(sitemap.includes(fallback));
+  assert.ok(robots.includes(fallback));
   assert.doesNotMatch(sitemap, /sanjay-kumar-chemistry-lms/);
   assert.doesNotMatch(robots, /sanjay-kumar-chemistry-lms/);
 });
