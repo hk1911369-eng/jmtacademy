@@ -2,32 +2,32 @@
    Applied after the legacy product styles so existing route markup and workflows remain intact. */
 :root {
   color-scheme: light;
-  --navy: #10263c;
-  --blue: #147a68;
-  --ink: #1b2836;
-  --muted: #65717d;
-  --line: #e2ded5;
-  --bg: #f5f1e8;
-  --surface: #fffefa;
-  --surface-muted: #eeeae1;
-  --jade: #147a68;
-  --jade-deep: #0e5f53;
-  --jade-soft: #eaf2ee;
-  --copper: #98612d;
-  --copper-soft: #f4eadc;
+  --navy: #1d334b;
+  --blue: #456b98;
+  --ink: #26364b;
+  --muted: #65758b;
+  --line: #dbe4ee;
+  --bg: #f4f6fa;
+  --surface: #ffffff;
+  --surface-muted: #edf2f7;
+  --jade: #3f6591;
+  --jade-deep: #2e527b;
+  --jade-soft: #eaf0f6;
+  --copper: #7a8ca5;
+  --copper-soft: #eef2f7;
   --danger: #a33442;
   --danger-soft: #f9e9e9;
   --success: #176b4b;
   --success-soft: #e8f3ec;
   --warning: #815b20;
   --warning-soft: #f6efdf;
-  --shadow-soft: 0 8px 28px rgba(16, 38, 60, .055);
-  --shadow-hover: 0 16px 36px rgba(16, 38, 60, .10);
-  --focus-ring: 0 0 0 3px rgba(20, 122, 104, .20);
+  --shadow-soft: 0 4px 18px rgba(29, 51, 75, .045);
+  --shadow-hover: 0 10px 26px rgba(29, 51, 75, .075);
+  --focus-ring: 0 0 0 3px rgba(63, 101, 145, .20);
   --content-width: 1240px;
   --page-gutter: clamp(18px, 5vw, 72px);
-  --radius-card: 18px;
-  --radius-control: 10px;
+  --radius-card: 12px;
+  --radius-control: 7px;
 }
 
 html { scroll-padding-top: 92px; }
@@ -52,7 +52,7 @@ a:hover { color: var(--jade); }
   outline-offset: 3px;
   box-shadow: var(--focus-ring) !important;
 }
-::selection { background: #cfe3d9; color: var(--navy); }
+::selection { background: #dce8f5; color: var(--navy); }
 
 /* Public identity */
 .jmt-home { background: var(--bg); color: var(--ink); }
