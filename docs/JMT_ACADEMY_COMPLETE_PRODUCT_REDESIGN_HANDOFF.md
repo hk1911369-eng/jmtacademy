@@ -261,3 +261,36 @@ Do not invent a schema column or mutate the production record in this frontend t
 3. Implement the distinct Predictor and AI Teacher workflows as honest prototypes pending model/corpus services.
 4. Continue guardian, offline, community, productivity toolkit and role-specific journeys, preserving current security boundaries.
 5. Complete route-by-route browser/device/accessibility testing and publish a truthful final handoff only after all acceptance criteria are met.
+
+
+---
+
+## 28. 21 December 2026 — authenticated Predictor prototype checkpoint
+
+### Delivered
+
+- Added student-only route `/intelligence/predictor`, protected with the existing server-side Supabase identity and role check.
+- Added bilingual configuration for exam, board, year, subject, paper, chapter, topic, question type and marks.
+- Added a local readiness review and explicit evidence contract for corpus coverage, provenance, syllabus version, chronological sample size and calibration.
+- Added student navigation and Bengali/English labels.
+- Added `tests/predictor-navigation.test.mjs` for navigation, role protection, noindex metadata, named controls and anti-fabrication boundary.
+- The route is a **Frontend prototype** only. It does not call an AI service, query an historical corpus, generate a prediction, assign confidence, persist data or alter academic records.
+
+### Verification on code head
+
+- Code head: `c6c541b9de07e723fbfbefead26a4178136e179b`.
+- CI `50825661017`: passed; 263 tests passed, 0 failed; TypeScript and ESLint passed.
+- Quality checks `50825661006`: passed guardrail tests, ESLint, TypeScript, production build and production dependency audit.
+- LMS quality `50825660880`: passed EIRS preflight, evidence-ledger validation (29 records), live GitHub evidence verification (10/10 active CI evidence records), ESLint, guardrails, TypeScript, production build and dependency audit.
+- These are automated code/build checks, not browser/device or real-user verification.
+
+### Remaining gaps
+
+- No verified historical corpus, rights register, syllabus version registry, model service or chronological back-test/calibration pipeline.
+- No browser screenshot inspection, 320/390/768/1440 viewport review, Android check, keyboard/zoom/screen-reader audit or authenticated runtime test.
+- The full product remains incomplete: AI Teacher, guardian, offline, community, productivity toolkit, expanded labs, finance receiving integrations, notifications/search and multiple teacher/admin journeys remain to be implemented or reconciled.
+- No merge, deployment, production-data change, database/RLS change, payment activation or new dependency.
+
+### Next action
+
+Inspect and reconcile the existing `docs/ai-exam-predictor-teacher-data-blueprint` branch/PR material against the new route and the North Star. Then implement JMT AI Teacher as a separate curriculum-grounded, hints-first prototype with source/confidence limitations and teacher-escalation states.
