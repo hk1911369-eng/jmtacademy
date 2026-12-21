@@ -289,3 +289,28 @@ Complete requirement-level reconciliation of all 19 PR #64 specifications and th
 2. Visually inspect `/design-lab` at 320, 390, 768 and 1440 px in English and Bangla; adjust typography and layout based on actual browser output.
 3. Finish the requirement-level reconciliation of the 19 PR #64 specifications and 54 PR #42 research/specification files against current-main routes, components, server actions, tests and permission contracts.
 4. After the discovery gates, extend the chosen direction into complete connected product journeys across all role and feature families. The owner has not yet selected a direction; no selection is implied by the default A preview.
+
+
+---
+
+### 2026-12-21 follow-up — design lab, lint repair and comparison recommendation
+
+- The coded review route is `/design-lab`, noindex/nofollow and outside production navigation. It contains A Editorial Academic, B Contemporary Scientific and C Modern Global Institution across the same six screens.
+- Interactive prototype scope: direction/screen switching, subject search/filter, course shortlisting, lesson notes/transcript/questions tabs, local demonstration checkpoint and English/Bangla switching. Sample data and all local state are explicitly disclosed as prototype/demo; no live identity, AI, academic, media or payment service is connected.
+- Improved the lesson question interaction with local demonstration feedback, translated major classroom/course/student labels, changed internal route anchors to Next.js `Link`, added visible focus and 44px control targets, and kept reduced-motion support.
+- Reassessed Direction C rather than copying the former jade/copper palette: the C variant now uses cool neutral surfaces, graphite-blue text and mineral-blue accents.
+- Added `docs/JMT_DESIGN_DIRECTION_EXPLORATION_V1.md` with the matched-screen comparison, trade-offs, provisional C recommendation and remaining visual/accessibility/user-test gates. This is not a measured superiority claim and no owner approval is implied.
+- Commit `e17d8e4f62feb95de174469230cacab4eb7afd32` passed all three exact-head workflows:
+  - CI run `50822019955`: TypeScript, regression tests and ESLint passed.
+  - Quality checks run `50822019808`: guardrail tests, ESLint, TypeScript, production build and production dependency audit passed.
+  - LMS quality run `50822019788`: EIRS preflight, evidence-ledger validation (29 records), live GitHub evidence verification (10/10 active CI records), ESLint, guardrail tests, TypeScript, production build and dependency audit passed.
+- The first run on an earlier design-lab commit failed ESLint on two internal anchors. Both were corrected to Next.js `Link`; the exact-head checks above passed on the corrected `e17d8e4` commit.
+- After `e17d8e4`, Direction C palette refinement and the design-direction comparison document were committed. Current branch head is now `8551edefba8a768e5aac6b6312e832e14b524d3c`; fresh exact-head CI is required for these final documentation/palette changes. Do not extend the earlier pass claims to this new head until its workflows complete.
+- No production deployment, merge, Supabase/backend, payment, environment, dependency, middleware, script or evidence-ledger changes were made. Browser visual inspection and real-device checks remain NOT RUN.
+
+### Next concrete tasks
+
+1. Verify all workflows on current head `8551edefba8a768e5aac6b6312e832e14b524d3c`.
+2. Obtain actual browser/device inspection for the design lab before calling the visual exploration accepted.
+3. Continue requirement-level reconciliation of all PR #64 specifications and the 54 PR #42 research/specification files against current-main routes, components, server actions, tests and permission contracts.
+4. Then implement the recommended C system across the complete public and role-specific product journeys, preserving all verified existing Supabase behaviour and keeping every pending integration honestly labelled.
