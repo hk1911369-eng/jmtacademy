@@ -6,7 +6,7 @@ const read = (path) => readFile(new URL(`../${path}`, import.meta.url), 'utf8');
 test('all authenticated roles use one shared workspace shell', async () => {
   const shell = await read('components/portal-layout.tsx');
   for (const role of ['student', 'teacher', 'staff', 'admin']) {
-    assert.match(shell, new RegExp(`\\b${role}:`));
+    assert.match(shell, new RegExp(`\\\\b${role}:`));
   }
   for (const file of ['app/student/page.tsx','app/admin/page.tsx','app/teacher/page.tsx','app/students/manage/page.tsx','app/learn/[courseId]/page.tsx']) {
     assert.match(await read(file), /PortalLayout/);
@@ -23,6 +23,20 @@ test('role navigation points to real pages or section anchors', async () => {
   for (const anchor of ['profile','announcements','feedback','courses','payments']) assert.match(files['/student'], new RegExp(`id=["']${anchor}["']`));
   for (const anchor of ['payment-reviews','payment-settings','teacher-assignments','course-configuration']) assert.match(files['/admin'], new RegExp(`id=["']${anchor}["']`));
   for (const anchor of ['assigned-courses','chapter-manager','lesson-creator','lesson-library']) assert.match(files['/teacher'], new RegExp(`id=["']${anchor}["']`));
-  assert.match(shell, /href: '\/students\/manage'/);
-  assert.match(shell, /href: '\/courses'/);
+  assert.match(shell, /href: '\\/students\\/manage'/);
+  assert.match(shell, /href: '\\/courses'/);
+});
+
+test('robots and sitemap use the same canonical fallback origin as metadata', async () => {
+  const [layout, sitemap, robots] = await Promise.all([
+    read('app/layout.tsx'),
+    read('app/sitemap.ts'),
+    read('app/robots.ts'),
+  ]);
+  const fallback = /https:\\/\\/jmtacademy-web\\.onrender\\.com/;
+  assert.match(layout, fallback);
+  assert.match(sitemap, fallback);
+  assert.match(robots, fallback);
+  assert.doesNotMatch(sitemap, /sanjay-kumar-chemistry-lms/);
+  assert.doesNotMatch(robots, /sanjay-kumar-chemistry-lms/);
 });
