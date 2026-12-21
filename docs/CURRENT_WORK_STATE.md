@@ -447,3 +447,15 @@ Continue the evidence-led route/feature inventory and benchmark reconciliation, 
 - Source-level strengths include noindex/prototype disclosure, matched content, local review interactions, responsive CSS, reduced-motion override and focus-visible styling.
 - No browser screenshots, visual inspection, authenticated role testing, Android device QA, formal WCAG audit, performance measurement or usability study was performed. These remain unverified.
 - Next: redesign the A/B/C explorations at the system/layout/interaction level while holding the six tasks and data constant; make the mobile homepage a true responsive counterpart; complete bilingual/theme/state coverage; then conduct browser/device/accessibility/performance review before recommending a direction.
+
+
+## Exact-head verification refresh — 21 Dec 2026
+
+- Live main remains `f92f28d0d80226690896a5b85710728564971865`; PR #117 remains open/draft against that main commit. Execution branch head at this verification: `9432bbd8048cd17d02243cc71c8f097f818688fa`.
+- Exact-head LMS/EIRS workflow run `50845718854` succeeded. Its steps explicitly passed EIRS continuity preflight, evidence-ledger validation, live GitHub evidence verification, ESLint, guardrail tests, TypeScript, production build and production dependency audit.
+- Exact-head Quality Checks run `50845718780` succeeded: guardrail tests, ESLint, TypeScript, production build and production dependency audit.
+- Exact-head CI run `50845719006` succeeded: TypeScript, regression tests and ESLint.
+- The combined commit status still includes a separate Vercel failure: “Deployment rate limited — retry in 24 hours.” Treat this as preview/deployment capacity failure, not a code-test failure. Do not retry deployment or alter hosting settings without authorization.
+- No browser visual inspection, screenshot evidence, Android device QA, authenticated role E2E, formal WCAG 2.2 AA audit or performance measurement was performed. The connected browser context is unavailable in this chat and no paired desktop device is connected; visual/device checks remain unverified.
+- The prior design-direction source audit remains the latest design inspection. Its findings still stand: A/B/C share one screen composition, mobile homepage is not a true responsive counterpart, Bangla parity is partial, no theme switch is present, and classroom/Student Today are review slices.
+- Next single action: prepare a design-system and layout-level correction proposal for the three directions (not code changes yet), because owner selection must be based on inspectable, equivalent six-screen experiences. Resolve a supported preview/browser inspection path before claiming visual acceptance.
