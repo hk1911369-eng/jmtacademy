@@ -21,10 +21,13 @@ test('predictor route preserves student authorization and stays out of public in
   assert.match(page, /index: false, follow: false/);
 });
 
-test('predictor exposes all required exam dimensions and a truthful evidence gate', () => {
+test('predictor form exposes every required exam dimension as a named control', () => {
   for (const field of ['exam', 'board', 'year', 'subject', 'paper', 'chapter', 'topic', 'questionType', 'marks']) {
-    assert.match(component, new RegExp(`keyof Criteria|name=["']${field}`);
+    assert.ok(component.includes(`name="${field}"`), `missing named control: ${field}`);
   }
+});
+
+test('predictor refuses to fabricate predictions without corpus and calibration evidence', () => {
   assert.match(component, /No prediction has been generated/);
   assert.match(component, /No prediction, probability, topic ranking or exam outcome has been calculated/);
   assert.match(component, /Chronological sample size/);
