@@ -175,45 +175,45 @@ export function PredictorWorkflow({ locale }: { locale: Locale }) {
           <form className="predictor-form" onSubmit={submit}>
             <div className="predictor-field-grid">
               <label>{t.exam}
-                <select value={criteria.exam} onChange={event => update('exam', event.target.value)}>
+                <select name="exam" value={criteria.exam} onChange={event => update('exam', event.target.value)}>
                   {t.exams.map((label, index) => <option key={label} value={['HSC', 'SSC', 'Admission'][index]}>{label}</option>)}
                 </select>
               </label>
               <label>{t.board}
-                <select value={criteria.board} onChange={event => update('board', event.target.value)}>
+                <select name="board" value={criteria.board} onChange={event => update('board', event.target.value)}>
                   {boardLabels.map((label, index) => <option key={label} value={['Dhaka', 'Rajshahi', 'Chattogram', 'Cumilla', 'Jashore', 'Barishal', 'Sylhet', 'Dinajpur', 'Mymensingh', 'Madrasah', 'Technical'][index]}>{label}</option>)}
                 </select>
               </label>
               <label>{t.year}
-                <select value={criteria.year} onChange={event => update('year', event.target.value)}>
+                <select name="year" value={criteria.year} onChange={event => update('year', event.target.value)}>
                   {['2024', '2025', '2026', '2027', '2028'].map(year => <option key={year}>{year}</option>)}
                 </select>
               </label>
               <label>{t.subject}
-                <select value={criteria.subject} onChange={event => update('subject', event.target.value)}>
+                <select name="subject" value={criteria.subject} onChange={event => update('subject', event.target.value)}>
                   {subjectLabels.map((label, index) => <option key={label} value={['Physics', 'Chemistry', 'Biology', 'Higher Mathematics', 'ICT', 'English', 'Bangla'][index]}>{label}</option>)}
                 </select>
               </label>
               <label>{t.paper}
-                <select value={criteria.paper} onChange={event => update('paper', event.target.value)}>
+                <select name="paper" value={criteria.paper} onChange={event => update('paper', event.target.value)}>
                   {paperLabels.map((label, index) => <option key={label} value={['Paper 1', 'Paper 2', 'Combined / not applicable'][index]}>{label}</option>)}
                 </select>
               </label>
               <label>{t.questionType}
-                <select value={criteria.questionType} onChange={event => update('questionType', event.target.value)}>
+                <select name="questionType" value={criteria.questionType} onChange={event => update('questionType', event.target.value)}>
                   {questionLabels.map((label, index) => <option key={label} value={['MCQ', 'Short answer', 'Creative question', 'Numerical problem'][index]}>{label}</option>)}
                 </select>
               </label>
               <label className="predictor-field-wide">{t.chapter}
-                <input value={criteria.chapter} onChange={event => update('chapter', event.target.value)} required maxLength={120} placeholder={locale === 'bn' ? 'অধ্যায়ের নাম' : 'Chapter name'} />
+                <input name="chapter" value={criteria.chapter} onChange={event => update('chapter', event.target.value)} required maxLength={120} placeholder={locale === 'bn' ? 'অধ্যায়ের নাম' : 'Chapter name'} />
                 <small>{t.chapterHint}</small>
               </label>
               <label className="predictor-field-wide">{t.topic}
-                <input value={criteria.topic} onChange={event => update('topic', event.target.value)} maxLength={120} placeholder={locale === 'bn' ? 'ঐচ্ছিক বিষয়' : 'Optional topic'} />
+                <input name="topic" value={criteria.topic} onChange={event => update('topic', event.target.value)} maxLength={120} placeholder={locale === 'bn' ? 'ঐচ্ছিক বিষয়' : 'Optional topic'} />
                 <small>{t.topicHint}</small>
               </label>
               <label>{t.marks}
-                <select value={criteria.marks} onChange={event => update('marks', event.target.value)}>
+                <select name="marks" value={criteria.marks} onChange={event => update('marks', event.target.value)}>
                   {['1', '2', '3', '4', '5', '6', '7', '8', '10', '20'].map(mark => <option key={mark}>{mark}</option>)}
                 </select>
               </label>
