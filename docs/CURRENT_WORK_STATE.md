@@ -8,28 +8,26 @@
 
 ## Current status
 
-Product recovery and architecture are in progress. PR #116 remains an incomplete first pass and is not the acceptance baseline. PR #117 is an open draft documentation recovery PR, not the product implementation.
+Product recovery, architecture and first implementation slices are in progress. PR #116 remains an incomplete first pass and is not the acceptance baseline. PR #117 is an open draft implementation/recovery PR; it has not been merged or deployed.
 
-## Verified checkpoint
+## Latest implementation checkpoint
 
-- EIRS preflight passed at prior local head `b5595fa8146869325a7494cdb5977d0aed41fe5d`.
-- Evidence ledger structural validation passed: 29 records.
-- GitHub evidence verification was blocked by HTTP 403 rate-limit/permission responses for historical PR #107/#108 checks. Do not claim fresh GitHub CI evidence verification.
-- Local route-file inventory contains 31 page files. This is not visual or end-to-end verification.
-- Login/register source inspection shows email/password. The registration phone field is contact information, not phone OTP. The inspected routes do not establish Google/Facebook OAuth or OTP.
-- Open PR changed-file inventories were retrieved for #42, #44, #45, #64–#68, #73, #81, #83, #96, #102, #114, #115 and #117. No PR was merged or modified.
-- Added `docs/JMT_ACADEMY_PRODUCT_ARCHITECTURE_AND_BENCHMARK_V1.md` with proposed sitemap, role navigation, journey contracts, route audit, PR reuse map, initial sourced benchmark matrix, licence cautions and remaining discovery gates; read back from GitHub (13,639 characters).
-- Updated this handoff to link the architecture checkpoint and clearly distinguish initial research from completed discovery.
-- Product Design context-preflight script is not present in this repository workspace; no saved design context was claimed.
+- Latest branch head before this state update: `1f0399c2163db5ef5788cea6375d23f63415fe8b`.
+- Three coded design directions are available at the noindex owner-review route `/design-lab`, with matched six-screen explorations and explicit demonstration-only fixtures. C remains provisional, not owner-approved.
+- Student-only Predictor and JMT AI Teacher workflows are implemented as separate noindex prototypes. They do not fabricate forecasts, tutor answers, citations, or live AI results.
+- Added `/guardian` as a noindex, bilingual guardian relationship prototype. It demonstrates request preparation, invitation, channel verification, learner consent, academy review, scoped access and revocation states. It uses no real learner data, sends no invitation, verifies no identity and saves no relationship.
+- The Help Centre now links to the guardian prototype. The route is a reviewable frontend prototype, not an authenticated guardian portal; the current profile-role model does not yet include a guardian role.
+- Guardian workflow source test added at `tests/guardian-workspace-prototype.test.mjs`.
+- The prior checkpoint `abf8ef29af67cd331bd2cab65880a10c5da8993e` had passing CI, Quality Checks and LMS Quality Checks, including EIRS preflight. Those results do not validate the newer guardian commits.
+- On the latest guardian head, GitHub Actions runs were not returned by the commit-run lookup; the combined commit status showed only a pending Vercel status. Do not claim the new guardian work has passed CI, build or EIRS yet.
 
-## Not complete
+## Remaining high-priority work
 
-- Atomic inventory is not yet reconciled against all 19 PR #64 specs and the full 424-file PR #42 scope.
-- Component/server-action/permission audit is incomplete.
-- No full browser visual inspection or production synthetic QA cohort investigation has been completed.
-- Benchmark is an initial register, not exhaustive feature-by-feature evaluation.
-- Three coded directions on the same six screens have not been built or compared.
-- No new product UI implementation, responsive visual QA, bilingual workflow audit or provider verification has been completed.
+- Current-main component/server-action/permission audit and production-visible synthetic QA cohort investigation remain incomplete.
+- Feature inventory and benchmark still need exhaustive reconciliation against all PR #42/PR #64 source specifications and current implementation.
+- Guardian backend relationship model, verification, consent, academy approval, scoped access enforcement and audit are not implemented.
+- Community/notes, offline continuity and offline entitlement workflows, productivity toolkit, full Virtual Lab Network, finance receiving integrations, notification/search/support and substantial teacher/admin workflows remain incomplete.
+- Full browser screenshots/visual inspection, authenticated role testing, real Android device checks, Bangla parity and WCAG 2.2 AA audit remain incomplete.
 
 ## Safety boundaries
 
@@ -41,8 +39,7 @@ Product recovery and architecture are in progress. PR #116 remains an incomplete
 
 ## Next concrete task
 
-Read and reconcile all 19 PR #64 specifications and map the 424 PR #42 changed files by subsystem. Expand the atomic feature-to-route/workflow matrix with provenance, role, truth status, dependencies and acceptance criteria. Then complete the current-main component/permission audit and investigate the synthetic QA cohort. Only after those gates, build the three inspectable coded directions on identical six-screen content and interaction scope.
-
+Reconcile the guardian prototype against the role/permission matrix and document the missing backend contract without changing Supabase. Then implement the next isolated frontend workflow: community subject discussion and notes provenance/moderation, with no fake real users or production posts. After that, proceed to offline continuity and toolkit/lab workflows. Run and inspect exact-head CI/EIRS checks before describing any new code as verified.
 
 ### 2026-12-20 follow-up — benchmark research baseline
 
