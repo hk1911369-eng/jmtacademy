@@ -139,3 +139,24 @@ First-party sources checked on 21 Dec 2026:
 - FocusTimer: https://github.com/focustimerhq/FocusTimer
 
 This is a first-party capability and licensing review, not a comparative usability study. The external tools have not been embedded or user-tested in JMT. The exact tool choice and any commercial embedding remain subject to licence, terms, security and product-fit review. See `docs/research/JMT_PRODUCTIVITY_TOOLKIT_RESEARCH_2026-12-21.md` for the implementation decision and acceptance checks.
+
+
+## 2026-12-21 focused research update — virtual lab / projectile motion
+
+| JMT job | Reference checked | Verified pattern / technical fit | Decision for JMT |
+|---|---|---|---|
+| Projectile motion teaching model | OpenStax University Physics Vol. 1 §4.3 and OpenStax Physics §5.3 | Separates horizontal and vertical motion; derives same-height time of flight, range and maximum height; explicitly bounds the ideal equations to the no-drag, same-height case. | Use the equations as an independently derived no-drag reference. Keep the plotted drag-enabled trajectory as a separate RK4 numerical result; expose units and assumptions. |
+| Interactive science learning reference | PhET official simulations and licensing | Strong simulation pedagogy, but regular HTML simulations are CC BY-NC 4.0; PhET explicitly identifies paid/subscription products as commercial use requiring a commercial licence. PhET-iO is separately licensed. | Research reference only; no embed, redistribution, screenshot or brand reuse without a suitable commercial licence. |
+| Browser math/graph primitive | JSXGraph official project/GitHub | Browser-side plotting and geometry; touch and ARIA authoring support; dual MIT/LGPL licence. | Do not add for this projectile plot; use SVG and semantic text in the current dependency-restricted slice. Reassess for a future graphing toolkit. |
+| Multi-subject computational experiments | Molecular Workbench / Concord Consortium | MIT-licensed source and broad computational science activities; hosted service has separate terms and commercial use requires written agreement. | Candidate for future lab-content research, not a direct hosted-service dependency. Review model accuracy and embed terms per activity. |
+
+First-party and technical sources:
+- OpenStax University Physics §4.3: https://openstax.org/books/university-physics-volume-1/pages/4-3-projectile-motion
+- OpenStax Physics §5.3: https://openstax.org/books/physics/pages/5-3-projectile-motion
+- PhET licensing: https://phet.colorado.edu/en/licensing/
+- JSXGraph: https://jsxgraph.org/ and https://github.com/jsxgraph/jsxgraph
+- Molecular Workbench: https://mw.concord.org/nextgen/
+
+Implementation decision: a second Physics sub-experiment uses the existing Physics subject/course completion contract. The bounded model is placed in `components/**` because the active task capsule prohibits `lib/**` changes. It uses SI units, RK4 integration, optional quadratic drag with constant air density and fixed area, a ground-impact interpolation, finite-value guards and bounded parameter/time limits. The student UI compares that result with the ideal same-height/no-drag formula, provides Bangla/English controls and a text alternative for the SVG trajectory. No new dependency, server template ID, RPC parameter, migration or entitlement path was introduced.
+
+This is a source and implementation review, not scientific sign-off or a matched-task usability study. The simulation still requires Physics teacher review, independent domain validation, browser/mobile inspection and accessibility review before production acceptance. See `docs/research/JMT_VIRTUAL_LABS_RESEARCH_2026-12-21.md`.
