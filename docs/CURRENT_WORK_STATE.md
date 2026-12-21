@@ -395,3 +395,21 @@ Continue the source/route/permission gap audit, then implement the guardian rela
 ### Next concrete task
 
 Continue the complete product audit, then implement the productivity toolkit as a coherent student workflow (scientific calculator, formula reference, graphing and focus controls) using safe client-side calculations and clearly isolated demonstrations. Do not execute arbitrary learner code or SQL in the application server. Follow with the remaining teacher/admin, finance, notification/search/support and classroom workflows, then route-level visual and accessibility verification.
+
+
+### 2026-12-21 follow-up — researched academic productivity toolkit
+
+- Inspected the active task capsule before implementation. It permits app/components/docs/tests but prohibits package manifests/lockfiles and dependency changes. No new dependency was added.
+- Read the current sitemap, feature inventory and feature benchmark matrix; the academic productivity pillar explicitly requires scientific calculator, formula library, graphing, unit conversion and focus tools.
+- Added `docs/research/JMT_PRODUCTIVITY_TOOLKIT_RESEARCH_2026-12-21.md` and extended the feature benchmark matrix with current first-party references and licensing/technical decisions.
+- Research decision: GeoGebra Calculator Suite and Desmos are mature specialist destinations for advanced calculation/graphing; do not create a weak home-grown CAS or assume embedding/commercial rights. JSXGraph (MIT/LGPL) and Math.js (Apache-2.0) remain future candidates only after dependency permission, security, maintenance and integration review. GeoGebra's official licensing page distinguishes free non-commercial use from commercial licensing.
+- Added protected, noindex, student-only `/tools` route, bilingual student navigation, focus timer, searchable subject-filtered formula reference with Bengali labels, common unit converter (including temperature), and explicit external links to GeoGebra and Desmos.
+- Code is a **frontend prototype** for the JMT workspace; timer and unit conversion are local-only. Formula entries are reference content. Advanced graphing/scientific calculation is an external hand-off, not an embedded JMT integration. Code/SQL/C execution is deliberately not offered without a separately isolated sandbox.
+- Added `tests/productivity-workspace.test.mjs` for route protection/noindex, navigation, timer affordances, bilingual formula reference, unit categories/temperature conversion, external-tool truth boundaries, no eval/local persistence, safe execution boundary and responsive/focus/reduced-motion CSS.
+- Productivity implementation commit: `115f85c934a6bba3e889b39ec3aa2a54c0af1907`. Subsequent benchmark and handoff documentation commits followed.
+- The exact-head EIRS/CI workflows for the final documentation head must be checked before calling this slice verified. The prior code-head workflows are not evidence for later commits.
+- No visual browser inspection, external-tool integration test, Android device test or WCAG 2.2 AA audit has been performed. No dependency, backend, Supabase schema/RLS/data, secrets, paid service, provider or deployment changes; no merge/deploy.
+
+### Next concrete task
+
+Continue the evidence-led route/feature inventory and benchmark reconciliation, then take the next coherent workflow slice from the remaining scope (full virtual-lab network or classroom/teacher workflows). Do not add dependencies until the task capsule permits it; prefer verified mature tools over improvised engines. Run EIRS preflight and all exact-head checks, then perform browser/mobile/Bangla/accessibility inspection before claiming acceptance.
