@@ -41,3 +41,9 @@ Apply numbered SQL files in `supabase/migrations` in order to a separate test pr
 ## Hosting
 
 Production runs on Render. The Render Blueprint is described in `render.yaml`; read `DEPLOYMENT.md` before syncing it. The Blueprint declares variable names only and contains no secret values.
+
+## License
+
+JMT Academy is released under the MIT License. See [LICENSE](./LICENSE) for the complete terms.
+
+The MIT License applies to original JMT Academy project materials. Third-party packages, assets, and other incorporated materials remain subject to their respective licences and notices. Check those terms before redistributing third-party materials.
