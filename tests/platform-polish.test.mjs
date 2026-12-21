@@ -178,3 +178,83 @@ test('exam preparation separates the plan builder from accessible revision histo
 
 test('student exam preparation localizes its interface while preserving student-only access and plan actions', async () => {
   const page = await read('app/student/exam-war-room/page.tsx');
+  const copy = await read('components/public-copy.ts');
+  assert.ok(page.includes('getPublicCopy'));
+  assert.ok(page.includes('const { locale, exam } = await getPublicCopy()'));
+  assert.ok(page.includes('exam.'));
+  assert.ok(page.includes("if(!user)redirect('/login')"));
+  assert.ok(page.includes("profile?.role!=='student'"));
+  assert.ok(page.includes('action={createExamWarRoomTarget}') || page.includes('action={createExamWarRoomTarget'));
+  assert.ok(page.includes('action={cancelExamWarRoomTarget}') || page.includes('action={cancelExamWarRoomTarget'));
+  assert.ok(copy.includes('exam:'));
+  for (const label of ['পরীক্ষার প্রস্তুতি','পুনরাবৃত্তির পরিকল্পনা তৈরি করুন','কোনো সক্রিয় পেইড কোর্স নেই']) assert.ok(copy.includes(label), label);
+});
+
+test('verified payment receipt presents an accessible responsive record without changing access rules', async () => {
+  const page = await read('app/student/receipt/[id]/page.tsx');
+  const styles = await read('app/design-system.css');
+  assert.ok(page.includes("if (!user) redirect('/login')"));
+  assert.ok(page.includes("payment.status !== 'approved'"));
+  assert.ok(page.includes("actor?.role !== 'admin'"));
+  assert.ok(page.includes('aria-labelledby="receipt-title"'));
+  assert.ok(page.includes('aria-labelledby="receipt-details-title"'));
+  assert.ok(page.includes('Transaction ID'));
+  assert.ok(page.includes('getPublicCopy'));
+  assert.ok(page.includes('পেমেন্টের বিবরণ'));
+  assert.ok(page.includes('money(Number(payment.amount_bdt), locale)'));
+  assert.ok(page.includes('<PrintButton locale={locale}/>'));
+  assert.ok(page.includes('PrintButton'));
+  assert.ok(page.includes('receipt-note'));
+  assert.ok(styles.includes('.receipt-grid'));
+  assert.ok(styles.includes('@media (max-width:620px)'));
+  assert.ok(styles.includes('@media print'));
+});
+ 
+test('virtual labs and payment receipts provide Bengali and English interface copy', async () => {
+  const labsPage = await read('app/labs/page.tsx');
+  const studio = await read('components/virtual-lab-studio.tsx');
+  const receipt = await read('app/student/receipt/[id]/page.tsx');
+  const print = await read('components/print-button.tsx');
+  assert.ok(labsPage.includes('getPublicCopy'));
+  assert.ok(studio.includes('locale: Locale'));
+  assert.ok(studio.includes('পদার্থবিজ্ঞান'));
+  assert.ok(receipt.includes('getPublicCopy'));
+  assert.ok(receipt.includes('পেমেন্টের বিবরণ'));
+  assert.ok(print.includes('locale'));
+});
+
+test('lesson learning provides an accessible course outline linked to real lesson sections', async () => {
+  const page = await read('app/learn/[courseId]/page.tsx');
+  const styles = await read('app/design-system.css');
+  assert.ok(page.includes('aria-labelledby="course-outline-title"'));
+  assert.ok(page.includes('className="lesson-outline"'));
+  assert.ok(page.includes("href={'#lesson-' + l.id}"));
+  assert.ok(page.includes('done.has(l.id) ? learning.completed : learning.notCompleted'));
+  assert.ok(styles.includes('.lesson-outline'));
+  assert.ok(styles.includes('@media(max-width:700px)'));
+});
+ 
+test('lesson classroom gives the existing player, resources and discussion a clear responsive hierarchy', async () => {
+  const page = await read('app/learn/[courseId]/page.tsx');
+  const styles = await read('app/design-system.css');
+  assert.ok(page.includes('jmt-video-player'));
+  assert.ok(page.includes('className="lesson-materials"'));
+  assert.ok(page.includes('className="lesson-actions"'));
+  assert.ok(page.includes('className="lesson-discussion"'));
+  assert.ok(page.includes('className="reaction-row"'));
+  assert.ok(page.includes('className="discussion-form"'));
+  assert.ok(styles.includes('.jmt-video-player'));
+  assert.ok(styles.includes('.lesson-materials'));
+  assert.ok(styles.includes('.lesson-discussion'));
+  assert.ok(styles.includes('.reaction-row'));
+  assert.ok(styles.includes('.discussion-form'));
+  assert.ok(styles.includes('@media (max-width: 680px)'));
+});
+
+test('student profile and operational sections use a responsive, scoped dashboard hierarchy', async () => {
+  const page = await read('app/student/page.tsx');
+  const styles = await read('app/design-system.css');
+  assert.ok(page.includes('student-dashboard-content'));
+  assert.ok(page.includes('student-profile-form'));
+  assert.ok(page.includes('action={updateStudentDetails}'));
+  assert.ok(page.includes('id="attendance"'));
