@@ -426,3 +426,13 @@ Continue the evidence-led route/feature inventory and benchmark reconciliation, 
 - A prior CI attempt on the earlier test revision failed only because the new test expected different wording; the assertion was corrected and the latest exact-head CI passed.
 - The separate Quality Checks run `50840891785` was still building when checked; the complete production build and dependency audit already passed in the LMS quality run.
 - This verifies source-level and production-build gates only. It does not substitute for browser visual inspection, authenticated journey QA, mobile-device testing or WCAG 2.2 AA evaluation.
+
+
+## Mandatory design quality governance — 21 Dec 2026
+
+- Added `docs/JMT_PRODUCT_DESIGN_QUALITY_STANDARD_V1.md` and linked it from the master execution prompt, benchmark matrix and complete redesign handoff.
+- This is now the required design/UX standard for every future UI task: research first; inspect actual workflows; record evidence/trade-offs/licences; build a coherent JMT design system; design complete task journeys; verify desktop/mobile and Bangla/English; test real interactions, recovery states, keyboard/screen-reader, reduced motion, contrast and performance; record evidence.
+- Liquid Glass is not a blanket requirement. Apple HIG treats it as a functional layer for controls/navigation, says not to use it in the content layer and recommends sparing use. Blur alone is not Liquid Glass; web implementations must be labelled Liquid Glass-inspired. Fallbacks, contrast, reduced transparency/motion and performance must be tested.
+- This governance document does not retroactively make existing screens compliant. The current coded directions remain unselected and visually unaccepted; no new screenshots, browser inspection, Android device QA, formal WCAG audit or user study is claimed.
+- Standards references recorded in the design standard and benchmark matrix include Apple HIG, W3C WCAG 2.2, Material adaptive design and web.dev Core Web Vitals.
+- Next design task: inspect the actual A/B/C `/design-lab` implementation and six matched screens against the new scorecard; document specific visual/interaction gaps and prioritize a design-system correction plan before extending visual implementation.
