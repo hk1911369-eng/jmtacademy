@@ -117,3 +117,25 @@ A UI mockup, route, database table or source-regex test alone does not pass a fe
 - **Replit** — product workflow reference, not a default open-source dependency. A hosted third-party sandbox may introduce cost, student-data and vendor-dependency constraints; compare self-hostable alternatives.
 
 A dependency decision must record exact repository/version, licence file, transitive notices, maintenance/security posture, accessibility, mobile behavior, data portability, hosting/operational cost and the specific JMT problem solved. Do not adopt a product merely because it is popular or described as open-source.
+
+
+## 2026-12-21 focused research update — academic productivity toolkit
+
+| JMT job | Reference checked | Verified pattern / technical fit | Decision for JMT |
+|---|---|---|---|
+| Integrated scientific mathematics | GeoGebra Calculator Suite official help centre | Linked algebra, graphics, tools, table and CAS views; supports graphing, equations, derivatives/integrals, geometry, 3D and probability. | Use as a mature external destination for advanced work until exact embedding/licensing is approved; do not reproduce its engine. |
+| Expression-first graphing | Desmos Graphing Calculator official user guide | Expression list + graph canvas; points, equations, tables and keyboard shortcuts; dedicated accessibility guidance. | Use as an external specialist hand-off; adopt keyboard-first expression workflows in any future first-party graph experience. |
+| Embeddable open-source graphing | JSXGraph official site and GitHub | Browser-side interactive geometry/plotting; SVG/canvas, touch, ARIA authoring; dual LGPL/MIT licensing. | Future candidate after dependency-policy clearance, release/security audit, client-only Next.js proof and MIT-compatible distribution decision. |
+| Numerical/expression engine | Math.js official download/licence page | Browser-capable math library under Apache 2.0. | Future candidate after parser allowlisting, complexity/precision testing and dependency-policy clearance. Never pass arbitrary learner text to `eval`/Function. |
+| Focus workflow | FocusTimer open-source project | Low-interaction Pomodoro approach; keyboard shortcuts and focus/break cycles. | JMT uses a minimal local timer first; defer analytics, alarms and persistence until product/privacy needs are specified. |
+
+First-party sources checked on 21 Dec 2026:
+- GeoGebra Calculator Suite: https://help.geogebra.org/hc/en-us/articles/8379325433629-Calculator-Suite
+- GeoGebra licensing/download: https://www.geogebra.org/download?lang=en (free for non-commercial use; commercial use requires separate licensing).
+- Desmos user guide: https://help.desmos.com/hc/en-us/articles/202529279-Desmos-Graphing-Calculator-User-Guide
+- Desmos accessibility: https://help.desmos.com/hc/en-us/articles/4404860698253-Introduction-to-Accessibility-Features
+- JSXGraph: https://jsxgraph.org/ and https://github.com/jsxgraph/jsxgraph
+- Math.js: https://mathjs.org/download.html
+- FocusTimer: https://github.com/focustimerhq/FocusTimer
+
+This is a first-party capability and licensing review, not a comparative usability study. The external tools have not been embedded or user-tested in JMT. The exact tool choice and any commercial embedding remain subject to licence, terms, security and product-fit review. See `docs/research/JMT_PRODUCTIVITY_TOOLKIT_RESEARCH_2026-12-21.md` for the implementation decision and acceptance checks.
