@@ -266,3 +266,26 @@ Complete the benchmark evidence register and the six-screen A/B/C coded explorat
 ### Current next concrete task
 
 Complete requirement-level reconciliation of all 19 PR #64 specifications and the 54 PR #42 research/specification files against current main routes, components, server actions, tests and permission contracts. Update the existing atomic feature inventory with exact source paths, role, truth status, backend dependency and acceptance evidence. Use the now-verified PR #117 LMS workflow as the remote EIRS preflight/test path before any implementation change. Do not begin the six-screen A/B/C coded exploration until this reconciliation and the current-main route/component/permission audit are complete.
+
+
+---
+
+### 2026-12-21 follow-up — first coded design-direction review workspace
+
+- Added `/design-lab` as an owner-review route with `noindex,nofollow`; it is not part of public admissions or production navigation.
+- Added three distinct coded direction variants: A Editorial Academic, B Contemporary Scientific and C Modern Global Institution.
+- Each direction uses the same six matched experiences: homepage, course discovery, course detail, student dashboard, lesson/classroom and mobile homepage. The mobile composition has its own narrow-screen layout and the overall route has responsive breakpoints.
+- Added local interactions for direction/screen selection, English/Bangla copy switching, subject search/filter, course shortlisting, lesson resource tabs and a local demonstration checkpoint. These are frontend-only preview states.
+- Persistent prototype/disclosure copy states that sample records are demonstration fixtures and that no live identity, AI, academic, media or payment service is connected. The route is not indexed.
+- Added `tests/design-direction-lab.test.mjs` source-contract checks for direction/screen coverage, prototype disclosure, responsive and reduced-motion rules. These tests have **not yet been run**.
+- Commit containing the four new files: `7bc776b90a649a2bab1db5ef4fc2a016e4c4348c`. Updated PR #117 title/body to identify the first coded deliverable and retain the incomplete/unsafe-to-merge status.
+- Exact-head CI for the previous docs checkpoint `51128da255a807a3ae5769ea5cd82c2e8fe27526` passed all three workflows, including EIRS preflight, evidence validation, GitHub evidence verification, lint, guardrails, TypeScript, production build and dependency audit. Those results do **not** verify the new code commit. No fresh workflow result for `7bc776b90a649a2bab1db5ef4fc2a016e4c4348c` was returned by the connected GitHub workflow read.
+- The remote change set is within the task-capsule allowlist (`app/**`, `components/**`, `tests/**`). No prohibited backend, dependency, middleware, script, evidence-ledger or deployment path was changed.
+- No local build, browser visual inspection, real-device check or authenticated role test was possible in this session. The design lab is a coded exploration, not evidence that the complete product is implemented or accepted.
+
+### Next concrete tasks
+
+1. Obtain fresh exact-head CI/EIRS results for `7bc776b90a649a2bab1db5ef4fc2a016e4c4348c`; repair any failures before expanding the UI.
+2. Visually inspect `/design-lab` at 320, 390, 768 and 1440 px in English and Bangla; adjust typography and layout based on actual browser output.
+3. Finish the requirement-level reconciliation of the 19 PR #64 specifications and 54 PR #42 research/specification files against current-main routes, components, server actions, tests and permission contracts.
+4. After the discovery gates, extend the chosen direction into complete connected product journeys across all role and feature families. The owner has not yet selected a direction; no selection is implied by the default A preview.
