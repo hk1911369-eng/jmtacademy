@@ -400,3 +400,36 @@ For productivity code head `0aecb6b594dea79b25021fdcbca7e5684216cd58`:
 - An earlier regression test failed on an overly strict expected-copy string; the test assertion was corrected and exact-head CI subsequently passed.
 - Separate Quality Checks run `50840891785` remained in production build when last checked; production build and dependency audit had already passed in the LMS quality workflow.
 - No browser visual, authenticated role, Android device or WCAG 2.2 AA verification is claimed.
+
+
+## 2026-12-21 continuation — researched Physics projectile experiment
+
+### Recovery and decision
+- Re-read the active task capsule and EIRS session-resume instructions; current frontend task scope permits `app/**`, `components/**`, `docs/**`, `tests/**` and `public/**`, while prohibiting `lib/**`, `supabase/**`, scripts, package manifests/lockfiles, dependency changes, middleware, environment and deployment configuration.
+- Audited the current `/labs` route, `VirtualLabStudio`, the existing completion server action and PR #42's recovered model/components/tests.
+- PR #42 contains a broader unmerged lab suite. It is not safe to copy wholesale: its student studio depends on database catalogue migrations and `lib/**` models, both prohibited by the active task capsule. The existing completion action only accepts existing subject IDs and checks authenticated user, active enrolment and paid-through eligibility.
+- Added `docs/research/JMT_VIRTUAL_LABS_RESEARCH_2026-12-21.md` and the projectile implementation plan. Updated the feature benchmark matrix with OpenStax, PhET licensing, JSXGraph and Molecular Workbench research.
+- OpenStax projectile-motion chapters establish the ideal same-height/no-drag equations and their assumptions. PhET regular HTML sims are CC BY-NC 4.0, so no PhET assets or embed are reused. No new graphing dependency was necessary.
+
+### Implemented
+- Added `components/projectile-motion-model.mjs` and its ESM type declaration. The model uses SI units, fourth-order Runge–Kutta integration, bounded parameters and simulation duration, optional quadratic drag, constant-density/fixed-area assumptions, finite-state checks and interpolated ground impact.
+- Added `components/projectile-motion-lab.tsx`: bilingual launch speed, angle, gravity, drag and mass controls; range/height/time readouts; accessible SVG trajectory with a textual alternative; ideal no-drag comparison; assumptions; reset.
+- Extended `components/virtual-lab-studio.tsx` with a Physics sub-experiment selector. The original Ohm's-law circuit remains available. Projectile interaction enables the existing parent completion form; it still submits the existing Physics subject ID and eligible Physics course ID.
+- Added model and integration regression tests. Test-first red runs recorded missing-model and missing-component failures before implementation.
+
+### Exact-head verification
+Code head: `b499da251152bdea94a7dc998f1af650fc4b774b`.
+- CI run `50843082833`: 294 regression tests passed, 0 failed; TypeScript and ESLint passed.
+- LMS quality run `50843082675`: EIRS continuity preflight, evidence-ledger validation, live GitHub evidence verification, ESLint, guardrails, TypeScript, production build and production dependency audit passed.
+- Quality Checks run `50843082872`: guardrails, ESLint, TypeScript, production build and dependency audit passed.
+- The later documentation commits update the benchmark matrix, implementation plan, current state and this handoff. Their exact-head checks must be inspected separately before claiming the latest PR head is green.
+
+### Truth and limits
+- Status: **Frontend implementation using the existing live server-authoritative Physics completion contract**. The numerical model and UI run client-side; the server action remains the authority for recording completion.
+- No database template, schema/migration/RLS, RPC, `lib/**`, dependency, credential, provider or deployment change was made.
+- The model is an educational approximation, not a ballistics, sports-performance or safety tool. Wind, spin, lift, shape effects, changing air density and different landing elevations are omitted.
+- No visual browser inspection, authenticated lab end-to-end session, Android device QA, WCAG 2.2 AA audit or Physics teacher scientific sign-off has been performed.
+- No merge or production deployment. PR #117 remains an open draft.
+
+### Next concrete task
+Research and selectively adapt the recovered ray-optics and wave-interference models into the same existing Physics subject workflow, preserving eligibility and completion contracts. Then continue Chemistry/Biology/Higher Mathematics/ICT coverage. Do not add new database IDs or change prohibited paths unless the task capsule is explicitly revised.
