@@ -433,3 +433,12 @@ Code head: `b499da251152bdea94a7dc998f1af650fc4b774b`.
 
 ### Next concrete task
 Research and selectively adapt the recovered ray-optics and wave-interference models into the same existing Physics subject workflow, preserving eligibility and completion contracts. Then continue Chemistry/Biology/Higher Mathematics/ICT coverage. Do not add new database IDs or change prohibited paths unless the task capsule is explicitly revised.
+
+
+## Mandatory product design quality standard — 21 Dec 2026
+
+- Established `docs/JMT_PRODUCT_DESIGN_QUALITY_STANDARD_V1.md` as the durable, mandatory design/UX execution contract for every future UI task.
+- It requires research-before-design, evidence-labelled benchmark decisions, a JMT-specific design system, genuine task-based workflows, three-direction matched-screen comparison, responsive English/Bangla design, functional controls, meaningful motion, WCAG 2.2 AA verification, performance/low-bandwidth checks and recorded visual evidence.
+- Liquid Glass is treated as a selective functional-layer reference, not a universal style. Apple HIG explicitly says not to use it in the content layer and to apply it sparingly. CSS blur alone must never be described as Liquid Glass; any web treatment is only Liquid Glass-inspired and needs legibility, fallback, accessibility and performance testing.
+- No claim is made that existing screens now meet this standard. The design audit and rendered visual inspection remain open.
+- Primary references: Apple HIG Materials (https://developer.apple.com/design/human-interface-guidelines/materials), Apple Adopting Liquid Glass (https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass), W3C WCAG 2.2 (https://www.w3.org/TR/WCAG22/) and web.dev Core Web Vitals (https://web.dev/articles/vitals).
