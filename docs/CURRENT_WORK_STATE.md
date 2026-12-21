@@ -4,32 +4,36 @@
 **Repository:** https://github.com/hk1911369-eng/jmtacademy  
 **Canonical base:** `main` at `f92f28d0d80226690896a5b85710728564971865`  
 **Execution branch:** `redesign/jmt-complete-product-experience-001`  
-**Latest preceding documentation commit:** `0689f1566b00237b21ab6720d784426ec61952e9`
+**Latest verified code checkpoint:** `b499da251152bdea94a7dc998f1af650fc4b774b`
 
 ## Current status
 
-Product recovery, architecture and first implementation slices are in progress. PR #116 remains an incomplete first pass and is not the acceptance baseline. PR #117 is an open draft implementation/recovery PR; it has not been merged or deployed.
+Product recovery, architecture and implementation remain in progress. PR #116 is an incomplete first pass and is not the acceptance baseline. PR #117 is an open draft against `main`; it has not been merged or deployed.
 
 ## Latest implementation checkpoint
 
-- Latest verified implementation checkpoint: `a0457433b35838bffc101167ce31c53880a33dc3`.
-- Three coded design directions are available at the noindex owner-review route `/design-lab`, with matched six-screen explorations and explicit demonstration-only fixtures. C remains provisional, not owner-approved.
-- Student-only Predictor and JMT AI Teacher workflows are implemented as separate noindex prototypes. They do not fabricate forecasts, tutor answers, citations, or live AI results.
-- Added `/guardian` as a noindex, bilingual guardian relationship prototype. It demonstrates request preparation, invitation, channel verification, learner consent, academy review, scoped access and revocation states. It uses no real learner data, sends no invitation, verifies no identity and saves no relationship.
-- The Help Centre now links to the guardian prototype. The route is a reviewable frontend prototype, not an authenticated guardian portal; the current profile-role model does not yet include a guardian role.
-- Guardian workflow source test added at `tests/guardian-workspace-prototype.test.mjs`.
-- Exact-head verification on `a0457433b35838bffc101167ce31c53880a33dc3` passed:
-  - CI run `50835802440`: passed regression tests, ESLint and post steps.
-  - LMS Quality Checks run `50835802234`: passed EIRS continuity preflight, evidence-ledger validation, live GitHub evidence verification, ESLint, guardrails, TypeScript, production build and production dependency audit.
-  - Quality Checks run `50835802227`: passed guardrails, ESLint, TypeScript and production build.
-  - Vercel preview status: success (`8Lu3jta6Q2hnMWxs3kuj1xRQDxv8`). This is a preview check, not a production deployment.
+- Latest code commit: `b499da251152bdea94a7dc998f1af650fc4b774b`.
+- Three coded design directions remain available at the noindex owner-review route `/design-lab`, with matched six-screen explorations and demonstration-only fixtures. Direction C is provisional, not owner-approved.
+- Student-only Predictor and JMT AI Teacher workflows remain separate noindex frontend prototypes; they do not fabricate forecasts, tutor answers, citations or live AI results.
+- `/guardian`, `/community`, `/offline` and `/tools` are bilingual, noindex frontend prototypes. Guardian relationship verification/consent/grant, community persistence/moderation, encrypted offline storage/sync and advanced embedded math/code tools are not live.
+- `/tools` includes local focus timer, searchable formula references, unit conversion and explicit external GeoGebra/Desmos hand-offs. No external service is embedded or connected.
+- Expanded the existing student-only `/labs` Physics workspace with a second sub-experiment: projectile motion, alongside the original Ohm's-law circuit. The model uses bounded SI-unit RK4 integration, optional quadratic drag, ground-impact interpolation, explicit assumptions, an ideal no-drag comparison and a responsive SVG/text summary. Controls and core labels are English/Bangla.
+- The projectile experiment remains under the existing `physics` subject and eligible Physics course. The existing server action/RPC, authentication, enrolment and paid-through eligibility checks were not changed. No new database template ID, schema, migration, dependency or `lib/**` code was added.
+- Research and plan records: `docs/research/JMT_VIRTUAL_LABS_RESEARCH_2026-12-21.md` and `docs/superpowers/plans/2026-12-21-physics-projectile-lab.md`. The feature benchmark matrix has a new projectile-lab evidence row.
+- Exact-head verification on code head `b499da251152bdea94a7dc998f1af650fc4b774b` passed:
+  - CI run `50843082833`: 294 regression tests passed, 0 failed; TypeScript and ESLint passed.
+  - LMS quality run `50843082675`: EIRS continuity preflight, evidence-ledger validation, live GitHub evidence verification, ESLint, guardrails, TypeScript, production build and production dependency audit passed.
+  - Quality Checks run `50843082872`: guardrails, ESLint, TypeScript, production build and dependency audit passed.
+- The code is source/build verified, not visually accepted. No browser screenshot/visual inspection, authenticated end-to-end lab session, Android device test, formal WCAG 2.2 AA audit or Physics teacher/scientific sign-off has been performed.
 
 ## Remaining high-priority work
 
-- Current-main component/server-action/permission audit and production-visible synthetic QA cohort investigation remain incomplete.
-- Feature inventory and benchmark still need exhaustive reconciliation against all PR #42/PR #64 source specifications and current implementation.
-- Guardian backend relationship model, verification, consent, academy approval, scoped access enforcement and audit are not implemented.
-- Community/notes, offline continuity and offline entitlement workflows, productivity toolkit, full Virtual Lab Network, finance receiving integrations, notification/search/support and substantial teacher/admin workflows remain incomplete.
+- Current-main route/component/permission audit and production-visible synthetic QA cohort investigation remain incomplete.
+- Feature inventory and benchmark still need exhaustive reconciliation against all PR #42/PR #64 specifications and current implementation.
+- Three design directions are not yet owner-selected; all six directions require consistent visual QA and manual comparison.
+- Identity providers (Google/Facebook OAuth and phone OTP), full onboarding/session management, AI backends and validated Predictor datasets remain incomplete or integration-pending.
+- Student Today, full classroom/lesson continuity, assessments, teacher/admin operations, guardian backend, finance receiving/reconciliation, notification/search/support, community persistence/moderation, offline encryption/sync/entitlements and full lab coverage remain incomplete.
+- The current lab suite still lacks the broader Physics, Chemistry, Biology, Higher Mathematics and ICT modules recovered from PR #42. Projectile motion is one additional Physics experiment, not a complete Virtual Lab Network.
 - Full browser screenshots/visual inspection, authenticated role testing, real Android device checks, Bangla parity and WCAG 2.2 AA audit remain incomplete.
 
 ## Safety boundaries
@@ -42,7 +46,7 @@ Product recovery, architecture and first implementation slices are in progress. 
 
 ## Next concrete task
 
-Reconcile the guardian prototype against the role/permission matrix and document the missing backend contract without changing Supabase. Then implement the next isolated frontend workflow: community subject discussion and notes provenance/moderation, with no fake real users or production posts. After that, proceed to offline continuity and toolkit/lab workflows. Run and inspect exact-head CI/EIRS checks before describing any new code as verified.
+Continue the Virtual Lab Network using the PR #42 recovery matrix rather than rebuilding known work. Research and selectively adapt the ray-optics and wave-interference models/components into the existing Physics subject workflow, after verifying their equations, model assumptions, source/licence and current task-capsule path constraints. Preserve the same server-side Physics eligibility/completion contract; do not introduce new database template IDs or change Supabase. Then expand Chemistry and Biology with teacher-reviewed model assumptions. Run EIRS preflight and exact-head tests/build before reporting verification; visual/device/scientific review must remain explicitly pending until actually performed.
 
 ### 2026-12-20 follow-up — benchmark research baseline
 
