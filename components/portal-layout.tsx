@@ -17,7 +17,7 @@ const navigation: Record<PortalRole, NavGroup[]> = {
       { key: 'learning', label: 'Learning room', href: '/student#courses', icon: 'book-open' },
       { key: 'labs', label: 'Virtual labs', href: '/labs', icon: 'flask' },
       { key: 'offline', label: 'Offline learning', href: '/offline', icon: 'book-open' },
-      { key: 'tools', label: 'Academic toolkit', href: '/tools', icon: 'calculator' },
+      { key: 'tools', label: 'Academic toolkit', href: '/tools', icon: 'book' },
       { key: 'exam-war-room', label: 'Exam War Room', href: '/student/exam-war-room', icon: 'target' },
       { key: 'exam-predictor', label: 'Exam Question Predictor', href: '/intelligence/predictor', icon: 'target' },
       { key: 'ai-teacher', label: 'JMT AI Teacher', href: '/intelligence/teacher', icon: 'book-open' },
