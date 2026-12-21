@@ -294,3 +294,38 @@ Do not invent a schema column or mutate the production record in this frontend t
 ### Next action
 
 Inspect and reconcile the existing `docs/ai-exam-predictor-teacher-data-blueprint` branch/PR material against the new route and the North Star. Then implement JMT AI Teacher as a separate curriculum-grounded, hints-first prototype with source/confidence limitations and teacher-escalation states.
+
+
+---
+
+## 29. 21 December 2026 — JMT AI Teacher prototype checkpoint
+
+### Source decisions
+
+- PR #63 is closed and explicitly superseded; its single-file AI Predictor/AI Teacher data blueprint is supplementary research only.
+- Reconciled it with PR #42's broader North Star, Learning OS roadmap and Predictor temporal-validation protocol.
+- The AI Teacher must retrieve only approved JMT resources, filter by subject/topic, cite real lesson/source records, keep verified answer keys separate from generated explanations, show calculation steps/checks, communicate uncertainty and escalate unresolved answers to teachers. AI-generated content remains a draft until authorised educator approval.
+- No approved JMT knowledge library, AI model, verified answer key store or teacher escalation queue is connected.
+
+### Delivered
+
+- Added student-only, noindex route `/intelligence/teacher`.
+- Added structured bilingual tutoring request with subject, course, lesson, topic, language, teaching approach, level and text-first question.
+- Added local review summary and local teacher-escalation draft preview.
+- The workflow is deliberately not a generic chat. It does not call an AI provider, retrieve textbook content, generate a hint/answer/quiz, send a teacher message or create a support ticket.
+- Source references, answer keys and confidence are explicitly unavailable.
+
+### Verification
+
+- Code head: `911a05bcadd968f42dd6327758f5e0c946a96bcc`.
+- CI `50826893729`: 266 tests passed, 0 failed; TypeScript and ESLint passed.
+- Quality `50826893700`: guardrails, ESLint, TypeScript, production build and dependency audit passed.
+- LMS quality `50826894042`: EIRS preflight, evidence ledger validation, live GitHub evidence verification, guardrails, lint, TypeScript, production build and dependency audit passed.
+- Automated checks are not browser/device/user validation. No screenshots, Android testing, authenticated runtime test, keyboard/zoom/screen-reader review or WCAG 2.2 AA audit has been performed.
+- No merge, deployment, database/RLS/data, secret, payment or dependency change.
+
+### Remaining gaps
+
+- Real approved-resource retrieval, source citations, verified answer keys, deterministic calculation verification, AI evaluation, quotas/privacy controls and teacher escalation.
+- Full bilingual/viewport/accessibility visual inspection.
+- Guardian relationship workflow, offline continuity, community, toolkit, finance provider integrations and remaining role-specific journeys.
