@@ -26,13 +26,13 @@ test('focus timer supports presets, start, pause, reset and local-only completio
 });
 
 test('formula reference is searchable, subject-filtered and has copy feedback', () => {
-  for (const token of ['Newton’s second law', 'Quadratic equation roots', 'Molarity', 'Photosynthesis (simplified)', 'setQuery', 'setSubject', 'copyFormula', 'navigator.clipboard.writeText']) {
+  for (const token of ['Newton’s second law', 'titleBn: \'নিউটনের দ্বিতীয় সূত্র\'', 'Quadratic equation roots', 'titleBn: \'দ্বিঘাত সমীকরণের মূল\'', 'Molarity', 'Photosynthesis (simplified)', 'setQuery', 'setSubject', 'copyFormula', 'navigator.clipboard.writeText']) {
     assert.ok(component.includes(token), token);
   }
 });
 
 test('unit converter supports explicit categories and temperature equations', () => {
-  for (const token of ['length:', 'mass:', 'time:', 'speed:', 'temperature:', 'convertTemperature', '(value - 32) * 5 / 9', 'Number.isFinite']) {
+  for (const token of ['length:', 'mass:', 'time:', 'speed:', 'temperature:', 'convertTemperature', '(value - 32) * 5 / 9', 'Number.isFinite', "amount.trim() === '' ? Number.NaN : Number(amount)"]) {
     assert.ok(component.includes(token), token);
   }
 });
