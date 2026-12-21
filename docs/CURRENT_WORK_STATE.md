@@ -314,3 +314,27 @@ Complete requirement-level reconciliation of all 19 PR #64 specifications and th
 2. Obtain actual browser/device inspection for the design lab before calling the visual exploration accepted.
 3. Continue requirement-level reconciliation of all PR #64 specifications and the 54 PR #42 research/specification files against current-main routes, components, server actions, tests and permission contracts.
 4. Then implement the recommended C system across the complete public and role-specific product journeys, preserving all verified existing Supabase behaviour and keeping every pending integration honestly labelled.
+
+
+---
+
+### 2026-12-21 follow-up — selected direction C applied to the existing design system
+
+- Applied the provisional C — Modern Global Institution design direction to the shared `app/design-system.css` tokens used by existing product routes. The new palette is cool neutral surfaces, graphite-blue text and mineral-blue accents; old warm ivory/jade/copper values were removed from the active token set and key hard-coded fallbacks.
+- Tightened the shared card/control radii and softened shadows while preserving existing route markup, server actions, Supabase access patterns, role checks and data contracts.
+- The old platform-polish guardrail asserted the previous exact jade/copper hex values. Updated only those palette expectations to the new token values and preserved the complete 1,032-line regression suite. The guardrail suite now passes.
+- Exact-head code checkpoint `663947b0e4f79de1b77eb33f61084f9dbfdecf8e`:
+  - CI run `50823656034`: TypeScript, regression tests and ESLint passed.
+  - LMS quality run `50823656027`: EIRS preflight, evidence-ledger validation, live GitHub evidence verification, ESLint, guardrail tests, TypeScript, production build and production dependency audit passed.
+  - Quality checks run `50823656073`: guardrail tests, ESLint and TypeScript passed; production build was still running at last check. The result is not yet a full three-workflow pass.
+- The preceding commit `d2d20a84f9be12645864b515068c1de34a28fb7c` failed because the old guardrail asserted the prior palette. The test was corrected to match the explicitly reassessed C palette; no product security or permission guard was weakened.
+- The current branch has not been deployed. No browser screenshots, authenticated user-session tests, real-device checks or WCAG 2.2 AA audit have been completed. The design lab and its records remain frontend-only demonstrations.
+- No backend, database, RLS, production data, secrets, payments, dependency, middleware, scripts, evidence-ledger or deployment changes were made.
+
+### Next concrete tasks
+
+1. Confirm the production build and dependency audit on the current exact head; run the same checks again on the final handoff/documentation head.
+2. Perform browser visual inspection at 320, 390, 768 and 1440 px and real Android/keyboard/zoom/screen-reader checks when a browser/device preview is available.
+3. Continue source reconciliation of the PR #42/#64 specifications against current routes, components, server actions, permission boundaries and current tests.
+4. Implement the distinct Predictor and AI Teacher workflows as labelled prototypes until real model/corpus services exist; then connect role navigation without weakening existing auth and RLS.
+5. Continue complete product route implementation for guardian, offline continuity, community, toolkit and remaining role workflows. Do not describe this checkpoint as complete-product acceptance.
