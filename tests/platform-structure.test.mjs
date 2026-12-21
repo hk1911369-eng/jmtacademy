@@ -26,3 +26,17 @@ test('role navigation points to real pages or section anchors', async () => {
   assert.match(shell, /href: '\/students\/manage'/);
   assert.match(shell, /href: '\/courses'/);
 });
+
+test('robots and sitemap use the same canonical fallback origin as metadata', async () => {
+  const [layout, sitemap, robots] = await Promise.all([
+    read('app/layout.tsx'),
+    read('app/sitemap.ts'),
+    read('app/robots.ts'),
+  ]);
+  const fallback = 'https://jmtacademy-web.onrender.com';
+  assert.ok(layout.includes(fallback));
+  assert.ok(sitemap.includes(fallback));
+  assert.ok(robots.includes(fallback));
+  assert.doesNotMatch(sitemap, /sanjay-kumar-chemistry-lms/);
+  assert.doesNotMatch(robots, /sanjay-kumar-chemistry-lms/);
+});
