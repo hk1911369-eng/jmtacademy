@@ -377,3 +377,21 @@ Recover and reconcile the dedicated Predictor/AI Teacher data blueprint and impl
 ### Next concrete task
 
 Continue the source/route/permission gap audit, then implement the guardian relationship and scoped learner-overview prototype. Keep relationship verification, student consent/assent, academy approval, revocation and audit boundaries explicit; do not expose student-private notes or messages.
+
+
+### 2026-12-21 follow-up — offline continuity workspace prototype
+
+- Added a protected, noindex student route at `/offline`, linked from the student portal navigation in English and Bangla.
+- Added bilingual resource search and selection, a local-only download-queue preview, explicit saved/queued/expired/available fixture states, sync-readiness feedback, privacy guidance and the production continuity requirements.
+- No file is downloaded; no localStorage, IndexedDB, service worker, encryption key, offline entitlement, durable outbox or sync request is implemented. No payment, attendance, grade, exam or assignment state can be confirmed from this preview.
+- Production offline remains backend/platform engineering pending: account-scoped encrypted storage, device binding, integrity/version/expiry/revocation, authorised batch entitlement, idempotent outbox, conflict resolution and server-authoritative records.
+- Added `tests/offline-workspace.test.mjs` for route protection/noindex, navigation, bilingual queue states, truth boundaries and responsive/focus expectations.
+- Code head: `db38c499ae807072fca120df2c238917c5ac23a6`.
+- Exact-head LMS quality run `50839404938` passed: EIRS continuity preflight, evidence-ledger validation, live GitHub evidence verification, ESLint, guardrails, TypeScript, production build and production dependency audit.
+- Exact-head CI run `50839404771` passed TypeScript, regression tests and ESLint.
+- Exact-head Quality Checks run `50839404814` was still running its production build when this entry was prepared; it must be rechecked before reporting all workflows green.
+- No browser screenshots, visual inspection, authenticated browser test, Android device test or WCAG 2.2 AA audit has been performed. No merge, deployment, schema/RLS, production data, secrets, dependency or provider changes.
+
+### Next concrete task
+
+Continue the complete product audit, then implement the productivity toolkit as a coherent student workflow (scientific calculator, formula reference, graphing and focus controls) using safe client-side calculations and clearly isolated demonstrations. Do not execute arbitrary learner code or SQL in the application server. Follow with the remaining teacher/admin, finance, notification/search/support and classroom workflows, then route-level visual and accessibility verification.
