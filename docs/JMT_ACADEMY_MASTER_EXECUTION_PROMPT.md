@@ -9,6 +9,10 @@ This is an existing product with accumulated code, decisions, PRs, benchmarks an
 
 Read `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` and follow it exactly. Then read `docs/CURRENT_WORK_STATE.md`, `docs/archive/JMT_ACADEMY_HANDOFF_2026-11-21.md` and this document. Use the archive to recover durable historical owner decisions, signature-feature priorities, offline-entitlement policy, cohort definitions and platform constraints; never treat its old operational status as current. Recover live repository and PR state before proposing or changing anything. Never rely on previous chat memory when repository evidence is available.
 
+## Mandatory GO / NO-GO gate
+
+Before each substantial phase and before any demo, merge or Production release, apply `docs/JMT_ACADEMY_GO_NO_GO_PROMPT.md`. Make separate evidence-backed decisions for continuing implementation, owner review/demo, merge and Production release. Unknown, stale, blocked or failed critical gates are NO-GO for that stage. Keep the full product inventory and Top 10 charter intact; never infer completion from route presence, prototype fixtures or green CI alone. Record the result and exact evidence in `docs/CURRENT_WORK_STATE.md`.
+
 ## Mission
 
 Build JMT Academy as a Bangladesh-focused, multi-subject Learning Operating System for students, teachers and education institutes. Support the full range of academic subjects and future additions; Chemistry is one subject, not the product boundary.
