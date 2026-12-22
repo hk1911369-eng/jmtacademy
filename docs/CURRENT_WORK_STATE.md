@@ -476,3 +476,18 @@ Continue the evidence-led route/feature inventory and benchmark reconciliation, 
 ### Next single action
 
 Refactor the /design-lab architecture into truly distinct A/B/C layout and navigation systems over one shared six-screen fixture contract. First run EIRS preflight in an approved repository execution environment. If unavailable, continue source-level design planning only; do not claim code implementation or visual acceptance.
+
+## EIRS continuity and project GO/NO-GO gate — 22 Dec 2026
+
+- Confirmed live canonical repository `hk1911369-eng/jmtacademy`; current redesign remains PR #117, open, draft, unmerged, based on `main`. Production/main were not changed.
+- Confirmed EIRS implementation PR #107 (continuity preflight MVP) and PR #108 (evidence ledger and claim verifier) are both closed and merged on 19 Dec 2026. They are completed infrastructure work; do not rebuild them. Their merge does not imply the Academy product is complete.
+- Added `docs/JMT_ACADEMY_GO_NO_GO_PROMPT.md`: reusable full-project acceptance protocol with separate decisions for implementation, owner demo, merge and Production release; source reconciliation; original Top 10 pillars; critical journeys; EIRS/evidence requirements; security, privacy, academic correctness, bilingual, accessibility, responsive, performance, device and operational gates; mandatory output format.
+- Linked the GO/NO-GO gate from `docs/JMT_EIRS_SESSION_RESUME_PROMPT.md` and `docs/JMT_ACADEMY_MASTER_EXECUTION_PROMPT.md`. Future sessions must read and apply it before a substantial phase and before demo/merge/release decisions.
+- Live PR #117 head before this handoff update was `f8fca24a42d67dbabc9abf35746efe16d9ccf149`, base `main` at `f92f28d0d80226690896a5b85710728564971865`; PR is open/draft, not merged. The three verified workflows on the immediately preceding code/docs head `b3c7f2149d7650f9a594369b6014c2b8cff64ff2` were CI `50847318588`, Quality checks `50847318644`, and LMS quality checks `50847318574`, all successful. These passes do not automatically certify the later GO/NO-GO documentation commits or any browser/device/accessibility behavior.
+- This session did not have an approved local repository execution environment, so `npm run eirs:preflight`, ledger commands and local test/build commands were not run here. No evidence-ledger records were added or altered. Do not claim this session's new documentation head has passed exact-head CI until fresh workflow results are read.
+- No app code, tests, Supabase schema/migrations/RLS/data, secrets, dependencies, payments, hosting settings, deployment, merge or production state were changed.
+- **Current product status:** redesign and full product reconciliation remain incomplete. The existing A/B/C design-lab correction specification remains the active product-design track. Browser visual inspection, authenticated role end-to-end checks, Android/device QA, formal WCAG 2.2 AA review, performance measurement and complete source/spec reconciliation remain outstanding.
+
+### Next single action
+
+In an approved repository execution environment, refresh PR #117 and run `npm run eirs:preflight` plus evidence validation/GitHub verification on the exact current head. If the capsule is valid, continue the already-recorded next product task: refactor `/design-lab` into genuinely distinct A/B/C layout/navigation/component systems using the same six-screen fixture contract. If no approved execution environment is available, continue documentation/design planning only; do not claim implementation or visual acceptance.
