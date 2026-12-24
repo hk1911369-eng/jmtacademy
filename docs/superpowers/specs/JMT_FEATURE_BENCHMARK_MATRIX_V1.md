@@ -180,3 +180,23 @@ First-party sources checked 21 Dec 2026:
 - web.dev Core Web Vitals: https://web.dev/articles/vitals
 
 This is a standards review, not proof that JMT currently conforms or performs well. See `docs/JMT_PRODUCT_DESIGN_QUALITY_STANDARD_V1.md` for mandatory implementation and acceptance gates.
+
+
+## 2026-12-24 payment-acceptance source check
+
+This is a dated first-party source update, not evidence that JMT has been onboarded or integrated.
+
+| Method | Current source finding | Product consequence | Status |
+|---|---|---|---|
+| Google Pay / Google Wallet | Google's country list includes Bangladesh for online or in-app payments at participating websites/apps. Its Bangladesh Wallet page separately confirms the Wallet app and contactless payments. Neither statement establishes that JMT can receive merchant payments, that a particular Bangladesh bank/card is eligible for an online checkout, or that a Google Pay merchant settlement flow is available to this academy. | Keep the method behind a provider-availability decision and a verified merchant/acquirer contract. Do not present it as a currently usable JMT receiving method or substitute contactless consumer wallet availability for online merchant acceptance. | Requires product/provider clarification; integration pending. |
+| bKash Merchant / online business | bKash's first-party business pages explicitly describe merchant acceptance, online payment gateway/API products and education-related fee collection. The merchant application asks for business identity and supporting information; actual eligibility, product scope, commercial terms and credentials still require direct onboarding. | Design a provider-neutral checkout and finance workflow, then integrate only after JMT's legal/business eligibility and merchant/API access are confirmed. Personal-wallet transfers are not equivalent to merchant gateway acceptance. | Integration pending; merchant onboarding required. |
+
+First-party references:
+- Google Pay participating online/in-app country list: https://support.google.com/googlepay/answer/12429287
+- Google Wallet Bangladesh availability: https://support.google.com/wallet/answer/12060037?co=ADWORDS.BillingCountryCode%3DBD
+- Google Wallet supported Bangladesh payment methods: https://support.google.com/wallet/answer/12059326?co=GENIE.CountryCode%3DBD
+- bKash Business and education-fee collection: https://www.bkash.com/en/business
+- bKash Merchant onboarding: https://www.bkash.com/index.php/en/business/merchant
+- bKash Online Business: https://www.bkash.com/en/business/online-business
+
+No credentials, provider activation, payment code, production data or financial state were changed. This update must not be read as a live-integration claim.
