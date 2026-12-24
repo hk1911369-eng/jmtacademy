@@ -491,3 +491,20 @@ Refactor the /design-lab architecture into truly distinct A/B/C layout and navig
 ### Next single action
 
 In an approved repository execution environment, refresh PR #117 and run `npm run eirs:preflight` plus evidence validation/GitHub verification on the exact current head. If the capsule is valid, continue the already-recorded next product task: refactor `/design-lab` into genuinely distinct A/B/C layout/navigation/component systems using the same six-screen fixture contract. If no approved execution environment is available, continue documentation/design planning only; do not claim implementation or visual acceptance.
+
+
+## Continuation verification — 24 December 2026
+
+- Recovered the active task capsule JMT-COMPLETE-PRODUCT-REDESIGN-002: branch redesign/jmt-complete-product-experience-001, starting commit f92f28d0d80226690896a5b85710728564971865; allowed paths include app/**, components/**, public/**, docs/**, tests/** and the capsule. Prohibited backend/security/deployment paths remain outside scope.
+- Refreshed live PR #117: open, draft, unmerged; base main at f92f28d0d80226690896a5b85710728564971865; branch head at start of this continuation was 5008b8b25ec7eb43636587a54266b824d47a505c. PR #116 is closed/merged and remains an incomplete first pass, not acceptance.
+- On exact head 5008b8b25ec7eb43636587a54266b824d47a505c, GitHub Actions CI run 51119485729, Quality run 51119485658 and LMS Quality run 51119485616 all completed successfully. LMS job steps explicitly show EIRS continuity preflight, evidence-ledger validation, live GitHub evidence verification, ESLint, guardrail tests, TypeScript, production build and production dependency audit all passed. These results apply to that exact head, not to later documentation commits.
+- Re-read the complete-product prompt, capsule, resume instructions, current handoff, architecture/benchmark register, feature inventory, sitemap, A/B/C exploration, design-direction source audit and correction specification. The feature inventory itself still marks its historical source reconciliation as incomplete; do not call it exhaustive.
+- The source audit and correction specification remain decisive: the current A/B/C lab still needs materially different layout/navigation/component grammars, the same six task fixtures, a true responsive mobile counterpart, full bilingual parity and meaningful states. No browser visual sign-off, Android QA, formal WCAG 2.2 AA audit or matched user study is established.
+- Added a dated first-party payment-source update to the benchmark matrix: Google lists Bangladesh for participating online/in-app Google Pay use, but that does not establish JMT merchant receiving; Google Wallet's Bangladesh app/contactless availability is not a merchant checkout contract. bKash officially advertises merchant, online gateway/API and education-fee collection products, subject to onboarding. Both remain unintegrated; no provider activation or payment change was made.
+- Attempted to inspect the owner-review preview through the available rendered-page fetch service, but its daily free allowance was exhausted and no wallet balance was available. Standard web opening of the preview was also inaccessible. Therefore no browser visual QA was performed in this continuation.
+- No application code, tests, schema, RLS, production data, secrets, dependencies, payment activation, environment, hosting configuration, merge or deployment was changed. No evidence-ledger entry was fabricated or edited.
+- The documentation update creates a new head and therefore requires fresh exact-head CI/EIRS checks before any green claim is made for that new commit.
+
+### Next single action
+
+In an approved repository/browser execution environment, inspect the current six-screen design lab at 320/390/768/1440 px in English and Bangla, then refactor the three directions into genuinely distinct layout/navigation/component systems while preserving identical tasks and fixture data; do not mark the direction comparison accepted until rendered evidence and accessibility checks exist.
