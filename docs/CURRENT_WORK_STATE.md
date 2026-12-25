@@ -508,3 +508,21 @@ In an approved repository execution environment, refresh PR #117 and run `npm ru
 ### Next single action
 
 In an approved repository/browser execution environment, inspect the current six-screen design lab at 320/390/768/1440 px in English and Bangla, then refactor the three directions into genuinely distinct layout/navigation/component systems while preserving identical tasks and fixture data; do not mark the direction comparison accepted until rendered evidence and accessibility checks exist.
+
+
+## Continuation verification — 25 December 2026
+
+- Refreshed canonical `main`: still exactly `f92f28d0d80226690896a5b85710728564971865`. Active PR #117 remains open, draft and unmerged against that main SHA. Live PR head before this documentation continuation was `a4bfdc395e6980350e1a7e74bbd84c6eff321ce1`; PR reports 183 commits, 56 changed files, 6,057 additions and 352 deletions. No PR review or inline review comments were returned.
+- Exact-head workflows on `a4bfdc395e6980350e1a7e74bbd84c6eff321ce1`: CI run `51564789245`, Quality run `51564789236`, and LMS Quality run `51564789280` all completed successfully. LMS Quality's exact job steps explicitly passed EIRS continuity preflight, evidence-ledger validation, live GitHub evidence verification, ESLint, guardrails, TypeScript, production build and production dependency audit. CI passed TypeScript, regression tests and ESLint. Quality passed guardrails, ESLint, TypeScript, production build and production dependency audit.
+- Combined status for that same head reported Vercel success at a sandbox-desktops preview URL. This is not the Render Production deployment and is not a production-release verification.
+- PR #42 and PR #64 remain open drafts on older base SHAs, not current-main integration candidates. Their files are research/reuse references only; no stacked PR was merged or changed.
+- Skills catalog discovery returned no available entries in this runtime. No skill usage is claimed.
+- Recovered the active task capsule and confirmed its allowlist/prohibited paths. The existing handoff's active product next action is the A/B/C design-lab system refactor; this remains the next product implementation task. The separate Physics ray-optics/wave-interference research is recorded at `docs/research/JMT_VIRTUAL_LABS_OPTICS_WAVE_RESEARCH_2026-12-25.md` for later lab continuation, and does not replace the active design-lab priority.
+- Added the research-only ray-optics and two-source wave-interference note. It records governing equations, sign conventions, model boundaries, accessible bilingual interactions, edge cases, OpenStax references and PhET commercial licensing restrictions. No experiment implementation is claimed.
+- Current public payment-source refresh: Google's country page lists Bangladesh for online/in-app payments with participating websites/apps, but Google's Bangladesh Wallet country page separately confirms Wallet app/contactless availability and does not establish an Academy merchant checkout integration. Google Pay receiving therefore remains unverified for JMT. bKash officially advertises merchant, online gateway/API and education-fee collection products, subject to merchant onboarding; JMT has not activated or integrated them.
+- This runtime has GitHub API access but no approved local repository shell. No local `npm run eirs:preflight`, ledger CLI, test, lint, typecheck or build command was run. The cited green workflows are CI evidence for the exact pre-update SHA, not evidence for the new documentation head. No evidence-ledger record was added or altered.
+- No application code, tests, database, RLS, production data, secrets, dependencies, provider activation, payment configuration, deployment configuration, merge or Production change was made.
+
+### Next single action
+
+Continue the existing A/B/C design-lab correction task: inspect the complete current `components/design-direction-lab.tsx` and its CSS, then create genuinely distinct direction-specific layout/navigation/component systems for the same six experiences and same fixture data. Before code changes, obtain a fresh successful EIRS preflight on the exact branch/head; preserve the task capsule allowlist and do not claim visual acceptance without rendered English/Bangla screenshots, viewport checks and accessibility review.
