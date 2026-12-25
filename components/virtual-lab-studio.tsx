@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import { ProjectileMotionLab } from '@/components/projectile-motion-lab';
 import { recordSimulationCompletion } from '@/app/actions/virtual-labs';
 
 const labs = [
@@ -31,6 +32,7 @@ export function VirtualLabStudio({ courses, subjects, locale }: { courses: LabCo
   const copy = (en: string, bnText: string) => bn ? bnText : en;
   const visibleLabs = labs.filter(lab => subjects.some(subject => subjectKey(subject) === subjectKey(lab.subject)));
   const [active, setActive] = useState<string>('physics');
+  const [physicsExperiment, setPhysicsExperiment] = useState<'circuit' | 'projectile'>('circuit');
   const [voltage, setVoltage] = useState(6);
   const [resistance, setResistance] = useState(12);
   const [acid, setAcid] = useState(0.1);
@@ -66,7 +68,7 @@ export function VirtualLabStudio({ courses, subjects, locale }: { courses: LabCo
   return <div className="virtual-lab-studio">
     {visibleLabs.length === 0 ? <article className="portal-card"><h2>{copy('No matching simulation yet', 'এখনো কোনো উপযুক্ত সিমুলেশন নেই')}</h2><p className="muted">{copy('Your currently enrolled courses do not have a supported simulation mapped to their subjects yet.', 'আপনার বর্তমানে ভর্তি করা কোর্সগুলোর বিষয়ের জন্য এখনো সমর্থিত কোনো সিমুলেশন যুক্ত করা হয়নি।')}</p></article> : <>
     <nav className="virtual-lab-catalogue" aria-label={copy('Simulation catalogue', 'সিমুলেশনের তালিকা')}>
-      {visibleLabs.map(lab => { const view = localizedLab(lab, locale); return <button type="button" key={lab.id} onClick={() => { setActive(lab.id); setHasInteracted(false); setStartedAt(Date.now()); }} className={activeLabId === lab.id ? 'virtual-lab-choice is-active' : 'virtual-lab-choice'}>
+      {visibleLabs.map(lab => { const view = localizedLab(lab, locale); return <button type="button" key={lab.id} onClick={() => { setActive(lab.id); setPhysicsExperiment('circuit'); setHasInteracted(false); setStartedAt(Date.now()); }} className={activeLabId === lab.id ? 'virtual-lab-choice is-active' : 'virtual-lab-choice'}>
         <small>{view.subject}</small><b>{view.title}</b><span>{view.summary}</span>
       </button>; })}
     </nav>
@@ -74,11 +76,18 @@ export function VirtualLabStudio({ courses, subjects, locale }: { courses: LabCo
       <span className="auth-kicker">{copy(selected.subject.toUpperCase() + ' SIMULATION', selectedView.subject + ' সিমুলেশন')}</span>
       <h2>{selectedView.title}</h2><p className="muted">{selectedView.summary}</p>
 
-      {activeLabId === 'physics' && <div className="virtual-lab-experiment">
+      {activeLabId === 'physics' && <div className="virtual-lab-subexperiment-tabs" role="group" aria-label={copy('Physics experiments', 'পদার্থবিজ্ঞানের পরীক্ষা')}>
+        <button type="button" className={physicsExperiment === 'circuit' ? 'is-active' : ''} aria-pressed={physicsExperiment === 'circuit'} onClick={() => setPhysicsExperiment('circuit')}>{copy("Ohm's law circuit", 'ওহমের সূত্রের বর্তনী')}</button>
+        <button type="button" className={physicsExperiment === 'projectile' ? 'is-active' : ''} aria-pressed={physicsExperiment === 'projectile'} onClick={() => setPhysicsExperiment('projectile')}>{copy('Projectile motion', 'প্রক্ষেপণের গতি')}</button>
+      </div>}
+
+      {activeLabId === 'physics' && physicsExperiment === 'circuit' && <div className="virtual-lab-experiment">
         <label>{copy("Voltage", "ভোল্টেজ")}: <b>{voltage} V</b><input type="range" min="1" max="24" value={voltage} onChange={e => { setHasInteracted(true); setVoltage(Number(e.target.value)); }}/></label>
         <label>{copy("Resistance", "রোধ")}: <b>{resistance} Ω</b><input type="range" min="1" max="100" value={resistance} onChange={e => { setHasInteracted(true); setResistance(Number(e.target.value)); }}/></label>
         <div className="virtual-lab-results"><div><strong>{current.toFixed(3)} A</strong><span>{copy("Current", "বিদ্যুৎ প্রবাহ")}</span></div><div><strong>{(voltage * current).toFixed(2)} W</strong><span>{copy("Power", "ক্ষমতা")}</span></div></div>
       </div>}
+
+      {activeLabId === 'physics' && physicsExperiment === 'projectile' && <ProjectileMotionLab locale={locale} onInteraction={() => setHasInteracted(true)} />}
 
       {activeLabId === 'chemistry' && <div className="virtual-lab-experiment">
         <label>{copy("Acid concentration", "অম্লের ঘনত্ব")}: <b>{acid.toFixed(2)} mol/L</b><input type="range" min="0.02" max="0.5" step="0.01" value={acid} onChange={e => { setHasInteracted(true); setAcid(Number(e.target.value)); }}/></label>

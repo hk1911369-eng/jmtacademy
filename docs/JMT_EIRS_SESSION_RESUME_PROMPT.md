@@ -14,6 +14,10 @@ You are resuming an existing long-running software project. Do not restart it, r
 5. Verify current evidence with `npm run eirs:evidence:validate`, `npm run eirs:evidence:verify-github`, and the relevant `npm run eirs:evidence:verify` claim commands. Archived evidence is historical only. Never silently refresh timestamps, extend expiry, invent records or treat a PR merge as proof that every behavior works.
 6. Inspect the actual code and tests touched by the active task. Identify the last verified action and continue from that point.
 
+## Mandatory project decision gate
+
+Before starting a new implementation phase, demo, merge or release, read and apply `docs/JMT_ACADEMY_GO_NO_GO_PROMPT.md`. Run its four decisions separately (implementation, owner demo, merge, Production release); do not collapse them. A green CI run is not a release decision. Record the gate result and evidence in `docs/CURRENT_WORK_STATE.md`. If the active capsule, EIRS preflight or evidence verification fails, stop code changes and repair the continuity boundary first.
+
 ## Continuity rules
 
 - Repository files and live GitHub state are authoritative. Chat history and model memory are secondary hints only.

@@ -94,7 +94,7 @@ test('student learning dashboard uses the selected locale without replacing lear
   assert.ok(dashboard.includes('/learn/'));
 });
 
-test('home hero has original SVG artwork and accessible motion defaults', async () => {
+test('home hero artwork and reassessed global institution palette preserve accessibility', async () => {
   const home = await read('app/page.tsx');
   const art = await read('components/jmt-hero-graphic.tsx');
   const css = await read('app/globals.css');
@@ -105,8 +105,8 @@ test('home hero has original SVG artwork and accessible motion defaults', async 
   for (const subject of ['SCIENCE','LANGUAGE','MATHS','HUMANITIES']) assert.ok(art.includes(subject), subject);
   assert.ok(css.includes(':focus-visible'));
   assert.ok(css.includes('prefers-reduced-motion'));
-  assert.ok(design.includes('--jade: #147a68'));
-  assert.ok(design.includes('--copper: #98612d'));
+  assert.ok(design.includes('--jade: #3f6591'));
+  assert.ok(design.includes('--copper: #7a8ca5'));
   assert.ok(design.includes('font-family: var(--font-display)'));
 });
 

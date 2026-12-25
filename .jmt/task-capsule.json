@@ -1,44 +1,51 @@
 {
   "version": 1,
-  "task_id": "JMT-PREMIUM-REDESIGN-001",
+  "task_id": "JMT-COMPLETE-PRODUCT-REDESIGN-002",
   "created_at": "2026-12-20T00:00:00.000Z",
-  "objective": "Implement a product-wide Modern Global Institution redesign across existing JMT Academy routes while preserving all application behavior, authorization and data contracts.",
+  "objective": "Recover the full JMT Academy product charter and deliver a genuinely new, comprehensive, bilingual, responsive frontend across public, identity, student, teacher, guardian, admin, AI, academic, community, productivity, offline and finance workflows. Backend integrations may remain pending but must be honestly represented in demonstrable prototype states.",
   "repository": {
     "full_name": "hk1911369-eng/jmtacademy",
-    "branch": "design/jmt-premium-institution-redesign",
-    "starting_commit": "22955a5e1e21336780f7b6ef0472a490e853eec9"
+    "branch": "redesign/jmt-complete-product-experience-001",
+    "starting_commit": "f92f28d0d80226690896a5b85710728564971865"
   },
   "scope": {
     "allowed_paths": [
       "app/**",
       "components/**",
-      "docs/superpowers/specs/**",
-      "docs/CURRENT_WORK_STATE.md",
-      ".jmt/task-capsule.json",
-      "tests/**"
+      "public/**",
+      "docs/**",
+      "tests/**",
+      ".jmt/task-capsule.json"
     ],
     "prohibited_paths": [
       "supabase/**",
+      "lib/**",
+      "scripts/**",
       ".env*",
       "render.yaml",
       "middleware.ts",
       "package.json",
       "package-lock.json",
-      ".jmt/evidence-ledger.json",
-      "lib/**",
-      "scripts/**"
+      ".jmt/evidence-ledger.json"
     ]
   },
   "risk_level": "high",
-  "dependencies": [],
+  "dependencies": [
+    "Recover and reconcile the North Star, Top 10 charter, roadmap, atomic backlog, screen catalog and relevant open PR work before implementation.",
+    "Use docs/JMT_ACADEMY_COMPLETE_PRODUCT_DESIGN_PROMPT.md as the detailed design execution contract."
+  ],
   "acceptance_criteria": [
-    "All 31 verified app page routes retain their URLs and existing data/auth behavior.",
-    "A coherent Modern Global Institution design system is implemented with accessible contrast, visible focus, reduced-motion support, responsive layouts and Bengali typography.",
-    "Public, student, teacher and admin interfaces use consistent tokens and reusable components without inventing backend capabilities or sample production data.",
-    "Authentication, role checks, Supabase queries, RLS assumptions, enrolment rules, lesson progress, assessments and validation behavior remain unchanged.",
-    "English and Bengali layouts remain usable with long translated strings and preserved route context when switching language.",
-    "Every route has an explicit implementation, functional-test and visual-verification status; unverified work is not marked complete.",
-    "No production, payment, database schema, RLS, environment, dependency or deployment changes are included."
+    "Create a deduplicated, source-linked feature inventory preserving the Top 3 priorities, Top 10 pillars and all additional owner requirements with honest status.",
+    "Create a complete sitemap and feature-to-screen/workflow map across public, auth, student, teacher, guardian, admin, AI, academic, community, labs, productivity, offline, communication and finance.",
+    "Evaluate three distinct visual directions on the same six screens and implement one coherent chosen system.",
+    "Deliver a navigable, responsive English/Bangla frontend with meaningful workflows and labelled prototype states for pending backend features.",
+    "Show email/password, Google, Facebook, phone, OTP, registration, recovery, onboarding and session persistence; pending providers must not be presented as working.",
+    "Show bank, Google Pay, bKash merchant and extensible receiving methods with instructions, references, verification, receipts, refunds and audit states; never claim live money collection without verified setup.",
+    "All ten signature pillars and additional recovered features have real screens and connected workflows, not empty feature cards.",
+    "No fabricated production records, payment confirmations, academic results or AI outputs; demo fixtures are clearly labelled.",
+    "Preserve existing auth, role checks, Supabase queries, RLS assumptions, payment logic and academic contracts; no schema, RLS, environment, provider activation or production-data changes.",
+    "Document route-by-route functional, responsive, bilingual, accessibility and visual verification; unverified journeys remain blocked.",
+    "Keep work isolated on this branch, test the exact head and update/read back the handoff."
   ],
   "verification": [
     "npm run eirs:preflight",
@@ -48,11 +55,19 @@
     "npm run lint",
     "npm run typecheck",
     "npm run build",
-    "Route-by-route desktop and mobile browser verification in English and Bengali, including role-gated states and critical workflows."
+    "Desktop/mobile inspection at 320, 390, 768 and 1440 px in English and Bangla",
+    "Role-specific workflows with authorized test sessions or labelled prototype fixtures"
   ],
-  "recovery_plan": "Keep all work on design/jmt-premium-institution-redesign. If verification fails, preserve the failing evidence, revert only the failing scoped commit, and leave all unrelated branches and PRs untouched. Never merge or deploy.",
-  "resume_instruction": "Read docs/JMT_EIRS_SESSION_RESUME_PROMPT.md and docs/CURRENT_WORK_STATE.md, verify this capsule and current branch/main ancestry, run EIRS preflight and evidence verification, then continue with design-system implementation. Do not change code until preflight passes.",
+  "recovery_plan": "Keep work isolated on redesign/jmt-complete-product-experience-001. Preserve unrelated branches and stacked PRs. Revert only scoped failing changes. Do not merge or deploy without fresh explicit task-specific approval.",
+  "resume_instruction": "Read EIRS resume prompt, current state, master execution prompt, North Star, benchmark standard, expanded scope, atomic backlog, screen catalog, design specifications and relevant PRs. Verify live GitHub state and run preflight before code changes. Continue from the latest handoff and one next action.",
   "owner_decisions": [
-    "Direction C — Modern Global Institution selected by owner; use as the foundation and refine against evidence."
+    "PR #116 is an incomplete first pass, not accepted completion.",
+    "The frontend must expose the complete intended product even when backend engineering is pending, using honest labelled prototypes.",
+    "Authentication explicitly includes Google, Facebook, phone, OTP, automatic/session persistence, email/password and account lifecycle.",
+    "Payment receiving explicitly includes bank transfer, Google Pay, bKash merchant and extensible methods; verify country/provider requirements before claiming live integration.",
+    "Prefer free/open-source resources; credit in source/technical notices, not gratuitously on the public website. No paid commitments without approval.",
+    "Do not generate AI website mockups; explore directions through inspectable product screens and implementation.",
+    "Preserve Learning Experience OS, Intelligence Engine, Complete Learning Ecosystem and the original Top 10 charter.",
+    "No production database, schema, RLS, environment, payment-provider activation or deployment changes without explicit task-specific authorization."
   ]
 }
